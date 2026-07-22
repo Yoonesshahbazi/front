@@ -1,0 +1,121 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { api } from '../services/api';
+import { useCart } from '../context/CartContext';
+import StoreSuggestion from '../components/StoreSuggestion';
+import { formatPrice } from '../utils/format';
+
+export default function Cart() {
+  const { items, remove, clear } = useCart();
+  const [rows, setRows] = useState([]);
+  const [suggestion, setSuggestion] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [capacityMap, setCapacityMap] = useState({});
+
+  useEffect(() => {
+    let alive = true;
+    api.getCapacities().then((caps) => {
+      if (alive) {
+        setCapacityMap(Object.fromEntries((caps || []).map((c) => [c.id, c])));
+      }
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      if (items.length === 0) {
+        setRows([]);
+        setSuggestion(null);
+        return;
+      }
+      setLoading(true);
+      const loaded = await Promise.all(
+        items.map(async (item) => {
+          const game = await api.getGame(item.gameId, item.capacity);
+          return {
+            ...item,
+            game,
+            capacityMeta: capacityMap[item.capacity],
+          };
+        })
+      );
+      const plan = await api.optimizeCart(items);
+      if (alive) {
+        setRows(loaded.filter((r) => r.game));
+        setSuggestion(plan);
+        setLoading(false);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [items, capacityMap]);
+
+  return (
+    <div className="page cart-page">
+      <div className="section-head">
+        <h1>سبد بازی‌ها</h1>
+        {items.length > 0 && (
+          <button type="button" className="btn-ghost" onClick={clear}>
+            پاک کردن همه
+          </button>
+        )}
+      </div>
+
+      <p className="cart-hint muted">
+        می‌تونی چند بازی همزمان اضافه کنی. اگر یک فروشگاه همه را نداشته باشد،
+        سیستم پیشنهاد تقسیم بین چند فروشگاه می‌دهد.
+      </p>
+
+      {items.length === 0 && (
+        <div className="empty-state">
+          <p>هنوز بازی‌ای به سبد اضافه نکرده‌ای.</p>
+          <Link to="/games" className="btn-accent">
+            رفتن به لیست بازی‌ها
+          </Link>
+        </div>
+      )}
+
+      {items.length > 0 && (
+        <>
+          <ul className="cart-list">
+            {rows.map((row) => (
+              <li key={`${row.gameId}-${row.capacity}`} className="cart-item">
+                <Link to={`/game/${row.gameId}`} className="cart-item-info">
+                  <strong>{row.game.titleFa}</strong>
+                  <span className="muted">{row.game.title}</span>
+                  <span className="capacity-chip">
+                    {row.capacityMeta?.label ?? `ظرفیت ${row.capacity}`}
+                    {row.capacityMeta?.short ? ` · ${row.capacityMeta.short}` : ''}
+                  </span>
+                  {row.game.bestOffer && (
+                    <span className="price">
+                      از {formatPrice(row.game.bestOffer.price)}
+                    </span>
+                  )}
+                </Link>
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  onClick={() => remove(row.gameId)}
+                >
+                  حذف
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          {loading ? (
+            <div className="loading">در حال محاسبه پیشنهاد فروشگاه...</div>
+          ) : (
+            <StoreSuggestion result={suggestion} />
+          )}
+        </>
+      )}
+    </div>
+  );
+}
