@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../services/api';
 import StorePriceList from '../components/StorePriceList';
 import StoreReviews from '../components/StoreReviews';
 import { formatPrice, consoleLabel } from '../utils/format';
 import { useCart } from '../context/CartContext';
+import { useUserAuth, savePendingOrder } from '../context/UserAuthContext';
 
 export default function GameDetail() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const { has, add, remove, getCapacity } = useCart();
+  const { isAuthenticated } = useUserAuth();
   const [capacity, setCapacity] = useState(getCapacity(id) || null);
   const [game, setGame] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -189,18 +192,33 @@ export default function GameDetail() {
           className="cta-pill"
           disabled={!selected || !game.offers?.length}
           onClick={() => {
-            if (inCart) remove(game.id);
-            else add(game.id, selected);
+            if (inCart) {
+              remove(game.id);
+              return;
+            }
+            if (!isAuthenticated) {
+              savePendingOrder({ gameId: game.id, capacity: selected });
+              navigate(`/auth?tab=login&next=${encodeURIComponent(`/game/${game.id}`)}`);
+              return;
+            }
+            add(game.id, selected);
           }}
         >
-          {inCart ? 'حذف از سبد' : 'افزودن به سبد'}
+          {inCart ? 'حذف از سبد' : 'سفارش'}
           <span className="chev">‹</span>
         </button>
         {inCart && selected && (
           <button
             type="button"
             className="cta-secondary"
-            onClick={() => add(game.id, selected)}
+            onClick={() => {
+              if (!isAuthenticated) {
+                savePendingOrder({ gameId: game.id, capacity: selected });
+                navigate(`/auth?tab=login&next=${encodeURIComponent(`/game/${game.id}`)}`);
+                return;
+              }
+              add(game.id, selected);
+            }}
           >
             به‌روزرسانی ظرفیت در سبد
           </button>

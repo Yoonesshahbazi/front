@@ -1,10 +1,26 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { formatPrice, consoleLabel } from '../utils/format';
 import { useCart } from '../context/CartContext';
+import { useUserAuth, savePendingOrder } from '../context/UserAuthContext';
 
 export default function GameCard({ game, showBestPrice = true }) {
   const { has, add, remove } = useCart();
+  const { isAuthenticated } = useUserAuth();
+  const navigate = useNavigate();
   const inCart = has(game.id);
+
+  const onOrder = () => {
+    if (inCart) {
+      remove(game.id);
+      return;
+    }
+    if (!isAuthenticated) {
+      savePendingOrder({ gameId: game.id, capacity: 2 });
+      navigate(`/auth?tab=login&next=${encodeURIComponent(`/game/${game.id}`)}`);
+      return;
+    }
+    add(game.id, 2);
+  };
 
   return (
     <article className="game-card">
@@ -50,9 +66,9 @@ export default function GameCard({ game, showBestPrice = true }) {
           <button
             type="button"
             className={inCart ? 'btn-accent' : 'btn-outline'}
-            onClick={() => (inCart ? remove(game.id) : add(game.id, 2))}
+            onClick={onOrder}
           >
-            {inCart ? 'در سبد' : 'افزودن'}
+            {inCart ? 'در سبد' : 'سفارش'}
           </button>
         </div>
       </div>

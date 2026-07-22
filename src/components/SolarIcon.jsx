@@ -4,11 +4,14 @@ import GamepadLinear from '../assets/icons/gamepad-linear.svg?react';
 import GamepadBold from '../assets/icons/gamepad-bold.svg?react';
 import BagLinear from '../assets/icons/bag-3-linear.svg?react';
 import BagBold from '../assets/icons/bag-3-bold.svg?react';
+import UserLinear from '../assets/icons/user-linear.svg?react';
+import UserBold from '../assets/icons/user-bold.svg?react';
 
 const ICONS = {
   home: { linear: HomeLinear, bold: HomeBold },
   games: { linear: GamepadLinear, bold: GamepadBold },
   cart: { linear: BagLinear, bold: BagBold },
+  user: { linear: UserLinear, bold: UserBold },
 };
 
 /**

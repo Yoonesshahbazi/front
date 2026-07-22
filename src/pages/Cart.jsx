@@ -1,16 +1,22 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../services/api';
+import { userApi } from '../services/userApi';
 import { useCart } from '../context/CartContext';
+import { useUserAuth } from '../context/UserAuthContext';
 import StoreSuggestion from '../components/StoreSuggestion';
 import { formatPrice } from '../utils/format';
 
 export default function Cart() {
   const { items, remove, clear } = useCart();
+  const { isAuthenticated, flash } = useUserAuth();
+  const navigate = useNavigate();
   const [rows, setRows] = useState([]);
   const [suggestion, setSuggestion] = useState(null);
   const [loading, setLoading] = useState(false);
   const [capacityMap, setCapacityMap] = useState({});
+  const [ordering, setOrdering] = useState(false);
+  const [orderError, setOrderError] = useState('');
 
   useEffect(() => {
     let alive = true;
@@ -54,6 +60,27 @@ export default function Cart() {
       alive = false;
     };
   }, [items, capacityMap]);
+
+  const placeOrder = async () => {
+    if (!isAuthenticated) {
+      navigate('/auth?tab=login&next=/cart');
+      return;
+    }
+    setOrdering(true);
+    setOrderError('');
+    try {
+      const order = await userApi.createOrder(
+        items.map((i) => ({ gameId: i.gameId, capacity: i.capacity }))
+      );
+      clear();
+      flash(`سفارش #${order.id} با موفقیت ثبت شد.`);
+      navigate('/dashboard/orders');
+    } catch (e) {
+      setOrderError(e.message || 'ثبت سفارش ناموفق بود');
+    } finally {
+      setOrdering(false);
+    }
+  };
 
   return (
     <div className="page cart-page">
@@ -114,6 +141,19 @@ export default function Cart() {
           ) : (
             <StoreSuggestion result={suggestion} />
           )}
+
+          {orderError && <div className="auth-alert">{orderError}</div>}
+
+          <div className="cart-checkout">
+            <button
+              type="button"
+              className="btn-accent"
+              onClick={placeOrder}
+              disabled={ordering || loading}
+            >
+              {ordering ? 'در حال ثبت...' : 'ثبت سفارش'}
+            </button>
+          </div>
         </>
       )}
     </div>

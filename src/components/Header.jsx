@@ -1,10 +1,12 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import { useCart } from '../context/CartContext';
+import { useUserAuth } from '../context/UserAuthContext';
 import SolarIcon from './SolarIcon';
 
 export default function Header() {
   const { count } = useCart();
+  const { isAuthenticated, loading } = useUserAuth();
   const navigate = useNavigate();
   const [q, setQ] = useState('');
 
@@ -61,6 +63,26 @@ export default function Header() {
               </>
             )}
           </NavLink>
+          {!loading &&
+            (isAuthenticated ? (
+              <NavLink to="/dashboard" className="nav-item">
+                {({ isActive }) => (
+                  <>
+                    <SolarIcon name="user" active={isActive} />
+                    <span>داشبورد</span>
+                  </>
+                )}
+              </NavLink>
+            ) : (
+              <NavLink to="/auth" className="nav-item">
+                {({ isActive }) => (
+                  <>
+                    <SolarIcon name="user" active={isActive} />
+                    <span>ورود / ثبت‌نام</span>
+                  </>
+                )}
+              </NavLink>
+            ))}
         </nav>
       </div>
     </header>

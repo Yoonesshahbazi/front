@@ -1,5 +1,5 @@
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api/v1';
-const TOKEN_KEY = 'coremega_admin_token';
+const TOKEN_KEY = 'coremega_user_token';
 
 export function getToken() {
   return localStorage.getItem(TOKEN_KEY);
@@ -33,10 +33,18 @@ async function parseResponse(res) {
     }
   }
   if (!res.ok) {
-    const message =
-      (data && typeof data === 'object' && (data.detail || data.message || JSON.stringify(data))) ||
-      res.statusText ||
-      'Request failed';
+    let message = res.statusText || 'Request failed';
+    if (data && typeof data === 'object') {
+      if (data.detail) message = data.detail;
+      else if (data.message) message = data.message;
+      else {
+        const first = Object.entries(data).find(([, v]) => v != null);
+        if (first) {
+          const [k, v] = first;
+          message = Array.isArray(v) ? `${k}: ${v.join(' ')}` : `${k}: ${v}`;
+        }
+      }
+    }
     const err = new Error(typeof message === 'string' ? message : 'Request failed');
     err.status = res.status;
     err.data = data;
