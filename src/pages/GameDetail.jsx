@@ -160,7 +160,11 @@ export default function GameDetail() {
 
         {game.bestOffer ? (
           <div className="best-banner">
-            <span>بهترین قیمت · ظرفیت {selected}</span>
+            <span>
+              بهترین قیمت ·{' '}
+              {(game.capacities || []).find((c) => c.id === selected)?.label ||
+                `ظرفیت ${selected}`}
+            </span>
             <strong>{formatPrice(game.bestOffer.price)}</strong>
             <span className="muted store-mini">
               در{' '}
@@ -186,6 +190,7 @@ export default function GameDetail() {
         <StorePriceList
           offers={game.offers}
           bestStoreId={game.bestOffer?.storeId}
+          gameId={game.id}
         />
 
         <StoreReviews reviews={game.reviews || []} />

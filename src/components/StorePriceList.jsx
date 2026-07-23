@@ -1,6 +1,8 @@
 import { formatPrice } from '../utils/format';
+import { buildOutboundUrl } from '../utils/outboundUrl';
+import { trackOutboundClick } from '../utils/trackOutbound';
 
-export default function StorePriceList({ offers = [], bestStoreId }) {
+export default function StorePriceList({ offers = [], bestStoreId, gameId }) {
   if (!offers.length) {
     return (
       <p className="empty-hint">
@@ -14,6 +16,13 @@ export default function StorePriceList({ offers = [], bestStoreId }) {
       {offers.map((offer) => {
         const isBest =
           offer.storeId === bestStoreId || offer.storeId === offers[0]?.storeId;
+        const outbound = offer.productUrl
+          ? buildOutboundUrl(offer.productUrl, {
+              storeId: offer.storeId,
+              gameId: gameId || offer.gameId,
+              store: offer.store,
+            })
+          : '';
         return (
           <li
             key={`${offer.storeId}-${offer.capacity}-${offer.price}`}
@@ -35,12 +44,20 @@ export default function StorePriceList({ offers = [], bestStoreId }) {
               </strong>
               <span className="store-en">{offer.store?.name}</span>
               {isBest && <span className="best-tag">بهترین قیمت</span>}
-              {offer.productUrl && (
+              {outbound && (
                 <a
                   className="store-product-link"
-                  href={offer.productUrl}
+                  href={outbound}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() =>
+                    trackOutboundClick({
+                      storeId: offer.storeId,
+                      gameId: gameId || offer.gameId,
+                      capacity: offer.capacity,
+                      url: outbound,
+                    })
+                  }
                 >
                   مشاهده در فروشگاه
                 </a>

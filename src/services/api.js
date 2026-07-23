@@ -9,6 +9,10 @@ export const api = {
     return get('/games/trending/');
   },
 
+  getFeaturedGames() {
+    return get('/games/featured/');
+  },
+
   getGamesByConsole(consoleType, { page = 1, pageSize = 10 } = {}) {
     return get('/games/', {
       console: consoleType || 'all',

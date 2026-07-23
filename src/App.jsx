@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Outlet, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Outlet, Navigate, Link } from 'react-router-dom';
 import Header from './components/Header';
 import { CartProvider } from './context/CartContext';
 import { UserAuthProvider, useUserAuth } from './context/UserAuthContext';
@@ -8,6 +8,7 @@ import Games from './pages/Games';
 import GameDetail from './pages/GameDetail';
 import Cart from './pages/Cart';
 import Auth from './pages/Auth';
+import About from './pages/About';
 import DashboardLayout from './pages/dashboard/DashboardLayout';
 import DashboardHome from './pages/dashboard/DashboardHome';
 import DashboardOrders from './pages/dashboard/DashboardOrders';
@@ -36,7 +37,10 @@ function PublicLayout() {
       </main>
       <footer className="site-footer">
         <span>Coremega</span>
-        <span className="muted">مقایسه قیمت نصب بازی · نسخه پیش‌نمایش</span>
+        <span className="muted">مقایسه قیمت اکانت قانونی</span>
+        <Link to="/about" className="footer-link">
+          درباره ما و شفافیت درآمد
+        </Link>
       </footer>
     </div>
   );
@@ -54,6 +58,7 @@ export default function App() {
               <Route path="/games" element={<Games />} />
               <Route path="/game/:id" element={<GameDetail />} />
               <Route path="/cart" element={<Cart />} />
+              <Route path="/about" element={<About />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/dashboard" element={<DashboardLayout />}>
                 <Route index element={<DashboardHome />} />
