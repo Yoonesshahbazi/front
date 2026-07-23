@@ -50,14 +50,19 @@ export default function GameCard({ game, showBestPrice = true }) {
           <p className="muted">{game.title}</p>
         </Link>
 
-        {showBestPrice && game.bestOffer && (
-          <div className="best-price-row">
-            <span className="price">{formatPrice(game.bestOffer.price)}</span>
-            <span className="store-mini">
-              {game.bestOffer.store?.nameFa ?? 'بهترین قیمت'}
-            </span>
-          </div>
-        )}
+        {showBestPrice &&
+          (game.bestOffer ? (
+            <div className="best-price-row">
+              <span className="price">{formatPrice(game.bestOffer.price)}</span>
+              <span className="store-mini">
+                {game.bestOffer.store?.nameFa ?? 'بهترین قیمت'}
+              </span>
+            </div>
+          ) : (
+            <div className="best-price-row">
+              <span className="muted">فعلاً ناموجود</span>
+            </div>
+          ))}
 
         <div className="game-card-actions">
           <Link to={`/game/${game.id}`} className="btn-ghost">

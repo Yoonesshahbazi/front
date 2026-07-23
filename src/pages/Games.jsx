@@ -65,7 +65,7 @@ export default function Games() {
       {loading ? (
         <div className="loading">در حال بارگذاری...</div>
       ) : games.length === 0 ? (
-        <p className="empty-hint">بازی موجودی برای نمایش نیست.</p>
+        <p className="empty-hint">بازی‌ای برای نمایش نیست.</p>
       ) : (
         <>
           <div className="game-grid">
