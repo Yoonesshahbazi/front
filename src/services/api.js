@@ -9,12 +9,20 @@ export const api = {
     return get('/games/trending/');
   },
 
-  getGamesByConsole(consoleType) {
-    return get('/games/', { console: consoleType || 'all' });
+  getGamesByConsole(consoleType, { page = 1, pageSize = 10 } = {}) {
+    return get('/games/', {
+      console: consoleType || 'all',
+      page,
+      page_size: pageSize,
+    });
   },
 
-  search(query) {
-    return get('/games/search/', { q: query });
+  search(query, { page = 1, pageSize = 10 } = {}) {
+    return get('/games/search/', {
+      q: query,
+      page,
+      page_size: pageSize,
+    });
   },
 
   getGame(id, capacity) {

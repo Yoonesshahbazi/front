@@ -1466,3 +1466,55 @@ a.store-chip:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* Pagination */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 1.75rem 0 0.5rem;
+}
+
+.page-btn {
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 0.65rem;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--accent, #FF9110) 35%, transparent);
+  background: color-mix(in srgb, var(--bg-elevated, #222) 88%, transparent);
+  color: var(--text, #f2f2f2);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: var(--accent, #FF9110);
+  color: var(--accent, #FF9110);
+}
+
+.page-btn.active {
+  background: var(--accent, #FF9110);
+  border-color: var(--accent, #FF9110);
+  color: #1b1b1d;
+  font-weight: 700;
+}
+
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.page-ellipsis {
+  color: var(--muted);
+  padding: 0 0.2rem;
+}
+
+.page-meta {
+  width: 100%;
+  text-align: center;
+  font-size: 0.85rem;
+  margin-top: 0.25rem;
+}

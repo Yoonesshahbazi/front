@@ -17,18 +17,10 @@ export default function Home() {
         api.getBanners(),
         api.getTrendingGames(),
       ]);
-      const withBest = await Promise.all(
-        games.map(async (g) => {
-          const full = await api.getGame(g.id, 3);
-          return {
-            ...g,
-            bestOffer: full?.bestOffer ?? null,
-          };
-        })
-      );
+      const list = Array.isArray(games) ? games : games?.results || [];
       if (alive) {
         setBanners(bannerList);
-        setTrending(withBest);
+        setTrending(list);
         setLoading(false);
       }
     })();

@@ -1,35 +1,44 @@
 import { useEffect, useState } from 'react';
 import { api } from '../services/api';
 import GameCard from '../components/GameCard';
+import Pagination from '../components/Pagination';
+import { unwrapList } from '../utils/pagination';
+
+const PAGE_SIZE = 10;
 
 export default function Games() {
   const [consoleFilter, setConsoleFilter] = useState('all');
+  const [page, setPage] = useState(1);
   const [games, setGames] = useState([]);
+  const [count, setCount] = useState(0);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    setPage(1);
+  }, [consoleFilter]);
 
   useEffect(() => {
     let alive = true;
     (async () => {
       setLoading(true);
-      const list = await api.getGamesByConsole(consoleFilter);
-      const withBest = await Promise.all(
-        list.map(async (g) => {
-          const full = await api.getGame(g.id);
-          return {
-            ...g,
-            bestOffer: full?.bestOffer ?? null,
-          };
-        })
-      );
-      if (alive) {
-        setGames(withBest);
-        setLoading(false);
+      try {
+        const data = await api.getGamesByConsole(consoleFilter, {
+          page,
+          pageSize: PAGE_SIZE,
+        });
+        const { results, count: total } = unwrapList(data);
+        if (alive) {
+          setGames(results);
+          setCount(total);
+        }
+      } finally {
+        if (alive) setLoading(false);
       }
     })();
     return () => {
       alive = false;
     };
-  }, [consoleFilter]);
+  }, [consoleFilter, page]);
 
   return (
     <div className="page">
@@ -55,12 +64,22 @@ export default function Games() {
 
       {loading ? (
         <div className="loading">در حال بارگذاری...</div>
+      ) : games.length === 0 ? (
+        <p className="empty-hint">بازی موجودی برای نمایش نیست.</p>
       ) : (
-        <div className="game-grid">
-          {games.map((game) => (
-            <GameCard key={game.id} game={game} />
-          ))}
-        </div>
+        <>
+          <div className="game-grid">
+            {games.map((game) => (
+              <GameCard key={game.id} game={game} />
+            ))}
+          </div>
+          <Pagination
+            page={page}
+            count={count}
+            pageSize={PAGE_SIZE}
+            onChange={setPage}
+          />
+        </>
       )}
     </div>
   );
