@@ -162,7 +162,19 @@ export default function GameDetail() {
           <div className="best-banner">
             <span>بهترین قیمت · ظرفیت {selected}</span>
             <strong>{formatPrice(game.bestOffer.price)}</strong>
-            <span className="muted">در {game.bestOffer.store?.nameFa}</span>
+            <span className="muted store-mini">
+              در{' '}
+              {game.bestOffer.store?.logo ? (
+                <img
+                  src={game.bestOffer.store.logo}
+                  alt=""
+                  width={16}
+                  height={16}
+                  className="store-favicon"
+                />
+              ) : null}
+              {game.bestOffer.store?.nameFa}
+            </span>
           </div>
         ) : (
           <div className="best-banner empty">

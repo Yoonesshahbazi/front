@@ -20,7 +20,19 @@ export default function StorePriceList({ offers = [], bestStoreId }) {
             className={isBest ? 'is-best' : undefined}
           >
             <div className="store-meta">
-              <strong>{offer.store?.nameFa ?? offer.storeId}</strong>
+              <strong className="store-mini">
+                {offer.store?.logo ? (
+                  <img
+                    src={offer.store.logo}
+                    alt=""
+                    width={16}
+                    height={16}
+                    className="store-favicon"
+                    loading="lazy"
+                  />
+                ) : null}
+                {offer.store?.nameFa ?? offer.storeId}
+              </strong>
               <span className="store-en">{offer.store?.name}</span>
               {isBest && <span className="best-tag">بهترین قیمت</span>}
               {offer.productUrl && (

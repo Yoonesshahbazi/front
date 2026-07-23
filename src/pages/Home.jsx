@@ -7,20 +7,24 @@ import BannerCarousel from '../components/BannerCarousel';
 export default function Home() {
   const [trending, setTrending] = useState([]);
   const [banners, setBanners] = useState([]);
+  const [stores, setStores] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let alive = true;
     (async () => {
       setLoading(true);
-      const [bannerList, games] = await Promise.all([
+      const [bannerList, games, storeList] = await Promise.all([
         api.getBanners(),
         api.getTrendingGames(),
+        api.getStores().catch(() => []),
       ]);
       const list = Array.isArray(games) ? games : games?.results || [];
+      const storeRows = Array.isArray(storeList) ? storeList : storeList?.results || [];
       if (alive) {
         setBanners(bannerList);
         setTrending(list);
+        setStores(storeRows);
         setLoading(false);
       }
     })();
@@ -63,20 +67,30 @@ export default function Home() {
       <section className="section stores-strip">
         <h2>فروشگاه‌های تحت پوشش</h2>
         <div className="store-chips">
-          {[
-            { name: 'Yung Center', url: 'https://yungcenter.com/' },
-            { name: 'HalaGame', url: 'https://halagame.ir/' },
-            { name: 'HajiGame', url: 'https://hajigame.ir/' },
-            { name: 'Nakhl Market', url: 'https://nakhlmarket.com/' },
-          ].map((store) => (
+          {(stores.length
+            ? stores
+            : [
+                { id: 'yungcenter', name: 'Yung Center', nameFa: 'یانگ سنتر', url: 'https://yungcenter.com/', logo: '/stores/yungcenter.png' },
+              ]
+          ).map((store) => (
             <a
-              key={store.name}
+              key={store.id || store.name}
               className="store-chip"
               href={store.url}
               target="_blank"
               rel="noreferrer"
             >
-              {store.name}
+              {store.logo ? (
+                <img
+                  src={store.logo}
+                  alt=""
+                  width={16}
+                  height={16}
+                  className="store-favicon"
+                  loading="lazy"
+                />
+              ) : null}
+              {store.nameFa || store.name}
             </a>
           ))}
         </div>

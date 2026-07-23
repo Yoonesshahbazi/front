@@ -422,8 +422,19 @@ img {
 }
 
 .store-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   color: var(--muted);
   font-size: 0.8rem;
+}
+
+.store-favicon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  border-radius: 3px;
+  flex-shrink: 0;
 }
 
 .game-card-actions {
@@ -454,6 +465,9 @@ img {
 }
 
 .store-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: 999px;

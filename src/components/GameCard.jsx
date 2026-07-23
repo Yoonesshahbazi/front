@@ -55,6 +55,16 @@ export default function GameCard({ game, showBestPrice = true }) {
             <div className="best-price-row">
               <span className="price">{formatPrice(game.bestOffer.price)}</span>
               <span className="store-mini">
+                {game.bestOffer.store?.logo ? (
+                  <img
+                    src={game.bestOffer.store.logo}
+                    alt=""
+                    width={16}
+                    height={16}
+                    className="store-favicon"
+                    loading="lazy"
+                  />
+                ) : null}
                 {game.bestOffer.store?.nameFa ?? 'بهترین قیمت'}
               </span>
             </div>
