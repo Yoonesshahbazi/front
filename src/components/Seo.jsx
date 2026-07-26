@@ -1,0 +1,54 @@
+import { Helmet } from 'react-helmet-async';
+
+export const SITE_ORIGIN = 'https://coremega.ir';
+const DEFAULT_TITLE = 'Coremega | مقایسه قیمت بازی';
+const DEFAULT_DESC =
+  'مقایسه قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس بین فروشگاه‌های واقعی — قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید.';
+const DEFAULT_IMAGE = `${SITE_ORIGIN}/logo.png`;
+
+/** Make relative media paths absolute for OG crawlers. */
+export function absoluteAssetUrl(url) {
+  if (!url) return DEFAULT_IMAGE;
+  if (/^https?:\/\//i.test(url) || url.startsWith('data:')) return url;
+  return `${SITE_ORIGIN}${url.startsWith('/') ? url : `/${url}`}`;
+}
+
+/**
+ * Per-page title / description / OG / canonical for SPA.
+ */
+export default function Seo({
+  title,
+  description = DEFAULT_DESC,
+  path = '/',
+  image = DEFAULT_IMAGE,
+  noindex = false,
+}) {
+  const fullTitle = title
+    ? title.includes('Coremega')
+      ? title
+      : `${title} | Coremega`
+    : DEFAULT_TITLE;
+  const url = `${SITE_ORIGIN}${path.startsWith('/') ? path : `/${path}`}`;
+  const ogImage = absoluteAssetUrl(image);
+  const robots = noindex ? 'noindex, nofollow' : 'index, follow';
+
+  return (
+    <Helmet>
+      <title>{fullTitle}</title>
+      <meta name="description" content={description} />
+      <meta name="robots" content={robots} />
+      <link rel="canonical" href={url} />
+      <meta property="og:type" content="website" />
+      <meta property="og:locale" content="fa_IR" />
+      <meta property="og:site_name" content="Coremega" />
+      <meta property="og:title" content={fullTitle} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={url} />
+      <meta property="og:image" content={ogImage} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={fullTitle} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={ogImage} />
+    </Helmet>
+  );
+}

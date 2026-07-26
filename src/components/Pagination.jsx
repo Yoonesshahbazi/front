@@ -1,4 +1,5 @@
 import { totalPages } from '../utils/pagination';
+import { toPersianDigits } from '../utils/digits';
 
 export default function Pagination({ page, count, pageSize = 10, onChange }) {
   const pages = totalPages(count, pageSize);
@@ -22,7 +23,7 @@ export default function Pagination({ page, count, pageSize = 10, onChange }) {
       {windowStart > 1 && (
         <>
           <button type="button" className={`page-btn ${page === 1 ? 'active' : ''}`} onClick={() => go(1)}>
-            1
+            {toPersianDigits(1)}
           </button>
           {windowStart > 2 && <span className="page-ellipsis">…</span>}
         </>
@@ -34,7 +35,7 @@ export default function Pagination({ page, count, pageSize = 10, onChange }) {
           className={`page-btn ${n === page ? 'active' : ''}`}
           onClick={() => go(n)}
         >
-          {n}
+          {toPersianDigits(n)}
         </button>
       ))}
       {windowEnd < pages && (
@@ -45,7 +46,7 @@ export default function Pagination({ page, count, pageSize = 10, onChange }) {
             className={`page-btn ${page === pages ? 'active' : ''}`}
             onClick={() => go(pages)}
           >
-            {pages}
+            {toPersianDigits(pages)}
           </button>
         </>
       )}
@@ -58,7 +59,7 @@ export default function Pagination({ page, count, pageSize = 10, onChange }) {
         بعدی
       </button>
       <span className="page-meta muted">
-        صفحه {page} از {pages} · {count} مورد
+        صفحه {toPersianDigits(page)} از {toPersianDigits(pages)} · {toPersianDigits(count)} مورد
       </span>
     </nav>
   );

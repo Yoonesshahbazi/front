@@ -1,0 +1,128 @@
+const SITE = 'https://coremega.ir';
+
+export function organizationJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Coremega',
+    url: SITE,
+    logo: `${SITE}/logo.png`,
+    description:
+      'مقایسه‌گر قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس بین فروشگاه‌های واقعی',
+    sameAs: [],
+  };
+}
+
+export function websiteJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Coremega',
+    url: SITE,
+    inLanguage: 'fa-IR',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: `${SITE}/search?q={search_term_string}`,
+      },
+      'query-input': 'required name=search_term_string',
+    },
+  };
+}
+
+export function breadcrumbJsonLd(items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((it, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: it.name,
+      item: it.url.startsWith('http') ? it.url : `${SITE}${it.url}`,
+    })),
+  };
+}
+
+export function gameProductJsonLd(game, { storeKind = 'online' } = {}) {
+  if (!game?.id) return null;
+  const name = game.titleFa || game.title || game.id;
+  const offers = (game.offers || []).filter(
+    (o) => o && o.inStock !== false && Number(o.price) > 0,
+  );
+  const best = game.bestOffer;
+  const prices = offers.map((o) => Number(o.price)).filter((n) => n > 0);
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name,
+    description: (game.description || `مقایسه قیمت اکانت قانونی ${name}`).slice(
+      0,
+      300,
+    ),
+    sku: String(game.id),
+    url: `${SITE}/game/${game.id}`,
+    category: storeKind === 'physical' ? 'Physical stores' : 'Online stores',
+  };
+  if (game.cover || game.banner) {
+    data.image = [game.cover || game.banner].filter(Boolean);
+  }
+  if (prices.length >= 2) {
+    data.offers = {
+      '@type': 'AggregateOffer',
+      priceCurrency: 'IRR',
+      lowPrice: String(Math.round(Math.min(...prices))),
+      highPrice: String(Math.round(Math.max(...prices))),
+      offerCount: String(prices.length),
+      availability: 'https://schema.org/InStock',
+      url: `${SITE}/game/${game.id}`,
+    };
+  } else {
+    const price = best?.price ?? best?.finalPrice ?? prices[0];
+    if (price != null && Number(price) > 0) {
+      data.offers = {
+        '@type': 'Offer',
+        priceCurrency: 'IRR',
+        price: String(Math.round(Number(price))),
+        availability: 'https://schema.org/InStock',
+        url: `${SITE}/game/${game.id}`,
+      };
+    }
+  }
+  return data;
+}
+
+export function articleJsonLd(post) {
+  if (!post?.slug) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.titleFa || post.title,
+    description: (post.excerptFa || post.excerpt || '').slice(0, 200),
+    datePublished: post.publishedAt || undefined,
+    image: post.coverImage || undefined,
+    mainEntityOfPage: `${SITE}/blog/${post.slug}`,
+    author: {
+      '@type': 'Organization',
+      name: post.siteNameFa || post.siteName || 'Coremega',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Coremega',
+      logo: { '@type': 'ImageObject', url: `${SITE}/logo.png` },
+    },
+  };
+}
+
+export function faqJsonLd(qaList) {
+  if (!qaList?.length) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: qaList.map((q) => ({
+      '@type': 'Question',
+      name: q.q,
+      acceptedAnswer: { '@type': 'Answer', text: q.a },
+    })),
+  };
+}

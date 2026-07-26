@@ -5,6 +5,7 @@ import { userApi } from '../services/userApi';
 import { useCart } from '../context/CartContext';
 import { useUserAuth } from '../context/UserAuthContext';
 import StoreSuggestion from '../components/StoreSuggestion';
+import EmptyState from '../components/EmptyState';
 import { formatPrice } from '../utils/format';
 
 export default function Cart() {
@@ -73,7 +74,7 @@ export default function Cart() {
         items.map((i) => ({ gameId: i.gameId, capacity: i.capacity }))
       );
       clear();
-      flash(`سفارش #${order.id} با موفقیت ثبت شد.`);
+      flash(`سفارش #${order.id} با موفقیت ثبت شد.`, 'success');
       navigate('/dashboard/orders');
     } catch (e) {
       setOrderError(e.message || 'ثبت سفارش ناموفق بود');
@@ -99,12 +100,13 @@ export default function Cart() {
       </p>
 
       {items.length === 0 && (
-        <div className="empty-state">
-          <p>هنوز بازی‌ای به سبد اضافه نکرده‌ای.</p>
-          <Link to="/games" className="btn-accent">
-            رفتن به لیست بازی‌ها
-          </Link>
-        </div>
+        <EmptyState
+          icon="cart"
+          title="سبد خرید خالی است"
+          description="بازی مورد نظرت را پیدا کن و برای مقایسه یا سفارش اضافه کن."
+          actionLabel="رفتن به لیست بازی‌ها"
+          actionTo="/games"
+        />
       )}
 
       {items.length > 0 && (

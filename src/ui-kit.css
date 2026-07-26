@@ -1,0 +1,147 @@
+/* Coremega shared UI kit — checkbox + field tokens helpers */
+
+:root {
+  --field-bg: #363640;
+  --field-border: rgba(255, 255, 255, 0.14);
+  --field-empty: #f3f3f6;
+  --field-filling: var(--warning, #e4b04a);
+  --field-filled: #f3f3f6;
+  --field-success: var(--success, #4fd6b5);
+  --field-error: #f08a80;
+  --field-error-msg: var(--danger, #ff7a72);
+  --checkbox-checked: #45c9a8;
+  --checkbox-size: 22px;
+  --checkbox-radius: 8px;
+}
+
+/* ── Checkbox (mint checked) ── */
+.cm-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  cursor: pointer;
+  user-select: none;
+  color: var(--text);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.cm-checkbox.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cm-checkbox__input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.cm-checkbox__box {
+  position: relative;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  flex-shrink: 0;
+  border-radius: var(--checkbox-radius);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background: #1e1e22;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.cm-checkbox__box::after {
+  content: '';
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  border-radius: 0;
+  transform: translate(-50%, -55%) rotate(45deg) scale(0.6);
+  opacity: 0;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.cm-checkbox__input:focus-visible + .cm-checkbox__box {
+  box-shadow: 0 0 0 3px rgba(69, 201, 168, 0.28);
+}
+
+.cm-checkbox__input:checked + .cm-checkbox__box {
+  background: var(--checkbox-checked);
+  border-color: var(--checkbox-checked);
+}
+
+.cm-checkbox__input:checked + .cm-checkbox__box::after {
+  opacity: 1;
+  transform: translate(-50%, -55%) rotate(45deg) scale(1);
+}
+
+.cm-checkbox__label {
+  min-width: 0;
+}
+
+/* Native checkboxes in legacy wrappers */
+.admin-check input[type='checkbox'],
+.partners-terms-check input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  min-width: var(--checkbox-size);
+  min-height: var(--checkbox-size);
+  margin: 0;
+  flex-shrink: 0;
+  border-radius: var(--checkbox-radius);
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background: #1e1e22;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  position: relative;
+  vertical-align: middle;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.admin-check input[type='checkbox']::after,
+.partners-terms-check input[type='checkbox']::after {
+  content: '';
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: translate(-50%, -55%) rotate(45deg) scale(0.6);
+  opacity: 0;
+  transition: opacity 0.12s ease, transform 0.12s ease;
+}
+
+.admin-check input[type='checkbox']:checked,
+.partners-terms-check input[type='checkbox']:checked {
+  background: var(--checkbox-checked);
+  border-color: var(--checkbox-checked);
+}
+
+.admin-check input[type='checkbox']:checked::after,
+.partners-terms-check input[type='checkbox']:checked::after {
+  opacity: 1;
+  transform: translate(-50%, -55%) rotate(45deg) scale(1);
+}
+
+.admin-check input[type='checkbox']:focus-visible,
+.partners-terms-check input[type='checkbox']:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(69, 201, 168, 0.28);
+}

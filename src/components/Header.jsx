@@ -3,6 +3,9 @@ import { useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { useUserAuth } from '../context/UserAuthContext';
 import SolarIcon from './SolarIcon';
+import Field from './Field';
+import { ENABLE_CART_AND_ORDERS } from '../constants/features';
+import { toPersianDigits } from '../utils/digits';
 
 export default function Header() {
   const { count } = useCart();
@@ -25,7 +28,7 @@ export default function Header() {
         </Link>
 
         <form className="header-search" onSubmit={onSubmit} role="search">
-          <input
+          <Field
             type="search"
             placeholder="جستجوی بازی پلی‌استیشن یا ایکس‌باکس..."
             value={q}
@@ -46,23 +49,19 @@ export default function Header() {
               </>
             )}
           </NavLink>
-          <NavLink to="/games" className="nav-item">
-            {({ isActive }) => (
-              <>
-                <SolarIcon name="games" active={isActive} />
-                <span>بازی‌ها</span>
-              </>
-            )}
-          </NavLink>
-          <NavLink to="/cart" className="nav-item cart-link">
-            {({ isActive }) => (
-              <>
-                <SolarIcon name="cart" active={isActive} />
-                <span>سبد</span>
-                {count > 0 && <span className="cart-badge">{count}</span>}
-              </>
-            )}
-          </NavLink>
+          {ENABLE_CART_AND_ORDERS ? (
+            <NavLink to="/cart" className="nav-item cart-link">
+              {({ isActive }) => (
+                <>
+                  <SolarIcon name="cart" active={isActive} />
+                  <span>سبد</span>
+                  {count > 0 && (
+                    <span className="cart-badge">{toPersianDigits(count)}</span>
+                  )}
+                </>
+              )}
+            </NavLink>
+          ) : null}
           {!loading &&
             (isAuthenticated ? (
               <NavLink to="/dashboard" className="nav-item">

@@ -1,8 +1,41 @@
 import { Link } from 'react-router-dom';
+import Seo from '../components/Seo';
+import JsonLd from '../components/JsonLd';
+import { breadcrumbJsonLd, faqJsonLd, organizationJsonLd } from '../utils/jsonld';
+
+const ABOUT_FAQ = [
+  {
+    q: 'Coremega فروشگاه است؟',
+    a: 'خیر. مقایسه‌گر قیمت اکانت قانونی است؛ خرید را در سایت فروشگاه انجام می‌دهید.',
+  },
+  {
+    q: 'ظرفیت ۱، ۲ و ۳ یعنی چه؟',
+    a: 'ظرفیت ۱ فقط آفلاین، ظرفیت ۲ آنلاین و آفلاین، ظرفیت ۳ فقط آنلاین است.',
+  },
+  {
+    q: 'درآمد Coremega از کجاست؟',
+    a: 'از مدل رفرال/همکاری با فروشگاه‌ها. رتبهٔ قیمت دستکاری نمی‌شود.',
+  },
+];
 
 export default function About() {
   return (
     <div className="page about-page">
+      <Seo
+        title="درباره ما"
+        description="Coremega مقایسه‌گر قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس است — شفافیت ظرفیت‌ها و مدل رفرال."
+        path="/about"
+      />
+      <JsonLd
+        data={[
+          organizationJsonLd(),
+          breadcrumbJsonLd([
+            { name: 'خانه', url: '/' },
+            { name: 'درباره ما', url: '/about' },
+          ]),
+          faqJsonLd(ABOUT_FAQ),
+        ]}
+      />
       <h1>درباره Coremega</h1>
       <p className="lead">
         Coremega مقایسه‌گر قیمت اکانت قانونی پلی‌استیشن است. قبل از خرید، قیمت و
@@ -34,6 +67,16 @@ export default function About() {
             اقتصادی‌ترین گزینه برای تجربه آنلاین.
           </li>
         </ul>
+        <p>
+          راهنمای کامل:{' '}
+          <Link to="/guides/ps-account-capacities" className="link-accent">
+            ظرفیت ۱، ۲ و ۳ اکانت پلی‌استیشن
+          </Link>
+          {' · '}
+          <Link to="/guides/legal-ps-accounts" className="link-accent">
+            اکانت قانونی چیست؟
+          </Link>
+        </p>
       </section>
 
       <section className="about-section">
@@ -51,10 +94,26 @@ export default function About() {
       </section>
 
       <section className="about-section">
+        <h2>سوالات پرتکرار</h2>
+        <dl className="about-faq">
+          {ABOUT_FAQ.map((item) => (
+            <div key={item.q} className="about-faq-item">
+              <dt>{item.q}</dt>
+              <dd>{item.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="about-section">
         <h2>شروع کنید</h2>
         <p>
           <Link to="/games" className="link-accent">
             مشاهده بازی‌ها
+          </Link>
+          {' · '}
+          <Link to="/guides/legal-ps-accounts" className="link-accent">
+            اکانت قانونی
           </Link>
           {' · '}
           <Link to="/" className="link-accent">

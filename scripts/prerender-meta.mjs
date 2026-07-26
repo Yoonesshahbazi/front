@@ -1,0 +1,573 @@
+/**
+ * Post-build prerender: unique meta + visible #seo-static body + JSON-LD
+ * so Google sees real Persian content before SPA JS.
+ */
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(__dirname, '..');
+const DIST = join(ROOT, 'dist');
+const SITE = (process.env.SITE_ORIGIN || 'https://coremega.ir').replace(/\/$/, '');
+const API = (
+  process.env.SITEMAP_API_BASE ||
+  'https://api-production-1eef8.up.railway.app/api/v1'
+).replace(/\/$/, '');
+
+const STATIC = [
+  {
+    path: '/',
+    title: 'Coremega | مقایسه قیمت بازی',
+    description:
+      'مقایسه قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس بین فروشگاه‌های واقعی — قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید.',
+    h1: 'مقایسه قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس',
+    paragraphs: [
+      'Coremega فروشگاه نیست؛ مقایسه‌گر قیمت اکانت قانونی است. قیمت و موجودی ظرفیت‌ها را بین فروشگاه‌های آنلاین و حضوری ببینید و با لینک مستقیم به صفحهٔ محصول بروید.',
+      'ظرفیت ۱ فقط آفلاین، ظرفیت ۲ آنلاین و آفلاین، ظرفیت ۳ فقط آنلاین — قبل از خرید نوع ظرفیت را با نیازتان هماهنگ کنید.',
+      'درآمد ما از مدل رفرال است؛ رتبهٔ قیمت دستکاری نمی‌شود.',
+    ],
+    links: [
+      { href: '/games', label: 'بازی‌های آنلاین' },
+      { href: '/games/physical', label: 'بازی‌های حضوری' },
+      { href: '/guides/ps-account-capacities', label: 'راهنمای ظرفیت ۱، ۲، ۳' },
+      { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
+      { href: '/about', label: 'درباره ما' },
+      { href: '/blog', label: 'بلاگ' },
+    ],
+  },
+  {
+    path: '/games',
+    title: 'بازی‌های آنلاین | Coremega',
+    description:
+      'مقایسه قیمت و موجودی اکانت قانونی پلی‌استیشن و ایکس‌باکس در فروشگاه‌های آنلاین.',
+    h1: 'بازی‌های آنلاین — مقایسه قیمت اکانت قانونی',
+    paragraphs: [
+      'لیست بازی‌های دارای آفر از فروشگاه‌های آنلاین. قیمت ظرفیت‌ها را مقایسه کنید و به فروشگاه بروید.',
+    ],
+    links: [
+      { href: '/games/physical', label: 'فروشگاه‌های حضوری' },
+      { href: '/guides/ps-account-capacities', label: 'ظرفیت ۱، ۲، ۳ چیست؟' },
+      { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
+    ],
+  },
+  {
+    path: '/games/physical',
+    title: 'بازی‌های حضوری | Coremega',
+    description: 'مقایسه قیمت و موجودی اکانت قانونی از فروشگاه‌های حضوری.',
+    h1: 'بازی‌های حضوری — قیمت فروشگاه‌های فیزیکی',
+    paragraphs: [
+      'آفرهای فروشگاه‌های حضوری را یک‌جا ببینید و قبل از مراجعه یا سفارش، قیمت را مقایسه کنید.',
+    ],
+    links: [{ href: '/games', label: 'بازی‌های آنلاین' }],
+  },
+  {
+    path: '/blog',
+    title: 'بلاگ | Coremega',
+    description: 'اخبار و مطالب بازی به فارسی — بازنویسی از منابع معتبر.',
+    h1: 'بلاگ بازی Coremega',
+    paragraphs: [
+      'مطالب و اخبار بازی به فارسی. برای خرید اکانت قانونی، از کاتالوگ قیمت Coremega استفاده کنید.',
+    ],
+    links: [{ href: '/games', label: 'مشاهده بازی‌ها' }],
+  },
+  {
+    path: '/about',
+    title: 'درباره ما | Coremega',
+    description:
+      'Coremega مقایسه‌گر قیمت اکانت قانونی است — شفافیت ظرفیت‌ها و مدل رفرال.',
+    h1: 'درباره Coremega',
+    paragraphs: [
+      'Coremega مقایسه‌گر قیمت اکانت قانونی پلی‌استیشن است. خرید را در سایت فروشگاه انجام می‌دهید؛ ما لایهٔ تصمیم قبل از خرید هستیم: قیمت، ظرفیت و لینک محصول.',
+      'ظرفیت ۱ · فقط آفلاین — ظرفیت ۲ · آنلاین و آفلاین — ظرفیت ۳ · فقط آنلاین.',
+      'درآمد از رفرال/همکاری با فروشگاه‌هاست. رتبهٔ قیمت دستکاری نمی‌شود؛ اسپانسر با برچسب شفاف مشخص می‌شود.',
+    ],
+    links: [
+      { href: '/games', label: 'مشاهده بازی‌ها' },
+      { href: '/guides/ps-account-capacities', label: 'ظرفیت ۱، ۲، ۳' },
+      { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی' },
+      { href: '/privacy', label: 'حریم خصوصی' },
+      { href: '/terms', label: 'قوانین' },
+      { href: '/contact', label: 'تماس' },
+    ],
+  },
+  {
+    path: '/guides/ps-account-capacities',
+    title: 'ظرفیت ۱، ۲ و ۳ اکانت پلی‌استیشن | Coremega',
+    description:
+      'راهنمای کامل ظرفیت ۱ (آفلاین)، ظرفیت ۲ (آنلاین و آفلاین) و ظرفیت ۳ (آنلاین) برای اکانت قانونی پلی‌استیشن.',
+    h1: 'ظرفیت ۱، ۲ و ۳ اکانت پلی‌استیشن چیست؟',
+    paragraphs: [
+      'وقتی برای خرید اکانت قانونی پلی‌استیشن قیمت می‌بینید، معمولاً سه نوع ظرفیت وجود دارد. انتخاب اشتباه یعنی یا پول اضافه می‌دهید یا بازی را آن‌طور که می‌خواهید اجرا نمی‌کنید.',
+      'ظرفیت ۱ · فقط آفلاین — مناسب بازی کوتاه‌مدت آفلاین؛ با اتصال اینترنت ممکن است دسترسی محدود شود.',
+      'ظرفیت ۲ · آنلاین و آفلاین — پیشنهاد اصلی بیشتر گیمرها؛ هم آفلاین و هم آنلاین.',
+      'ظرفیت ۳ · فقط آنلاین — وابسته به اینترنت؛ اغلب اقتصادی‌ترین گزینه برای تجربه آنلاین.',
+      'در Coremega بازی را باز کنید، ظرفیت را فیلتر کنید، جدول قیمت فروشگاه‌ها را ببینید و خرید را در سایت همان فروشگاه انجام دهید.',
+    ],
+    links: [
+      { href: '/games', label: 'مقایسه قیمت بازی‌ها' },
+      { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
+      { href: '/about', label: 'درباره Coremega' },
+    ],
+    faq: [
+      {
+        q: 'ظرفیت ۱، ۲ و ۳ اکانت پلی‌استیشن یعنی چه؟',
+        a: 'ظرفیت ۱ فقط آفلاین، ظرفیت ۲ آنلاین و آفلاین، ظرفیت ۳ فقط آنلاین است.',
+      },
+      {
+        q: 'کدام ظرفیت برای بیشتر گیمرها مناسب است؟',
+        a: 'معمولاً ظرفیت ۲. اگر فقط آنلاین بازی می‌کنید، ظرفیت ۳ اغلب ارزان‌تر است.',
+      },
+    ],
+  },
+  {
+    path: '/guides/legal-ps-accounts',
+    title: 'اکانت قانونی پلی‌استیشن چیست | Coremega',
+    description:
+      'اکانت قانونی پلی‌استیشن یعنی چه، چه فرقی با گزینه‌های مبهم دارد، و چطور قبل از خرید قیمت و ظرفیت را در Coremega مقایسه کنید.',
+    h1: 'اکانت قانونی پلی‌استیشن چیست؟',
+    paragraphs: [
+      'اکانت قانونی یعنی مسیر خرید شفاف از فروشگاه‌های واقعی، با نوع ظرفیت مشخص و شرایط قابل بررسی — نه وعدهٔ مبهم بدون جزئیات.',
+      'Coremega فروشنده نیست؛ مقایسه‌گر قیمت است. قیمت و موجودی را بین فروشگاه‌ها می‌بینید و خرید را در سایت همان فروشگاه انجام می‌دهید.',
+      'رتبهٔ قیمت دستکاری نمی‌شود. درآمد از مدل رفرال است. قبل از پرداخت، ظرفیت و شرایط همان فروشگاه را دوباره چک کنید.',
+    ],
+    links: [
+      { href: '/games', label: 'شروع مقایسه قیمت' },
+      { href: '/guides/ps-account-capacities', label: 'ظرفیت ۱، ۲ و ۳' },
+      { href: '/about', label: 'درباره Coremega' },
+    ],
+    faq: [
+      {
+        q: 'اکانت قانونی پلی‌استیشن چیست؟',
+        a: 'اکانتی با مسیر فروشگاه معتبر و ظرفیت شفاف؛ در مقابل گزینه‌های مبهم با ریسک قطع دسترسی.',
+      },
+      {
+        q: 'Coremega اکانت می‌فروشد؟',
+        a: 'خیر. مقایسه‌گر قیمت است؛ خرید در سایت فروشگاه انجام می‌شود.',
+      },
+    ],
+  },
+  {
+    path: '/privacy',
+    title: 'حریم خصوصی | Coremega',
+    description: 'نحوهٔ جمع‌آوری و استفاده از اطلاعات در Coremega.',
+    h1: 'حریم خصوصی',
+    paragraphs: [
+      'اطلاعات حساب (در صورت ثبت‌نام)، رویدادهای استفاده از سایت و شناسهٔ محلی مرورگر ممکن است جمع شوند. خرید در فروشگاه ثالث تحت حریم خصوصی همان فروشگاه است.',
+    ],
+    links: [{ href: '/contact', label: 'تماس با ما' }],
+  },
+  {
+    path: '/terms',
+    title: 'قوانین استفاده | Coremega',
+    description: 'شرایط استفاده از سایت مقایسه‌گر قیمت Coremega.',
+    h1: 'قوانین استفاده',
+    paragraphs: [
+      'Coremega فروشندهٔ اکانت نیست. قیمت‌ها ممکن است تغییر کنند؛ قبل از پرداخت در فروشگاه جزئیات را بررسی کنید. مدل درآمد رفرال است.',
+    ],
+    links: [{ href: '/about', label: 'درباره ما' }],
+  },
+  {
+    path: '/contact',
+    title: 'تماس با ما | Coremega',
+    description: 'راه ارتباط با تیم Coremega برای پشتیبانی و همکاری فروشگاه‌ها.',
+    h1: 'تماس با ما',
+    paragraphs: [
+      'برای پشتیبانی از تلگرام Coremega و برای همکاری فروشگاه از صفحهٔ همکاری استفاده کنید.',
+    ],
+    links: [
+      { href: '/partners', label: 'همکاری فروشگاه' },
+      { href: '/about', label: 'درباره ما' },
+    ],
+  },
+];
+
+function escapeHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function formatToman(n) {
+  if (n == null || Number.isNaN(Number(n))) return null;
+  try {
+    return `${Number(n).toLocaleString('fa-IR')} تومان`;
+  } catch {
+    return `${n} تومان`;
+  }
+}
+
+function jsonLdScript(obj) {
+  if (!obj) return '';
+  return `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
+}
+
+function faqLd(items) {
+  if (!items?.length) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+}
+
+function staticBodyHtml(page) {
+  const paras = (page.paragraphs || [])
+    .map((p) => `<p>${escapeHtml(p)}</p>`)
+    .join('\n');
+  const links = (page.links || [])
+    .map(
+      (l) =>
+        `<li><a href="${escapeHtml(l.href)}">${escapeHtml(l.label)}</a></li>`,
+    )
+    .join('\n');
+  const faq = (page.faq || [])
+    .map(
+      (item) =>
+        `<div><h3>${escapeHtml(item.q)}</h3><p>${escapeHtml(item.a)}</p></div>`,
+    )
+    .join('\n');
+  return `
+    <div id="seo-static" data-seo-static="1" style="max-width:42rem;margin:1.5rem auto;padding:0 1rem;font-family:Tahoma,Vazirmatn,sans-serif;line-height:1.8;color:#f3f3f6;background:#1b1b1d">
+      <h1 style="font-size:1.5rem;margin:0 0 1rem">${escapeHtml(page.h1 || page.title)}</h1>
+      ${paras}
+      ${faq ? `<h2>سوالات پرتکرار</h2>${faq}` : ''}
+      ${links ? `<ul>${links}</ul>` : ''}
+      <p><a href="${SITE}/">Coremega</a> — مقایسه قیمت اکانت قانونی</p>
+    </div>`;
+}
+
+const CAP_LABEL = {
+  1: 'ظرفیت ۱ · آفلاین',
+  2: 'ظرفیت ۲ · آنلاین/آفلاین',
+  3: 'ظرفیت ۳ · آنلاین',
+};
+
+function offersTableHtml(g) {
+  const offers = [...(g.offers || [])].sort(
+    (a, b) => (Number(a.price) || 0) - (Number(b.price) || 0),
+  );
+  if (!offers.length) return '';
+  const bestId = g.bestOffer?.storeId;
+  const rows = offers
+    .slice(0, 24)
+    .map((o) => {
+      const store =
+        o.store?.nameFa || o.store?.name || o.storeId || 'فروشگاه';
+      const best = o.storeId === bestId ? ' (بهترین)' : '';
+      const stock = o.inStock === false ? 'ناموجود' : 'موجود';
+      return `<tr><td>${escapeHtml(store)}${best}</td><td>${escapeHtml(
+        CAP_LABEL[o.capacity] || `ظرفیت ${o.capacity}`,
+      )}</td><td>${escapeHtml(formatToman(o.price) || '—')}</td><td>${stock}</td></tr>`;
+    })
+    .join('');
+  return `
+    <h2>جدول مقایسه قیمت فروشگاه‌ها</h2>
+    <table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:0.9rem">
+      <thead><tr><th>فروشگاه</th><th>ظرفیت</th><th>قیمت</th><th>موجودی</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+}
+
+function gameBodyHtml(g) {
+  const name = g.titleFa || g.title || g.id;
+  const desc = (g.description || '').trim();
+  const price = formatToman(g.bestOffer?.price ?? g.bestOffer?.finalPrice);
+  const store =
+    g.bestOffer?.store?.nameFa ||
+    g.bestOffer?.store?.name ||
+    g.bestOffer?.storeNameFa ||
+    '';
+  return `
+    <div id="seo-static" data-seo-static="1" style="max-width:48rem;margin:1.5rem auto;padding:0 1rem;font-family:Tahoma,Vazirmatn,sans-serif;line-height:1.8;color:#f3f3f6;background:#1b1b1d">
+      <h1 style="font-size:1.5rem;margin:0 0 1rem">قیمت اکانت ${escapeHtml(name)}</h1>
+      <p>اگر دنبال <strong>قیمت اکانت ${escapeHtml(name)}</strong> یا خرید اکانت قانونی این بازی هستید، در Coremega قیمت فروشگاه‌ها را مقایسه کنید. ما فروشگاه نیستیم؛ مقایسه‌گر قیمت هستیم.</p>
+      ${price ? `<p>بهترین قیمت فعلی${store ? ` از ${escapeHtml(store)}` : ''}: <strong>${escapeHtml(price)}</strong></p>` : ''}
+      ${offersTableHtml(g)}
+      ${desc ? `<p>${escapeHtml(desc.slice(0, 500))}${desc.length > 500 ? '…' : ''}</p>` : ''}
+      <p>ظرفیت ۱ فقط آفلاین، ظرفیت ۲ آنلاین و آفلاین، ظرفیت ۳ فقط آنلاین — <a href="${SITE}/guides/ps-account-capacities">راهنمای ظرفیت‌ها</a>.</p>
+      <ul>
+        <li><a href="${SITE}/games">همه بازی‌های آنلاین</a></li>
+        <li><a href="${SITE}/guides/legal-ps-accounts">اکانت قانونی چیست؟</a></li>
+        <li><a href="${SITE}/about">درباره Coremega</a></li>
+        <li><a href="${SITE}/blog">بلاگ</a></li>
+      </ul>
+    </div>`;
+}
+
+function postBodyHtml(p) {
+  const title = p.titleFa || p.title || p.slug;
+  const excerpt = (p.excerptFa || p.excerpt || '').slice(0, 400);
+  return `
+    <div id="seo-static" data-seo-static="1" style="max-width:42rem;margin:1.5rem auto;padding:0 1rem;font-family:Tahoma,Vazirmatn,sans-serif;line-height:1.8;color:#f3f3f6;background:#1b1b1d">
+      <h1 style="font-size:1.5rem;margin:0 0 1rem">${escapeHtml(title)}</h1>
+      ${excerpt ? `<p>${escapeHtml(excerpt)}</p>` : ''}
+      <p>منبع: ${escapeHtml(p.siteNameFa || p.siteName || 'سایت معتبر')} — بازنشر در بلاگ Coremega.</p>
+      <p><a href="${SITE}/games">مقایسه قیمت اکانت قانونی بازی‌ها</a> · <a href="${SITE}/guides/ps-account-capacities">ظرفیت ۱٬ ۲٬ ۳</a> · <a href="${SITE}/guides/legal-ps-accounts">اکانت قانونی</a></p>
+    </div>`;
+}
+
+function inject(html, page, { bodyHtml, jsonLd } = {}) {
+  const url = `${SITE}${page.path === '/' ? '/' : page.path}`;
+  const img = page.image || `${SITE}/logo.png`;
+  const desc = (page.description || '').slice(0, 160);
+  const t = escapeHtml(page.title);
+  const d = escapeHtml(desc);
+  const u = escapeHtml(url);
+  const i = escapeHtml(img);
+
+  let out = html;
+  out = out.replace(/<title>[^<]*<\/title>/i, `<title>${t}</title>`);
+  out = out.replace(/<meta\s+name="description"[^>]*>/gi, '');
+  out = out.replace(/<link\s+rel="canonical"[^>]*>/gi, '');
+  out = out.replace(/<meta\s+property="og:[^"]*"[^>]*>/gi, '');
+  out = out.replace(/<meta\s+name="twitter:[^"]*"[^>]*>/gi, '');
+  out = out.replace(
+    /<script type="application\/ld\+json">[\s\S]*?<\/script>/gi,
+    '',
+  );
+
+  const metaBlock = `
+    <meta name="description" content="${d}" />
+    <link rel="canonical" href="${u}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:site_name" content="Coremega" />
+    <meta property="og:title" content="${t}" />
+    <meta property="og:description" content="${d}" />
+    <meta property="og:url" content="${u}" />
+    <meta property="og:image" content="${i}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${t}" />
+    <meta name="twitter:description" content="${d}" />
+    <meta name="twitter:image" content="${i}" />
+    ${(jsonLd || []).map(jsonLdScript).join('\n    ')}`;
+
+  out = out.replace('</head>', `${metaBlock}\n  </head>`);
+
+  const body = bodyHtml || staticBodyHtml(page);
+  if (out.includes('id="seo-static"')) {
+    out = out.replace(
+      /<div id="seo-static"[\s\S]*?<\/div>/i,
+      body.trim(),
+    );
+  } else {
+    out = out.replace(
+      '<div id="root"></div>',
+      `<div id="root"></div>\n${body}`,
+    );
+  }
+  return out;
+}
+
+function writeRoute(baseHtml, page, extras) {
+  const rel = page.path === '/' ? '' : page.path.replace(/^\//, '');
+  const dir = rel ? join(DIST, rel) : DIST;
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'index.html'), inject(baseHtml, page, extras), 'utf8');
+}
+
+async function fetchJson(url) {
+  const res = await fetch(url, { headers: { Accept: 'application/json' } });
+  if (!res.ok) throw new Error(`${url} → ${res.status}`);
+  return res.json();
+}
+
+function orgLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Coremega',
+    url: SITE,
+    logo: `${SITE}/logo.png`,
+  };
+}
+
+function websiteLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Coremega',
+    url: SITE,
+    inLanguage: 'fa-IR',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${SITE}/search?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  };
+}
+
+function productLd(g) {
+  const name = g.titleFa || g.title || g.id;
+  const prices = (g.offers || [])
+    .filter((o) => o && o.inStock !== false && Number(o.price) > 0)
+    .map((o) => Number(o.price));
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name,
+    description: (g.description || `قیمت اکانت قانونی ${name}`).slice(0, 300),
+    sku: String(g.id),
+    url: `${SITE}/game/${g.id}`,
+  };
+  if (prices.length >= 2) {
+    data.offers = {
+      '@type': 'AggregateOffer',
+      priceCurrency: 'IRR',
+      lowPrice: String(Math.round(Math.min(...prices))),
+      highPrice: String(Math.round(Math.max(...prices))),
+      offerCount: String(prices.length),
+      availability: 'https://schema.org/InStock',
+      url: `${SITE}/game/${g.id}`,
+    };
+  } else {
+    const price = g.bestOffer?.price ?? prices[0];
+    if (price != null && Number(price) > 0) {
+      data.offers = {
+        '@type': 'Offer',
+        priceCurrency: 'IRR',
+        price: String(Math.round(Number(price))),
+        availability: 'https://schema.org/InStock',
+        url: `${SITE}/game/${g.id}`,
+      };
+    }
+  }
+  return data;
+}
+
+async function mapPool(items, concurrency, fn) {
+  const out = new Array(items.length);
+  let i = 0;
+  async function worker() {
+    while (i < items.length) {
+      const idx = i;
+      i += 1;
+      out[idx] = await fn(items[idx], idx);
+    }
+  }
+  const n = Math.min(concurrency, items.length || 1);
+  await Promise.all(Array.from({ length: n }, () => worker()));
+  return out;
+}
+
+function articleLd(p) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: p.titleFa || p.title,
+    description: (p.excerptFa || p.excerpt || '').slice(0, 200),
+    datePublished: p.publishedAt || undefined,
+    mainEntityOfPage: `${SITE}/blog/${p.slug}`,
+    publisher: { '@type': 'Organization', name: 'Coremega' },
+  };
+}
+
+async function fetchGames() {
+  const map = new Map();
+  for (const storeKind of ['online', 'physical']) {
+    let page = 1;
+    while (page <= 30) {
+      const data = await fetchJson(
+        `${API}/games/?page=${page}&page_size=100&store_kind=${storeKind}`,
+      );
+      for (const g of data?.results || []) {
+        if (g?.id) map.set(String(g.id), g);
+      }
+      if (!data?.next) break;
+      page += 1;
+    }
+  }
+  return [...map.values()];
+}
+
+async function fetchPosts() {
+  const data = await fetchJson(`${API}/blog/?page=1&page_size=200`);
+  const list = Array.isArray(data) ? data : data?.results || [];
+  return list.filter((p) => p?.slug && p?.isPublished !== false);
+}
+
+async function main() {
+  const indexPath = join(DIST, 'index.html');
+  if (!existsSync(indexPath)) {
+    throw new Error('dist/index.html missing — run vite build first');
+  }
+  const base = readFileSync(indexPath, 'utf8');
+  let n = 0;
+
+  for (const page of STATIC) {
+    const ld = [orgLd(), websiteLd()];
+    const faq = faqLd(page.faq);
+    if (faq) ld.push(faq);
+    writeRoute(base, page, { jsonLd: ld });
+    n += 1;
+  }
+
+  try {
+    const listed = await fetchGames();
+    console.log(`prerender: fetching details for ${listed.length} games…`);
+    const games = await mapPool(listed, 8, async (g) => {
+      try {
+        const detail = await fetchJson(
+          `${API}/games/${encodeURIComponent(g.id)}/`,
+        );
+        return { ...g, ...detail, offers: detail.offers || g.offers || [] };
+      } catch {
+        return g;
+      }
+    });
+    for (const g of games) {
+      if (!g?.id) continue;
+      const name = g.titleFa || g.title || g.id;
+      const page = {
+        path: `/game/${g.id}`,
+        title: `قیمت اکانت ${name} | Coremega`,
+        description: (
+          g.description ||
+          `خرید و مقایسه قیمت اکانت قانونی ${name} بین فروشگاه‌ها در Coremega.`
+        ).slice(0, 160),
+      };
+      writeRoute(base, page, {
+        bodyHtml: gameBodyHtml(g),
+        jsonLd: [productLd(g), orgLd()],
+      });
+      n += 1;
+    }
+    const withOffers = games.filter((g) => (g.offers || []).length > 0).length;
+    console.log(`prerender: ${games.length} games (${withOffers} with offer tables)`);
+  } catch (e) {
+    console.warn('prerender: games failed —', e.message);
+  }
+
+  try {
+    const posts = await fetchPosts();
+    for (const p of posts) {
+      const page = {
+        path: `/blog/${p.slug}`,
+        title: `${p.titleFa || p.title || p.slug} | Coremega`,
+        description: (p.excerptFa || p.excerpt || p.titleFa || '').slice(0, 160),
+      };
+      writeRoute(base, page, {
+        bodyHtml: postBodyHtml(p),
+        jsonLd: [articleLd(p), orgLd()],
+      });
+      n += 1;
+    }
+    console.log(`prerender: ${posts.length} posts`);
+  } catch (e) {
+    console.warn('prerender: blog failed —', e.message);
+  }
+
+  console.log(`prerender: wrote ${n} HTML shells under dist/`);
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

@@ -1,33 +1,60 @@
-import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
 import StorePriceList from '../components/StorePriceList';
 import StoreReviews from '../components/StoreReviews';
+import SegmentedTabs from '../components/SegmentedTabs';
+import EmptyState from '../components/EmptyState';
+import SolarIcon from '../components/SolarIcon';
 import { formatPrice, consoleLabel } from '../utils/format';
-import { useCart } from '../context/CartContext';
-import { useUserAuth, savePendingOrder } from '../context/UserAuthContext';
+import { deliveryLabel } from '../utils/delivery';
+import { getOfferOutbound } from '../utils/storeEntry';
+import { openStoreOutbound } from '../utils/openStoreOutbound';
+import { useUserAuth } from '../context/UserAuthContext';
+import MediaImage from '../components/MediaImage';
+import Seo, { absoluteAssetUrl } from '../components/Seo';
+import JsonLd from '../components/JsonLd';
+import GameOffersTable from '../components/GameOffersTable';
+import RelatedBlogLinks from '../components/RelatedBlogLinks';
+import { resolveMediaUrl } from '../utils/media';
+import {
+  breadcrumbJsonLd,
+  faqJsonLd,
+  gameProductJsonLd,
+} from '../utils/jsonld';
 
 export default function GameDetail() {
   const { id } = useParams();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { has, add, remove, getCapacity } = useCart();
+  const location = useLocation();
   const { isAuthenticated } = useUserAuth();
-  const [capacity, setCapacity] = useState(getCapacity(id) || null);
+  const storeKind =
+    searchParams.get('kind') === 'physical' ? 'physical' : 'online';
+  const isPhysical = storeKind === 'physical';
+  const listPath = isPhysical ? '/games/physical' : '/games';
+  const detailTabs = [
+    { id: 'stores', label: 'مقایسه قیمت', icon: 'shop' },
+    { id: 'story', label: 'داستان', icon: 'info' },
+    { id: 'reviews', label: 'نظرات', icon: 'star' },
+  ];
+  const [capacity, setCapacity] = useState(null);
   const [game, setGame] = useState(null);
   const [loading, setLoading] = useState(true);
   const [expanded, setExpanded] = useState(false);
+  const [activeTab, setActiveTab] = useState('stores');
 
   useEffect(() => {
-    const saved = getCapacity(id);
-    if (saved) setCapacity(saved);
-    else setCapacity(null);
-  }, [id, getCapacity]);
+    setCapacity(null);
+    setActiveTab('stores');
+    setExpanded(false);
+  }, [id, storeKind]);
 
   useEffect(() => {
     let alive = true;
     (async () => {
       setLoading(true);
-      const data = await api.getGame(id, capacity);
+      const data = await api.getGame(id, capacity, { storeKind });
       if (!alive) return;
       setGame(data);
       if (data?.selectedCapacity && data.selectedCapacity !== capacity) {
@@ -38,7 +65,30 @@ export default function GameDetail() {
     return () => {
       alive = false;
     };
-  }, [id, capacity]);
+  }, [id, capacity, storeKind]);
+
+  const selected = capacity ?? game?.selectedCapacity;
+  const bestOutbound = useMemo(
+    () => (game?.bestOffer ? getOfferOutbound(game.bestOffer, game.id) : ''),
+    [game],
+  );
+  const returnTo = `${location.pathname}${location.search}`;
+  const ctaLabel = isAuthenticated
+    ? 'مشاهده در فروشگاه'
+    : 'ورود و مشاهده در فروشگاه';
+
+  const goBestStore = () => {
+    if (!game?.bestOffer || !bestOutbound) return;
+    openStoreOutbound({
+      isAuthenticated,
+      navigate,
+      returnTo,
+      storeId: game.bestOffer.storeId,
+      gameId: game.id,
+      capacity: selected,
+      url: bestOutbound,
+    });
+  };
 
   if (loading && !game) {
     return <div className="page loading">در حال بارگذاری...</div>;
@@ -46,43 +96,91 @@ export default function GameDetail() {
   if (!game) {
     return (
       <div className="page">
-        <p className="empty-hint">بازی پیدا نشد.</p>
-        <Link to="/games" className="link-accent">
-          بازگشت به لیست
-        </Link>
+        <EmptyState
+          icon="games"
+          title="بازی پیدا نشد"
+          description="ممکن است حذف شده باشد یا شناسه اشتباه باشد."
+          actionLabel="بازگشت به لیست بازی‌ها"
+          actionTo={listPath}
+        />
       </div>
     );
   }
 
-  const inCart = has(game.id);
   const desc = game.description || '';
-  const short = desc.length > 140 ? desc.slice(0, 140) + '...' : desc;
+  const STORY_PREVIEW = 280;
+  const short = desc.length > STORY_PREVIEW ? desc.slice(0, STORY_PREVIEW) + '...' : desc;
   const media = game.cover || game.banner;
-  const selected = capacity ?? game.selectedCapacity;
+  const capacityLabel =
+    (game.capacities || []).find((c) => c.id === selected)?.label ||
+    (selected ? `ظرفیت ${selected}` : '');
+
+  const seoTitle = game.titleFa || game.title || 'بازی';
+  const seoDesc = (
+    game.description ||
+    `مقایسه قیمت اکانت قانونی ${seoTitle} بین فروشگاه‌ها در Coremega.`
+  ).slice(0, 160);
+  const seoImage = game.cover || game.banner
+    ? absoluteAssetUrl(resolveMediaUrl(game.cover || game.banner))
+    : undefined;
+  const gameFaq = [
+    {
+      q: `قیمت اکانت قانونی ${seoTitle} را از کجا ببینم؟`,
+      a: 'در Coremega قیمت فروشگاه‌های آنلاین و حضوری را مقایسه کنید و به صفحهٔ محصول همان فروشگاه بروید.',
+    },
+    {
+      q: 'ظرفیت مناسب کدام است؟',
+      a: 'ظرفیت ۱ فقط آفلاین، ظرفیت ۲ آنلاین و آفلاین، ظرفیت ۳ فقط آنلاین. راهنمای کامل ظرفیت‌ها را در سایت بخوانید و جزئیات هر آفر را در لیست قیمت ببینید.',
+    },
+    {
+      q: 'آیا Coremega خودش اکانت می‌فروشد؟',
+      a: 'خیر؛ مقایسه‌گر قیمت است و خرید در فروشگاه طرف قرارداد شما انجام می‌شود.',
+    },
+  ];
 
   return (
-    <div className="page detail-page">
+    <div className={`page detail-page${bestOutbound ? ' has-sticky-cta' : ''}`}>
+      <Seo
+        title={`قیمت اکانت ${seoTitle}`}
+        description={seoDesc}
+        path={`/game/${game.id}`}
+        image={seoImage}
+      />
+      <JsonLd
+        data={[
+          gameProductJsonLd(game, { storeKind }),
+          breadcrumbJsonLd([
+            { name: 'خانه', url: '/' },
+            { name: isPhysical ? 'حضوری' : 'آنلاین', url: listPath },
+            { name: seoTitle, url: `/game/${game.id}` },
+          ]),
+          faqJsonLd(gameFaq),
+        ]}
+      />
       <div className="detail-nav">
-        <Link to="/" className="icon-btn" aria-label="خانه">
-          ☰
+        <Link to={listPath} className="icon-btn" aria-label="بازگشت به لیست">
+          ›
         </Link>
         <span className="detail-crumb">
-          {game.title} <span className="chev">‹</span>
+          {isPhysical ? 'حضوری · ' : ''}
+          {game.title}
         </span>
       </div>
 
       <div className="detail-hero-card">
         <div className={`cover-fallback cover-${game.console} detail-cover`}>
-          {media && (
-            <img
+          {media ? (
+            <MediaImage
               src={media}
               alt={game.title}
+              priority
               onError={(e) => {
                 e.currentTarget.style.display = 'none';
               }}
             />
+          ) : (
+            <span className="cover-title">{game.title}</span>
           )}
-          {!media && <span className="cover-title">{game.title}</span>}
         </div>
       </div>
 
@@ -101,31 +199,25 @@ export default function GameDetail() {
           )}
         </div>
 
-        <h1>{game.titleFa}</h1>
+        <h1>قیمت اکانت {seoTitle}</h1>
         <p className="release">
-          {game.title}
-          {game.releaseYear ? ` · ${game.releaseYear}` : ''} ·{' '}
+          {game.titleFa && game.title && game.titleFa !== game.title
+            ? `${game.title} · `
+            : null}
+          {game.releaseYear ? `${game.releaseYear} · ` : null}
           {consoleLabel(game.console)}
-        </p>
-
-        <p className="desc">
-          <strong className="story-label">داستان بازی: </strong>
-          {expanded ? desc : short}
-          {desc.length > 140 && (
-            <button
-              type="button"
-              className="more-btn"
-              onClick={() => setExpanded((v) => !v)}
-            >
-              {expanded ? ' کمتر' : ' بیشتر'}
-            </button>
-          )}
+          {game.legalAccount ? ' · اکانت قانونی' : null}
         </p>
 
         <section className="capacity-section">
-          <h2>انتخاب ظرفیت</h2>
+          <div className="detail-step-label">
+            <span className="detail-step-num">۱</span>
+            <h2>ظرفیت را انتخاب کن</h2>
+          </div>
           <p className="muted capacity-note">
-            فقط ظرفیت‌هایی که الان در فروشگاه‌ها موجود هستند قابل انتخاب‌اند.
+            {isPhysical
+              ? 'فقط ظرفیت‌های موجود در فروشگاه‌های حضوری.'
+              : 'فقط ظرفیت‌های موجود در فروشگاه‌های آنلاین.'}
           </p>
           <div className="capacity-list">
             {(game.capacities || []).map((cap) => (
@@ -158,89 +250,179 @@ export default function GameDetail() {
           </div>
         </section>
 
-        {game.bestOffer ? (
-          <div className="best-banner">
-            <span>
-              بهترین قیمت ·{' '}
-              {(game.capacities || []).find((c) => c.id === selected)?.label ||
-                `ظرفیت ${selected}`}
-            </span>
-            <strong>{formatPrice(game.bestOffer.price)}</strong>
-            <span className="muted store-mini">
-              در{' '}
-              {game.bestOffer.store?.logo ? (
-                <img
-                  src={game.bestOffer.store.logo}
-                  alt=""
-                  width={16}
-                  height={16}
-                  className="store-favicon"
-                />
-              ) : null}
-              {game.bestOffer.store?.nameFa}
-            </span>
-          </div>
+        {game.bestOffer && bestOutbound ? (
+          <section className="best-deal-card" aria-label="بهترین قیمت">
+            <div className="detail-step-label">
+              <span className="detail-step-num">۲</span>
+              <h2>برو برای خرید</h2>
+            </div>
+            <div className="best-deal-card__body">
+              <div className="best-deal-card__meta">
+                <span className="best-deal-card__eyebrow">بهترین قیمت · {capacityLabel}</span>
+                <strong className="best-deal-card__price">
+                  {formatPrice(game.bestOffer.price)}
+                </strong>
+                <span className="best-deal-card__store store-mini">
+                  {game.bestOffer.store?.logo ? (
+                    <img
+                      src={game.bestOffer.store.logo}
+                      alt=""
+                      width={20}
+                      height={20}
+                      className="store-favicon"
+                    />
+                  ) : null}
+                  {game.bestOffer.store?.nameFa}
+                  {deliveryLabel(game.bestOffer.store)
+                    ? ` · ${deliveryLabel(game.bestOffer.store)}`
+                    : ''}
+                </span>
+              </div>
+              <button
+                type="button"
+                className="btn-accent best-deal-card__cta"
+                onClick={goBestStore}
+              >
+                <SolarIcon name="shop" size={20} active />
+                <span>{ctaLabel}</span>
+              </button>
+              <p className="best-deal-card__hint muted">
+                مستقیم به صفحهٔ همین بازی در فروشگاه می‌روی.
+              </p>
+            </div>
+          </section>
         ) : (
           <div className="best-banner empty">
             <span>موجودی لحظه‌ای برای این بازی/ظرفیت یافت نشد</span>
           </div>
         )}
 
-        <h2 className="accounts-title">فروشگاه‌های دارای موجودی</h2>
-        <StorePriceList
-          offers={game.offers}
-          bestStoreId={game.bestOffer?.storeId}
-          gameId={game.id}
+        <SegmentedTabs
+          className="detail-section-chips"
+          ariaLabel="بخش‌های صفحه بازی"
+          value={activeTab}
+          onChange={setActiveTab}
+          items={detailTabs}
         />
 
-        <StoreReviews reviews={game.reviews || []} />
+        <div className="detail-tab-panel" role="tabpanel">
+          {activeTab === 'story' && (
+            <div className="detail-story-panel">
+              {desc ? (
+                <p className="desc">
+                  {expanded ? desc : short}
+                  {desc.length > STORY_PREVIEW && (
+                    <button
+                      type="button"
+                      className="more-btn"
+                      onClick={() => setExpanded((v) => !v)}
+                    >
+                      {expanded ? ' کمتر' : ' بیشتر'}
+                    </button>
+                  )}
+                </p>
+              ) : (
+                <EmptyState
+                  variant="inline"
+                  icon="info"
+                  title="داستانی ثبت نشده"
+                  description="به‌زودی خلاصه داستان این بازی اینجا می‌آید."
+                />
+              )}
+            </div>
+          )}
 
-        {game.syncedAt && (
-          <p className="sync-meta muted">
-            آخرین همگام‌سازی موجودی:{' '}
-            {new Date(game.syncedAt).toLocaleString('fa-IR')}
+          {activeTab === 'stores' && (
+            <div className="detail-stores-panel">
+              <p className="detail-compare-lead muted">
+                قیمت بقیه فروشگاه‌ها را هم ببین؛ اگر خواستی از همان‌ها بخر.
+              </p>
+              <StorePriceList
+                offers={game.offers}
+                bestStoreId={game.bestOffer?.storeId}
+                gameId={game.id}
+              />
+              {game.syncedAt && (
+                <p className="sync-meta muted">
+                  آخرین به‌روزرسانی قیمت:{' '}
+                  {new Date(game.syncedAt).toLocaleString('fa-IR')}
+                </p>
+              )}
+            </div>
+          )}
+
+          {activeTab === 'reviews' && (
+            <StoreReviews
+              reviews={game.reviews || []}
+              gameId={game.id}
+              hideTitle
+            />
+          )}
+        </div>
+      </div>
+
+      <GameOffersTable
+        offers={game.offers || []}
+        bestStoreId={game.bestOffer?.storeId}
+      />
+
+      <section className="game-seo-block" aria-label="راهنمای خرید">
+        <h2>خرید اکانت قانونی {seoTitle} — مقایسه قیمت</h2>
+        <p>
+          اگر دنبال <strong>قیمت اکانت {seoTitle}</strong> یا خرید اکانت قانونی
+          این بازی هستید، در Coremega قیمت فروشگاه‌های{' '}
+          {isPhysical ? 'حضوری' : 'آنلاین'} را یک‌جا می‌بینید. ما فروشنده نیستیم؛
+          بعد از انتخاب ظرفیت، با «مشاهده در فروشگاه» به صفحهٔ محصول همان فروشگاه
+          می‌روید.
+        </p>
+        <p>
+          ظرفیت ۱ فقط آفلاین، ظرفیت ۲ آنلاین و آفلاین، ظرفیت ۳ فقط آنلاین است —
+          جزئیات در{' '}
+          <Link to="/guides/ps-account-capacities">راهنمای ظرفیت‌ها</Link>. قبل
+          از پرداخت در فروشگاه، نوع ظرفیت و شرایط را دوباره چک کنید. دربارهٔ{' '}
+          <Link to="/guides/legal-ps-accounts">اکانت قانونی</Link> و مدل شفافیت
+          رفرال در <Link to="/about">درباره Coremega</Link> بخوانید.
+        </p>
+        {game.syncedAt ? (
+          <p className="game-seo-sync">
+            آخرین به‌روزرسانی قیمت‌ها:{' '}
+            <time dateTime={game.syncedAt}>
+              {new Date(game.syncedAt).toLocaleString('fa-IR')}
+            </time>
           </p>
-        )}
-      </div>
+        ) : null}
+        <h3>سوالات پرتکرار درباره {seoTitle}</h3>
+        <dl className="about-faq">
+          {gameFaq.map((item) => (
+            <div key={item.q} className="about-faq-item">
+              <dt>{item.q}</dt>
+              <dd>{item.a}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="game-seo-links">
+          <Link to={listPath}>بازگشت به لیست بازی‌ها</Link>
+          {' · '}
+          <Link to="/guides/ps-account-capacities">ظرفیت ۱٬ ۲٬ ۳</Link>
+          {' · '}
+          <Link to="/contact">تماس با ما</Link>
+        </p>
+      </section>
 
-      <div className="detail-cta">
-        <button
-          type="button"
-          className="cta-pill"
-          disabled={!selected || !game.offers?.length}
-          onClick={() => {
-            if (inCart) {
-              remove(game.id);
-              return;
-            }
-            if (!isAuthenticated) {
-              savePendingOrder({ gameId: game.id, capacity: selected });
-              navigate(`/auth?tab=login&next=${encodeURIComponent(`/game/${game.id}`)}`);
-              return;
-            }
-            add(game.id, selected);
-          }}
-        >
-          {inCart ? 'حذف از سبد' : 'سفارش'}
-          <span className="chev">‹</span>
-        </button>
-        {inCart && selected && (
-          <button
-            type="button"
-            className="cta-secondary"
-            onClick={() => {
-              if (!isAuthenticated) {
-                savePendingOrder({ gameId: game.id, capacity: selected });
-                navigate(`/auth?tab=login&next=${encodeURIComponent(`/game/${game.id}`)}`);
-                return;
-              }
-              add(game.id, selected);
-            }}
-          >
-            به‌روزرسانی ظرفیت در سبد
+      <RelatedBlogLinks game={game} />
+
+      {game.bestOffer && bestOutbound ? (
+        <div className="detail-sticky-cta">
+          <div className="detail-sticky-cta__info">
+            <span>بهترین قیمت</span>
+            <strong>{formatPrice(game.bestOffer.price)}</strong>
+          </div>
+          <button type="button" className="btn-accent detail-sticky-cta__btn" onClick={goBestStore}>
+            <SolarIcon name="shop" size={18} active />
+            <span>مشاهده در فروشگاه</span>
           </button>
-        )}
-      </div>
+        </div>
+      ) : null}
     </div>
   );
 }

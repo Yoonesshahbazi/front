@@ -1,10 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { userApi } from '../services/userApi';
-import { getToken } from '../services/http';
 
 const UserAuthContext = createContext(null);
 
 const PENDING_ORDER_KEY = 'coremega_pending_order';
+const PENDING_OUTBOUND_KEY = 'coremega_pending_outbound';
 
 export function savePendingOrder(intent) {
   if (intent) sessionStorage.setItem(PENDING_ORDER_KEY, JSON.stringify(intent));
@@ -22,6 +22,31 @@ export function consumePendingOrder() {
   }
 }
 
+/** Store-outbound click deferred until after login/register (attribution). */
+export function savePendingOutbound(intent) {
+  if (intent?.url && intent?.storeId) {
+    sessionStorage.setItem(PENDING_OUTBOUND_KEY, JSON.stringify(intent));
+  } else {
+    sessionStorage.removeItem(PENDING_OUTBOUND_KEY);
+  }
+}
+
+export function peekPendingOutbound() {
+  const raw = sessionStorage.getItem(PENDING_OUTBOUND_KEY);
+  if (!raw) return null;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
+export function consumePendingOutbound() {
+  const intent = peekPendingOutbound();
+  sessionStorage.removeItem(PENDING_OUTBOUND_KEY);
+  return intent;
+}
+
 export function UserAuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -30,21 +55,21 @@ export function UserAuthProvider({ children }) {
   const clearNotify = useCallback(() => setNotify(null), []);
 
   const flash = useCallback((message, type = 'success') => {
-    setNotify({ message, type });
-    window.setTimeout(() => setNotify(null), 4200);
+    const tone = ['success', 'error', 'info', 'pending'].includes(type)
+      ? type
+      : 'info';
+    setNotify({ message, type: tone });
+    const ms = tone === 'pending' ? 2600 : 4200;
+    window.setTimeout(() => {
+      setNotify((cur) => (cur?.message === message ? null : cur));
+    }, ms);
   }, []);
 
   const refresh = useCallback(async () => {
-    if (!getToken()) {
-      setUser(null);
-      setLoading(false);
-      return;
-    }
     try {
       const me = await userApi.me();
       setUser(me);
     } catch {
-      await userApi.logout();
       setUser(null);
     } finally {
       setLoading(false);
@@ -59,20 +84,20 @@ export function UserAuthProvider({ children }) {
     async (username, password) => {
       const data = await userApi.login(username, password);
       setUser(data.user);
-      flash(data.message || 'ورود با موفقیت انجام شد.');
+      flash(data.message || 'ورود با موفقیت انجام شد.', 'success');
       return data.user;
     },
-    [flash]
+    [flash],
   );
 
   const register = useCallback(
     async (payload) => {
       const data = await userApi.register(payload);
       setUser(data.user);
-      flash(data.message || 'ثبت‌نام با موفقیت انجام شد.');
+      flash(data.message || 'ثبت‌نام با موفقیت انجام شد.', 'success');
       return data.user;
     },
-    [flash]
+    [flash],
   );
 
   const logout = useCallback(async () => {

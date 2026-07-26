@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { userApi } from '../../services/userApi';
+import EmptyState from '../../components/EmptyState';
 import { formatPrice } from '../../utils/format';
 
 export default function DashboardOrders() {
@@ -19,9 +20,13 @@ export default function DashboardOrders() {
   if (error) return <div className="auth-alert">{error}</div>;
   if (!orders.length) {
     return (
-      <div className="empty-state">
-        <p>هنوز سفارشی ثبت نکرده‌اید.</p>
-      </div>
+      <EmptyState
+        icon="orders"
+        title="هنوز سفارشی ثبت نکرده‌اید"
+        description="وقتی خریدی انجام دهی، وضعیت سفارش‌ها اینجا نمایش داده می‌شود."
+        actionLabel="مشاهده بازی‌ها"
+        actionTo="/games"
+      />
     );
   }
 

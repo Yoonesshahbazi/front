@@ -1,6 +1,8 @@
+import { formatFaNumber } from './digits';
+
 export function formatPrice(amount) {
   if (amount == null) return '—';
-  return new Intl.NumberFormat('fa-IR').format(amount) + ' تومان';
+  return `${formatFaNumber(amount)} تومان`;
 }
 
 export function consoleLabel(consoleType) {

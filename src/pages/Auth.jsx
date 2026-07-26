@@ -1,18 +1,37 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { useUserAuth, consumePendingOrder } from '../context/UserAuthContext';
+import {
+  useUserAuth,
+  consumePendingOrder,
+  consumePendingOutbound,
+  peekPendingOutbound,
+} from '../context/UserAuthContext';
 import { useCart } from '../context/CartContext';
+import { trackOutboundClick } from '../utils/trackOutbound';
+import { ENABLE_CART_AND_ORDERS } from '../constants/features';
+import Field, {
+  toAsciiDigits,
+  validatePassword,
+  validatePasswordMatch,
+  validatePhone,
+  validateRequired,
+} from '../components/Field';
+import { clearStoredReferral, getStoredReferral } from '../utils/referral';
+import SegmentedTabs from '../components/SegmentedTabs';
+import Seo from '../components/Seo';
 
 export default function Auth() {
-  const { login, register, isAuthenticated, loading } = useUserAuth();
+  const { login, register, isAuthenticated, loading, flash } = useUserAuth();
   const { add } = useCart();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const next = params.get('next') || '/dashboard';
+  const reason = params.get('reason');
   const [tab, setTab] = useState(params.get('tab') === 'register' ? 'register' : 'login');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const redirected = useRef(false);
+  const hasPendingStore = Boolean(peekPendingOutbound()?.url) || reason === 'store';
 
   const [loginForm, setLoginForm] = useState({ username: '', password: '' });
   const [regForm, setRegForm] = useState({
@@ -32,24 +51,43 @@ export default function Auth() {
   useEffect(() => {
     if (loading || !isAuthenticated || redirected.current) return;
     redirected.current = true;
-    const pending = consumePendingOrder();
-    if (pending?.gameId) {
-      add(pending.gameId, pending.capacity || 2);
-      navigate('/cart', { replace: true });
-      return;
+
+    if (ENABLE_CART_AND_ORDERS) {
+      const pending = consumePendingOrder();
+      if (pending?.gameId) {
+        add(pending.gameId, pending.capacity || 2);
+        navigate('/cart', { replace: true });
+        return;
+      }
     }
     navigate(next, { replace: true });
   }, [loading, isAuthenticated, add, navigate, next]);
+
+  const releasePendingOutbound = async () => {
+    const pendingClick = consumePendingOutbound();
+    if (!pendingClick?.url || !pendingClick?.storeId) return;
+    const tracked = await trackOutboundClick(pendingClick);
+    const openUrl = tracked?.goUrl || pendingClick.url;
+    try {
+      window.open(openUrl, '_blank', 'noopener,noreferrer');
+    } catch {
+      /* popup blocked */
+    }
+  };
 
   const onLogin = async (e) => {
     e.preventDefault();
     setBusy(true);
     setError('');
+    flash('در حال ورود…', 'pending');
     try {
       await login(loginForm.username.trim(), loginForm.password);
+      await releasePendingOutbound();
       // redirect handled by useEffect when isAuthenticated flips
     } catch (err) {
-      setError(err.message || 'ورود ناموفق بود');
+      const msg = err.message || 'ورود ناموفق بود';
+      setError(msg);
+      flash(msg, 'error');
       setBusy(false);
     }
   };
@@ -58,18 +96,35 @@ export default function Auth() {
     e.preventDefault();
     setBusy(true);
     setError('');
+    const phoneErr = validatePhone(regForm.phone);
+    const passErr = validatePassword(regForm.password);
+    const matchErr = validatePasswordMatch(regForm.passwordConfirm, regForm.password);
+    if (phoneErr || passErr || matchErr) {
+      const msg = phoneErr || passErr || matchErr;
+      setError(msg);
+      flash(msg, 'error');
+      setBusy(false);
+      return;
+    }
+    flash('در حال ثبت‌نام…', 'pending');
     try {
+      const referralCode = getStoredReferral();
       await register({
-        phone: regForm.phone.trim(),
+        phone: toAsciiDigits(regForm.phone).replace(/\D/g, ''),
         firstName: regForm.firstName.trim(),
         lastName: regForm.lastName.trim(),
         username: regForm.username.trim(),
         password: regForm.password,
         passwordConfirm: regForm.passwordConfirm,
+        referralCode: referralCode || undefined,
       });
+      clearStoredReferral();
+      await releasePendingOutbound();
       // redirect handled by useEffect when isAuthenticated flips
     } catch (err) {
-      setError(err.message || 'ثبت‌نام ناموفق بود');
+      const msg = err.message || 'ثبت‌نام ناموفق بود';
+      setError(msg);
+      flash(msg, 'error');
       setBusy(false);
     }
   };
@@ -84,117 +139,115 @@ export default function Auth() {
 
   return (
     <div className="page auth-page">
+      <Seo title="ورود" path="/auth" noindex />
       <div className="auth-card">
         <h1>{title}</h1>
-        <p className="muted">برای ثبت سفارش وارد شوید یا حساب بسازید.</p>
+        <p className="muted">
+          {hasPendingStore
+            ? 'برای رفتن به فروشگاه و ثبت کلیک با شماره تلفن و نام کاربری، وارد شوید یا ثبت‌نام کنید.'
+            : ENABLE_CART_AND_ORDERS
+              ? 'برای ثبت سفارش وارد شوید یا حساب بسازید.'
+              : 'وارد شوید یا حساب بسازید تا بتوانید به فروشگاه‌ها بروید و قیمت‌ها را دنبال کنید.'}
+        </p>
 
-        <div className="auth-tabs">
-          <button
-            type="button"
-            className={tab === 'login' ? 'btn-accent' : 'btn-ghost'}
-            onClick={() => setTab('login')}
-          >
-            ورود
-          </button>
-          <button
-            type="button"
-            className={tab === 'register' ? 'btn-accent' : 'btn-ghost'}
-            onClick={() => setTab('register')}
-          >
-            ثبت‌نام
-          </button>
-        </div>
+        <SegmentedTabs
+          className="auth-tabs"
+          ariaLabel="ورود یا ثبت‌نام"
+          value={tab}
+          onChange={(next) => {
+            setTab(next);
+            setError('');
+          }}
+          items={[
+            { id: 'login', label: 'ورود' },
+            { id: 'register', label: 'ثبت‌نام' },
+          ]}
+        />
 
         {error && <div className="auth-alert">{error}</div>}
 
         {tab === 'login' ? (
           <form className="auth-form" onSubmit={onLogin}>
-            <label>
-              <span>نام کاربری</span>
-              <input
-                value={loginForm.username}
-                onChange={(e) => setLoginForm((f) => ({ ...f, username: e.target.value }))}
-                required
-                autoComplete="username"
-              />
-            </label>
-            <label>
-              <span>رمز عبور</span>
-              <input
-                type="password"
-                value={loginForm.password}
-                onChange={(e) => setLoginForm((f) => ({ ...f, password: e.target.value }))}
-                required
-                autoComplete="current-password"
-              />
-            </label>
+            <Field
+              label="نام کاربری"
+              value={loginForm.username}
+              onChange={(e) => setLoginForm((f) => ({ ...f, username: e.target.value }))}
+              validate={(v) => validateRequired(v, 'نام کاربری الزامی است.')}
+              required
+              autoComplete="username"
+            />
+            <Field
+              label="رمز عبور"
+              type="password"
+              value={loginForm.password}
+              onChange={(e) => setLoginForm((f) => ({ ...f, password: e.target.value }))}
+              validate={(v) => validatePassword(v)}
+              required
+              autoComplete="current-password"
+            />
             <button type="submit" className="btn-accent auth-submit" disabled={busy}>
               {busy ? '...' : 'ورود'}
             </button>
           </form>
         ) : (
           <form className="auth-form" onSubmit={onRegister}>
-            <label>
-              <span>شماره تلفن</span>
-              <input
-                value={regForm.phone}
-                onChange={(e) => setRegForm((f) => ({ ...f, phone: e.target.value }))}
-                required
-                inputMode="tel"
-                placeholder="0912..."
-              />
-            </label>
+            <Field
+              label="شماره تلفن همراه"
+              value={regForm.phone}
+              onChange={(e) => setRegForm((f) => ({ ...f, phone: e.target.value }))}
+              validate={validatePhone}
+              required
+              inputMode="tel"
+              autoComplete="tel"
+            />
             <div className="auth-row">
-              <label>
-                <span>نام</span>
-                <input
-                  value={regForm.firstName}
-                  onChange={(e) => setRegForm((f) => ({ ...f, firstName: e.target.value }))}
-                  required
-                />
-              </label>
-              <label>
-                <span>نام خانوادگی</span>
-                <input
-                  value={regForm.lastName}
-                  onChange={(e) => setRegForm((f) => ({ ...f, lastName: e.target.value }))}
-                  required
-                />
-              </label>
+              <Field
+                label="نام"
+                value={regForm.firstName}
+                onChange={(e) => setRegForm((f) => ({ ...f, firstName: e.target.value }))}
+                validate={(v) => validateRequired(v, 'نام الزامی است.')}
+                required
+                autoComplete="given-name"
+              />
+              <Field
+                label="نام خانوادگی"
+                value={regForm.lastName}
+                onChange={(e) => setRegForm((f) => ({ ...f, lastName: e.target.value }))}
+                validate={(v) => validateRequired(v, 'نام خانوادگی الزامی است.')}
+                required
+                autoComplete="family-name"
+              />
             </div>
-            <label>
-              <span>نام کاربری</span>
-              <input
-                value={regForm.username}
-                onChange={(e) => setRegForm((f) => ({ ...f, username: e.target.value }))}
-                required
-                autoComplete="username"
-              />
-            </label>
-            <label>
-              <span>رمز عبور</span>
-              <input
-                type="password"
-                value={regForm.password}
-                onChange={(e) => setRegForm((f) => ({ ...f, password: e.target.value }))}
-                required
-                autoComplete="new-password"
-                minLength={6}
-              />
-            </label>
-            <label>
-              <span>تأیید رمز عبور</span>
-              <input
-                type="password"
-                value={regForm.passwordConfirm}
-                onChange={(e) =>
-                  setRegForm((f) => ({ ...f, passwordConfirm: e.target.value }))
-                }
-                required
-                autoComplete="new-password"
-                minLength={6}
-              />
-            </label>
+            <Field
+              label="نام کاربری"
+              value={regForm.username}
+              onChange={(e) => setRegForm((f) => ({ ...f, username: e.target.value }))}
+              validate={(v) => validateRequired(v, 'نام کاربری الزامی است.')}
+              required
+              autoComplete="username"
+            />
+            <Field
+              label="رمز عبور"
+              type="password"
+              value={regForm.password}
+              onChange={(e) => setRegForm((f) => ({ ...f, password: e.target.value }))}
+              validate={(v) => validatePassword(v)}
+              required
+              autoComplete="new-password"
+              minLength={6}
+            />
+            <Field
+              label="تأیید رمز عبور"
+              type="password"
+              value={regForm.passwordConfirm}
+              onChange={(e) =>
+                setRegForm((f) => ({ ...f, passwordConfirm: e.target.value }))
+              }
+              validate={(v) => validatePasswordMatch(v, regForm.password)}
+              required
+              autoComplete="new-password"
+              minLength={6}
+            />
             <button type="submit" className="btn-accent auth-submit" disabled={busy}>
               {busy ? '...' : 'ثبت‌نام'}
             </button>

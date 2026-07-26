@@ -1,42 +1,74 @@
-import { get, post } from './http';
+import { get, post, postAnonymous } from './http';
 
 export const api = {
   getBanners() {
     return get('/banners/');
   },
 
-  getTrendingGames() {
-    return get('/games/trending/');
+  getTrendingGames({ storeKind = 'online' } = {}) {
+    return get('/games/trending/', { store_kind: storeKind });
   },
 
-  getFeaturedGames() {
-    return get('/games/featured/');
+  getFeaturedGames({ storeKind = 'online' } = {}) {
+    return get('/games/featured/', { store_kind: storeKind });
   },
 
-  getGamesByConsole(consoleType, { page = 1, pageSize = 10 } = {}) {
+  getGamesByConsole(
+    consoleType,
+    { page = 1, pageSize = 10, storeKind = 'online' } = {},
+  ) {
     return get('/games/', {
       console: consoleType || 'all',
       page,
       page_size: pageSize,
+      store_kind: storeKind,
     });
   },
 
-  search(query, { page = 1, pageSize = 10 } = {}) {
+  getGames({
+    label = 'all',
+    console: consoleType = 'all',
+    store,
+    storeKind = 'online',
+    page = 1,
+    pageSize = 12,
+  } = {}) {
+    const params = {
+      page,
+      page_size: pageSize,
+      store_kind: storeKind,
+    };
+    if (label && label !== 'all') params.label = label;
+    if (consoleType && consoleType !== 'all') params.console = consoleType;
+    if (store) params.store = store;
+    return get('/games/', params);
+  },
+
+  search(query, { page = 1, pageSize = 10, storeKind = 'online' } = {}) {
     return get('/games/search/', {
       q: query,
       page,
       page_size: pageSize,
+      store_kind: storeKind,
     });
   },
 
-  getGame(id, capacity) {
+  getGame(id, capacity, { storeKind } = {}) {
     const params = {};
     if (capacity != null) params.capacity = capacity;
+    if (storeKind) params.store_kind = storeKind;
     return get(`/games/${id}/`, params);
   },
 
-  getStores() {
-    return get('/stores/');
+  getStores({ kind, visitorKey } = {}) {
+    const params = {};
+    if (kind) params.kind = kind;
+    if (visitorKey) params.visitor_key = visitorKey;
+    return get('/stores/', params);
+  },
+
+  toggleStoreLike(storeId, visitorKey) {
+    return post(`/stores/${storeId}/like/`, { visitorKey });
   },
 
   getCapacities() {
@@ -47,7 +79,48 @@ export const api = {
     return get('/meta/sync/');
   },
 
+  getPage(key) {
+    return get(`/pages/${key}/`);
+  },
+
+  getBlogHome() {
+    return get('/blog/home/');
+  },
+
+  getBlogPosts({ page = 1, pageSize = 12 } = {}) {
+    return get('/blog/', { page, page_size: pageSize });
+  },
+
+  getBlogPost(slug) {
+    return get(`/blog/${slug}/`);
+  },
+
   optimizeCart(items) {
     return post('/cart/optimize/', { items });
+  },
+
+  createReview({ gameId, storeId, text, parentId }) {
+    return post('/reviews/', {
+      gameId,
+      storeId,
+      text,
+      parentId: parentId || undefined,
+    });
+  },
+
+  async voteReview(id, { vote, visitorKey }) {
+    try {
+      return await post(`/reviews/${id}/vote/`, { vote, visitorKey });
+    } catch (err) {
+      // Stale auth token used to 401 AllowAny vote; retry once anonymously.
+      if (err?.status === 401) {
+        return postAnonymous(`/reviews/${id}/vote/`, { vote, visitorKey });
+      }
+      throw err;
+    }
+  },
+
+  createPartnership(payload) {
+    return post('/partnerships/', payload);
   },
 };

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
 import GameCard from '../components/GameCard';
+import EmptyState from '../components/EmptyState';
 import Pagination from '../components/Pagination';
 import { unwrapList } from '../utils/pagination';
 
@@ -29,7 +30,11 @@ export default function Search() {
       }
       setLoading(true);
       try {
-        const data = await api.search(q, { page, pageSize: PAGE_SIZE });
+        const data = await api.search(q, {
+          page,
+          pageSize: PAGE_SIZE,
+          storeKind: 'online',
+        });
         const { results: list, count: total } = unwrapList(data);
         if (alive) {
           setResults(list);
@@ -54,18 +59,31 @@ export default function Search() {
       {loading && <div className="loading">در حال جستجو...</div>}
 
       {!loading && q && results.length === 0 && (
-        <p className="empty-hint">بازی‌ای پیدا نشد. عبارت دیگری امتحان کن.</p>
+        <EmptyState
+          icon="games"
+          title="نتیجه‌ای پیدا نشد"
+          description={`برای «${q}» بازی‌ای نبود. املای دیگری یا نام کوتاه‌تر را امتحان کن.`}
+          actionLabel="مشاهده همه بازی‌ها"
+          actionTo="/games"
+        />
       )}
 
       {!loading && !q && (
-        <p className="empty-hint">یک عبارت در نوار جستجو وارد کن.</p>
+        <EmptyState
+          icon="info"
+          title="عبارتی برای جستجو وارد کن"
+          description="نام بازی را در نوار جستجوی بالای صفحه بنویس تا نتایج اینجا بیاید."
+          actionLabel="برو به بازی‌ها"
+          actionTo="/games"
+          actionClassName="btn-ghost"
+        />
       )}
 
       {!loading && results.length > 0 && (
         <>
           <div className="game-grid">
             {results.map((game) => (
-              <GameCard key={game.id} game={game} />
+              <GameCard key={game.id} game={game} storeKind="online" />
             ))}
           </div>
           <Pagination

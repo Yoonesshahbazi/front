@@ -1,17 +1,30 @@
 import { useEffect, useState } from 'react';
 import { api } from '../services/api';
 import GameCard from '../components/GameCard';
+import ChannelTabs from '../components/ChannelTabs';
+import EmptyState from '../components/EmptyState';
 import Pagination from '../components/Pagination';
 import { unwrapList } from '../utils/pagination';
+import Seo from '../components/Seo';
 
 const PAGE_SIZE = 10;
 
-export default function Games() {
+/**
+ * Shared games list for online vs physical channels.
+ * storeKind: 'online' | 'physical'
+ */
+export default function Games({ storeKind = 'online' }) {
+  const isPhysical = storeKind === 'physical';
   const [consoleFilter, setConsoleFilter] = useState('all');
   const [page, setPage] = useState(1);
   const [games, setGames] = useState([]);
   const [count, setCount] = useState(0);
   const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    setPage(1);
+    setConsoleFilter('all');
+  }, [storeKind]);
 
   useEffect(() => {
     setPage(1);
@@ -25,6 +38,7 @@ export default function Games() {
         const data = await api.getGamesByConsole(consoleFilter, {
           page,
           pageSize: PAGE_SIZE,
+          storeKind,
         });
         const { results, count: total } = unwrapList(data);
         if (alive) {
@@ -38,39 +52,71 @@ export default function Games() {
     return () => {
       alive = false;
     };
-  }, [consoleFilter, page]);
+  }, [consoleFilter, page, storeKind]);
 
   return (
     <div className="page">
+      <Seo
+        title={isPhysical ? 'بازی‌های حضوری' : 'بازی‌های آنلاین'}
+        description={
+          isPhysical
+            ? 'مقایسه قیمت و موجودی اکانت قانونی از فروشگاه‌های حضوری.'
+            : 'مقایسه قیمت و موجودی اکانت قانونی پلی‌استیشن و ایکس‌باکس در فروشگاه‌های آنلاین.'
+        }
+        path={isPhysical ? '/games/physical' : '/games'}
+      />
       <div className="section-head">
-        <h1>لیست بازی‌ها</h1>
-        <div className="filter-tabs">
-          {[
-            { id: 'all', label: 'همه' },
-            { id: 'playstation', label: 'PlayStation' },
-            { id: 'xbox', label: 'Xbox' },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              className={consoleFilter === tab.id ? 'tab active' : 'tab'}
-              onClick={() => setConsoleFilter(tab.id)}
-            >
-              {tab.label}
-            </button>
-          ))}
+        <div>
+          <h1>{isPhysical ? 'بازی‌های حضوری' : 'بازی‌های آنلاین'}</h1>
+          <p className="muted" style={{ marginTop: '0.35rem' }}>
+            {isPhysical
+              ? 'قیمت و موجودی فقط از فروشنده‌های حضوری.'
+              : 'قیمت و موجودی فروشگاه‌های آنلاین.'}
+          </p>
         </div>
+        <ChannelTabs active={isPhysical ? 'physical' : 'online'} />
+      </div>
+
+      <div className="filter-tabs" style={{ marginBottom: '1.25rem' }}>
+        {[
+          { id: 'all', label: 'همه' },
+          { id: 'playstation', label: 'PlayStation' },
+          { id: 'xbox', label: 'Xbox' },
+        ].map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            className={consoleFilter === tab.id ? 'tab active' : 'tab'}
+            onClick={() => setConsoleFilter(tab.id)}
+          >
+            {tab.label}
+          </button>
+        ))}
       </div>
 
       {loading ? (
         <div className="loading">در حال بارگذاری...</div>
       ) : games.length === 0 ? (
-        <p className="empty-hint">بازی‌ای برای نمایش نیست.</p>
+        <EmptyState
+          icon={isPhysical ? 'shop' : 'games'}
+          title={
+            isPhysical
+              ? 'هنوز بازی حضوری ثبت نشده'
+              : 'بازی‌ای برای نمایش نیست'
+          }
+          description={
+            isPhysical
+              ? 'به‌زودی قیمت فروشگاه‌های حضوری اینجا می‌آید. فعلاً بازی‌های آنلاین را ببین.'
+              : 'فیلتر کنسول را عوض کن یا کمی بعد دوباره سر بزن.'
+          }
+          actionLabel={isPhysical ? 'بازی‌های آنلاین' : undefined}
+          actionTo={isPhysical ? '/games' : undefined}
+        />
       ) : (
         <>
           <div className="game-grid">
             {games.map((game) => (
-              <GameCard key={game.id} game={game} />
+              <GameCard key={game.id} game={game} storeKind={storeKind} />
             ))}
           </div>
           <Pagination
