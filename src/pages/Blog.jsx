@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import { unwrapList } from '../utils/pagination';
@@ -6,8 +6,6 @@ import BlogCover from '../components/BlogCover';
 import EmptyState from '../components/EmptyState';
 import { shortBlogTitle } from '../utils/blogTitle';
 import Seo from '../components/Seo';
-
-const PAGE_SIZE = 24;
 
 function formatDate(iso) {
   if (!iso) return '';
@@ -31,41 +29,26 @@ function relativeHint(iso) {
 
 export default function Blog() {
   const [posts, setPosts] = useState([]);
-  const [count, setCount] = useState(0);
-  const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
-
-  const loadPage = useCallback(async (nextPage, { append } = { append: false }) => {
-    if (append) setLoadingMore(true);
-    else setLoading(true);
-    try {
-      const data = await api.getBlogPosts({ page: nextPage, pageSize: PAGE_SIZE });
-      const { results, count: total } = unwrapList(data);
-      setCount(total);
-      setPage(nextPage);
-      setPosts((prev) => {
-        if (!append) return results;
-        const seen = new Set(prev.map((p) => p.slug));
-        const extra = results.filter((p) => p.slug && !seen.has(p.slug));
-        return [...prev, ...extra];
-      });
-    } catch {
-      if (!append) {
-        setPosts([]);
-        setCount(0);
-      }
-    } finally {
-      setLoading(false);
-      setLoadingMore(false);
-    }
-  }, []);
 
   useEffect(() => {
-    loadPage(1, { append: false });
-  }, [loadPage]);
+    let alive = true;
+    (async () => {
+      try {
+        const data = await api.getBlogPosts({ page: 1, pageSize: 24 });
+        const { results } = unwrapList(data);
+        if (alive) setPosts(results);
+      } catch {
+        if (alive) setPosts([]);
+      } finally {
+        if (alive) setLoading(false);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
 
-  const hasMore = posts.length < count;
   const hero = posts[0];
   const rest = posts.slice(1);
 
@@ -123,19 +106,6 @@ export default function Blog() {
               </Link>
             ))}
           </div>
-
-          {hasMore ? (
-            <div className="blog-load-more">
-              <button
-                type="button"
-                className="btn-ghost"
-                disabled={loadingMore}
-                onClick={() => loadPage(page + 1, { append: true })}
-              >
-                {loadingMore ? 'در حال بارگذاری...' : 'مطالب بیشتر'}
-              </button>
-            </div>
-          ) : null}
         </>
       )}
     </div>

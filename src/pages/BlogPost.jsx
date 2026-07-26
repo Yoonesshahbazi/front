@@ -12,19 +12,7 @@ import {
   extractGameLinksFromHtml,
   isOriginalBlogSource,
 } from '../utils/blogGameLinks';
-
-function formatDate(iso) {
-  if (!iso) return '';
-  try {
-    return new Date(iso).toLocaleDateString('fa-IR', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric',
-    });
-  } catch {
-    return '';
-  }
-}
+import { formatSyncDate } from '../utils/formatSync';
 
 function readingMinutes(htmlOrText) {
   const text = String(htmlOrText || '')
@@ -142,10 +130,36 @@ export default function BlogPost() {
       <header className="blog-detail-head">
         <h1>{post.titleFa || post.title}</h1>
         <div className="blog-detail-meta">
-          {post.publishedAt ? <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time> : null}
+          {post.publishedAt ? (
+            <time dateTime={post.publishedAt}>{formatSyncDate(post.publishedAt)}</time>
+          ) : null}
+          {post.updatedAt &&
+          post.publishedAt &&
+          post.updatedAt.slice(0, 10) !== post.publishedAt.slice(0, 10) ? (
+            <span>
+              به‌روزرسانی:{' '}
+              <time dateTime={post.updatedAt}>{formatSyncDate(post.updatedAt)}</time>
+            </span>
+          ) : null}
           <span>{mins} دقیقه مطالعه</span>
           {original ? <span className="blog-editorial-badge">راهنمای Coremega</span> : null}
         </div>
+        <p className="blog-byline">
+          {original ? (
+            <>
+              نویسنده:{' '}
+              <Link to="/about" className="link-accent">
+                تیم محتوای کورمگا
+              </Link>
+              {' · '}روش مقایسه قیمت و شفافیت رفرال در درباره ما
+            </>
+          ) : (
+            <>
+              منبع: <strong>{sourceLabel}</strong>
+              {' · '}بازنشر/ترجمه در Coremega — قیمت اکانت را در کاتالوگ ما مقایسه کنید
+            </>
+          )}
+        </p>
       </header>
 
       <figure className="blog-detail-cover">
@@ -157,16 +171,24 @@ export default function BlogPost() {
       <footer className="blog-source-box">
         <span className="blog-source-label">{original ? 'نویسنده' : 'منبع'}</span>
         <div className="blog-source-main">
-          <strong>{sourceLabel}</strong>
+          <strong>{original ? 'تیم محتوای کورمگا' : sourceLabel}</strong>
           {!original && post.sourceUrl ? (
             <a href={post.sourceUrl} target="_blank" rel="noreferrer">
               مشاهده مطلب اصلی
             </a>
           ) : null}
           {original ? (
-            <span className="muted blog-source-note">مطلب اصلی مقایسه قیمت</span>
+            <Link to="/about" className="link-accent">
+              درباره روش کار ما
+            </Link>
           ) : null}
         </div>
+        {!original ? (
+          <p className="muted blog-source-note">
+            محتوای خبری از منبع معتبر است؛ برای خرید اکانت قانونی به مقایسه قیمت
+            Coremega تکیه کنید، نه فقط متن خبر.
+          </p>
+        ) : null}
       </footer>
 
       <aside className="related-blog blog-to-games">
@@ -182,12 +204,6 @@ export default function BlogPost() {
           ))}
           <li>
             <Link to="/games">همه بازی‌های آنلاین</Link>
-          </li>
-          <li>
-            <Link to="/guides/ps-account-capacities">ظرفیت ۱، ۲ و ۳ چیست؟</Link>
-          </li>
-          <li>
-            <Link to="/guides/legal-ps-accounts">اکانت قانونی چیست؟</Link>
           </li>
         </ul>
       </aside>
