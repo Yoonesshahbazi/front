@@ -144,6 +144,13 @@ export default function Partners() {
     return () => '';
   }, [tab]);
 
+  const telegramValidate = useMemo(() => {
+    if (tab === 'physical') {
+      return (v) => validateRequired(v, 'آیدی کانال تلگرام الزامی است.');
+    }
+    return () => '';
+  }, [tab]);
+
   const addressValidate = useMemo(() => {
     if (tab === 'physical') {
       return (v) => validateRequired(v, 'آدرس پستی الزامی است.');
@@ -251,6 +258,7 @@ export default function Partners() {
           onChange={(e) => setField('storeName', e.target.value)}
           validate={(v) => validateRequired(v, 'نام فروشگاه الزامی است.')}
           required
+          placeholder="Coremega"
         />
         <Field
           label={tab === 'online' ? 'آدرس سایت' : 'آدرس سایت (اختیاری)'}
@@ -258,14 +266,20 @@ export default function Partners() {
           onChange={(e) => setField('website', e.target.value)}
           validate={websiteValidate}
           required={tab === 'online'}
-          placeholder="https://example.com"
+          placeholder="https://coremega.ir"
           dir="ltr"
         />
         <Field
-          label="آیدی کانال تلگرام (اختیاری)"
+          label={
+            tab === 'physical'
+              ? 'آیدی کانال تلگرام'
+              : 'آیدی کانال تلگرام (اختیاری)'
+          }
           value={form.telegramChannel}
           onChange={(e) => setField('telegramChannel', e.target.value)}
-          placeholder="@OVERLORDZONE یا OVERLORDZONE"
+          validate={telegramValidate}
+          required={tab === 'physical'}
+          placeholder="@coremega_game"
           dir="ltr"
           autoComplete="off"
         />
@@ -277,6 +291,7 @@ export default function Partners() {
           validate={addressValidate}
           required={tab === 'physical'}
           rows={3}
+          placeholder="تهران، دفتر Coremega"
         />
         <Field
           as="select"
