@@ -67,6 +67,31 @@ export default function GameDetail() {
     };
   }, [id, capacity, storeKind]);
 
+  // لینک‌های بدون ?kind=physical (مثلاً از کانال تلگرام) وقتی فقط موجودی
+  // حضوری/تلگرامی دارند، به کانال حضوری هدایت می‌شوند.
+  useEffect(() => {
+    if (loading || !game || storeKind !== 'online') return;
+    const hasOnline =
+      Boolean(game.bestOffer) ||
+      (game.capacities || []).some((c) => c.available);
+    if (hasOnline) return;
+
+    let alive = true;
+    (async () => {
+      const physical = await api.getGame(id, null, { storeKind: 'physical' });
+      if (!alive || !physical) return;
+      const hasPhysical =
+        Boolean(physical.bestOffer) ||
+        (physical.capacities || []).some((c) => c.available);
+      if (hasPhysical) {
+        navigate(`/game/${id}?kind=physical`, { replace: true });
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [game, loading, storeKind, id, navigate]);
+
   const selected = capacity ?? game?.selectedCapacity;
   const bestOutbound = useMemo(
     () => (game?.bestOffer ? getOfferOutbound(game.bestOffer, game.id) : ''),
@@ -208,6 +233,14 @@ export default function GameDetail() {
           {consoleLabel(game.console)}
           {game.legalAccount ? ' · اکانت قانونی' : null}
         </p>
+        {game.syncedAt ? (
+          <p className="sync-meta detail-sync-top muted">
+            آخرین به‌روزرسانی قیمت:{' '}
+            <time dateTime={game.syncedAt}>
+              {new Date(game.syncedAt).toLocaleString('fa-IR')}
+            </time>
+          </p>
+        ) : null}
 
         <section className="capacity-section">
           <div className="detail-step-label">
