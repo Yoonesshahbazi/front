@@ -2,13 +2,71 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import svgr from 'vite-plugin-svgr'
 
+/** Make Vite CSS link non-render-blocking (print→all onload). */
+function asyncCss() {
+  return {
+    name: 'async-css',
+    enforce: 'post',
+    transformIndexHtml(html) {
+      return html.replace(
+        /<link rel="stylesheet"([^>]*?) href="([^"]+\.css)"([^>]*)>/g,
+        (
+          _m,
+          pre,
+          href,
+          post,
+        ) =>
+          `<link rel="stylesheet"${pre} href="${href}"${post} media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="${href}"></noscript>`,
+      );
+    },
+  };
+}
+
 export default defineConfig({
   plugins: [
     react(),
     svgr({
       include: '**/*.svg?react',
     }),
+    asyncCss(),
   ],
+  test: {
+    globals: true,
+    environment: 'jsdom',
+    setupFiles: ['./src/test/setup.js'],
+    css: false,
+  },
+  build: {
+    cssCodeSplit: true,
+    modulePreload: {
+      polyfill: false,
+      resolveDependencies: (_filename, deps) =>
+        deps.filter(
+          (d) =>
+            !d.includes('sentry') &&
+            !d.includes('BlogPost') &&
+            !d.includes('dompurify') &&
+            !d.includes('Dashboard'),
+        ),
+    },
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return;
+          if (id.includes('@sentry')) return 'sentry';
+          if (id.includes('dompurify')) return 'dompurify';
+          if (
+            id.includes('react-dom') ||
+            id.includes('react-router') ||
+            id.includes('/react/') ||
+            id.includes('react-helmet-async')
+          ) {
+            return 'react-vendor';
+          }
+        },
+      },
+    },
+  },
   server: {
     host: '0.0.0.0',
     port: 5173,
