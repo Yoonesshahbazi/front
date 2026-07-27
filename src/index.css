@@ -1,3 +1,62 @@
+/* Self-hosted Vazirmatn — avoids render-blocking Google Fonts CSS */
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/vazirmatn-arabic-400-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1,
+    U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/vazirmatn-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/vazirmatn-arabic-600-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1,
+    U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/vazirmatn-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/vazirmatn-arabic-700-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1,
+    U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/vazirmatn-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   /* Surfaces — cool neutrals with clearer step contrast */
   --bg: #1b1b1d;
@@ -2154,6 +2213,17 @@ button.store-chip:hover {
 }
 
 .carousel-slide img,
+.carousel-slide picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.brand-logo,
+.brand-strip-logo {
+  display: block;
+}
+
 .carousel-slide-img {
   display: block;
   width: 100%;
@@ -2268,47 +2338,121 @@ button.store-chip:hover {
 
 .brand-strip {
   display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 2rem;
-  padding: 1.15rem 1.2rem;
-  border-radius: var(--radius);
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
+  align-items: flex-start;
+  gap: 1.25rem 1.75rem;
+  margin-bottom: 2.25rem;
+  padding: 1.35rem 0 1.5rem;
+  border-bottom: 1px solid var(--border);
+  animation: brand-strip-in 0.45s ease both;
+}
+
+@keyframes brand-strip-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-strip {
+    animation: none;
+  }
+}
+
+.brand-strip-identity {
+  flex-shrink: 0;
+  padding-top: 0.15rem;
 }
 
 .brand-strip-logo {
-  width: 88px;
+  width: 72px;
   height: auto;
-  flex-shrink: 0;
+  display: block;
 }
 
 .brand-strip-body {
   min-width: 0;
   flex: 1;
   display: grid;
-  gap: 0.55rem;
+  gap: 0.65rem;
+  max-width: 40rem;
 }
 
 .brand-strip-title {
   margin: 0;
-  font-size: 1.35rem;
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: var(--text);
 }
 
-.brand-strip p {
+.brand-strip-lead {
   margin: 0;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.98rem;
+  line-height: 1.7;
+  max-width: 36rem;
+}
+
+.brand-strip-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.35rem;
 }
 
 .brand-strip-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.35rem 0.85rem;
-  margin-top: 0.35rem;
+  gap: 0.45rem 0.9rem;
+}
+
+.brand-strip-actions .btn-accent {
+  padding: 0.55rem 1.05rem;
+  font-size: 0.9rem;
+}
+
+.brand-strip-sync {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.brand-strip-sync-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 0 3px var(--success-soft);
+  flex-shrink: 0;
+  animation: brand-strip-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes brand-strip-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-strip-sync-dot {
+    animation: none;
+  }
 }
 
 /* Partners / cooperation */
@@ -2549,6 +2693,8 @@ a.carousel-slide {
 .home-sync-meta {
   margin: 0.85rem 0 0;
 }
+
+/* brand-strip sync replaces home-sync-meta on homepage */
 
 .detail-sync-top {
   margin: 0.35rem 0 0.75rem;
@@ -2855,11 +3001,62 @@ a.carousel-slide {
 
   .brand-strip {
     flex-direction: column;
-    text-align: center;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 1rem 0 1.25rem;
+    text-align: start;
+  }
+
+  .brand-strip-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .brand-strip-logo {
+    width: 56px;
+  }
+
+  .brand-strip-body {
+    max-width: none;
+  }
+
+  .brand-strip-title {
+    font-size: 1.2rem;
+  }
+
+  .brand-strip-lead {
+    font-size: 0.92rem;
+  }
+
+  .brand-strip-foot {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .brand-strip-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+
+  .brand-strip-actions .btn-accent {
+    grid-column: 1 / -1;
+    text-align: center;
     justify-content: center;
+  }
+
+  .brand-strip-actions .btn-plain {
+    text-align: center;
+    justify-content: center;
+    padding: 0.45rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+  }
+
+  .brand-strip-sync {
+    justify-content: center;
+    text-align: center;
   }
 }
 

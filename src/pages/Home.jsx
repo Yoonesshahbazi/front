@@ -14,6 +14,8 @@ import { getVisitorKey } from '../utils/visitorKey';
 import Seo from '../components/Seo';
 import JsonLd from '../components/JsonLd';
 import { organizationJsonLd, websiteJsonLd } from '../utils/jsonld';
+import { formatSyncDateTime } from '../utils/formatSync';
+import { resolveMediaUrl } from '../utils/media';
 
 const HOME_FILTERS = [
   { id: 'popular', label: 'پرطرفدار' },
@@ -24,24 +26,11 @@ const HOME_FILTERS = [
 ];
 
 const HOME_PAGE_SIZE = 12;
-const POPULAR_PAGE_SIZE = 15;
+/** Keep popular list same size as other home filters — smaller DOM on first paint. */
+const POPULAR_PAGE_SIZE = 12;
 const DEFAULT_HOME_FILTER = 'popular';
 
 export default function Home() {
-  return (
-    <>
-      <Seo
-        title="Coremega | مقایسه قیمت بازی"
-        description="مقایسه قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس بین فروشگاه‌های واقعی — قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید."
-        path="/"
-      />
-      <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
-      <HomeInner />
-    </>
-  );
-}
-
-function HomeInner() {
   const { isAuthenticated, loading: authLoading } = useUserAuth();
   const [filter, setFilter] = useState(DEFAULT_HOME_FILTER);
   const [storeFilter, setStoreFilter] = useState(null);
@@ -49,23 +38,29 @@ function HomeInner() {
   const [banners, setBanners] = useState([]);
   const [stores, setStores] = useState([]);
   const [blogPosts, setBlogPosts] = useState([]);
+  const [syncMeta, setSyncMeta] = useState(null);
   const [loading, setLoading] = useState(true);
   const gamesSectionRef = useRef(null);
+  const lcpBanner = banners[0]?.banner
+    ? resolveMediaUrl(banners[0].banner)
+    : '';
 
   useEffect(() => {
     let alive = true;
     (async () => {
-      const [bannerList, storeList, blogList] = await Promise.all([
+      const [bannerList, storeList, blogList, sync] = await Promise.all([
         api.getBanners().catch(() => []),
         api
           .getStores({ kind: 'online', visitorKey: getVisitorKey() })
           .catch(() => []),
         api.getBlogHome().catch(() => []),
+        api.getSyncMeta().catch(() => null),
       ]);
       if (!alive) return;
       setBanners(Array.isArray(bannerList) ? bannerList : []);
       setStores(Array.isArray(storeList) ? storeList : storeList?.results || []);
       setBlogPosts(Array.isArray(blogList) ? blogList : []);
+      setSyncMeta(sync && typeof sync === 'object' ? sync : null);
     })();
     return () => {
       alive = false;
@@ -116,26 +111,72 @@ function HomeInner() {
 
   return (
     <div className="page home-page">
+      <Seo
+        title="Coremega | مقایسه قیمت بازی"
+        description="مقایسه قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس بین فروشگاه‌های واقعی — قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید."
+        path="/"
+        preloadImage={lcpBanner || undefined}
+      />
+      <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       <BannerCarousel slides={banners} />
 
-      <section className="brand-strip">
-        <img src="/logo.png" alt="Coremega" className="brand-strip-logo" />
+      <section className="brand-strip" aria-labelledby="brand-strip-title">
+        <div className="brand-strip-identity">
+          <picture>
+            <source srcSet="/logo.webp" type="image/webp" />
+            <img
+              src="/logo.png"
+              alt="Coremega"
+              className="brand-strip-logo"
+              width={88}
+              height={63}
+              decoding="async"
+              fetchPriority="low"
+            />
+          </picture>
+        </div>
         <div className="brand-strip-body">
-          <p>
-            مقایسه قیمت نصب بازی PlayStation و Xbox در فروشگاه‌های آنلاین — چند
-            بازی انتخاب کن، پیشنهاد هوشمند فروشگاه بگیر.
+          <h1 id="brand-strip-title" className="brand-strip-title">
+            مقایسه قیمت اکانت قانونی
+          </h1>
+          <p className="brand-strip-lead">
+            پلی‌استیشن و ایکس‌باکس را بین فروشگاه‌های آنلاین ببین؛ چند بازی
+            انتخاب کن و پیشنهاد هوشمند بگیر.
           </p>
-          <div className="brand-strip-actions">
-            <Link to="/partners" className="btn-accent">
-              همکاری با ما
-            </Link>
-            <Link to="/guides/ps-account-capacities" className="btn-plain">
-              راهنمای ظرفیت‌ها
-            </Link>
-            {!authLoading && !isAuthenticated ? (
-              <Link to="/auth" className="btn-plain">
-                ورود / ثبت‌نام
+          <div className="brand-strip-foot">
+            <div className="brand-strip-actions">
+              <a href="#home-games" className="btn-accent">
+                شروع مقایسه
+              </a>
+              <Link to="/guides/ps-account-capacities" className="btn-plain">
+                راهنمای ظرفیت‌ها
               </Link>
+              <Link to="/partners" className="btn-plain">
+                همکاری با ما
+              </Link>
+              {!authLoading && !isAuthenticated ? (
+                <Link to="/auth" className="btn-plain">
+                  ورود / ثبت‌نام
+                </Link>
+              ) : null}
+            </div>
+            {syncMeta?.syncedAt ? (
+              <p className="brand-strip-sync muted">
+                <span className="brand-strip-sync-dot" aria-hidden="true" />
+                <span>
+                  به‌روز{' '}
+                  <time dateTime={syncMeta.syncedAt}>
+                    {formatSyncDateTime(syncMeta.syncedAt)}
+                  </time>
+                  {syncMeta.offerCount ? (
+                    <>
+                      {' '}
+                      · {Number(syncMeta.offerCount).toLocaleString('fa-IR')}{' '}
+                      آفر
+                    </>
+                  ) : null}
+                </span>
+              </p>
             ) : null}
           </div>
         </div>
@@ -198,7 +239,7 @@ function HomeInner() {
               <GameCard
                 key={game.id}
                 game={game}
-                priority={i < 4}
+                priority={false}
                 storeKind="online"
               />
             ))}
@@ -260,7 +301,7 @@ function HomeInner() {
             </Link>
           </div>
           <div className="blog-grid blog-grid-home">
-            {blogPosts.slice(0, 4).map((post) => (
+            {blogPosts.slice(0, 3).map((post) => (
               <Link key={post.slug} to={`/blog/${post.slug}`} className="blog-card">
                 <div className="blog-card-cover">
                   <BlogCover src={post.coverImage} />
