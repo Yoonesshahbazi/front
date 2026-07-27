@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../services/api';
+import { useUserAuth } from '../context/UserAuthContext';
 import Field, {
   toAsciiDigits,
   validatePhone,
@@ -89,6 +90,7 @@ function SuccessModal({ open, onClose }) {
 }
 
 export default function Partners() {
+  const { flash } = useUserAuth();
   const [tab, setTab] = useState('online');
   const [form, setForm] = useState({ ...EMPTY });
   const [formKey, setFormKey] = useState(0);
@@ -201,8 +203,10 @@ export default function Partners() {
       setFormKey((k) => k + 1);
       setConsoleError('');
       setShowSuccess(true);
+      flash('درخواست همکاری ثبت شد و در انتظار بررسی است.', 'pending');
     } catch (err) {
       setError(err.message || 'ارسال درخواست ناموفق بود');
+      flash(err.message || 'ارسال درخواست ناموفق بود', 'error');
     } finally {
       setBusy(false);
     }
