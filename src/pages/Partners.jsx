@@ -25,6 +25,7 @@ const EMPTY = {
   phone: '',
   storeName: '',
   website: '',
+  telegramChannel: '',
   postalAddress: '',
   deliveryDays: '',
   consoles: [],
@@ -181,6 +182,7 @@ export default function Partners() {
         phone: toAsciiDigits(form.phone).replace(/\D/g, ''),
         storeName: form.storeName.trim(),
         website: form.website.trim(),
+        telegramChannel: form.telegramChannel.trim(),
         postalAddress: form.postalAddress.trim(),
         deliveryDays: days,
         consoles: form.consoles,
@@ -258,6 +260,14 @@ export default function Partners() {
           required={tab === 'online'}
           placeholder="https://example.com"
           dir="ltr"
+        />
+        <Field
+          label="آیدی کانال تلگرام (اختیاری)"
+          value={form.telegramChannel}
+          onChange={(e) => setField('telegramChannel', e.target.value)}
+          placeholder="@OVERLORDZONE یا OVERLORDZONE"
+          dir="ltr"
+          autoComplete="off"
         />
         <Field
           as="textarea"
