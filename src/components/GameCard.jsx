@@ -46,6 +46,8 @@ export default function GameCard({
             <MediaImage
               src={game.cover}
               alt=""
+              width={600}
+              height={900}
               priority={priority}
               onError={(e) => {
                 e.currentTarget.style.display = 'none';
@@ -59,7 +61,7 @@ export default function GameCard({
 
       <div className="game-card-body">
         <Link to={detailPath}>
-          <h3>{game.titleFa}</h3>
+          <h3>{game.titleFa || game.title}</h3>
           <p className="muted">{game.title}</p>
         </Link>
 
