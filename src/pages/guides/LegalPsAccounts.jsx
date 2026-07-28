@@ -5,8 +5,12 @@ import { breadcrumbJsonLd, faqJsonLd, organizationJsonLd } from '../../utils/jso
 
 const FAQ = [
   {
-    q: 'اکانت قانونی پلی‌استیشن چیست؟',
-    a: 'اکانتی است که از مسیر فروشگاه‌های معتبر و با شرایط شفاف ظرفیت ارائه می‌شود؛ در مقابل نسخه‌های غیررسمی یا مبهم که ریسک قطع دسترسی دارند.',
+    q: 'اکانت قانونی چیست؟',
+    a: 'اکانتی است که از مسیر فروشگاه‌های واقعی و با ظرفیت شفاف عرضه می‌شود؛ در مقابل گزینه‌های مبهم یا غیررسمی که ریسک قطع دسترسی و پشتیبانی ضعیف دارند.',
+  },
+  {
+    q: 'اکانت قانونی فقط برای پلی‌استیشن است؟',
+    a: 'خیر. مفهوم مسیر شفاف خرید برای پلی‌استیشن و ایکس‌باکس یکسان است. در Coremega هر دو کنسول را می‌توانید مقایسه کنید؛ جزئیات ظرفیت ۱/۲/۳ بیشتر برای اکانت پلی‌استیشن رایج است.',
   },
   {
     q: 'Coremega اکانت می‌فروشد؟',
@@ -17,17 +21,56 @@ const FAQ = [
     a: 'نوع ظرفیت، موجودی لحظه‌ای، سیاست هر فروشگاه و زمان همگام‌سازی قیمت‌ها باعث اختلاف می‌شود. جدول مقایسه همین اختلاف را شفاف می‌کند.',
   },
   {
-    q: 'قبل از خرید چه چیزی را چک کنم؟',
-    a: 'نوع ظرفیت (۱/۲/۳)، موجودی، شرایط فروشگاه و قیمت نهایی را در صفحهٔ محصول همان فروشگاه دوباره بررسی کنید.',
+    q: 'قبل از خرید اکانت قانونی چه چیزی را چک کنم؟',
+    a: 'نوع ظرفیت (در پلی‌استیشن معمولاً ۱/۲/۳)، موجودی، شرایط فروشگاه و قیمت نهایی را در صفحهٔ محصول همان فروشگاه دوباره بررسی کنید.',
+  },
+];
+
+const STEPS = [
+  {
+    n: '۱',
+    title: 'ظرفیت را بشناسید',
+    body: 'برای پلی‌استیشن، ظرفیت ۱/۲/۳ تجربهٔ آنلاین و آفلاین را عوض می‌کند.',
+    to: '/guides/ps-account-capacities',
+    cta: 'راهنمای ظرفیت‌ها',
+  },
+  {
+    n: '۲',
+    title: 'قیمت را مقایسه کنید',
+    body: 'بازی را در کاتالوگ پیدا کنید و جدول فروشگاه‌های واقعی را یک‌جا ببینید.',
+    to: '/games',
+    cta: 'کاتالوگ آنلاین',
+  },
+  {
+    n: '۳',
+    title: 'در فروشگاه بخرید',
+    body: 'با لینک مشاهده در فروشگاه خرید را آنجا تکمیل کنید؛ Coremega واسط فروش نیست.',
+    to: '/about',
+    cta: 'مدل Coremega',
+  },
+];
+
+const PILLARS = [
+  {
+    title: 'مسیر شفاف',
+    body: 'فروشگاه مشخص، ظرفیت مشخص، خرید در همان سایت فروشگاه.',
+  },
+  {
+    title: 'مقایسه بدون دستکاری',
+    body: 'ارزان‌ترین قیمت واقعی نمایش داده می‌شود؛ درآمد از رفرال است نه جابه‌جایی رتبه.',
+  },
+  {
+    title: 'تصمیم قبل از پرداخت',
+    body: 'ظرفیت و شرایط را اینجا می‌سنجید، بعد در فروشگاه پرداخت می‌کنید.',
   },
 ];
 
 export default function LegalPsAccounts() {
   return (
-    <div className="page about-page">
+    <div className="page about-page guide-landing">
       <Seo
-        title="اکانت قانونی پلی‌استیشن چیست"
-        description="اکانت قانونی پلی‌استیشن یعنی چه، چه فرقی با گزینه‌های مبهم دارد، و چطور قبل از خرید قیمت و ظرفیت را در Coremega مقایسه کنید."
+        title="اکانت قانونی چیست | خرید و مقایسه قیمت"
+        description="اکانت قانونی یعنی مسیر خرید شفاف از فروشگاه واقعی. در Coremega قیمت و ظرفیت اکانت قانونی پلی‌استیشن و ایکس‌باکس را قبل از خرید مقایسه کنید."
         path="/guides/legal-ps-accounts"
       />
       <JsonLd
@@ -35,73 +78,91 @@ export default function LegalPsAccounts() {
           organizationJsonLd(),
           breadcrumbJsonLd([
             { name: 'خانه', url: '/' },
-            { name: 'اکانت قانونی پلی‌استیشن', url: '/guides/legal-ps-accounts' },
+            { name: 'اکانت قانونی', url: '/guides/legal-ps-accounts' },
           ]),
           faqJsonLd(FAQ),
         ]}
       />
-      <h1>اکانت قانونی پلی‌استیشن چیست؟</h1>
-      <p className="lead">
-        خیلی‌ها موقع سرچ «خرید اکانت» با گزینه‌های ارزان و مبهم روبه‌رو می‌شوند.
-        <strong> اکانت قانونی</strong> یعنی مسیر خرید شفاف از فروشگاه‌های واقعی،
-        با نوع ظرفیت مشخص و شرایط قابل بررسی — نه وعدهٔ مبهم بدون جزئیات.
-      </p>
+
+      <header className="guide-hero">
+        <p className="guide-kicker">راهنمای خرید</p>
+        <h1>اکانت قانونی چیست؟</h1>
+        <p className="lead guide-hero-lead">
+          وقتی «اکانت قانونی» را سرچ می‌کنید، دنبال مسیر شفاف خرید هستید — نه ارزان‌ترین
+          عدد مبهم. اینجا یعنی فروشگاه واقعی، ظرفیت مشخص، و مقایسهٔ قیمت قبل از پرداخت.
+        </p>
+        <div className="guide-hero-actions">
+          <Link to="/games" className="btn-accent">
+            مقایسه قیمت اکانت قانونی
+          </Link>
+          <Link to="/guides/ps-account-capacities" className="btn-plain">
+            ظرفیت ۱، ۲ و ۳
+          </Link>
+        </div>
+      </header>
+
+      <section className="about-section guide-pillars" aria-label="چرا اکانت قانونی">
+        <h2 className="visually-hidden">چرا اکانت قانونی مهم است</h2>
+        <div className="guide-pillar-grid">
+          {PILLARS.map((item) => (
+            <article key={item.title} className="guide-pillar-card">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section className="about-section">
         <h2>چرا «قانونی» مهم است</h2>
         <p>
-          در اکانت قانونی معمولاً می‌دانید چه ظرفیتی می‌گیرید، فروشگاه کیست و
-          خرید کجا انجام می‌شود. گزینه‌های غیرشفاف ممکن است ارزان‌تر به نظر
-          برسند، اما ریسک قطع دسترسی، پشتیبانی ضعیف یا شرایط نامشخص دارند.
+          در اکانت قانونی معمولاً می‌دانید چه ظرفیتی می‌گیرید، فروشگاه کیست و خرید کجا
+          انجام می‌شود. گزینه‌های غیرشفاف ممکن است ارزان‌تر به نظر برسند، اما ریسک قطع
+          دسترسی، پشتیبانی ضعیف یا شرایط نامشخص دارند.
         </p>
         <p>
-          Coremega فقط فروشگاه‌ها و آفرهایی را کنار هم می‌چیند که در کاتالوگ
-          همگام شده‌اند تا قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید.
+          Coremega فقط فروشگاه‌ها و آفرهایی را کنار هم می‌چیند که در کاتالوگ همگام
+          شده‌اند تا قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید — برای پلی‌استیشن و
+          ایکس‌باکس.
         </p>
+      </section>
+
+      <section className="about-section">
+        <h2>مسیر پیشنهادی خرید</h2>
+        <ol className="guide-steps">
+          {STEPS.map((step) => (
+            <li key={step.n} className="guide-step">
+              <span className="guide-step-n" aria-hidden="true">
+                {step.n}
+              </span>
+              <div className="guide-step-body">
+                <h3>{step.title}</h3>
+                <p>{step.body}</p>
+                <Link to={step.to} className="link-accent">
+                  {step.cta}
+                </Link>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="about-section">
         <h2>Coremega چه نقشی دارد</h2>
         <ul className="about-list">
           <li>
-            <strong>مقایسه‌گر است، فروشنده نیست</strong> — خرید در سایت فروشگاه
-            انجام می‌شود.
+            <strong>مقایسه‌گر است، فروشنده نیست</strong> — خرید در سایت فروشگاه انجام
+            می‌شود.
           </li>
           <li>
-            <strong>ظرفیت‌ها را شفاف می‌کند</strong> — ظرفیت ۱، ۲ و ۳ را جدا
-            می‌بینید.
+            <strong>ظرفیت‌ها را شفاف می‌کند</strong> — در پلی‌استیشن ظرفیت ۱، ۲ و ۳ را
+            جدا می‌بینید.
           </li>
           <li>
-            <strong>رتبهٔ قیمت دستکاری نمی‌شود</strong> — ارزان‌ترین قیمت واقعی
-            نمایش داده می‌شود؛ درآمد از مدل رفرال است.
+            <strong>رتبهٔ قیمت دستکاری نمی‌شود</strong> — ارزان‌ترین قیمت واقعی نمایش
+            داده می‌شود؛ درآمد از مدل رفرال است.
           </li>
         </ul>
-      </section>
-
-      <section className="about-section">
-        <h2>مسیر خرید پیشنهادی</h2>
-        <ol className="about-list">
-          <li>
-            نوع ظرفیت را بشناسید — راهنمای{' '}
-            <Link to="/guides/ps-account-capacities" className="link-accent">
-              ظرفیت ۱، ۲ و ۳
-            </Link>
-            .
-          </li>
-          <li>
-            بازی را در{' '}
-            <Link to="/games" className="link-accent">
-              کاتالوگ آنلاین
-            </Link>{' '}
-            یا{' '}
-            <Link to="/games/physical" className="link-accent">
-              حضوری
-            </Link>{' '}
-            پیدا کنید.
-          </li>
-          <li>جدول قیمت را مقایسه کنید و به صفحهٔ محصول فروشگاه بروید.</li>
-          <li>قبل از پرداخت، ظرفیت و شرایط همان فروشگاه را دوباره چک کنید.</li>
-        </ol>
       </section>
 
       <section className="about-section">
@@ -116,21 +177,22 @@ export default function LegalPsAccounts() {
         </dl>
       </section>
 
-      <section className="about-section">
+      <section className="about-section guide-closing">
         <h2>ادامه مسیر</h2>
-        <p>
-          <Link to="/games" className="link-accent">
-            شروع مقایسه قیمت
-          </Link>
-          {' · '}
-          <Link to="/about" className="link-accent">
-            درباره Coremega
-          </Link>
-          {' · '}
-          <Link to="/contact" className="link-accent">
-            تماس
-          </Link>
+        <p className="guide-closing-lead">
+          آماده‌اید قیمت را ببینید؟ از کاتالوگ شروع کنید یا اول ظرفیت را یاد بگیرید.
         </p>
+        <div className="guide-hero-actions">
+          <Link to="/games" className="btn-accent">
+            شروع مقایسه
+          </Link>
+          <Link to="/games/physical" className="btn-plain">
+            فروشگاه حضوری
+          </Link>
+          <Link to="/blog" className="btn-plain">
+            راهنماهای خرید در بلاگ
+          </Link>
+        </div>
       </section>
     </div>
   );

@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import { unwrapList } from '../utils/pagination';
 import BlogCover from '../components/BlogCover';
 import EmptyState from '../components/EmptyState';
 import { shortBlogTitle } from '../utils/blogTitle';
+import { isOriginalBlogSource } from '../utils/blogGameLinks';
 import Seo from '../components/Seo';
 
 function formatDate(iso) {
@@ -27,6 +28,25 @@ function relativeHint(iso) {
   return formatDate(iso);
 }
 
+function PostCard({ post, showGuideChip = false }) {
+  return (
+    <Link to={`/blog/${post.slug}`} className="blog-card">
+      <div className="blog-card-cover">
+        <BlogCover src={post.coverImage} />
+      </div>
+      <div className="blog-card-body">
+        {showGuideChip ? (
+          <span className="blog-editorial-chip">راهنمای خرید</span>
+        ) : (
+          <span className="blog-card-meta">{relativeHint(post.publishedAt)}</span>
+        )}
+        <strong>{shortBlogTitle(post.titleFa || post.title, 48)}</strong>
+        <p>{post.excerptFa || post.excerpt}</p>
+      </div>
+    </Link>
+  );
+}
+
 export default function Blog() {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -35,7 +55,7 @@ export default function Blog() {
     let alive = true;
     (async () => {
       try {
-        const data = await api.getBlogPosts({ page: 1, pageSize: 24 });
+        const data = await api.getBlogPosts({ page: 1, pageSize: 36 });
         const { results } = unwrapList(data);
         if (alive) setPosts(results);
       } catch {
@@ -49,20 +69,32 @@ export default function Blog() {
     };
   }, []);
 
-  const hero = posts[0];
-  const rest = posts.slice(1);
+  const { news, guides } = useMemo(() => {
+    const g = [];
+    const n = [];
+    for (const post of posts) {
+      if (isOriginalBlogSource(post.sourceUrl)) g.push(post);
+      else n.push(post);
+    }
+    return { news: n, guides: g };
+  }, [posts]);
+
+  const hero = news[0];
+  const restNews = news.slice(1);
 
   return (
     <div className="page blog-page">
       <Seo
         title="بلاگ"
-        description="اخبار و مطالب بازی به فارسی — بازنویسی از منابع معتبر."
+        description="اخبار بازی و راهنمای خرید اکانت قانونی — بازنویسی از منابع معتبر و راهنماهای Coremega."
         path="/blog"
       />
       <header className="section-head">
         <div>
           <h1>بلاگ</h1>
-          <p className="muted">اخبار بازی از منابع معتبر — بازنویسی و ترجمه فارسی</p>
+          <p className="muted">
+            اخبار بازی از منابع معتبر · راهنمای خرید اکانت قانونی جدا از خبرها
+          </p>
         </div>
       </header>
 
@@ -79,33 +111,54 @@ export default function Blog() {
         />
       ) : (
         <>
-          {hero ? (
-            <Link to={`/blog/${hero.slug}`} className="blog-hero">
-              <div className="blog-hero-cover">
-                <BlogCover src={hero.coverImage} priority />
+          {guides.length > 0 ? (
+            <section className="blog-guides-section" aria-labelledby="blog-guides-title">
+              <div className="section-head">
+                <div>
+                  <h2 id="blog-guides-title">راهنمای خرید اکانت قانونی</h2>
+                  <p className="muted">
+                    چک‌لیست و راهنمای ظرفیت قبل از مقایسه قیمت — نوشتهٔ تیم Coremega
+                  </p>
+                </div>
+                <Link to="/guides/legal-ps-accounts" className="link-accent">
+                  اکانت قانونی چیست؟
+                </Link>
               </div>
-              <div className="blog-hero-body">
-                <span className="blog-card-meta">{relativeHint(hero.publishedAt)}</span>
-                <h2>{shortBlogTitle(hero.titleFa || hero.title, 68)}</h2>
-                <p>{hero.excerptFa || hero.excerpt}</p>
+              <div className="blog-grid">
+                {guides.map((post) => (
+                  <PostCard key={post.slug} post={post} showGuideChip />
+                ))}
               </div>
-            </Link>
+            </section>
           ) : null}
 
-          <div className="blog-grid">
-            {rest.map((post) => (
-              <Link key={post.slug} to={`/blog/${post.slug}`} className="blog-card">
-                <div className="blog-card-cover">
-                  <BlogCover src={post.coverImage} />
+          {news.length > 0 ? (
+            <>
+              <header className="section-head">
+                <div>
+                  <h2>اخبار بازی</h2>
+                  <p className="muted">بازنویسی فارسی از منابع معتبر</p>
                 </div>
-                <div className="blog-card-body">
-                  <span className="blog-card-meta">{relativeHint(post.publishedAt)}</span>
-                  <strong>{shortBlogTitle(post.titleFa || post.title, 48)}</strong>
-                  <p>{post.excerptFa || post.excerpt}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
+              </header>
+              {hero ? (
+                <Link to={`/blog/${hero.slug}`} className="blog-hero">
+                  <div className="blog-hero-cover">
+                    <BlogCover src={hero.coverImage} priority />
+                  </div>
+                  <div className="blog-hero-body">
+                    <span className="blog-card-meta">{relativeHint(hero.publishedAt)}</span>
+                    <h2>{shortBlogTitle(hero.titleFa || hero.title, 68)}</h2>
+                    <p>{hero.excerptFa || hero.excerpt}</p>
+                  </div>
+                </Link>
+              ) : null}
+              <div className="blog-grid">
+                {restNews.map((post) => (
+                  <PostCard key={post.slug} post={post} />
+                ))}
+              </div>
+            </>
+          ) : null}
         </>
       )}
     </div>

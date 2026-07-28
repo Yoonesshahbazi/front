@@ -49,6 +49,10 @@ describe('Home brand strip', () => {
       'href',
       '/partners',
     );
+    expect(screen.getByRole('link', { name: 'اکانت قانونی چیست؟' })).toHaveAttribute(
+      'href',
+      '/guides/legal-ps-accounts',
+    );
     expect(screen.queryByRole('link', { name: 'شروع مقایسه' })).toBeNull();
 
     await waitFor(() => {
