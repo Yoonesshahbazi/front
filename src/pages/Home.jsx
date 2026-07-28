@@ -145,14 +145,11 @@ export default function Home() {
           </p>
           <div className="brand-strip-foot">
             <div className="brand-strip-actions">
-              <a href="#home-games" className="btn-accent">
-                شروع مقایسه
-              </a>
+              <Link to="/partners" className="btn-accent">
+                همکاری با ما
+              </Link>
               <Link to="/guides/ps-account-capacities" className="btn-plain">
                 راهنمای ظرفیت‌ها
-              </Link>
-              <Link to="/partners" className="btn-plain">
-                همکاری با ما
               </Link>
               {!authLoading && !isAuthenticated ? (
                 <Link to="/auth" className="btn-plain">

@@ -35,7 +35,7 @@ describe('Home brand strip', () => {
     vi.clearAllMocks();
   });
 
-  it('shows clear title, primary compare CTA, and sync meta', async () => {
+  it('shows clear title, primary partnership CTA, and sync meta', async () => {
     render(
       <MemoryRouter>
         <Home />
@@ -45,14 +45,11 @@ describe('Home brand strip', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'مقایسه قیمت اکانت قانونی' }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'شروع مقایسه' })).toHaveAttribute(
-      'href',
-      '#home-games',
-    );
     expect(screen.getByRole('link', { name: 'همکاری با ما' })).toHaveAttribute(
       'href',
       '/partners',
     );
+    expect(screen.queryByRole('link', { name: 'شروع مقایسه' })).toBeNull();
 
     await waitFor(() => {
       expect(screen.getByText(/به‌روز/)).toBeInTheDocument();
