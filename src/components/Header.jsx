@@ -1,5 +1,5 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { useUserAuth } from '../context/UserAuthContext';
 import SolarIcon from './SolarIcon';
@@ -11,7 +11,17 @@ export default function Header() {
   const { count } = useCart();
   const { isAuthenticated, loading } = useUserAuth();
   const navigate = useNavigate();
-  const [q, setQ] = useState('');
+  const location = useLocation();
+  const [params] = useSearchParams();
+  const [q, setQ] = useState(() =>
+    location.pathname === '/search' ? params.get('q') || '' : '',
+  );
+
+  useEffect(() => {
+    if (location.pathname === '/search') {
+      setQ(params.get('q') || '');
+    }
+  }, [location.pathname, params]);
 
   const onSubmit = (e) => {
     e.preventDefault();
@@ -24,13 +34,24 @@ export default function Header() {
     <header className="site-header">
       <div className="header-inner">
         <Link to="/" className="brand" aria-label="Coremega">
-          <img src="/logo.png" alt="Coremega" className="brand-logo" />
+          <picture>
+            <source srcSet="/logo.webp" type="image/webp" />
+            <img
+              src="/logo.png"
+              alt="Coremega"
+              className="brand-logo"
+              width={59}
+              height={42}
+              decoding="async"
+              fetchPriority="low"
+            />
+          </picture>
         </Link>
 
         <form className="header-search" onSubmit={onSubmit} role="search">
           <Field
             type="search"
-            placeholder="جستجوی بازی پلی‌استیشن یا ایکس‌باکس..."
+            placeholder="جستجوی بازی… فیفا، اسپایدرمن، FC 25"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             aria-label="جستجوی بازی"

@@ -1,44 +1,73 @@
-import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
 import GameCard from '../components/GameCard';
 import EmptyState from '../components/EmptyState';
 import Pagination from '../components/Pagination';
+import SegmentedTabs from '../components/SegmentedTabs';
+import Field from '../components/Field';
+import Seo from '../components/Seo';
 import { unwrapList } from '../utils/pagination';
+import { toPersianDigits } from '../utils/digits';
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 12;
+
+const KIND_TABS = [
+  { id: 'online', label: 'آنلاین', icon: 'games' },
+  { id: 'physical', label: 'حضوری', icon: 'shop' },
+];
+
+const CONSOLE_TABS = [
+  { id: 'all', label: 'همه' },
+  { id: 'playstation', label: 'پلی‌استیشن' },
+  { id: 'xbox', label: 'ایکس‌باکس' },
+];
 
 export default function Search() {
-  const [params] = useSearchParams();
-  const q = params.get('q') ?? '';
-  const [page, setPage] = useState(1);
+  const [params, setParams] = useSearchParams();
+  const q = (params.get('q') ?? '').trim();
+  const kind = params.get('kind') === 'physical' ? 'physical' : 'online';
+  const consoleFilter = params.get('console') || 'all';
+  const page = Math.max(1, Number(params.get('page') || 1) || 1);
+
+  const [draft, setDraft] = useState(q);
   const [results, setResults] = useState([]);
   const [count, setCount] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
 
   useEffect(() => {
-    setPage(1);
+    setDraft(q);
   }, [q]);
 
   useEffect(() => {
     let alive = true;
     (async () => {
-      if (!q.trim()) {
+      if (!q) {
         setResults([]);
         setCount(0);
+        setError('');
         return;
       }
       setLoading(true);
+      setError('');
       try {
         const data = await api.search(q, {
           page,
           pageSize: PAGE_SIZE,
-          storeKind: 'online',
+          storeKind: kind,
+          console: consoleFilter,
         });
         const { results: list, count: total } = unwrapList(data);
         if (alive) {
           setResults(list);
           setCount(total);
+        }
+      } catch {
+        if (alive) {
+          setResults([]);
+          setCount(0);
+          setError('جستجو انجام نشد. دوباره امتحان کن.');
         }
       } finally {
         if (alive) setLoading(false);
@@ -47,51 +76,132 @@ export default function Search() {
     return () => {
       alive = false;
     };
-  }, [q, page]);
+  }, [q, page, kind, consoleFilter]);
+
+  const patchParams = (patch, { resetPage = true } = {}) => {
+    const next = new URLSearchParams(params);
+    Object.entries(patch).forEach(([key, value]) => {
+      if (value == null || value === '' || value === 'all') next.delete(key);
+      else next.set(key, String(value));
+    });
+    if (resetPage) next.delete('page');
+    setParams(next, { replace: true });
+  };
+
+  const onSubmit = (e) => {
+    e.preventDefault();
+    const next = draft.trim();
+    if (!next) return;
+    patchParams({ q: next, kind, console: consoleFilter });
+  };
+
+  const countLabel = useMemo(() => {
+    if (!q || loading || error) return '';
+    return `${toPersianDigits(count)} نتیجه`;
+  }, [q, loading, error, count]);
 
   return (
-    <div className="page">
-      <div className="section-head">
-        <h1>نتایج جستجو</h1>
-        {q && <p className="muted">برای «{q}»</p>}
+    <div className="page search-page">
+      <Seo
+        title={q ? `جستجو: ${q}` : 'جستجوی بازی'}
+        description="جستجوی اکانت قانونی پلی‌استیشن و ایکس‌باکس در Coremega."
+        path="/search"
+      />
+
+      <div className="section-head search-head">
+        <div>
+          <h1>جستجوی بازی</h1>
+          {q ? (
+            <p className="muted search-query-line">
+              برای «{q}»
+              {countLabel ? ` · ${countLabel}` : ''}
+            </p>
+          ) : (
+            <p className="muted">اسم بازی را بنویس؛ فارسی یا انگلیسی فرقی نمی‌کند.</p>
+          )}
+        </div>
+      </div>
+
+      <form className="search-page-form" onSubmit={onSubmit} role="search">
+        <Field
+          type="search"
+          value={draft}
+          onChange={(e) => setDraft(e.target.value)}
+          placeholder="مثلاً فیفا ۲۵، اسپایدرمن، FC 25…"
+          aria-label="جستجوی بازی"
+        />
+        <button type="submit" className="btn-accent">
+          جستجو
+        </button>
+      </form>
+
+      <div className="search-filters">
+        <SegmentedTabs
+          items={KIND_TABS}
+          value={kind}
+          onChange={(id) => patchParams({ kind: id })}
+          ariaLabel="کانال فروشگاه"
+        />
+        <SegmentedTabs
+          items={CONSOLE_TABS}
+          value={consoleFilter}
+          onChange={(id) => patchParams({ console: id === 'all' ? null : id })}
+          ariaLabel="کنسول"
+        />
       </div>
 
       {loading && <div className="loading">در حال جستجو...</div>}
 
-      {!loading && q && results.length === 0 && (
+      {!loading && error && (
         <EmptyState
-          icon="games"
-          title="نتیجه‌ای پیدا نشد"
-          description={`برای «${q}» بازی‌ای نبود. املای دیگری یا نام کوتاه‌تر را امتحان کن.`}
-          actionLabel="مشاهده همه بازی‌ها"
-          actionTo="/games"
+          icon="info"
+          title="خطا در جستجو"
+          description={error}
+          actionLabel="تلاش دوباره"
+          onAction={() => patchParams({ q, kind, console: consoleFilter })}
         />
       )}
 
-      {!loading && !q && (
+      {!loading && !error && q && results.length === 0 && (
+        <EmptyState
+          icon="games"
+          title="نتیجه‌ای پیدا نشد"
+          description={`برای «${q}» چیزی نبود. املای ساده‌تر، بدون پسوند نسخه، یا کانال دیگر را امتحان کن.`}
+          actionLabel="مشاهده همه بازی‌ها"
+          actionTo={kind === 'physical' ? '/games/physical' : '/games'}
+        />
+      )}
+
+      {!loading && !error && !q && (
         <EmptyState
           icon="info"
-          title="عبارتی برای جستجو وارد کن"
-          description="نام بازی را در نوار جستجوی بالای صفحه بنویس تا نتایج اینجا بیاید."
+          title="چی می‌خوای پیدا کنی؟"
+          description="نام بازی را بالا بنویس. می‌تونی فارسی بنویسی (فیفا) یا انگلیسی (FC)."
           actionLabel="برو به بازی‌ها"
           actionTo="/games"
           actionClassName="btn-ghost"
         />
       )}
 
-      {!loading && results.length > 0 && (
+      {!loading && !error && results.length > 0 && (
         <>
           <div className="game-grid">
             {results.map((game) => (
-              <GameCard key={game.id} game={game} storeKind="online" />
+              <GameCard key={game.id} game={game} storeKind={kind} />
             ))}
           </div>
           <Pagination
             page={page}
             count={count}
             pageSize={PAGE_SIZE}
-            onChange={setPage}
+            onChange={(p) => patchParams({ page: p }, { resetPage: false })}
           />
+          <p className="muted search-foot-hint">
+            نتیجه‌ها بر اساس نزدیک‌ترین عنوان و موجودی مرتب می‌شن.{' '}
+            <Link to={kind === 'physical' ? '/games/physical' : '/games'}>
+              همه بازی‌ها
+            </Link>
+          </p>
         </>
       )}
     </div>

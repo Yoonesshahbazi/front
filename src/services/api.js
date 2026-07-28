@@ -44,13 +44,15 @@ export const api = {
     return get('/games/', params);
   },
 
-  search(query, { page = 1, pageSize = 10, storeKind = 'online' } = {}) {
-    return get('/games/search/', {
+  search(query, { page = 1, pageSize = 10, storeKind = 'online', console: consoleType } = {}) {
+    const params = {
       q: query,
       page,
       page_size: pageSize,
       store_kind: storeKind,
-    });
+    };
+    if (consoleType && consoleType !== 'all') params.console = consoleType;
+    return get('/games/search/', params);
   },
 
   getGame(id, capacity, { storeKind } = {}) {

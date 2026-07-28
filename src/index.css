@@ -199,6 +199,35 @@ img {
   min-height: 44px;
 }
 
+.search-page-form {
+  display: flex;
+  gap: 0.55rem;
+  margin: 0 0 1rem;
+  align-items: stretch;
+}
+
+.search-page-form .cm-field {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.search-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.search-query-line {
+  margin: 0.25rem 0 0;
+}
+
+.search-foot-hint {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+}
+
 .header-nav {
   display: flex;
   gap: 0.35rem;
@@ -2071,6 +2100,19 @@ button.store-chip:hover {
   .header-search {
     grid-area: search;
     max-width: none;
+  }
+
+  .search-page-form {
+    flex-direction: column;
+  }
+
+  .search-page-form .btn-accent {
+    width: 100%;
+  }
+
+  .search-filters {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   .brand-logo {
