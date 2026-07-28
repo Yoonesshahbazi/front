@@ -696,6 +696,7 @@ img {
 .game-card-body h3 {
   margin: 0;
   font-size: 1.05rem;
+  unicode-bidi: isolate;
 }
 
 .game-card-body .muted {

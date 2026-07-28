@@ -61,8 +61,12 @@ export default function GameCard({
 
       <div className="game-card-body">
         <Link to={detailPath}>
-          <h3>{game.titleFa || game.title}</h3>
-          <p className="muted">{game.title}</p>
+          <h3 lang="en" dir="ltr">
+            {game.title || game.titleFa}
+          </h3>
+          {game.titleFa && game.titleFa !== game.title ? (
+            <p className="muted">{game.titleFa}</p>
+          ) : null}
         </Link>
 
         {showBestPrice &&

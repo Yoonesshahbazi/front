@@ -224,10 +224,10 @@ export default function GameDetail() {
           )}
         </div>
 
-        <h1>قیمت اکانت {seoTitle}</h1>
+        <h1>قیمت اکانت {game.title || game.titleFa || 'بازی'}</h1>
         <p className="release">
           {game.titleFa && game.title && game.titleFa !== game.title
-            ? `${game.title} · `
+            ? `${game.titleFa} · `
             : null}
           {game.releaseYear ? `${game.releaseYear} · ` : null}
           {consoleLabel(game.console)}

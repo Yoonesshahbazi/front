@@ -40,7 +40,7 @@ export default function StoreSuggestion({ result }) {
                   {group.items.map((item) => (
                     <li key={`${item.gameId}-${item.capacity}`}>
                       <span>
-                        {item.game?.titleFa ?? item.gameId}
+                        {item.game?.title || item.game?.titleFa || item.gameId}
                         {item.capacity ? (
                           <em className="cap-inline"> · ظرفیت {item.capacity}</em>
                         ) : null}

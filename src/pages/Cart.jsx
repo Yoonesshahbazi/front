@@ -115,8 +115,12 @@ export default function Cart() {
             {rows.map((row) => (
               <li key={`${row.gameId}-${row.capacity}`} className="cart-item">
                 <Link to={`/game/${row.gameId}`} className="cart-item-info">
-                  <strong>{row.game.titleFa || row.game.title}</strong>
-                  <span className="muted">{row.game.title}</span>
+                  <strong lang="en" dir="ltr">
+                    {row.game.title || row.game.titleFa}
+                  </strong>
+                  {row.game.titleFa && row.game.titleFa !== row.game.title ? (
+                    <span className="muted">{row.game.titleFa}</span>
+                  ) : null}
                   <span className="capacity-chip">
                     {row.capacityMeta?.label ?? `ظرفیت ${row.capacity}`}
                     {row.capacityMeta?.short ? ` · ${row.capacityMeta.short}` : ''}
