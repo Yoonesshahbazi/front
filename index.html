@@ -20,13 +20,34 @@
     <meta property="og:url" content="https://coremega.ir/" />
     <meta property="og:image" content="https://coremega.ir/logo.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://api-production-1eef8.up.railway.app" crossorigin />
     <link rel="dns-prefetch" href="https://api-production-1eef8.up.railway.app" />
+    <!-- Critical above-the-fold paint (full CSS loads async via Vite plugin) -->
+    <style>
+      html,body{margin:0;background:#1b1b1d;color:#f3f3f6;font-family:Vazirmatn,system-ui,sans-serif}
+      #root{min-height:100vh}
+    </style>
+    <!-- LCP candidate: first sponsor banner -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="image"
+      href="/banners/sponsor-halagame.webp"
+      type="image/webp"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="font"
+      href="/fonts/vazirmatn-arabic-400-normal.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      href="/fonts/vazirmatn-arabic-700-normal.woff2"
+      type="font/woff2"
+      crossorigin
     />
     <title>Coremega | مقایسه قیمت بازی</title>
     <script type="application/ld+json">

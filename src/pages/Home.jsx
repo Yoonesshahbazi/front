@@ -213,7 +213,24 @@ export default function Home() {
         ) : null}
 
         {loading ? (
-          <div className="loading">در حال بارگذاری...</div>
+          <div
+            className="game-grid game-grid--skeleton"
+            aria-busy="true"
+            aria-label="در حال بارگذاری بازی‌ها"
+          >
+            {Array.from({ length: 6 }, (_, i) => (
+              <div key={i} className="game-card game-card--skeleton" aria-hidden="true">
+                <div className="game-card-media">
+                  <div className="cover-fallback" />
+                </div>
+                <div className="game-card-body">
+                  <span className="skel-line skel-line--title" />
+                  <span className="skel-line skel-line--sub" />
+                  <span className="skel-line skel-line--price" />
+                </div>
+              </div>
+            ))}
+          </div>
         ) : games.length === 0 ? (
           <EmptyState
             icon="games"

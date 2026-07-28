@@ -270,7 +270,14 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
     setPaused(false);
   };
 
-  if (!count) return null;
+  if (!count) {
+    return (
+      <section
+        className="banner-carousel banner-carousel--pending"
+        aria-hidden="true"
+      />
+    );
+  }
 
   const slide = slides[index];
   const isSponsor = slide.kind === 'sponsor' || Boolean(slide.label);
@@ -314,6 +321,11 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
           const isFrom = anim?.from === i;
           const isTo = anim?.to === i;
           const isPeek = peekIndex === i;
+          const isNeighbor = i === (index + 1) % count || i === (index - 1 + count) % count;
+          // Only mount slides that can paint — avoids downloading multi‑MB off-screen banners.
+          if (!(isCurrent || isFrom || isTo || isPeek || isNeighbor)) {
+            return null;
+          }
           const dirName = (anim?.dir ?? peekDir) === 1 ? 'next' : 'prev';
 
           let cls = '';
@@ -335,7 +347,9 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
                 className="carousel-slide-img"
                 src={item.banner}
                 alt={item.titleFa || item.title || 'بنر'}
-                priority={i === index || isTo}
+                width={1120}
+                height={630}
+                priority={i === index}
               />
             </SlideLink>
           );

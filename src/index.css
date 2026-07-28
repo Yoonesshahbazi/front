@@ -22,7 +22,8 @@
   font-family: 'Vazirmatn';
   font-style: normal;
   font-weight: 600;
-  font-display: swap;
+  /* optional: skip late bold swap that reflows #home-games titles */
+  font-display: optional;
   src: url('/fonts/vazirmatn-arabic-600-normal.woff2') format('woff2');
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1,
     U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF;
@@ -31,7 +32,7 @@
   font-family: 'Vazirmatn';
   font-style: normal;
   font-weight: 600;
-  font-display: swap;
+  font-display: optional;
   src: url('/fonts/vazirmatn-latin-600-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
     U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
@@ -41,7 +42,7 @@
   font-family: 'Vazirmatn';
   font-style: normal;
   font-weight: 700;
-  font-display: swap;
+  font-display: optional;
   src: url('/fonts/vazirmatn-arabic-700-normal.woff2') format('woff2');
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1,
     U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF;
@@ -50,7 +51,7 @@
   font-family: 'Vazirmatn';
   font-style: normal;
   font-weight: 700;
-  font-display: swap;
+  font-display: optional;
   src: url('/fonts/vazirmatn-latin-700-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
     U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
@@ -615,6 +616,53 @@ img {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 1.1rem;
+}
+
+.game-card--skeleton {
+  pointer-events: none;
+}
+
+.game-card--skeleton .cover-fallback {
+  background: linear-gradient(110deg, #2a2a2e 25%, #35353b 40%, #2a2a2e 55%);
+  background-size: 200% 100%;
+  animation: skel-shimmer 1.2s ease-in-out infinite;
+}
+
+.skel-line {
+  display: block;
+  height: 0.85rem;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 0.35rem 0;
+}
+
+.skel-line--title {
+  width: 78%;
+  height: 1.05rem;
+}
+
+.skel-line--sub {
+  width: 55%;
+}
+
+.skel-line--price {
+  width: 42%;
+  margin-top: 0.65rem;
+}
+
+@keyframes skel-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card--skeleton .cover-fallback {
+    animation: none;
+  }
 }
 
 .game-card {
@@ -2386,7 +2434,7 @@ button.store-chip:hover {
   margin-bottom: 2.25rem;
   padding: 1.35rem 0 1.5rem;
   border-bottom: 1px solid var(--border);
-  animation: brand-strip-in 0.45s ease both;
+  /* Avoid translateY entrance — it shifts #home-games and inflates CLS. */
 }
 
 @keyframes brand-strip-in {
@@ -2449,6 +2497,8 @@ button.store-chip:hover {
   justify-content: space-between;
   gap: 0.75rem 1.25rem;
   margin-top: 0.35rem;
+  /* Reserve sync-meta row so late API meta doesn't shove #home-games. */
+  min-height: 2.85rem;
 }
 
 .brand-strip-actions {
