@@ -1,26 +1,9 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Outlet, Navigate, Link } from 'react-router-dom';
 import Header from './components/Header';
 import { CartProvider } from './context/CartContext';
 import { UserAuthProvider, useUserAuth } from './context/UserAuthContext';
 import Home from './pages/Home';
-import Search from './pages/Search';
-import Games from './pages/Games';
-import GameDetail from './pages/GameDetail';
-import Cart from './pages/Cart';
-import Auth from './pages/Auth';
-import About from './pages/About';
-import Privacy from './pages/Privacy';
-import Terms from './pages/Terms';
-import Contact from './pages/Contact';
-import Partners from './pages/Partners';
-import Blog from './pages/Blog';
-import BlogPost from './pages/BlogPost';
-import PsAccountCapacities from './pages/guides/PsAccountCapacities';
-import LegalPsAccounts from './pages/guides/LegalPsAccounts';
-import DashboardLayout from './pages/dashboard/DashboardLayout';
-import DashboardHome from './pages/dashboard/DashboardHome';
-import DashboardOrders from './pages/dashboard/DashboardOrders';
-import DashboardPassword from './pages/dashboard/DashboardPassword';
 import SolarIcon from './components/SolarIcon';
 import Snackbar from './components/Snackbar';
 import ReferralCapture from './components/ReferralCapture';
@@ -28,6 +11,30 @@ import AnalyticsRouteTracker from './components/AnalyticsRouteTracker';
 import SeoStaticCleanup from './components/SeoStaticCleanup';
 import { TELEGRAM_URL } from './constants/social';
 import { ENABLE_CART_AND_ORDERS } from './constants/features';
+
+const Search = lazy(() => import('./pages/Search'));
+const Games = lazy(() => import('./pages/Games'));
+const GameDetail = lazy(() => import('./pages/GameDetail'));
+const Cart = lazy(() => import('./pages/Cart'));
+const Auth = lazy(() => import('./pages/Auth'));
+const About = lazy(() => import('./pages/About'));
+const Privacy = lazy(() => import('./pages/Privacy'));
+const Terms = lazy(() => import('./pages/Terms'));
+const Contact = lazy(() => import('./pages/Contact'));
+const Partners = lazy(() => import('./pages/Partners'));
+const Blog = lazy(() => import('./pages/Blog'));
+const BlogPost = lazy(() => import('./pages/BlogPost'));
+const PsAccountCapacities = lazy(() => import('./pages/guides/PsAccountCapacities'));
+const LegalPsAccounts = lazy(() => import('./pages/guides/LegalPsAccounts'));
+const Gta6Guide = lazy(() => import('./pages/guides/Gta6Guide'));
+const DashboardLayout = lazy(() => import('./pages/dashboard/DashboardLayout'));
+const DashboardHome = lazy(() => import('./pages/dashboard/DashboardHome'));
+const DashboardOrders = lazy(() => import('./pages/dashboard/DashboardOrders'));
+const DashboardPassword = lazy(() => import('./pages/dashboard/DashboardPassword'));
+
+function RouteFallback() {
+  return <div className="page loading">در حال بارگذاری...</div>;
+}
 
 function ToastHost() {
   const { notify, clearNotify } = useUserAuth();
@@ -51,7 +58,9 @@ function PublicLayout() {
       <Header />
       <ToastHost />
       <main className="app-main">
-        <Outlet />
+        <Suspense fallback={<RouteFallback />}>
+          <Outlet />
+        </Suspense>
       </main>
       <footer className="site-footer">
         <div className="footer-brand">
@@ -92,6 +101,7 @@ function PublicLayout() {
         <nav className="footer-legal" aria-label="قانونی">
           <Link to="/guides/ps-account-capacities">ظرفیت ۱٬ ۲٬ ۳</Link>
           <Link to="/guides/legal-ps-accounts">اکانت قانونی</Link>
+          <Link to="/guides/gta-6">جی‌تی‌ای ۶</Link>
           <Link to="/contact">تماس</Link>
           <Link to="/privacy">حریم خصوصی</Link>
           <Link to="/terms">قوانین</Link>
@@ -136,6 +146,9 @@ export default function App() {
                 path="/guides/legal-ps-accounts"
                 element={<LegalPsAccounts />}
               />
+              <Route path="/guides/gta-6" element={<Gta6Guide />} />
+              <Route path="/guides/gta6" element={<Navigate to="/guides/gta-6" replace />} />
+              <Route path="/guides/gta-vi" element={<Navigate to="/guides/gta-6" replace />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/contact" element={<Contact />} />

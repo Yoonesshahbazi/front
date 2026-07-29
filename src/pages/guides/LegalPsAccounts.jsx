@@ -98,6 +98,9 @@ export default function LegalPsAccounts() {
           <Link to="/guides/ps-account-capacities" className="btn-plain">
             ظرفیت ۱، ۲ و ۳
           </Link>
+          <Link to="/guides/gta-6" className="btn-plain">
+            ویژه جی‌تی‌ای ۶
+          </Link>
         </div>
       </header>
 

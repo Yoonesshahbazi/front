@@ -160,6 +160,8 @@ export default function Home() {
             <p className="brand-strip-guides muted">
               <Link to="/guides/legal-ps-accounts">اکانت قانونی چیست؟</Link>
               <span aria-hidden="true">·</span>
+              <Link to="/guides/gta-6">جی‌تی‌ای ۶ / GTA 6</Link>
+              <span aria-hidden="true">·</span>
               <Link to="/games">مقایسه قیمت</Link>
             </p>
             {syncMeta?.syncedAt ? (

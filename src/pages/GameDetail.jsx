@@ -140,10 +140,20 @@ export default function GameDetail() {
     (game.capacities || []).find((c) => c.id === selected)?.label ||
     (selected ? `ظرفیت ${selected}` : '');
 
-  const seoTitle = game.titleFa || game.title || 'بازی';
+  const isGta6 = [
+    'ps-gta6',
+    'ps-gta-vi',
+    'ps-gta-vi-standard-edition',
+    'ps-gta-vi-ultimate-edition',
+  ].includes(game.id);
+  const seoTitle = isGta6
+    ? 'جی‌تی‌ای ۶ (GTA 6 / GTA VI)'
+    : game.titleFa || game.title || 'بازی';
   const seoDesc = (
-    game.description ||
-    `مقایسه قیمت اکانت قانونی ${seoTitle} بین فروشگاه‌ها در Coremega.`
+    isGta6
+      ? 'مقایسه قیمت اکانت قانونی جی‌تی‌ای ۶ (GTA 6 / Grand Theft Auto VI) بین فروشگاه‌ها — ظرفیت، موجودی و لینک خرید در Coremega.'
+      : game.description ||
+        `مقایسه قیمت اکانت قانونی ${seoTitle} بین فروشگاه‌ها در Coremega.`
   ).slice(0, 160);
   const seoImage = game.cover || game.banner
     ? absoluteAssetUrl(resolveMediaUrl(game.cover || game.banner))
@@ -161,12 +171,24 @@ export default function GameDetail() {
       q: 'آیا Coremega خودش اکانت می‌فروشد؟',
       a: 'خیر؛ مقایسه‌گر قیمت است و خرید در فروشگاه طرف قرارداد شما انجام می‌شود.',
     },
+    ...(isGta6
+      ? [
+          {
+            q: 'جی‌تی‌ای ۶ کی منتشر می‌شود؟',
+            a: 'طبق اعلام Rockstar، GTA 6 برای پاییز ۲۰۲۶ (حدود آبان ۱۴۰۵) برنامه‌ریزی شده است. جزئیات بیشتر در راهنمای جی‌تی‌ای ۶.',
+          },
+        ]
+      : []),
   ];
 
   return (
     <div className={`page detail-page${bestOutbound ? ' has-sticky-cta' : ''}`}>
       <Seo
-        title={`قیمت اکانت ${seoTitle}`}
+        title={
+          isGta6
+            ? 'قیمت اکانت قانونی جی‌تی‌ای ۶ (GTA 6 / GTA VI)'
+            : `قیمت اکانت ${seoTitle}`
+        }
         description={seoDesc}
         path={`/game/${game.id}`}
         image={seoImage}
@@ -415,6 +437,14 @@ export default function GameDetail() {
           از پرداخت در فروشگاه، نوع ظرفیت و شرایط را دوباره چک کنید. دربارهٔ{' '}
           <Link to="/guides/legal-ps-accounts">اکانت قانونی</Link> و مدل شفافیت
           رفرال در <Link to="/about">درباره Coremega</Link> بخوانید.
+          {isGta6 ? (
+            <>
+              {' '}
+              برای زمان انتشار، ادیشن‌ها و مسیر خرید{' '}
+              <strong>GTA 6 / GTA VI / جی‌تی‌ای ۶</strong> صفحهٔ{' '}
+              <Link to="/guides/gta-6">راهنمای جی‌تی‌ای ۶</Link> را ببینید.
+            </>
+          ) : null}
         </p>
         {game.syncedAt ? (
           <p className="game-seo-sync">

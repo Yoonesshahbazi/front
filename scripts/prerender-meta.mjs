@@ -32,6 +32,7 @@ const STATIC = [
       { href: '/games/physical', label: 'بازی‌های حضوری' },
       { href: '/guides/ps-account-capacities', label: 'راهنمای ظرفیت ۱، ۲، ۳' },
       { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
+      { href: '/guides/gta-6', label: 'جی‌تی‌ای ۶ / GTA 6' },
       { href: '/about', label: 'درباره ما' },
       { href: '/blog', label: 'بلاگ' },
     ],
@@ -117,6 +118,39 @@ const STATIC = [
       {
         q: 'کدام ظرفیت برای بیشتر گیمرها مناسب است؟',
         a: 'معمولاً ظرفیت ۲. اگر فقط آنلاین بازی می‌کنید، ظرفیت ۳ اغلب ارزان‌تر است.',
+      },
+    ],
+  },
+  {
+    path: '/guides/gta-6',
+    title: 'جی‌تی‌ای ۶ (GTA 6 / GTA VI) | قیمت اکانت قانونی و زمان انتشار | Coremega',
+    description:
+      'همه‌چیز درباره جی‌تی‌ای ۶ (GTA 6 / Grand Theft Auto VI): زمان انتشار پاییز ۲۰۲۶، قیمت اکانت قانونی، ظرفیت و مقایسه فروشگاه‌ها در Coremega.',
+    h1: 'جی‌تی‌ای ۶ (GTA 6 / GTA VI)',
+    paragraphs: [
+      'برای سرچ‌های جی‌تی‌ای ۶، GTA 6 و GTA VI اینجا نقطهٔ شروع Coremega است: زمان انتشار مورد انتظار پاییز ۲۰۲۶ (حدود آبان ۱۴۰۵)، مسیر خرید اکانت قانونی، و لینک مستقیم به مقایسه قیمت.',
+      'Coremega فروشنده نیست؛ وقتی آفرها فعال شوند در صفحه قیمت Grand Theft Auto VI فروشگاه‌ها را مقایسه می‌کنید و خرید را در سایت فروشگاه تمام می‌کنید.',
+      'قبل از پرداخت ظرفیت ۱/۲/۳ و شرایط فروشگاه را چک کنید. راهنمای ظرفیت و اکانت قانونی را از لینک‌های زیر ببینید.',
+    ],
+    links: [
+      { href: '/game/ps-gta6', label: 'قیمت اکانت GTA 6' },
+      { href: '/blog/gheymat-account-gta-6', label: 'قیمت اکانت قانونی GTA 6' },
+      { href: '/blog/kharid-account-gta-6', label: 'خرید اکانت قانونی جی‌تی‌ای ۶' },
+      { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
+      { href: '/guides/ps-account-capacities', label: 'ظرفیت ۱، ۲ و ۳' },
+    ],
+    faq: [
+      {
+        q: 'جی‌تی‌ای ۶ کی منتشر می‌شود؟',
+        a: 'طبق اعلام Rockstar، GTA 6 برای پاییز ۲۰۲۶ (حدود آبان ۱۴۰۵) برنامه‌ریزی شده است.',
+      },
+      {
+        q: 'قیمت اکانت قانونی GTA 6 را از کجا ببینم؟',
+        a: 'در صفحه مقایسه قیمت Coremega برای Grand Theft Auto VI / GTA VI.',
+      },
+      {
+        q: 'GTA 6 و GTA VI یکی هستند؟',
+        a: 'بله؛ هر دو به Grand Theft Auto VI اشاره دارند. در فارسی معمولاً جی‌تی‌ای ۶ گفته می‌شود.',
       },
     ],
   },

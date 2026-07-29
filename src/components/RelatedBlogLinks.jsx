@@ -4,6 +4,13 @@ import { api } from '../services/api';
 import { unwrapList } from '../utils/pagination';
 import { shortBlogTitle } from '../utils/blogTitle';
 
+const GTA6_IDS = new Set([
+  'ps-gta6',
+  'ps-gta-vi',
+  'ps-gta-vi-standard-edition',
+  'ps-gta-vi-ultimate-edition',
+]);
+
 function tokensFromGame(game) {
   const raw = [game?.title, game?.titleFa, game?.id]
     .filter(Boolean)
@@ -15,8 +22,12 @@ function tokensFromGame(game) {
     .map((t) => t.trim())
     .filter((t) => t.length >= 3 && t !== 'the' && t !== 'and' && t !== 'ps5' && t !== 'ps4');
   // keep distinctive tokens; drop generic
-  const ban = new Set(['game', 'بازی', 'اکانت', 'قانونی', 'قیمت']);
-  return [...new Set(parts.filter((t) => !ban.has(t)))].slice(0, 8);
+  const ban = new Set(['game', 'بازی', 'اکانت', 'قانونی', 'قیمت', 'grand', 'theft', 'auto']);
+  const base = parts.filter((t) => !ban.has(t));
+  if (GTA6_IDS.has(game?.id) || /gta\s*6|gta\s*vi|جی.?تی.?ای\s*۶/.test(raw)) {
+    base.push('gta', 'gta6', 'جی‌تی‌ای', 'وی');
+  }
+  return [...new Set(base)].slice(0, 10);
 }
 
 function scorePost(post, tokens) {
@@ -71,6 +82,11 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
           بخوانید؛ برای خرید اکانت قانونی به مقایسه قیمت برگردید.
         </p>
         <ul className="related-blog-list">
+          {GTA6_IDS.has(game?.id) ? (
+            <li>
+              <Link to="/guides/gta-6">راهنمای جی‌تی‌ای ۶ / GTA 6</Link>
+            </li>
+          ) : null}
           <li>
             <Link to="/guides/ps-account-capacities">ظرفیت ۱، ۲ و ۳ چیست؟</Link>
           </li>

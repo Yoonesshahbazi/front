@@ -53,6 +53,10 @@ describe('Home brand strip', () => {
       'href',
       '/guides/legal-ps-accounts',
     );
+    expect(screen.getByRole('link', { name: /جی‌تی‌ای ۶/ })).toHaveAttribute(
+      'href',
+      '/guides/gta-6',
+    );
     expect(screen.queryByRole('link', { name: 'شروع مقایسه' })).toBeNull();
 
     await waitFor(() => {
