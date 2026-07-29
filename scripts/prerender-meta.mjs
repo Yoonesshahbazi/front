@@ -345,12 +345,16 @@ function gameBodyHtml(g) {
 function postBodyHtml(p) {
   const title = p.titleFa || p.title || p.slug;
   const excerpt = (p.excerptFa || p.excerpt || '').slice(0, 400);
+  const original = String(p.sourceUrl || '').startsWith(`${SITE}/original/`);
+  const byline = original
+    ? 'نویسنده: تیم محتوای کورمگا — راهنمای خرید و مقایسه قیمت.'
+    : `منبع: ${escapeHtml(p.siteNameFa || p.siteName || 'سایت معتبر')} — بازنشر در بلاگ Coremega.`;
   return `
     <div id="seo-static" data-seo-static="1" style="max-width:42rem;margin:1.5rem auto;padding:0 1rem;font-family:Tahoma,Vazirmatn,sans-serif;line-height:1.8;color:#f3f3f6;background:#1b1b1d">
       <h1 style="font-size:1.5rem;margin:0 0 1rem">${escapeHtml(title)}</h1>
       ${excerpt ? `<p>${escapeHtml(excerpt)}</p>` : ''}
-      <p>منبع: ${escapeHtml(p.siteNameFa || p.siteName || 'سایت معتبر')} — بازنشر در بلاگ Coremega.</p>
-      <p><a href="${SITE}/games">مقایسه قیمت اکانت قانونی بازی‌ها</a> · <a href="${SITE}/guides/ps-account-capacities">ظرفیت ۱٬ ۲٬ ۳</a> · <a href="${SITE}/guides/legal-ps-accounts">اکانت قانونی</a></p>
+      <p>${byline}</p>
+      <p><a href="${SITE}/games">مقایسه قیمت اکانت قانونی بازی‌ها</a> · <a href="${SITE}/guides/gta-6">جی‌تی‌ای ۶</a> · <a href="${SITE}/guides/legal-ps-accounts">اکانت قانونی</a></p>
     </div>`;
 }
 
