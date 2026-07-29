@@ -24,7 +24,11 @@ function prefersReducedMotion() {
 function SlideLink({ item, className, active, suppressClickRef, style, children }) {
   const { isAuthenticated } = useUserAuth();
   const navigate = useNavigate();
-  const isSponsor = item.kind === 'sponsor' || Boolean(item.linkUrl && !item.gameId);
+  const isCampaign =
+    item.kind === 'campaign' ||
+    (typeof item.linkUrl === 'string' && item.linkUrl.startsWith('/'));
+  const isSponsor =
+    !isCampaign && (item.kind === 'sponsor' || Boolean(item.linkUrl && !item.gameId));
   const cls = `carousel-slide${className ? ` ${className}` : ''}`;
 
   const guardClick = (event) => {
@@ -35,6 +39,21 @@ function SlideLink({ item, className, active, suppressClickRef, style, children 
     }
     return false;
   };
+
+  if (isCampaign && item.linkUrl) {
+    return (
+      <Link
+        to={item.linkUrl}
+        className={cls}
+        style={style}
+        aria-hidden={!active}
+        tabIndex={active ? 0 : -1}
+        onClick={guardClick}
+      >
+        {children}
+      </Link>
+    );
+  }
 
   if (isSponsor) {
     const href = buildOutboundUrl(item.linkUrl, {
@@ -280,7 +299,8 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
   }
 
   const slide = slides[index];
-  const isSponsor = slide.kind === 'sponsor' || Boolean(slide.label);
+  const isCampaign = slide.kind === 'campaign';
+  const isSponsor = slide.kind === 'sponsor';
   const captionTitle = slide.titleFa || slide.title;
   const w = widthOf();
   const peekDir = dragX < 0 ? 1 : -1;
@@ -343,6 +363,11 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
               suppressClickRef={suppressClickRef}
               style={dragStyleFor(i)}
             >
+              {item.kind === 'campaign' ? (
+                <span className="carousel-campaign-label is-campaign">
+                  {item.label || 'کمپین'}
+                </span>
+              ) : null}
               <MediaImage
                 className="carousel-slide-img"
                 src={item.banner}
@@ -387,13 +412,27 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
         ))}
       </div>
 
-      <div className="carousel-caption">
-        <span className={isSponsor ? 'caption-platform caption-sponsor' : 'caption-platform'}>
-          {isSponsor ? slide.label || 'اسپانسر' : slide.platform}
+      <div className={`carousel-caption${isCampaign ? ' is-visible' : ''}`}>
+        <span
+          className={
+            isCampaign || isSponsor
+              ? 'caption-platform caption-sponsor'
+              : 'caption-platform'
+          }
+        >
+          {isCampaign
+            ? slide.label || 'کمپین'
+            : isSponsor
+              ? slide.label || 'اسپانسر'
+              : slide.platform}
         </span>
         <strong>{captionTitle}</strong>
         <span className="caption-hint">
-          {isSponsor ? 'فروشگاه ویژه روی Coremega' : 'مشاهده قیمت فروشگاه‌ها'}
+          {isCampaign
+            ? 'مشاهده مقاله کمپین'
+            : isSponsor
+              ? 'فروشگاه ویژه روی Coremega'
+              : 'مشاهده قیمت فروشگاه‌ها'}
         </span>
       </div>
     </section>

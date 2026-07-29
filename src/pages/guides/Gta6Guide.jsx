@@ -6,7 +6,7 @@ import { breadcrumbJsonLd, faqJsonLd, organizationJsonLd } from '../../utils/jso
 const FAQ = [
   {
     q: 'جی‌تی‌ای ۶ کی منتشر می‌شود؟',
-    a: 'طبق اعلام رسمی Rockstar، GTA 6 برای پاییز ۲۰۲۶ (حدود آبان ۱۴۰۵) روی PS5 و Xbox Series X|S برنامه‌ریزی شده است. تاریخ دقیق روز را از منابع رسمی پیگیری کنید.',
+    a: 'طبق اعلام رسمی Rockstar، تاریخ انتشار ۱۹ نوامبر ۲۰۲۶ (حدود ۲۸ آبان ۱۴۰۵) روی PS5 و Xbox Series X|S است.',
   },
   {
     q: 'قیمت اکانت قانونی GTA 6 را از کجا ببینم؟',
@@ -34,10 +34,10 @@ const KEYWORD_CARDS = [
     cta: 'صفحه قیمت GTA 6',
   },
   {
-    title: 'خرید اکانت قانونی جی‌تی‌ای ۶',
-    body: 'مسیر شفاف: اول ظرفیت و فروشگاه را بشناسید، بعد با لینک مشاهده در فروشگاه بخرید.',
-    to: '/blog/kharid-account-gta-6',
-    cta: 'راهنمای خرید',
+    title: 'مقاله کمپین جی‌تی‌ای ۶',
+    body: 'اخبار، ظرفیت، مسیر خرید و رصد قیمت اکانت قانونی در یک مطلب.',
+    to: '/blog/gheymat-account-gta-6',
+    cta: 'خواندن مقاله کمپین',
   },
   {
     title: 'ظرفیت مناسب برای GTA VI',
@@ -102,11 +102,13 @@ export default function Gta6Guide() {
       <section className="about-section">
         <h2>زمان انتشار GTA 6</h2>
         <p>
-          طبق اعلام Rockstar، <strong>Grand Theft Auto VI</strong> برای{' '}
-          <strong>پاییز ۲۰۲۶</strong> روی پلی‌استیشن ۵ و ایکس‌باکس Series برنامه‌ریزی شده
-          است — در تقویم شمسی معمولاً به بازهٔ <strong>آبان ۱۴۰۵</strong> نزدیک می‌شود.
-          اگر تاریخ روز/ساعت دقیق اعلام شد، همان منبع رسمی معیار است؛ این صفحه را برای
-          مقایسه قیمت و مسیر خرید اکانت قانونی به‌روز نگه می‌داریم.
+          طبق اعلام Rockstar، تاریخ رسمی <strong>Grand Theft Auto VI</strong>{' '}
+          <strong>۱۹ نوامبر ۲۰۲۶</strong> است — حدود <strong>۲۸ آبان ۱۴۰۵</strong> روی
+          پلی‌استیشن ۵ و ایکس‌باکس Series. جزئیات خبر و مسیر خرید را در{' '}
+          <Link to="/blog/gheymat-account-gta-6" className="link-accent">
+            مقاله کمپین جی‌تی‌ای
+          </Link>{' '}
+          ببینید.
         </p>
       </section>
 
@@ -141,26 +143,16 @@ export default function Gta6Guide() {
       </section>
 
       <section className="about-section">
-        <h2>راهنماهای مرتبط</h2>
+        <h2>مقاله کمپین</h2>
         <ul className="about-list">
           <li>
             <Link to="/blog/gheymat-account-gta-6" className="link-accent">
-              قیمت اکانت قانونی GTA 6 — قبل از انتشار چه چیزی را رصد کنیم؟
+              جی‌تی‌ای ۶ — اخبار، قیمت اکانت قانونی و مسیر خرید
             </Link>
           </li>
           <li>
-            <Link to="/blog/kharid-account-gta-6" className="link-accent">
-              خرید اکانت قانونی جی‌تی‌ای ۶ — مسیر شفاف
-            </Link>
-          </li>
-          <li>
-            <Link to="/blog/gta-6-zarfiat-account" className="link-accent">
-              GTA VI و ظرفیت ۱/۲/۳ — کدام برای شماست؟
-            </Link>
-          </li>
-          <li>
-            <Link to="/blog/gta-6-zaman-enteshar" className="link-accent">
-              GTA 6 کی می‌آید؟ بازهٔ پاییز ۲۰۲۶ / آبان
+            <Link to="/blog/checklist-kharid-account-ghanooni" className="link-accent">
+              چک‌لیست خرید اکانت قانونی
             </Link>
           </li>
         </ul>

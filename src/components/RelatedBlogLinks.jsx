@@ -83,9 +83,16 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
         </p>
         <ul className="related-blog-list">
           {GTA6_IDS.has(game?.id) ? (
-            <li>
-              <Link to="/guides/gta-6">راهنمای جی‌تی‌ای ۶ / GTA 6</Link>
-            </li>
+            <>
+              <li>
+                <Link to="/blog/gheymat-account-gta-6">
+                  کمپین جی‌تی‌ای ۶ — اخبار و قیمت اکانت
+                </Link>
+              </li>
+              <li>
+                <Link to="/guides/gta-6">راهنمای جی‌تی‌ای ۶ / GTA 6</Link>
+              </li>
+            </>
           ) : null}
           <li>
             <Link to="/guides/ps-account-capacities">ظرفیت ۱، ۲ و ۳ چیست؟</Link>

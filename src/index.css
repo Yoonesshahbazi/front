@@ -2590,6 +2590,24 @@ button.store-chip:hover {
   background: var(--accent);
 }
 
+.carousel-campaign-label {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  background: rgba(27, 27, 29, 0.82);
+  pointer-events: none;
+}
+
 .carousel-caption {
   position: absolute;
   bottom: 2.4rem;
@@ -2603,6 +2621,10 @@ button.store-chip:hover {
   border-radius: 14px;
   padding: 0.7rem 0.9rem;
   max-width: min(320px, 70%);
+}
+
+.carousel-caption.is-visible {
+  display: flex;
 }
 
 .caption-platform {

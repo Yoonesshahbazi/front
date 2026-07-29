@@ -10,6 +10,21 @@
       "source": "/banners/:file.png",
       "destination": "/banners/:file.webp",
       "permanent": true
+    },
+    {
+      "source": "/blog/kharid-account-gta-6",
+      "destination": "/blog/gheymat-account-gta-6",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gta-6-zarfiat-account",
+      "destination": "/blog/gheymat-account-gta-6",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gta-6-zaman-enteshar",
+      "destination": "/blog/gheymat-account-gta-6",
+      "permanent": true
     }
   ],
   "rewrites": [
