@@ -5,6 +5,11 @@
       "has": [{ "type": "host", "value": "www.coremega.ir" }],
       "destination": "https://coremega.ir/:path*",
       "permanent": true
+    },
+    {
+      "source": "/banners/:file.png",
+      "destination": "/banners/:file.webp",
+      "permanent": true
     }
   ],
   "rewrites": [
@@ -21,7 +26,7 @@
       "destination": "https://api-production-1eef8.up.railway.app/media/$1"
     },
     {
-      "source": "/((?!api/|go/|media/|robots\\.txt|sitemap\\.xml).*)",
+      "source": "/((?!api/|go/|media/|covers/|banners/|assets/|fonts/|stores/|avatars/|robots\\.txt|sitemap\\.xml|logo\\.png|logo\\.webp).*)",
       "destination": "/index.html"
     }
   ],
@@ -51,27 +56,72 @@
       ]
     },
     {
+      "source": "/fonts/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
       "source": "/covers/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
       ]
     },
     {
       "source": "/banners/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
       ]
     },
     {
       "source": "/stores/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/avatars/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
       ]
     },
     {
       "source": "/logo.png",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/logo.webp",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
       ]
     }
   ]
