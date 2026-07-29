@@ -70,6 +70,14 @@ export default function Header() {
               </>
             )}
           </NavLink>
+          <NavLink to="/games" className="nav-item">
+            {({ isActive }) => (
+              <>
+                <SolarIcon name="games" active={isActive} />
+                <span>بازی‌ها</span>
+              </>
+            )}
+          </NavLink>
           {ENABLE_CART_AND_ORDERS ? (
             <NavLink to="/cart" className="nav-item cart-link">
               {({ isActive }) => (

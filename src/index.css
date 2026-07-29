@@ -413,6 +413,19 @@ img {
   align-items: center;
 }
 
+.home-games-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.home-games-more {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.25rem;
+}
+
 /* Pill segmented tabs (channel switcher + page section nav) */
 .segmented-tabs,
 .channel-tabs {

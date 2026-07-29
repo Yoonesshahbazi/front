@@ -20,7 +20,19 @@ vi.mock('../services/api', () => ({
       syncedAt: '2026-07-26T18:05:00.000Z',
       offerCount: 555,
     }),
-    getGames: vi.fn().mockResolvedValue({ results: [], count: 0 }),
+    getGames: vi.fn().mockResolvedValue({
+      results: [
+        {
+          id: 'ps-control',
+          title: 'Control',
+          titleFa: 'کنترل',
+          console: 'playstation',
+          cover: '/covers/ps-control.jpg',
+          bestOffer: null,
+        },
+      ],
+      count: 1,
+    }),
   },
 }));
 
@@ -29,6 +41,9 @@ vi.mock('../components/JsonLd', () => ({ default: () => null }));
 vi.mock('../components/BannerCarousel', () => ({ default: () => null }));
 vi.mock('../components/ChannelTabs', () => ({ default: () => null }));
 vi.mock('../components/SolarIcon', () => ({ default: () => null }));
+vi.mock('../components/GameCard', () => ({
+  default: ({ game }) => <article data-testid={`game-${game.id}`}>{game.title}</article>,
+}));
 
 describe('Home brand strip', () => {
   beforeEach(() => {
@@ -56,6 +71,22 @@ describe('Home brand strip', () => {
     await waitFor(() => {
       expect(screen.getByText(/به‌روز/)).toBeInTheDocument();
       expect(screen.getByText(/آفر/)).toBeInTheDocument();
+    });
+  });
+
+  it('shows view-all games links when the home grid has games', async () => {
+    render(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+    );
+
+    await waitFor(() => {
+      const links = screen.getAllByRole('link', { name: 'مشاهده همه بازی‌ها' });
+      expect(links.length).toBeGreaterThanOrEqual(2);
+      for (const link of links) {
+        expect(link).toHaveAttribute('href', '/games');
+      }
     });
   });
 });

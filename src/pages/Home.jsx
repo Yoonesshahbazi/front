@@ -182,7 +182,12 @@ export default function Home() {
       <section className="section" ref={gamesSectionRef} id="home-games">
         <div className="section-head home-games-head">
           <h2>بازی‌ها</h2>
-          <ChannelTabs active="online" />
+          <div className="home-games-head-actions">
+            <Link to="/games" className="link-accent">
+              مشاهده همه بازی‌ها
+            </Link>
+            <ChannelTabs active="online" />
+          </div>
         </div>
 
         <div className="filter-tabs home-filter-tabs" role="tablist" aria-label="فیلتر بازی‌ها">
@@ -248,16 +253,23 @@ export default function Home() {
             actionTo="/games"
           />
         ) : (
-          <div className="game-grid">
-            {games.map((game, i) => (
-              <GameCard
-                key={game.id}
-                game={game}
-                priority={false}
-                storeKind="online"
-              />
-            ))}
-          </div>
+          <>
+            <div className="game-grid">
+              {games.map((game) => (
+                <GameCard
+                  key={game.id}
+                  game={game}
+                  priority={false}
+                  storeKind="online"
+                />
+              ))}
+            </div>
+            <div className="home-games-more">
+              <Link to="/games" className="btn-plain">
+                مشاهده همه بازی‌ها
+              </Link>
+            </div>
+          </>
         )}
       </section>
 
