@@ -1,12 +1,19 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import JsonLd from '../components/JsonLd';
+import { api } from '../services/api';
+import { formatSyncDateTime } from '../utils/formatSync';
 import { breadcrumbJsonLd, faqJsonLd, organizationJsonLd } from '../utils/jsonld';
 
 const ABOUT_FAQ = [
   {
     q: 'Coremega فروشگاه است؟',
     a: 'خیر. مقایسه‌گر قیمت اکانت قانونی است؛ خرید را در سایت فروشگاه انجام می‌دهید.',
+  },
+  {
+    q: 'قیمت‌ها هر چند وقت یک‌بار به‌روز می‌شوند؟',
+    a: 'موجودی و قیمت فروشگاه‌ها به‌صورت دوره‌ای همگام می‌شود. زمان آخرین به‌روزرسانی روی صفحهٔ اصلی و صفحهٔ هر بازی نمایش داده می‌شود.',
   },
   {
     q: 'ظرفیت ۱، ۲ و ۳ یعنی چه؟',
@@ -19,11 +26,26 @@ const ABOUT_FAQ = [
 ];
 
 export default function About() {
+  const [syncedAt, setSyncedAt] = useState(null);
+
+  useEffect(() => {
+    let alive = true;
+    api
+      .getSyncMeta()
+      .then((meta) => {
+        if (alive && meta?.syncedAt) setSyncedAt(meta.syncedAt);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
+
   return (
     <div className="page about-page">
       <Seo
         title="درباره ما"
-        description="Coremega مقایسه‌گر قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس است — شفافیت ظرفیت‌ها و مدل رفرال."
+        description="Coremega مقایسه‌گر قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس است — روش مقایسه شفاف، ظرفیت‌ها و مدل رفرال."
         path="/about"
       />
       <JsonLd
@@ -38,16 +60,68 @@ export default function About() {
       />
       <h1>درباره Coremega</h1>
       <p className="lead">
-        Coremega مقایسه‌گر قیمت اکانت قانونی پلی‌استیشن است. قبل از خرید، قیمت و
-        موجودی ظرفیت‌ها را بین فروشگاه‌های واقعی یک‌جا ببینید و به صفحهٔ محصول
-        بروید.
+        Coremega مقایسه‌گر قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس است. قبل از
+        خرید، قیمت و موجودی ظرفیت‌ها را بین فروشگاه‌های واقعی یک‌جا ببینید و به
+        صفحهٔ محصول بروید.
       </p>
+
+      <section className="about-section">
+        <h2>ما کی هستیم</h2>
+        <p>
+          تیم Coremega روی یک کار تمرکز دارد: شفاف کردن قیمت و ظرفیت اکانت قانونی
+          قبل از خرید. ما فروشنده نیستیم؛ لایهٔ تصمیم هستیم — داده را از
+          فروشگاه‌ها جمع می‌کنیم، مرتب می‌کنیم و شما را با لینک مستقیم به همان
+          فروشگاه می‌فرستیم.
+        </p>
+        <p>
+          مطالب راهنما در بلاگ (برچسب «راهنمای Coremega») توسط تیم محتوا نوشته
+          می‌شود؛ اخبار بازنشرشده از منابع معتبر با ذکر منبع مشخص‌اند.
+        </p>
+      </section>
+
+      <section className="about-section">
+        <h2>روش مقایسه قیمت</h2>
+        <ol className="about-list">
+          <li>آفرهای فروشگاه‌های همکار به‌صورت دوره‌ای همگام می‌شود.</li>
+          <li>
+            برای هر بازی، قیمت‌های موجود بر اساس ظرفیت مرتب می‌شوند؛ ارزان‌ترین
+            قیمت واقعی بالا می‌آید.
+          </li>
+          <li>
+            با «مشاهده در فروشگاه» به صفحهٔ محصول همان فروشگاه می‌روید و خرید را
+            آنجا انجام می‌دهید.
+          </li>
+        </ol>
+        <p>
+          جایگاه اسپانسری — اگر باشد — با برچسب جدا از رتبهٔ قیمت نشان داده
+          می‌شود. جزئیات ظرفیت‌ها:{' '}
+          <Link to="/guides/ps-account-capacities" className="link-accent">
+            راهنمای ظرفیت ۱، ۲ و ۳
+          </Link>
+          .
+        </p>
+        {syncedAt ? (
+          <p className="sync-meta muted">
+            آخرین به‌روزرسانی قیمت‌ها در کاتالوگ:{' '}
+            <time dateTime={syncedAt}>{formatSyncDateTime(syncedAt)}</time>
+          </p>
+        ) : (
+          <p className="muted">
+            زمان آخرین همگام‌سازی قیمت روی صفحهٔ اصلی و صفحهٔ هر بازی هم دیده
+            می‌شود.
+          </p>
+        )}
+      </section>
 
       <section className="about-section">
         <h2>ما فروشگاه نیستیم</h2>
         <p>
           خرید را در سایت فروشگاه انجام می‌دهید. ما فقط لایهٔ تصمیم قبل از خرید
-          هستیم: قیمت، ظرفیت و لینک مستقیم محصول.
+          هستیم: قیمت، ظرفیت و لینک مستقیم محصول. دربارهٔ{' '}
+          <Link to="/guides/legal-ps-accounts" className="link-accent">
+            اکانت قانونی
+          </Link>{' '}
+          بیشتر بخوانید.
         </p>
       </section>
 
@@ -67,16 +141,6 @@ export default function About() {
             اقتصادی‌ترین گزینه برای تجربه آنلاین.
           </li>
         </ul>
-        <p>
-          راهنمای کامل:{' '}
-          <Link to="/guides/ps-account-capacities" className="link-accent">
-            ظرفیت ۱، ۲ و ۳ اکانت پلی‌استیشن
-          </Link>
-          {' · '}
-          <Link to="/guides/legal-ps-accounts" className="link-accent">
-            اکانت قانونی چیست؟
-          </Link>
-        </p>
       </section>
 
       <section className="about-section">
@@ -88,8 +152,7 @@ export default function About() {
         </p>
         <p>
           <strong>رتبهٔ قیمت دستکاری نمی‌شود.</strong> ارزان‌ترین قیمت واقعی همیشه
-          نشان داده می‌شود. اگر جایگاهی اسپانسری باشد، با برچسب شفاف از رتبهٔ
-          قیمت جدا می‌شود.
+          نشان داده می‌شود.
         </p>
       </section>
 
@@ -112,12 +175,12 @@ export default function About() {
             مشاهده بازی‌ها
           </Link>
           {' · '}
-          <Link to="/guides/legal-ps-accounts" className="link-accent">
-            اکانت قانونی
+          <Link to="/blog" className="link-accent">
+            بلاگ
           </Link>
           {' · '}
-          <Link to="/" className="link-accent">
-            صفحه اصلی
+          <Link to="/contact" className="link-accent">
+            تماس
           </Link>
         </p>
       </section>

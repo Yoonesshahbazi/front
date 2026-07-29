@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useUserAuth } from '../../context/UserAuthContext';
-import SolarIcon from '../../components/SolarIcon';
+import SolarIcon from '../../components/SolarIconAll';
 import { buildInviteUrl, shareInviteLink } from '../../utils/referral';
 
 function toFaDigits(value) {

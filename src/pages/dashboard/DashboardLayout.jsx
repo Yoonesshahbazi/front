@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useUserAuth } from '../../context/UserAuthContext';
-import SolarIcon from '../../components/SolarIcon';
+import SolarIcon from '../../components/SolarIconAll';
 import ConfirmDialog from '../../components/ConfirmDialog';
 /* RESTORE_CART_ORDERS:
 import { ENABLE_CART_AND_ORDERS } from '../../constants/features';

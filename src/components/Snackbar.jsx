@@ -4,7 +4,7 @@ const TONES = {
   success: { icon: 'check', label: 'موفق' },
   error: { icon: 'close', label: 'خطا' },
   info: { icon: 'info', label: 'اطلاع' },
-  pending: { icon: 'password', label: 'در انتظار' },
+  pending: { icon: 'info', label: 'در انتظار' },
 };
 
 /**

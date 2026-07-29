@@ -8,14 +8,25 @@ import { installPersianNumberDisplay } from './utils/digits';
 import { initSentry } from './utils/sentry';
 import { initAnalytics } from './utils/analytics';
 
-initSentry('coremega-front');
+// Non-blocking: Sentry chunk only downloads when DSN is set.
+void initSentry('coremega-front');
 initAnalytics();
-installPersianNumberDisplay();
+
+// Patch Number/Date immediately; DOM walker waits for idle to cut main-thread work.
+installPersianNumberDisplay(null);
+const startDigitObserver = () => installPersianNumberDisplay(document.body);
+if (typeof window !== 'undefined') {
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(startDigitObserver, { timeout: 2500 });
+  } else {
+    setTimeout(startDigitObserver, 1);
+  }
+}
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <HelmetProvider>
       <App />
     </HelmetProvider>
-  </StrictMode>
+  </StrictMode>,
 );

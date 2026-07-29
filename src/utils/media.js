@@ -27,6 +27,23 @@ function siteStaticPath(pathname) {
     : null;
 }
 
+/** Prefer WebP for local banners when API still points at legacy .png/.jpg */
+export function optimizeStaticImagePath(path) {
+  if (!path) return path;
+  const p = String(path);
+  if (!p.startsWith('/banners/')) return p;
+  if (/\.webp$/i.test(p)) return p;
+  if (/\.(png|jpe?g)$/i.test(p)) return p.replace(/\.(png|jpe?g)$/i, '.webp');
+  return p;
+}
+
+export function jpegFallbackPath(path) {
+  if (!path) return '';
+  const p = String(path);
+  if (!p.startsWith('/banners/') || !/\.webp$/i.test(p)) return '';
+  return p.replace(/\.webp$/i, '.jpg');
+}
+
 export function resolveMediaUrl(path) {
   if (!path) return '';
   const p = String(path).trim();
@@ -39,7 +56,7 @@ export function resolveMediaUrl(path) {
       const u = new URL(href);
       const staticPath = siteStaticPath(u.pathname);
       // API (or any host) wrongly hosting front-static paths → load from site
-      if (staticPath) return staticPath;
+      if (staticPath) return optimizeStaticImagePath(staticPath);
       return href;
     } catch {
       return p;
@@ -47,7 +64,7 @@ export function resolveMediaUrl(path) {
   }
 
   const normalized = p.startsWith('/') ? p : `/${p}`;
-  if (siteStaticPath(normalized)) return normalized;
+  if (siteStaticPath(normalized)) return optimizeStaticImagePath(normalized);
 
   if (normalized.startsWith('/media/')) {
     if (MEDIA_CDN) return `${MEDIA_CDN}${normalized.replace(/^\/media/, '')}`;

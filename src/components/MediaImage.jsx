@@ -1,8 +1,8 @@
-import { resolveMediaUrl } from '../utils/media';
+import { jpegFallbackPath, resolveMediaUrl } from '../utils/media';
 
 /**
  * Optimized img for covers/banners — lazy by default, LCP-friendly when priority.
- * no-referrer helps Steam/IGN CDNs that block hotlinks with a site referrer.
+ * Local /banners/* use <picture> with WebP + JPEG fallback.
  */
 export default function MediaImage({
   src,
@@ -16,18 +16,34 @@ export default function MediaImage({
   const url = resolveMediaUrl(src);
   if (!url) return null;
 
-  return (
+  const jpg = jpegFallbackPath(url);
+  const loading = priority ? 'eager' : 'lazy';
+  const decoding = priority ? 'sync' : 'async';
+  const fetchPriority = priority ? 'high' : 'low';
+
+  const img = (
     <img
-      src={url}
+      src={jpg || url}
       alt={alt}
       className={className}
       width={width}
       height={height}
-      loading={priority ? 'eager' : 'lazy'}
-      decoding={priority ? 'sync' : 'async'}
-      fetchPriority={priority ? 'high' : 'low'}
+      loading={loading}
+      decoding={decoding}
+      fetchPriority={fetchPriority}
       referrerPolicy="no-referrer"
       onError={onError}
     />
   );
+
+  if (jpg) {
+    return (
+      <picture>
+        <source srcSet={url} type="image/webp" />
+        {img}
+      </picture>
+    );
+  }
+
+  return img;
 }

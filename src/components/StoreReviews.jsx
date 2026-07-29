@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import { useUserAuth } from '../context/UserAuthContext';
-import SolarIcon from './SolarIcon';
+import SolarIcon from './SolarIconAll';
 import EmptyState from './EmptyState';
 import Field, { validateRequired } from './Field';
 

@@ -94,17 +94,25 @@ export function gameProductJsonLd(game, { storeKind = 'online' } = {}) {
 
 export function articleJsonLd(post) {
   if (!post?.slug) return null;
+  const original = String(post.sourceUrl || '').startsWith(
+    'https://coremega.ir/original/',
+  );
+  const authorName = original
+    ? 'تیم محتوای کورمگا'
+    : post.siteNameFa || post.siteName || 'Coremega';
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.titleFa || post.title,
     description: (post.excerptFa || post.excerpt || '').slice(0, 200),
     datePublished: post.publishedAt || undefined,
+    dateModified: post.updatedAt || post.publishedAt || undefined,
     image: post.coverImage || undefined,
     mainEntityOfPage: `${SITE}/blog/${post.slug}`,
     author: {
       '@type': 'Organization',
-      name: post.siteNameFa || post.siteName || 'Coremega',
+      name: authorName,
+      url: original ? `${SITE}/about` : undefined,
     },
     publisher: {
       '@type': 'Organization',

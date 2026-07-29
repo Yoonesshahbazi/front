@@ -22,6 +22,7 @@ export default function Seo({
   path = '/',
   image = DEFAULT_IMAGE,
   noindex = false,
+  preloadImage,
 }) {
   const fullTitle = title
     ? title.includes('Coremega')
@@ -31,6 +32,9 @@ export default function Seo({
   const url = `${SITE_ORIGIN}${path.startsWith('/') ? path : `/${path}`}`;
   const ogImage = absoluteAssetUrl(image);
   const robots = noindex ? 'noindex, nofollow' : 'index, follow';
+  const preload = preloadImage
+    ? absoluteAssetUrl(preloadImage)
+    : '';
 
   return (
     <Helmet>
@@ -38,6 +42,15 @@ export default function Seo({
       <meta name="description" content={description} />
       <meta name="robots" content={robots} />
       <link rel="canonical" href={url} />
+      {preload ? (
+        <link
+          rel="preload"
+          as="image"
+          href={preload}
+          type={preload.endsWith('.webp') ? 'image/webp' : undefined}
+          fetchPriority="high"
+        />
+      ) : null}
       <meta property="og:type" content="website" />
       <meta property="og:locale" content="fa_IR" />
       <meta property="og:site_name" content="Coremega" />

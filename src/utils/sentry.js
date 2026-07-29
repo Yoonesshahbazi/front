@@ -1,24 +1,22 @@
-import * as Sentry from '@sentry/react';
-
 let started = false;
 
 /**
- * Sentry is always imported so the bundle keeps the SDK.
- * Reporting is enabled only when VITE_SENTRY_DSN is set at build time.
+ * Load Sentry only when a DSN is configured — keeps the home bundle free of the SDK.
  */
-export function initSentry(appName = 'coremega-front') {
+export async function initSentry(appName = 'coremega-front') {
   if (started) return;
   started = true;
   const dsn = String(import.meta.env.VITE_SENTRY_DSN || '').trim();
+  if (!dsn) return;
+
+  const Sentry = await import('@sentry/react');
   Sentry.init({
-    dsn: dsn || undefined,
-    enabled: Boolean(dsn),
+    dsn,
+    enabled: true,
     environment: import.meta.env.MODE || 'production',
-    integrations: dsn ? [Sentry.browserTracingIntegration()] : [],
+    integrations: [Sentry.browserTracingIntegration()],
     tracesSampleRate: Number(import.meta.env.VITE_SENTRY_TRACES_SAMPLE_RATE || 0.05),
     sendDefaultPii: false,
     initialScope: { tags: { app: appName } },
   });
 }
-
-export { Sentry };

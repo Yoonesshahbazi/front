@@ -18,6 +18,8 @@ export default function BlogCover({ src, alt = '', className = '', priority = fa
       src={url}
       alt={alt}
       className={`blog-cover-img ${useFallback ? 'blog-cover-fallback' : ''} ${className}`.trim()}
+      width={useFallback ? 308 : 1200}
+      height={useFallback ? 219 : 675}
       loading={priority ? 'eager' : 'lazy'}
       decoding={priority ? 'sync' : 'async'}
       fetchPriority={priority ? 'high' : 'low'}
