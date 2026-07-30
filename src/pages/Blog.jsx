@@ -6,6 +6,7 @@ import BlogCover from '../components/BlogCover';
 import EmptyState from '../components/EmptyState';
 import { shortBlogTitle } from '../utils/blogTitle';
 import { isOriginalBlogSource } from '../utils/blogGameLinks';
+import { guideCardCopy, pickGuideCards } from '../utils/guideCardCopy';
 import Seo from '../components/Seo';
 
 function formatDate(iso) {
@@ -28,20 +29,32 @@ function relativeHint(iso) {
   return formatDate(iso);
 }
 
-function PostCard({ post, showGuideChip = false }) {
+function PostCard({ post }) {
   return (
     <Link to={`/blog/${post.slug}`} className="blog-card">
       <div className="blog-card-cover">
         <BlogCover src={post.coverImage} />
       </div>
       <div className="blog-card-body">
-        {showGuideChip ? (
-          <span className="blog-editorial-chip">راهنمای خرید</span>
-        ) : (
-          <span className="blog-card-meta">{relativeHint(post.publishedAt)}</span>
-        )}
+        <span className="blog-card-meta">{relativeHint(post.publishedAt)}</span>
         <strong>{shortBlogTitle(post.titleFa || post.title, 48)}</strong>
         <p>{post.excerptFa || post.excerpt}</p>
+      </div>
+    </Link>
+  );
+}
+
+function GuideCard({ post }) {
+  const { chip, title, cta } = guideCardCopy(post);
+  return (
+    <Link to={`/blog/${post.slug}`} className="blog-guide-card">
+      <div className="blog-guide-card-media" aria-hidden="true">
+        <BlogCover src={post.coverImage} />
+      </div>
+      <div className="blog-guide-card-glass">
+        <span className="blog-guide-chip">{chip}</span>
+        <strong className="blog-guide-title">{title}</strong>
+        <span className="blog-guide-cta">{cta}</span>
       </div>
     </Link>
   );
@@ -76,7 +89,7 @@ export default function Blog() {
       if (isOriginalBlogSource(post.sourceUrl)) g.push(post);
       else n.push(post);
     }
-    return { news: n, guides: g };
+    return { news: n, guides: pickGuideCards(g, 4) };
   }, [posts]);
 
   const hero = news[0];
@@ -124,9 +137,9 @@ export default function Blog() {
                   اکانت قانونی چیست؟
                 </Link>
               </div>
-              <div className="blog-grid">
+              <div className="blog-guides-grid">
                 {guides.map((post) => (
-                  <PostCard key={post.slug} post={post} showGuideChip />
+                  <GuideCard key={post.slug} post={post} />
                 ))}
               </div>
             </section>

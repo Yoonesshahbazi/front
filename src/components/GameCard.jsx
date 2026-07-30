@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { formatPrice, consoleLabel, consoleIconSrc } from '../utils/format';
+import { formatPrice, consoleLabel } from '../utils/format';
 import { deliveryLabel } from '../utils/delivery';
 import { useCart } from '../context/CartContext';
 import { useUserAuth, savePendingOrder } from '../context/UserAuthContext';
@@ -20,8 +20,6 @@ export default function GameCard({
     storeKind === 'physical'
       ? `/game/${game.id}?kind=physical`
       : `/game/${game.id}`;
-  const consoleSrc = consoleIconSrc(game.console);
-  const consoleName = consoleLabel(game.console);
 
   const onOrder = () => {
     if (!ENABLE_CART_AND_ORDERS) return;
@@ -56,74 +54,68 @@ export default function GameCard({
                 e.currentTarget.style.display = 'none';
               }}
             />
-          ) : null}
+          ) : (
+            <span className="cover-title">{game.title || game.titleFa}</span>
+          )}
         </div>
+        <span className="console-pill">{consoleLabel(game.console)}</span>
+      </Link>
 
-        <span className="console-pill">
-          {consoleSrc ? (
-            <img
-              className="console-pill-logo"
-              src={consoleSrc}
-              alt=""
-              width={18}
-              height={18}
-              decoding="async"
-            />
-          ) : null}
-          {consoleName}
-        </span>
-
-        <div className="game-card-glass">
+      <div className="game-card-body">
+        <Link to={detailPath}>
           <h3 lang="en" dir="ltr">
             {game.title || game.titleFa}
           </h3>
           {game.titleFa && game.titleFa !== game.title ? (
             <p className="muted">{game.titleFa}</p>
           ) : null}
+        </Link>
 
-          {showBestPrice &&
-            (game.bestOffer ? (
-              <div className="best-price-block">
-                <div className="best-price-row">
-                  <span className="price">{formatPrice(game.bestOffer.price)}</span>
-                  <span className="store-mini">
-                    {game.bestOffer.store?.logo ? (
-                      <MediaImage
-                        src={game.bestOffer.store.logo}
-                        alt=""
-                        width={16}
-                        height={16}
-                        className="store-favicon"
-                      />
-                    ) : null}
-                    {game.bestOffer.store?.nameFa ?? 'بهترین قیمت'}
-                  </span>
-                </div>
-                {deliveryLabel(game.bestOffer.store) ? (
-                  <span className="delivery-chip">
-                    {deliveryLabel(game.bestOffer.store)}
-                  </span>
-                ) : null}
-              </div>
-            ) : (
+        {showBestPrice &&
+          (game.bestOffer ? (
+            <div className="best-price-block">
               <div className="best-price-row">
-                <span className="muted">فعلاً ناموجود</span>
+                <span className="price">{formatPrice(game.bestOffer.price)}</span>
+                <span className="store-mini">
+                  {game.bestOffer.store?.logo ? (
+                    <MediaImage
+                      src={game.bestOffer.store.logo}
+                      alt=""
+                      width={16}
+                      height={16}
+                      className="store-favicon"
+                    />
+                  ) : null}
+                  {game.bestOffer.store?.nameFa ?? 'بهترین قیمت'}
+                </span>
               </div>
-            ))}
+              {deliveryLabel(game.bestOffer.store) ? (
+                <span className="delivery-chip">
+                  {deliveryLabel(game.bestOffer.store)}
+                </span>
+              ) : null}
+            </div>
+          ) : (
+            <div className="best-price-row">
+              <span className="muted">فعلاً ناموجود</span>
+            </div>
+          ))}
 
-          <span className="game-card-cta">مقایسه قیمت</span>
+        <div className="game-card-actions">
+          <Link to={detailPath} className="btn-ghost">
+            مقایسه قیمت
+          </Link>
+          {ENABLE_CART_AND_ORDERS ? (
+            <button
+              type="button"
+              className={inCart ? 'btn-accent' : 'btn-outline'}
+              onClick={onOrder}
+            >
+              {inCart ? 'در سبد' : 'سفارش'}
+            </button>
+          ) : null}
         </div>
-      </Link>
-
-      {ENABLE_CART_AND_ORDERS ? (
-        <button
-          type="button"
-          className={`game-card-order ${inCart ? 'btn-accent' : 'btn-outline'}`}
-          onClick={onOrder}
-        >
-          {inCart ? 'در سبد' : 'سفارش'}
-        </button>
-      ) : null}
+      </div>
     </article>
   );
 }

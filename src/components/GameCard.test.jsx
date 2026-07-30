@@ -37,42 +37,12 @@ describe('GameCard', () => {
     expect(screen.getByTestId('cover')).toHaveAttribute('alt', 'Control');
   });
 
-  it('keeps the title in the glass panel when there is no cover image', () => {
+  it('shows a cover-title fallback when there is no image', () => {
     const { container } = render(
       <MemoryRouter>
         <GameCard game={{ ...baseGame, cover: '' }} />
       </MemoryRouter>,
     );
-    expect(container.querySelector('.cover-title')).toBeNull();
-    expect(screen.getByRole('heading', { name: 'Control' })).toBeInTheDocument();
-  });
-
-  it('keeps console pill with logo and white compare CTA', () => {
-    const { container } = render(
-      <MemoryRouter>
-        <GameCard game={baseGame} />
-      </MemoryRouter>,
-    );
-    const pill = container.querySelector('.console-pill');
-    expect(pill?.textContent).toContain('PlayStation');
-    expect(pill?.querySelector('.console-pill-logo')).toHaveAttribute(
-      'src',
-      '/icons/playstation.png',
-    );
-    expect(container.querySelector('.game-card-cta')?.textContent).toBe('مقایسه قیمت');
-    expect(container.querySelector('.game-card-glass')).toBeTruthy();
-  });
-
-  it('shows Xbox logo for xbox games', () => {
-    const { container } = render(
-      <MemoryRouter>
-        <GameCard game={{ ...baseGame, console: 'xbox' }} />
-      </MemoryRouter>,
-    );
-    expect(container.querySelector('.console-pill-logo')).toHaveAttribute(
-      'src',
-      '/icons/xbox.png',
-    );
-    expect(container.querySelector('.console-pill')?.textContent).toContain('Xbox');
+    expect(container.querySelector('.cover-title')?.textContent).toBe('Control');
   });
 });
