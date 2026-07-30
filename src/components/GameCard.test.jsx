@@ -45,4 +45,18 @@ describe('GameCard', () => {
     );
     expect(container.querySelector('.cover-title')?.textContent).toBe('Control');
   });
+
+  it('shows console logo only and hides compare-price CTA', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <GameCard game={baseGame} />
+      </MemoryRouter>,
+    );
+    const logo = container.querySelector('.console-pill-logo');
+    expect(logo).toHaveAttribute('src', '/icons/playstation.png');
+    expect(logo).toHaveAttribute('alt', 'PlayStation');
+    expect(container.querySelector('.console-pill')?.textContent?.trim()).toBe('');
+    expect(container.textContent).not.toContain('مقایسه قیمت');
+    expect(container.querySelector('.game-card-cta')).toBeNull();
+  });
 });

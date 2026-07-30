@@ -276,7 +276,6 @@ img {
 .page-btn:focus-visible,
 .icon-btn:focus-visible,
 .game-card-media:focus-visible,
-.game-card-body a:focus-visible,
 .blog-guide-card:focus-visible,
 .cm-field__control:focus-visible {
   outline: 2px solid var(--accent);
@@ -728,7 +727,9 @@ img {
   }
 }
 
+/* Dark glass game card — site tokens only, no white chrome */
 .game-card {
+  position: relative;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -747,6 +748,9 @@ img {
 .game-card-media {
   position: relative;
   display: block;
+  color: inherit;
+  text-decoration: none;
+  flex: 1;
 }
 
 .cover-fallback {
@@ -791,39 +795,79 @@ img {
 
 .console-pill {
   position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  background: rgba(0, 0, 0, 0.55);
+  top: 0.65rem;
+  right: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  background: rgba(27, 27, 29, 0.78);
   border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 0.2rem 0.6rem;
-  font-size: 0.72rem;
-  z-index: 2;
+  border-radius: 10px;
+  z-index: 3;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
-.game-card-body {
-  padding: 1rem;
+.console-pill--text {
+  width: auto;
+  height: auto;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  color: var(--text);
+}
+
+.console-pill-logo {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  object-fit: cover;
+  display: block;
+}
+
+.game-card-glass {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 2.4rem 0.85rem 0.85rem;
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
-  flex: 1;
+  gap: 0.3rem;
+  background: linear-gradient(
+    to top,
+    rgba(27, 27, 29, 0.96) 0%,
+    rgba(35, 35, 39, 0.9) 45%,
+    rgba(35, 35, 39, 0.4) 78%,
+    transparent 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
-.game-card-body h3 {
+.game-card-glass h3 {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
   unicode-bidi: isolate;
 }
 
-.game-card-body .muted {
-  margin: 0.15rem 0 0;
-  font-size: 0.82rem;
+.game-card-glass .muted {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
 }
 
 .best-price-block {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.3rem;
+  margin-top: 0.15rem;
 }
 
 .best-price-row {
@@ -836,6 +880,7 @@ img {
 .price {
   color: var(--accent);
   font-weight: 700;
+  font-size: 0.9rem;
 }
 
 .store-mini {
@@ -843,7 +888,7 @@ img {
   align-items: center;
   gap: 0.35rem;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
 }
 
 .delivery-chip {
@@ -855,7 +900,7 @@ img {
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--text);
-  background: rgba(255, 145, 16, 0.14);
+  background: var(--accent-soft);
   border: 1px solid rgba(255, 145, 16, 0.35);
   letter-spacing: -0.01em;
 }
@@ -872,19 +917,28 @@ img {
   flex-shrink: 0;
 }
 
-.game-card-actions {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: auto;
+.game-card-order {
+  position: absolute;
+  inset-inline: 0.75rem;
+  bottom: 0.65rem;
+  z-index: 4;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  padding: 0.5rem 0.6rem;
 }
 
-.game-card-actions .btn-ghost,
-.game-card-actions .btn-outline,
-.game-card-actions .btn-accent {
-  flex: 1;
-  text-align: center;
-  font-size: 0.85rem;
-  padding: 0.55rem 0.4rem;
+.game-card:has(.game-card-order) .game-card-glass {
+  padding-bottom: 3rem;
+}
+
+@media (max-width: 420px) {
+  .game-card-glass {
+    padding-inline: 0.7rem;
+  }
+
+  .game-card-glass h3 {
+    font-size: 0.92rem;
+  }
 }
 
 /* Stores strip */
@@ -2390,14 +2444,15 @@ button.store-chip:hover {
   overflow: hidden;
   text-decoration: none;
   color: inherit;
-  border: 2px solid #fff;
+  border: 1px solid var(--border);
   background: var(--bg-card);
   box-shadow: var(--shadow);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .blog-guide-card:hover {
   transform: translateY(-3px);
+  border-color: rgba(255, 145, 16, 0.35);
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
 }
 

@@ -227,11 +227,11 @@ export default function Home() {
               <div key={i} className="game-card game-card--skeleton" aria-hidden="true">
                 <div className="game-card-media">
                   <div className="cover-fallback" />
-                </div>
-                <div className="game-card-body">
-                  <span className="skel-line skel-line--title" />
-                  <span className="skel-line skel-line--sub" />
-                  <span className="skel-line skel-line--price" />
+                  <div className="game-card-glass">
+                    <span className="skel-line skel-line--title" />
+                    <span className="skel-line skel-line--sub" />
+                    <span className="skel-line skel-line--price" />
+                  </div>
                 </div>
               </div>
             ))}
