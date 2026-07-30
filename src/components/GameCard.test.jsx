@@ -46,7 +46,7 @@ describe('GameCard', () => {
     expect(container.querySelector('.cover-title')?.textContent).toBe('Control');
   });
 
-  it('shows console logo only and hides compare-price CTA', () => {
+  it('shows bare console logo png without chrome or compare CTA', () => {
     const { container } = render(
       <MemoryRouter>
         <GameCard game={baseGame} />
