@@ -11,6 +11,13 @@ export function consoleLabel(consoleType) {
   return consoleType;
 }
 
+/** App-icon assets for console pills on game cards. */
+export function consoleIconSrc(consoleType) {
+  if (consoleType === 'playstation') return '/icons/playstation.png';
+  if (consoleType === 'xbox') return '/icons/xbox.png';
+  return null;
+}
+
 export function platformIcons(platforms = []) {
   return platforms.map((p) => {
     if (p === 'ps5' || p === 'ps4') return 'PS';
