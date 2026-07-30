@@ -220,6 +220,9 @@ export default function GameDetail() {
             <MediaImage
               src={media}
               alt={game.title}
+              width={1200}
+              height={825}
+              sizes="(max-width: 560px) 100vw, 560px"
               priority
               onError={(e) => {
                 e.currentTarget.style.display = 'none';

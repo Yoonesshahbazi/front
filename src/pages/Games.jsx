@@ -6,8 +6,9 @@ import EmptyState from '../components/EmptyState';
 import Pagination from '../components/Pagination';
 import { unwrapList } from '../utils/pagination';
 import Seo from '../components/Seo';
+import { toPersianDigits } from '../utils/digits';
 
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 24;
 
 /**
  * Shared games list for online vs physical channels.
@@ -88,11 +89,18 @@ export default function Games({ storeKind = 'online' }) {
             type="button"
             className={consoleFilter === tab.id ? 'tab active' : 'tab'}
             onClick={() => setConsoleFilter(tab.id)}
+            aria-pressed={consoleFilter === tab.id}
           >
             {tab.label}
           </button>
         ))}
       </div>
+
+      <p className="visually-hidden" aria-live="polite" aria-atomic="true">
+        {loading
+          ? 'در حال بارگذاری بازی‌ها'
+          : `${toPersianDigits(count)} بازی یافت شد`}
+      </p>
 
       {loading ? (
         <div className="loading">در حال بارگذاری...</div>

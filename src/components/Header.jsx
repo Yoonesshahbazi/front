@@ -66,7 +66,7 @@ export default function Header() {
             {({ isActive }) => (
               <>
                 <SolarIcon name="home" active={isActive} />
-                <span>خانه</span>
+                <span className="nav-label">خانه</span>
               </>
             )}
           </NavLink>
@@ -74,7 +74,7 @@ export default function Header() {
             {({ isActive }) => (
               <>
                 <SolarIcon name="games" active={isActive} />
-                <span>بازی‌ها</span>
+                <span className="nav-label">بازی‌ها</span>
               </>
             )}
           </NavLink>
@@ -83,7 +83,7 @@ export default function Header() {
               {({ isActive }) => (
                 <>
                   <SolarIcon name="cart" active={isActive} />
-                  <span>سبد</span>
+                  <span className="nav-label">سبد</span>
                   {count > 0 && (
                     <span className="cart-badge">{toPersianDigits(count)}</span>
                   )}
@@ -97,7 +97,7 @@ export default function Header() {
                 {({ isActive }) => (
                   <>
                     <SolarIcon name="user" active={isActive} />
-                    <span>داشبورد</span>
+                    <span className="nav-label">داشبورد</span>
                   </>
                 )}
               </NavLink>
@@ -106,7 +106,7 @@ export default function Header() {
                 {({ isActive }) => (
                   <>
                     <SolarIcon name="user" active={isActive} />
-                    <span>ورود / ثبت‌نام</span>
+                    <span className="nav-label">ورود / ثبت‌نام</span>
                   </>
                 )}
               </NavLink>

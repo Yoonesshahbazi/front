@@ -40,21 +40,23 @@ export default function GameCard({
       <Link to={detailPath} className="game-card-media">
         <div
           className={`cover-fallback cover-${game.console}`}
-          aria-hidden={!game.cover}
+          aria-hidden={Boolean(game.cover)}
         >
           {game.cover ? (
             <MediaImage
               src={game.cover}
-              alt=""
+              alt={game.title || game.titleFa || ''}
               width={600}
               height={900}
+              sizes="(max-width: 520px) 100vw, (max-width: 960px) 33vw, 240px"
               priority={priority}
               onError={(e) => {
                 e.currentTarget.style.display = 'none';
               }}
             />
-          ) : null}
-          <span className="cover-title">{game.title}</span>
+          ) : (
+            <span className="cover-title">{game.title || game.titleFa}</span>
+          )}
         </div>
         <span className="console-pill">{consoleLabel(game.console)}</span>
       </Link>

@@ -10,6 +10,7 @@ export default function MediaImage({
   className = '',
   width,
   height,
+  sizes,
   priority = false,
   onError,
 }) {
@@ -28,6 +29,7 @@ export default function MediaImage({
       className={className}
       width={width}
       height={height}
+      sizes={sizes}
       loading={loading}
       decoding={decoding}
       fetchPriority={fetchPriority}
@@ -39,7 +41,7 @@ export default function MediaImage({
   if (jpg) {
     return (
       <picture>
-        <source srcSet={url} type="image/webp" />
+        <source srcSet={url} type="image/webp" sizes={sizes} />
         {img}
       </picture>
     );

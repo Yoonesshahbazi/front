@@ -114,6 +114,11 @@
   box-sizing: border-box;
 }
 
+html {
+  /* Clip rather than scroll when a child briefly overflows (e.g. long nav). */
+  overflow-x: clip;
+}
+
 html,
 body,
 #root {
@@ -123,7 +128,9 @@ body,
 }
 
 body {
-  min-width: 320px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 a {
@@ -145,6 +152,7 @@ img {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
   background:
     radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 145, 16, 0.08), transparent),
     var(--bg);
@@ -152,9 +160,11 @@ img {
 
 .app-main {
   flex: 1;
-  width: min(1120px, calc(100% - 2rem));
-  margin: 0 auto;
-  padding: 1.25rem 0 4rem;
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 1.25rem 1rem 4rem;
+  box-sizing: border-box;
 }
 
 /* Header */
@@ -165,14 +175,18 @@ img {
   backdrop-filter: blur(16px);
   background: rgba(27, 27, 29, 0.88);
   border-bottom: 1px solid var(--border);
+  overflow-x: clip;
 }
 
 .header-inner {
-  width: min(1120px, calc(100% - 2rem));
-  margin: 0 auto;
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  box-sizing: border-box;
   min-height: var(--header-h);
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 1rem;
   align-items: center;
 }
@@ -233,18 +247,39 @@ img {
   display: flex;
   gap: 0.35rem;
   align-items: center;
+  min-width: 0;
+  flex-wrap: nowrap;
 }
 
 .header-nav a,
 .header-nav .nav-item {
+  position: relative;
   color: var(--muted);
   font-size: 0.9rem;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, box-shadow 0.15s ease;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   padding: 0.45rem 0.65rem;
   border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.header-nav a:focus-visible,
+.header-nav .nav-item:focus-visible,
+.btn-accent:focus-visible,
+.btn-outline:focus-visible,
+.btn-ghost:focus-visible,
+.tab:focus-visible,
+.segmented-tab:focus-visible,
+.channel-tab:focus-visible,
+.page-btn:focus-visible,
+.icon-btn:focus-visible,
+.game-card-media:focus-visible,
+.game-card-body a:focus-visible,
+.cm-field__control:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .header-nav a:hover,
@@ -624,11 +659,25 @@ img {
   }
 }
 
-/* Game grid & cards */
+/* Game grid & cards — fixed column counts so the last row stays start-aligned */
 .game-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.1rem;
+  justify-content: start;
+  align-items: stretch;
+}
+
+@media (min-width: 640px) {
+  .game-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .game-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .game-card--skeleton {
@@ -732,6 +781,11 @@ img {
   font-size: 0.95rem;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+}
+
+/* Only used when the cover image is missing — never stacked on top of real art. */
+.cover-fallback:has(img) .cover-title {
+  display: none;
 }
 
 .console-pill {
@@ -1011,7 +1065,9 @@ button.store-chip:hover {
 /* Detail page — clear purchase path after cover */
 .detail-page {
   max-width: 560px;
-  margin: 0 auto;
+  width: 100%;
+  margin-inline: auto;
+  min-width: 0;
 }
 
 .detail-page.has-sticky-cta {
@@ -1214,19 +1270,20 @@ button.store-chip:hover {
 
 .detail-sticky-cta {
   position: fixed;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
   bottom: 0;
   z-index: 35;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  width: min(560px, 100%);
+  width: 100%;
+  max-width: 560px;
   margin-inline: auto;
   padding:
     0.75rem 1rem
     calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(27, 27, 29, 0.94);
   backdrop-filter: blur(14px);
@@ -1248,6 +1305,9 @@ button.store-chip:hover {
   font-size: 1rem;
   font-weight: 700;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .detail-sticky-cta__btn {
@@ -2343,24 +2403,27 @@ button.store-chip:hover {
 
 @media (max-width: 860px) {
   .header-inner {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       'brand nav'
       'search search';
-    padding: 0.75rem 0;
+    padding-block: 0.75rem;
   }
 
   .brand {
     grid-area: brand;
+    min-width: 0;
   }
 
   .header-nav {
     grid-area: nav;
+    justify-self: end;
   }
 
   .header-search {
     grid-area: search;
     max-width: none;
+    min-width: 0;
   }
 
   .search-page-form {
@@ -2381,7 +2444,34 @@ button.store-chip:hover {
   }
 }
 
+/* Phones: icon-only nav so "ورود / ثبت‌نام" cannot blow past the viewport. */
 @media (max-width: 520px) {
+  .header-nav {
+    gap: 0.15rem;
+  }
+
+  .header-nav a,
+  .header-nav .nav-item {
+    padding: 0.45rem;
+    gap: 0;
+  }
+
+  .header-nav .nav-label {
+    /* Visually hidden but kept for the accessible name — contained by .nav-item. */
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
   .hero {
     min-height: 300px;
     border-radius: 20px;
