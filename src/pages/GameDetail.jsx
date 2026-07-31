@@ -225,94 +225,6 @@ export default function GameDetail() {
           </p>
         ) : null}
 
-        <section className="capacity-section">
-          <div className="detail-step-label">
-            <span className="detail-step-num">۱</span>
-            <h2>ظرفیت را انتخاب کن</h2>
-          </div>
-          <p className="muted capacity-note">
-            {isPhysical
-              ? 'فقط ظرفیت‌های موجود در فروشگاه‌های حضوری.'
-              : 'فقط ظرفیت‌های موجود در فروشگاه‌های آنلاین.'}
-          </p>
-          <div className="capacity-list">
-            {(game.capacities || []).map((cap) => (
-              <button
-                key={cap.id}
-                type="button"
-                disabled={!cap.available}
-                className={
-                  selected === cap.id
-                    ? 'capacity-card active'
-                    : cap.available
-                      ? 'capacity-card'
-                      : 'capacity-card disabled'
-                }
-                onClick={() => cap.available && setCapacity(cap.id)}
-              >
-                <div className="capacity-card-top">
-                  <span className="capacity-label">{cap.label}</span>
-                  <span className="capacity-short">
-                    {cap.available
-                      ? cap.bestPrice
-                        ? `از ${formatPrice(cap.bestPrice)}`
-                        : cap.short
-                      : 'ناموجود'}
-                  </span>
-                </div>
-                <p>{cap.description}</p>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        {game.bestOffer && bestOutbound ? (
-          <section className="best-deal-card" aria-label="بهترین قیمت">
-            <div className="detail-step-label">
-              <span className="detail-step-num">۲</span>
-              <h2>برو برای خرید</h2>
-            </div>
-            <div className="best-deal-card__body">
-              <div className="best-deal-card__meta">
-                <span className="best-deal-card__eyebrow">بهترین قیمت · {capacityLabel}</span>
-                <strong className="best-deal-card__price">
-                  {formatPrice(game.bestOffer.price)}
-                </strong>
-                <span className="best-deal-card__store store-mini">
-                  {game.bestOffer.store?.logo ? (
-                    <img
-                      src={game.bestOffer.store.logo}
-                      alt=""
-                      width={20}
-                      height={20}
-                      className="store-favicon"
-                    />
-                  ) : null}
-                  {game.bestOffer.store?.nameFa}
-                  {deliveryLabel(game.bestOffer.store)
-                    ? ` · ${deliveryLabel(game.bestOffer.store)}`
-                    : ''}
-                </span>
-              </div>
-              <button
-                type="button"
-                className="btn-accent best-deal-card__cta"
-                onClick={goBestStore}
-              >
-                <SolarIcon name="shop" size={20} active />
-                <span>{ctaLabel}</span>
-              </button>
-              <p className="best-deal-card__hint muted">
-                مستقیم به صفحهٔ همین بازی در فروشگاه می‌روی.
-              </p>
-            </div>
-          </section>
-        ) : (
-          <div className="best-banner empty">
-            <span>موجودی لحظه‌ای برای این بازی/ظرفیت یافت نشد</span>
-          </div>
-        )}
-
         <SegmentedTabs
           className="detail-section-chips"
           ariaLabel="بخش‌های صفحه بازی"
@@ -350,6 +262,96 @@ export default function GameDetail() {
 
           {activeTab === 'stores' && (
             <div className="detail-stores-panel">
+              <section className="capacity-section">
+                <div className="detail-step-label">
+                  <span className="detail-step-num">۱</span>
+                  <h2>ظرفیت را انتخاب کن</h2>
+                </div>
+                <p className="muted capacity-note">
+                  {isPhysical
+                    ? 'فقط ظرفیت‌های موجود در فروشگاه‌های حضوری.'
+                    : 'فقط ظرفیت‌های موجود در فروشگاه‌های آنلاین.'}
+                </p>
+                <div className="capacity-list">
+                  {(game.capacities || []).map((cap) => (
+                    <button
+                      key={cap.id}
+                      type="button"
+                      disabled={!cap.available}
+                      className={
+                        selected === cap.id
+                          ? 'capacity-card active'
+                          : cap.available
+                            ? 'capacity-card'
+                            : 'capacity-card disabled'
+                      }
+                      onClick={() => cap.available && setCapacity(cap.id)}
+                    >
+                      <div className="capacity-card-top">
+                        <span className="capacity-label">{cap.label}</span>
+                        <span className="capacity-short">
+                          {cap.available
+                            ? cap.bestPrice
+                              ? `از ${formatPrice(cap.bestPrice)}`
+                              : cap.short
+                            : 'ناموجود'}
+                        </span>
+                      </div>
+                      <p>{cap.description}</p>
+                    </button>
+                  ))}
+                </div>
+              </section>
+
+              {game.bestOffer && bestOutbound ? (
+                <section className="best-deal-card" aria-label="بهترین قیمت">
+                  <div className="detail-step-label">
+                    <span className="detail-step-num">۲</span>
+                    <h2>برو برای خرید</h2>
+                  </div>
+                  <div className="best-deal-card__body">
+                    <div className="best-deal-card__meta">
+                      <span className="best-deal-card__eyebrow">
+                        بهترین قیمت · {capacityLabel}
+                      </span>
+                      <strong className="best-deal-card__price">
+                        {formatPrice(game.bestOffer.price)}
+                      </strong>
+                      <span className="best-deal-card__store store-mini">
+                        {game.bestOffer.store?.logo ? (
+                          <img
+                            src={game.bestOffer.store.logo}
+                            alt=""
+                            width={20}
+                            height={20}
+                            className="store-favicon"
+                          />
+                        ) : null}
+                        {game.bestOffer.store?.nameFa}
+                        {deliveryLabel(game.bestOffer.store)
+                          ? ` · ${deliveryLabel(game.bestOffer.store)}`
+                          : ''}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-accent best-deal-card__cta"
+                      onClick={goBestStore}
+                    >
+                      <SolarIcon name="shop" size={20} active />
+                      <span>{ctaLabel}</span>
+                    </button>
+                    <p className="best-deal-card__hint muted">
+                      مستقیم به صفحهٔ همین بازی در فروشگاه می‌روی.
+                    </p>
+                  </div>
+                </section>
+              ) : (
+                <div className="best-banner empty">
+                  <span>موجودی لحظه‌ای برای این بازی/ظرفیت یافت نشد</span>
+                </div>
+              )}
+
               <p className="detail-compare-lead muted">
                 قیمت بقیه فروشگاه‌ها را هم ببین؛ اگر خواستی از همان‌ها بخر.
               </p>
@@ -358,12 +360,6 @@ export default function GameDetail() {
                 bestStoreId={game.bestOffer?.storeId}
                 gameId={game.id}
               />
-              {game.syncedAt && (
-                <p className="sync-meta muted">
-                  آخرین به‌روزرسانی قیمت:{' '}
-                  {new Date(game.syncedAt).toLocaleString('fa-IR')}
-                </p>
-              )}
             </div>
           )}
 

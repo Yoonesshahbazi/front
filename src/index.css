@@ -1516,8 +1516,12 @@ button.store-chip:hover {
   margin-bottom: 0;
 }
 
-.detail-stores-panel .sync-meta {
-  margin-top: 0.85rem;
+.detail-stores-panel > .capacity-section:first-child {
+  margin-top: 0;
+}
+
+.detail-stores-panel .detail-compare-lead {
+  margin-top: 1.35rem;
 }
 
 .store-price-list {

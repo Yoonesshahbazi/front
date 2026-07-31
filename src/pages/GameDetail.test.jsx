@@ -1,0 +1,91 @@
+import { describe, expect, it, vi } from 'vitest';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import GameDetail from './GameDetail';
+
+const game = {
+  id: 'ps-painkiller',
+  title: 'Painkiller',
+  titleFa: 'پین‌کیلر',
+  console: 'playstation',
+  cover: '/media/covers/painkiller.webp',
+  description: 'توضیح کوتاه بازی.',
+  syncedAt: '2026-07-28T08:30:53Z',
+  selectedCapacity: 3,
+  capacities: [
+    { id: 3, label: 'ظرفیت ۳', short: 'آنلاین', description: 'فقط آنلاین', available: true, bestPrice: 1180000 },
+  ],
+  bestOffer: {
+    price: 1180000,
+    storeId: 'nakhl',
+    store: { nameFa: 'نخل مارکت', productUrl: 'https://example.com/p' },
+    productUrl: 'https://example.com/p',
+  },
+  offers: [],
+  reviews: [],
+};
+
+vi.mock('../services/api', () => ({
+  api: {
+    getGame: vi.fn(async () => game),
+    getBlogPosts: vi.fn(async () => ({ results: [] })),
+  },
+}));
+
+vi.mock('../context/UserAuthContext', () => ({
+  useUserAuth: () => ({ isAuthenticated: true }),
+}));
+
+vi.mock('../components/MediaImage', () => ({
+  default: ({ alt }) => <img alt={alt || ''} />,
+}));
+
+function renderDetail() {
+  return render(
+    <MemoryRouter initialEntries={['/game/ps-painkiller']}>
+      <Routes>
+        <Route path="/game/:id" element={<GameDetail />} />
+      </Routes>
+    </MemoryRouter>,
+  );
+}
+
+describe('GameDetail layout', () => {
+  it('puts the tabs right after the price sync line', async () => {
+    const { container } = renderDetail();
+    await screen.findByRole('tablist');
+
+    const info = container.querySelector('.detail-info');
+    const children = [...info.children];
+    expect(children[0]).toHaveClass('detail-sync-top');
+    expect(children[1]).toHaveClass('detail-section-chips');
+  });
+
+  it('keeps capacity and buy steps inside the compare tab', async () => {
+    const { container } = renderDetail();
+    await screen.findByRole('tablist');
+
+    const panel = container.querySelector('.detail-stores-panel');
+    expect(panel).toBeTruthy();
+    expect(panel.textContent).toContain('ظرفیت را انتخاب کن');
+    expect(panel.textContent).toContain('برو برای خرید');
+
+    const steps = [...panel.querySelectorAll('.detail-step-num')].map(
+      (el) => el.textContent,
+    );
+    expect(steps).toEqual(['۱', '۲']);
+  });
+
+  it('hides the steps when another tab is open', async () => {
+    const user = userEvent.setup();
+    renderDetail();
+    await screen.findByRole('tablist');
+
+    await user.click(screen.getByRole('tab', { name: /داستان/ }));
+    await waitFor(() => {
+      expect(screen.queryByText('ظرفیت را انتخاب کن')).toBeNull();
+    });
+    expect(screen.queryByText('برو برای خرید')).toBeNull();
+  });
+});
