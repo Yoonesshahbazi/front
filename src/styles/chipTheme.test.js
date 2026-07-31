@@ -12,8 +12,8 @@ function ruleBody(selector) {
 
 describe('selected filter chip theme', () => {
   it('defines the mustard/orange chip tokens', () => {
-    expect(css).toContain('--chip-active-bg: #423122;');
-    expect(css).toContain('--chip-active-border: #b37332;');
+    expect(css).toContain('--chip-active-bg: #4a382b;');
+    expect(css).toContain('--chip-active-border: #ff9110;');
     expect(css).toContain('--chip-active-text: #ffffff;');
   });
 
