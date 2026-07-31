@@ -99,9 +99,9 @@
   --field-error-msg: var(--danger);
   --checkbox-checked: #45c9a8;
 
-  /* Selected filter chip: white label on mustard with an orange outline */
-  --chip-active-bg: #423122;
-  --chip-active-border: #b37332;
+  /* Selected filter chip: white on mustard + orange outline (dark-mode chip) */
+  --chip-active-bg: #4a382b;
+  --chip-active-border: #ff9110;
   --chip-active-text: #ffffff;
 
   font-family: 'Vazirmatn', system-ui, sans-serif;
