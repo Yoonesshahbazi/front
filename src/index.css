@@ -1164,26 +1164,110 @@ button.store-chip:hover {
   color: var(--text);
 }
 
-.detail-hero-card {
-  border-radius: 28px;
+/* Detail hero — same cover-first glass language as the game cards */
+.game-hero {
+  position: relative;
+  border-radius: var(--radius);
   overflow: hidden;
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
   margin-bottom: 1.25rem;
 }
 
-.detail-cover {
+.game-hero-cover {
   aspect-ratio: 16 / 11;
 }
 
-.detail-info h1 {
-  margin: 0.5rem 0 0.25rem;
-  font-size: 1.55rem;
+.game-hero-console {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
 }
 
-.release {
+.game-hero-glass {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 3rem 1.05rem 1rem;
+  background: linear-gradient(
+    to top,
+    rgba(27, 27, 29, 0.96) 0%,
+    rgba(35, 35, 39, 0.9) 45%,
+    rgba(35, 35, 39, 0.4) 78%,
+    transparent 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.game-hero-eyebrow {
+  margin: 0;
+  font-size: 0.8rem;
   color: var(--muted);
-  margin: 0 0 0.85rem;
+}
+
+.game-hero-glass h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.game-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(27, 27, 29, 0.55);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.hero-chip--legal {
+  color: var(--success-on);
+  border-color: rgba(79, 214, 181, 0.35);
+  background: var(--success-soft);
+}
+
+.game-hero-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0.1rem 0 0;
+  font-size: 0.85rem;
+}
+
+.game-hero-price .price {
+  font-size: 1.12rem;
+}
+
+@media (max-width: 420px) {
+  .game-hero-cover {
+    aspect-ratio: 4 / 3;
+  }
+
+  .game-hero-glass {
+    padding: 2.5rem 0.85rem 0.85rem;
+  }
+
+  .game-hero-glass h1 {
+    font-size: 1.15rem;
+  }
 }
 
 .detail-step-label {
@@ -1201,34 +1285,15 @@ button.store-chip:hover {
 .detail-step-num {
   display: inline-grid;
   place-items: center;
-  width: 1.55rem;
-  height: 1.55rem;
+  width: 1.5rem;
+  height: 1.5rem;
   border-radius: 999px;
-  background: var(--accent);
-  color: #1b1b1d;
-  font-size: 0.8rem;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-
-.platform-row {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  flex-wrap: wrap;
-}
-
-.platform-icon {
+  background: var(--accent-soft);
+  border: 1px solid rgba(255, 145, 16, 0.45);
+  color: var(--accent);
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  opacity: 0.9;
-}
-
-.platform-row .divider {
-  width: 1px;
-  height: 14px;
-  background: var(--border);
+  flex-shrink: 0;
 }
 
 .desc {
@@ -1270,14 +1335,11 @@ button.store-chip:hover {
 
 .best-deal-card__body {
   display: grid;
-  gap: 0.85rem;
-  padding: 1.1rem 1.15rem 1.15rem;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 145, 16, 0.45);
-  background:
-    radial-gradient(ellipse 90% 80% at 100% 0%, rgba(255, 145, 16, 0.18), transparent 55%),
-    var(--bg-card);
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
+  gap: 0.8rem;
+  padding: 1rem 1.05rem 1.05rem;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
 }
 
 .best-deal-card__meta {
@@ -3485,12 +3547,19 @@ a.carousel-slide {
 }
 
 .capacity-label {
-  background: var(--accent);
-  color: #1b1b1d;
+  background: var(--accent-soft);
+  border: 1px solid rgba(255, 145, 16, 0.35);
+  color: var(--accent);
   font-weight: 700;
   font-size: 0.8rem;
-  padding: 0.2rem 0.55rem;
-  border-radius: 6px;
+  padding: 0.18rem 0.55rem;
+  border-radius: 8px;
+}
+
+.capacity-card.active .capacity-label {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #1b1b1d;
 }
 
 .capacity-short {
@@ -3504,23 +3573,6 @@ a.carousel-slide {
   font-size: 0.9rem;
 }
 
-.platform-badge {
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 6px;
-  padding: 0.15rem 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.legal-badge {
-  background: #2a9d6a;
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 0.2rem 0.55rem;
-  border-radius: 999px;
-}
-
 .delivery-badge {
   background: rgba(255, 145, 16, 0.18);
   color: var(--accent);
@@ -3529,12 +3581,6 @@ a.carousel-slide {
   font-weight: 700;
   padding: 0.2rem 0.55rem;
   border-radius: 999px;
-}
-
-.score-badge {
-  color: var(--accent);
-  font-weight: 700;
-  font-size: 0.9rem;
 }
 
 .story-label {

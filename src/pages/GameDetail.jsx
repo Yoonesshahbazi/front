@@ -6,12 +6,12 @@ import StoreReviews from '../components/StoreReviews';
 import SegmentedTabs from '../components/SegmentedTabs';
 import EmptyState from '../components/EmptyState';
 import SolarIcon from '../components/SolarIcon';
-import { formatPrice, consoleLabel } from '../utils/format';
+import { formatPrice } from '../utils/format';
 import { deliveryLabel } from '../utils/delivery';
 import { getOfferOutbound } from '../utils/storeEntry';
 import { openStoreOutbound } from '../utils/openStoreOutbound';
 import { useUserAuth } from '../context/UserAuthContext';
-import MediaImage from '../components/MediaImage';
+import GameHero from '../components/GameHero';
 import Seo, { absoluteAssetUrl } from '../components/Seo';
 import JsonLd from '../components/JsonLd';
 import GameOffersTable from '../components/GameOffersTable';
@@ -135,7 +135,6 @@ export default function GameDetail() {
   const desc = game.description || '';
   const STORY_PREVIEW = 280;
   const short = desc.length > STORY_PREVIEW ? desc.slice(0, STORY_PREVIEW) + '...' : desc;
-  const media = game.cover || game.banner;
   const capacityLabel =
     (game.capacities || []).find((c) => c.id === selected)?.label ||
     (selected ? `ظرفیت ${selected}` : '');
@@ -214,50 +213,9 @@ export default function GameDetail() {
         </span>
       </div>
 
-      <div className="detail-hero-card">
-        <div className={`cover-fallback cover-${game.console} detail-cover`}>
-          {media ? (
-            <MediaImage
-              src={media}
-              alt={game.title}
-              width={1200}
-              height={825}
-              sizes="(max-width: 560px) 100vw, 560px"
-              priority
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
-            />
-          ) : (
-            <span className="cover-title">{game.title}</span>
-          )}
-        </div>
-      </div>
+      <GameHero game={game} bestOffer={game.bestOffer} />
 
       <div className="detail-info">
-        <div className="platform-row">
-          {game.platforms?.map((p) => (
-            <span key={p} className="platform-badge">
-              {p.toUpperCase()}
-            </span>
-          ))}
-          {game.legalAccount && (
-            <span className="legal-badge">اکانت قانونی</span>
-          )}
-          {game.score != null && (
-            <span className="score-badge">امتیاز: {game.score}</span>
-          )}
-        </div>
-
-        <h1>قیمت اکانت {game.title || game.titleFa || 'بازی'}</h1>
-        <p className="release">
-          {game.titleFa && game.title && game.titleFa !== game.title
-            ? `${game.titleFa} · `
-            : null}
-          {game.releaseYear ? `${game.releaseYear} · ` : null}
-          {consoleLabel(game.console)}
-          {game.legalAccount ? ' · اکانت قانونی' : null}
-        </p>
         {game.syncedAt ? (
           <p className="sync-meta detail-sync-top muted">
             آخرین به‌روزرسانی قیمت:{' '}
