@@ -205,7 +205,7 @@ export default function GameDetail() {
       />
       <div className="detail-nav">
         <Link to={listPath} className="icon-btn" aria-label="بازگشت به لیست">
-          ›
+          <SolarIcon name="back" size={22} />
         </Link>
         <span className="detail-crumb">
           {isPhysical ? 'حضوری · ' : ''}

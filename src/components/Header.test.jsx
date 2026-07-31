@@ -28,4 +28,15 @@ describe('Header', () => {
       '/games',
     );
   });
+
+  it('uses an icon-only search submit with aria-label', () => {
+    render(
+      <MemoryRouter>
+        <Header />
+      </MemoryRouter>,
+    );
+    const btn = screen.getByRole('button', { name: 'جستجو' });
+    expect(btn).toHaveClass('btn-search-icon');
+    expect(btn.textContent.trim()).toBe('');
+  });
 });

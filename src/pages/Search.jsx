@@ -6,6 +6,7 @@ import EmptyState from '../components/EmptyState';
 import Pagination from '../components/Pagination';
 import SegmentedTabs from '../components/SegmentedTabs';
 import Field from '../components/Field';
+import SolarIcon from '../components/SolarIcon';
 import Seo from '../components/Seo';
 import { unwrapList } from '../utils/pagination';
 import { toPersianDigits } from '../utils/digits';
@@ -130,8 +131,8 @@ export default function Search() {
           placeholder="مثلاً فیفا ۲۵، اسپایدرمن، FC 25…"
           aria-label="جستجوی بازی"
         />
-        <button type="submit" className="btn-accent">
-          جستجو
+        <button type="submit" className="btn-search-icon" aria-label="جستجو">
+          <SolarIcon name="search" size={20} />
         </button>
       </form>
 

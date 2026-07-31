@@ -88,4 +88,11 @@ describe('GameDetail layout', () => {
     });
     expect(screen.queryByText('برو برای خرید')).toBeNull();
   });
+
+  it('uses a Solar back icon instead of a text chevron', async () => {
+    renderDetail();
+    const back = await screen.findByRole('link', { name: 'بازگشت به لیست' });
+    expect(back.querySelector('.solar-icon')).toBeTruthy();
+    expect(back.textContent.trim()).toBe('');
+  });
 });

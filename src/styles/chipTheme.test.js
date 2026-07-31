@@ -36,4 +36,11 @@ describe('selected filter chip theme', () => {
     const body = ruleBody('.segmented-tab,\n.channel-tab');
     expect(body).toContain('border: 1px solid transparent');
   });
+
+  it('styles the search icon button with the same mustard chip tokens', () => {
+    const body = ruleBody('.btn-search-icon');
+    expect(body).toContain('background: var(--chip-active-bg)');
+    expect(body).toContain('border: 1px solid var(--chip-active-border)');
+    expect(body).toContain('color: var(--chip-active-text)');
+  });
 });

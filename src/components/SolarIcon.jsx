@@ -24,6 +24,9 @@ import HeartLinear from '../assets/icons/heart-linear.svg?react';
 import HeartBold from '../assets/icons/heart-bold.svg?react';
 import MapPointLinear from '../assets/icons/map-point-linear.svg?react';
 import MapPointBold from '../assets/icons/map-point-bold.svg?react';
+import MagniferLinear from '../assets/icons/magnifer-linear.svg?react';
+import MagniferBold from '../assets/icons/magnifer-bold.svg?react';
+import ArrowLeftLinear from '../assets/icons/alt-arrow-left-linear.svg?react';
 
 export const CORE_ICONS = {
   home: { linear: HomeLinear, bold: HomeBold },
@@ -39,6 +42,8 @@ export const CORE_ICONS = {
   close: { linear: CloseLinear, bold: CloseLinear },
   heart: { linear: HeartLinear, bold: HeartBold },
   navigate: { linear: MapPointLinear, bold: MapPointBold },
+  search: { linear: MagniferLinear, bold: MagniferBold },
+  back: { linear: ArrowLeftLinear, bold: ArrowLeftLinear },
 };
 
 export default function SolarIcon({

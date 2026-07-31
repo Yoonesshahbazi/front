@@ -56,8 +56,8 @@ export default function Header() {
             onChange={(e) => setQ(e.target.value)}
             aria-label="جستجوی بازی"
           />
-          <button type="submit" className="btn-accent">
-            جستجو
+          <button type="submit" className="btn-search-icon" aria-label="جستجو">
+            <SolarIcon name="search" size={20} />
           </button>
         </form>
 

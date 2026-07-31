@@ -220,6 +220,36 @@ img {
   min-height: 44px;
 }
 
+/* Search submit — white icon on mustard with orange outline */
+.btn-search-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 12px;
+  background: var(--chip-active-bg);
+  border: 1px solid var(--chip-active-border);
+  color: var(--chip-active-text);
+  cursor: pointer;
+  transition: filter 0.18s ease, border-color 0.18s ease;
+}
+
+.btn-search-icon .solar-icon {
+  color: inherit;
+}
+
+.btn-search-icon:hover {
+  filter: brightness(1.1);
+}
+
+.btn-search-icon:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .search-page-form {
   display: flex;
   gap: 0.55rem;
@@ -1158,6 +1188,12 @@ button.store-chip:hover {
   color: var(--text);
   font-size: 1.35rem;
   line-height: 1;
+  text-decoration: none;
+}
+
+.icon-btn .solar-icon {
+  color: inherit;
+  display: block;
 }
 
 .detail-crumb {
@@ -2637,11 +2673,8 @@ button.store-chip:hover {
   }
 
   .search-page-form {
-    flex-direction: column;
-  }
-
-  .search-page-form .btn-accent {
-    width: 100%;
+    flex-direction: row;
+    align-items: stretch;
   }
 
   .search-filters {
