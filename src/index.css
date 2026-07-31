@@ -98,6 +98,12 @@
   --field-error: #f08a80;
   --field-error-msg: var(--danger);
   --checkbox-checked: #45c9a8;
+
+  /* Selected filter chip: white label on mustard with an orange outline */
+  --chip-active-bg: #423122;
+  --chip-active-border: #b37332;
+  --chip-active-text: #ffffff;
+
   font-family: 'Vazirmatn', system-ui, sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -484,7 +490,8 @@ img {
   gap: 0.4rem;
   min-width: 5.5rem;
   padding: 0.5rem 0.95rem;
-  border: none;
+  /* Transparent ring keeps idle and active chips the same size */
+  border: 1px solid transparent;
   border-radius: 999px;
   background: transparent;
   text-decoration: none;
@@ -498,7 +505,7 @@ img {
   transition:
     color 0.18s ease,
     background 0.18s ease,
-    box-shadow 0.18s ease;
+    border-color 0.18s ease;
 }
 
 .segmented-tab .solar-icon,
@@ -521,10 +528,10 @@ img {
 
 .segmented-tab.active,
 .channel-tab.active {
-  color: #1b1b1d;
-  background: var(--accent);
+  color: var(--chip-active-text);
+  background: var(--chip-active-bg);
+  border-color: var(--chip-active-border);
   font-weight: 700;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
 }
 
 .segmented-tab.active .solar-icon,
@@ -544,7 +551,7 @@ img {
 }
 
 .segmented-tab.active .segmented-tab-count {
-  background: rgba(0, 0, 0, 0.14);
+  background: rgba(255, 255, 255, 0.16);
   color: inherit;
 }
 
@@ -978,9 +985,9 @@ button.store-chip:hover {
 }
 
 .store-chip.active {
-  color: var(--accent);
-  border-color: rgba(255, 145, 16, 0.55);
-  background: var(--accent-soft);
+  color: var(--chip-active-text);
+  border-color: var(--chip-active-border);
+  background: var(--chip-active-bg);
 }
 
 .stores-strip-hint {
@@ -1106,7 +1113,7 @@ button.store-chip:hover {
 }
 
 .tab {
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
   color: var(--muted);
   padding: 0.45rem 0.9rem;
@@ -1115,8 +1122,9 @@ button.store-chip:hover {
 }
 
 .tab.active {
-  background: var(--accent);
-  color: #1b1b1d;
+  background: var(--chip-active-bg);
+  border-color: var(--chip-active-border);
+  color: var(--chip-active-text);
   font-weight: 700;
 }
 
@@ -1468,43 +1476,6 @@ button.store-chip:hover {
 
 .detail-section-chips::-webkit-scrollbar {
   display: none;
-}
-
-.detail-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  flex: 0 0 auto;
-  white-space: nowrap;
-  border: none;
-  background: transparent;
-  color: var(--text);
-  border-radius: 999px;
-  padding: 0.5rem 0.9rem;
-  font: inherit;
-  font-size: 0.88rem;
-  font-weight: 400;
-  cursor: pointer;
-  transition: color 0.18s ease, background 0.18s ease;
-}
-
-.detail-chip:hover {
-  color: var(--text);
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.detail-chip.active {
-  background: var(--accent);
-  color: #1b1b1d;
-  font-weight: 700;
-}
-
-.detail-chip .solar-icon {
-  flex-shrink: 0;
-}
-
-.detail-chip.active .solar-icon {
-  color: inherit;
 }
 
 .detail-tab-panel {
