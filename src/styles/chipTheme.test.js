@@ -44,4 +44,15 @@ describe('selected filter chip theme', () => {
     expect(body).toContain('color: var(--chip-active-text)');
     expect(body).toContain('border-radius: 50%');
   });
+
+  it('removes focus rings from buttons and button-like controls', () => {
+    expect(css).toContain('button:focus-visible');
+    expect(css).toContain('.btn-search-icon:focus-visible');
+    expect(css).toMatch(
+      /button:focus-visible[\s\S]*?\{\s*outline:\s*none;/,
+    );
+    // Inputs still get a keyboard ring
+    const field = ruleBody('.cm-field__control:focus-visible');
+    expect(field).toContain('outline: 2px solid var(--accent)');
+  });
 });
