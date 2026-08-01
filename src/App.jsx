@@ -10,6 +10,7 @@ import ReferralCapture from './components/ReferralCapture';
 import AnalyticsRouteTracker from './components/AnalyticsRouteTracker';
 import SeoStaticCleanup from './components/SeoStaticCleanup';
 import BlurClickFocus from './components/BlurClickFocus';
+import ScrollToTop from './components/ScrollToTop';
 import { TELEGRAM_URL } from './constants/social';
 import { ENABLE_CART_AND_ORDERS } from './constants/features';
 
@@ -120,6 +121,7 @@ export default function App() {
       {/* CartProvider stays mounted so dormant cart code never crashes if touched. */}
       <CartProvider>
         <BrowserRouter>
+          <ScrollToTop />
           <AnalyticsRouteTracker />
           <Routes>
             <Route element={<PublicLayout />}>
