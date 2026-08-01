@@ -18,11 +18,20 @@ const game = {
   ],
   bestOffer: {
     price: 1180000,
+    capacity: 3,
     storeId: 'nakhl',
     store: { nameFa: 'نخل مارکت', productUrl: 'https://example.com/p' },
     productUrl: 'https://example.com/p',
   },
-  offers: [],
+  offers: [
+    {
+      price: 1180000,
+      capacity: 3,
+      storeId: 'nakhl',
+      store: { nameFa: 'نخل مارکت', productUrl: 'https://example.com/p' },
+      productUrl: 'https://example.com/p',
+    },
+  ],
   reviews: [],
 };
 
@@ -94,5 +103,14 @@ describe('GameDetail layout', () => {
     const back = await screen.findByRole('link', { name: 'بازگشت به لیست' });
     expect(back.querySelector('.solar-icon')).toBeTruthy();
     expect(back.textContent.trim()).toBe('');
+  });
+
+  it('hides the other-stores list when the best deal is the only offer', async () => {
+    const { container } = renderDetail();
+    await screen.findByText('برو برای خرید');
+    expect(
+      screen.queryByText(/قیمت بقیه فروشگاه‌ها را هم ببین/),
+    ).toBeNull();
+    expect(container.querySelector('.store-price-list')).toBeNull();
   });
 });

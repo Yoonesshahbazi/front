@@ -8,6 +8,7 @@ import EmptyState from '../components/EmptyState';
 import SolarIcon from '../components/SolarIcon';
 import { formatPrice } from '../utils/format';
 import { deliveryLabel } from '../utils/delivery';
+import { offersExcludingBest } from '../utils/offerList';
 import { getOfferOutbound } from '../utils/storeEntry';
 import { openStoreOutbound } from '../utils/openStoreOutbound';
 import { useUserAuth } from '../context/UserAuthContext';
@@ -95,6 +96,10 @@ export default function GameDetail() {
   const selected = capacity ?? game?.selectedCapacity;
   const bestOutbound = useMemo(
     () => (game?.bestOffer ? getOfferOutbound(game.bestOffer, game.id) : ''),
+    [game],
+  );
+  const otherOffers = useMemo(
+    () => offersExcludingBest(game?.offers, game?.bestOffer),
     [game],
   );
   const returnTo = `${location.pathname}${location.search}`;
@@ -352,14 +357,24 @@ export default function GameDetail() {
                 </div>
               )}
 
-              <p className="detail-compare-lead muted">
-                قیمت بقیه فروشگاه‌ها را هم ببین؛ اگر خواستی از همان‌ها بخر.
-              </p>
-              <StorePriceList
-                offers={game.offers}
-                bestStoreId={game.bestOffer?.storeId}
-                gameId={game.id}
-              />
+              {otherOffers.length > 0 ? (
+                <>
+                  <p className="detail-compare-lead muted">
+                    قیمت بقیه فروشگاه‌ها را هم ببین؛ اگر خواستی از همان‌ها بخر.
+                  </p>
+                  <StorePriceList
+                    offers={otherOffers}
+                    bestStoreId={null}
+                    gameId={game.id}
+                  />
+                </>
+              ) : game.bestOffer ? null : (
+                <StorePriceList
+                  offers={game.offers}
+                  bestStoreId={null}
+                  gameId={game.id}
+                />
+              )}
             </div>
           )}
 
