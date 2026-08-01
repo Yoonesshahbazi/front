@@ -9,6 +9,7 @@ import Snackbar from './components/Snackbar';
 import ReferralCapture from './components/ReferralCapture';
 import AnalyticsRouteTracker from './components/AnalyticsRouteTracker';
 import SeoStaticCleanup from './components/SeoStaticCleanup';
+import BlurClickFocus from './components/BlurClickFocus';
 import { TELEGRAM_URL } from './constants/social';
 import { ENABLE_CART_AND_ORDERS } from './constants/features';
 
@@ -54,6 +55,7 @@ function PublicLayout() {
   return (
     <div className="app-shell">
       <SeoStaticCleanup />
+      <BlurClickFocus />
       <ReferralCapture />
       <Header />
       <ToastHost />

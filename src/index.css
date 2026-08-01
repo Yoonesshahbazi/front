@@ -120,9 +120,34 @@
   box-sizing: border-box;
 }
 
+button,
+a,
+summary,
+[role='button'],
+[type='button'],
+[type='submit'],
+[type='reset'],
+.tab,
+.segmented-tab,
+.channel-tab,
+.store-chip,
+.page-btn,
+.icon-btn,
+.btn-search-icon,
+.capacity-card,
+.carousel-nav,
+.carousel-dots .dot {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button::-moz-focus-inner {
+  border: 0;
+}
+
 html {
   /* Clip rather than scroll when a child briefly overflows (e.g. long nav). */
   overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 
 html,
@@ -297,7 +322,7 @@ img {
   flex-shrink: 0;
 }
 
-/* Inputs keep a keyboard focus ring; buttons do not show a click/focus ring. */
+/* Inputs keep a keyboard focus ring; everything clickable does not. */
 .cm-field__control:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
@@ -305,6 +330,14 @@ img {
 
 button:focus,
 button:focus-visible,
+button:active,
+a:focus,
+a:focus-visible,
+a:active,
+summary:focus,
+summary:focus-visible,
+[role='button']:focus,
+[role='button']:focus-visible,
 [type='button']:focus,
 [type='button']:focus-visible,
 [type='submit']:focus,
@@ -344,9 +377,16 @@ button:focus-visible,
 .blog-card:focus,
 .blog-card:focus-visible,
 .carousel-slide:focus,
-.carousel-slide:focus-visible {
-  outline: none;
-  box-shadow: none;
+.carousel-slide:focus-visible,
+.carousel-nav:focus,
+.carousel-nav:focus-visible,
+.capacity-card:focus,
+.capacity-card:focus-visible,
+.cm-select__trigger:focus,
+.cm-select__trigger:focus-visible,
+.cm-select__option:focus,
+.cm-select__option:focus-visible {
+  outline: none !important;
 }
 
 .header-nav a:hover,
