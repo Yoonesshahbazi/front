@@ -7,12 +7,13 @@ import { sanitizeHtml } from '../utils/sanitizeHtml';
 import Seo, { absoluteAssetUrl } from '../components/Seo';
 import JsonLd from '../components/JsonLd';
 import { resolveMediaUrl } from '../utils/media';
-import { articleJsonLd, breadcrumbJsonLd } from '../utils/jsonld';
 import {
   extractGameLinksFromHtml,
   isOriginalBlogSource,
 } from '../utils/blogGameLinks';
+import { extractBlogFaq } from '../utils/blogFaq';
 import { formatSyncDate } from '../utils/formatSync';
+import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '../utils/jsonld';
 
 function readingMinutes(htmlOrText) {
   const text = String(htmlOrText || '')
@@ -101,6 +102,7 @@ export default function BlogPost() {
     ? absoluteAssetUrl(resolveMediaUrl(post.coverImage))
     : undefined;
   const gameLinks = extractGameLinksFromHtml(bodyHtml);
+  const faqItems = extractBlogFaq(bodyHtml);
   const original = isOriginalBlogSource(post.sourceUrl);
   const sourceLabel =
     post.siteNameFa || post.siteName || (original ? 'کورمگا' : 'سایت معتبر');
@@ -121,6 +123,7 @@ export default function BlogPost() {
             { name: 'بلاگ', url: '/blog' },
             { name: title, url: `/blog/${post.slug}` },
           ]),
+          faqJsonLd(faqItems),
         ]}
       />
       <Link to="/blog" className="link-accent blog-back">

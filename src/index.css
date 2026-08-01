@@ -2081,6 +2081,87 @@ button.store-chip:hover {
   color: var(--accent);
 }
 
+.zoomg-body .blog-cta {
+  margin: 1.25rem 0 1.5rem;
+}
+
+.zoomg-body .blog-cta-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #141414;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: 1px solid color-mix(in srgb, var(--accent) 70%, #000);
+}
+
+.zoomg-body .blog-cta-link:hover {
+  filter: brightness(1.05);
+}
+
+.zoomg-body .blog-faq {
+  margin: 2rem 0 1.25rem;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.zoomg-body .blog-faq > h2 {
+  margin: 1.35rem 0 0.85rem;
+  font-size: 1.12rem;
+  font-weight: 750;
+  color: var(--text);
+}
+
+.zoomg-body .blog-faq-item {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+  margin: 0 0 0.55rem;
+  overflow: hidden;
+}
+
+.zoomg-body .blog-faq-item summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.85rem 1rem;
+  font-weight: 650;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+.zoomg-body .blog-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.zoomg-body .blog-faq-item summary::after {
+  content: '+';
+  float: left;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.zoomg-body .blog-faq-item[open] summary::after {
+  content: '−';
+}
+
+.zoomg-body .blog-faq-a {
+  padding: 0 1rem 0.95rem;
+}
+
+.zoomg-body .blog-faq-a p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.75;
+  font-size: 0.95rem;
+}
+
 .blog-source-box {
   margin-top: 2rem;
   padding: 1rem 1.1rem;

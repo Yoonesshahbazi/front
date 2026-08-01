@@ -2,7 +2,55 @@
  * Short buying-guide tile copy — written to fit 4-up cards without ellipsis.
  * Prefer explicit titles over truncating long SEO headlines.
  */
+
+/** Hot SEO guides first (product priority), checklist last. */
+export const GUIDE_PRIORITY_SLUGS = [
+  'gheymat-account-fc-27',
+  'gheymat-account-black-ops-7',
+  'gheymat-account-battlefield-6',
+  'gheymat-account-ghost-of-yotei',
+  'gheymat-account-resident-evil-requiem',
+  'gheymat-account-ac-shadows',
+  'gheymat-account-mortal-kombat-1',
+  'checklist-kharid-account-ghanooni',
+];
+
 const BY_SLUG = {
+  'gheymat-account-fc-27': {
+    chip: 'FC 27',
+    title: 'FC 27؛ ظرفیت و ادیشن',
+    cta: 'مشاهده راهنما',
+  },
+  'gheymat-account-black-ops-7': {
+    chip: 'Black Ops 7',
+    title: 'BO7؛ مولتی یا کمپین؟',
+    cta: 'مشاهده راهنما',
+  },
+  'gheymat-account-battlefield-6': {
+    chip: 'Battlefield',
+    title: 'BF6؛ ظرفیت آنلاین',
+    cta: 'مشاهده راهنما',
+  },
+  'gheymat-account-ghost-of-yotei': {
+    chip: 'Yotei',
+    title: 'Yotei؛ کدوم ظرفیت؟',
+    cta: 'مشاهده راهنما',
+  },
+  'gheymat-account-resident-evil-requiem': {
+    chip: 'RE Requiem',
+    title: 'Requiem؛ ادیشن و ظرفیت',
+    cta: 'مشاهده راهنما',
+  },
+  'gheymat-account-ac-shadows': {
+    chip: 'AC Shadows',
+    title: 'Shadows؛ قبل خرید',
+    cta: 'مشاهده راهنما',
+  },
+  'gheymat-account-mortal-kombat-1': {
+    chip: 'MK1',
+    title: 'MK1؛ آنلاین یا استوری',
+    cta: 'مشاهده راهنما',
+  },
   'kharid-account-borderlands-4': {
     chip: 'Borderlands',
     title: 'Borderlands 4؛ اکانت قانونی چند؟',
@@ -16,11 +64,6 @@ const BY_SLUG = {
   'kharid-account-spiderman-2': {
     chip: 'اسپایدرمن',
     title: 'اسپایدرمن ۲؛ قیمت و ظرفیت',
-    cta: 'مشاهده راهنما',
-  },
-  'gheymat-account-fc-27': {
-    chip: 'FC 27',
-    title: 'FC 27؛ قبل خرید چی بگیریم؟',
     cta: 'مشاهده راهنما',
   },
   'checklist-kharid-account-ghanooni': {
@@ -71,13 +114,17 @@ export function guideCardCopy(post) {
   };
 }
 
-/** Keep a single row of four guide tiles (game guides before generic checklist). */
+/** Keep a single row of guide tiles; hot money SEO first. */
 export function pickGuideCards(guides, limit = 4) {
   const list = Array.isArray(guides) ? [...guides] : [];
-  list.sort((a, b) => {
-    const rank = (p) =>
-      String(p?.slug || '').startsWith('checklist-') ? 1 : 0;
-    return rank(a) - rank(b);
-  });
+  const rankOf = (slug) => {
+    const s = String(slug || '');
+    // Checklist is useful but never crowds out game money pages.
+    if (s.startsWith('checklist-')) return 90;
+    const i = GUIDE_PRIORITY_SLUGS.indexOf(s);
+    if (i >= 0) return i;
+    return 40;
+  };
+  list.sort((a, b) => rankOf(a?.slug) - rankOf(b?.slug));
   return list.slice(0, limit);
 }

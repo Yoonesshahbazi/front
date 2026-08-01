@@ -21,18 +21,22 @@ describe('guideCardCopy', () => {
     expect(copy.title).not.toContain('...');
   });
 
-  it('limits guide list to four cards and deprioritizes checklist', () => {
+  it('limits guide list to four cards and prioritizes hot SEO games', () => {
     const five = [
       { slug: 'checklist-kharid-account-ghanooni' },
       { slug: 'kharid-account-borderlands-4' },
-      { slug: 'doom-dark-ages-zarfiat-account' },
-      { slug: 'kharid-account-spiderman-2' },
+      { slug: 'gheymat-account-battlefield-6' },
+      { slug: 'gheymat-account-black-ops-7' },
       { slug: 'gheymat-account-fc-27' },
     ];
     const picked = pickGuideCards(five);
     expect(picked).toHaveLength(4);
-    expect(picked.map((g) => g.slug)).not.toContain(
-      'checklist-kharid-account-ghanooni',
-    );
+    expect(picked.map((g) => g.slug)).toEqual([
+      'gheymat-account-fc-27',
+      'gheymat-account-black-ops-7',
+      'gheymat-account-battlefield-6',
+      'kharid-account-borderlands-4',
+    ]);
   });
 });
+
