@@ -15,6 +15,29 @@ export const GUIDE_PRIORITY_SLUGS = [
   'checklist-kharid-account-ghanooni',
 ];
 
+/** Prefer live game covers when blog cover_image is stale/404. */
+export const GUIDE_COVER_BY_SLUG = {
+  'gheymat-account-fc-27': '/covers/ps-ea-fc-27.jpg',
+  'gheymat-account-black-ops-7':
+    '/media/covers/ps-call-of-duty-black-ops-7-c28c2c27a9.webp',
+  'gheymat-account-battlefield-6': '/covers/ps-battlefield-6-v2.jpg',
+  'gheymat-account-ghost-of-yotei':
+    '/media/covers/ps-ghost-of-yotei-0b66c74dec.webp',
+  'gheymat-account-resident-evil-requiem': '/covers/ps-resident-evil-requiem.jpg',
+  'gheymat-account-ac-shadows': '/covers/ps-ac-shadows.jpg',
+  'gheymat-account-mortal-kombat-1':
+    '/media/covers/ps-mortal-kombat-1-7df72f05ac.webp',
+  'kharid-account-borderlands-4': '/covers/ps-borderlands4.jpg',
+  'kharid-account-spiderman-2': '/covers/ps-spiderman2.jpg',
+  'doom-dark-ages-zarfiat-account': '/covers/ps-doom-dark-ages.jpg',
+};
+
+/** Cover for a guide tile — mapped game art first, then post cover. */
+export function guideCoverSrc(post) {
+  const slug = post?.slug || '';
+  return GUIDE_COVER_BY_SLUG[slug] || post?.coverImage || '';
+}
+
 const BY_SLUG = {
   'gheymat-account-fc-27': {
     chip: 'FC 27',
@@ -114,8 +137,8 @@ export function guideCardCopy(post) {
   };
 }
 
-/** Keep a single row of guide tiles; hot money SEO first. */
-export function pickGuideCards(guides, limit = 4) {
+/** Ordered guide tiles for the belt; hot money SEO first. Default: 8 (two swipe pages). */
+export function pickGuideCards(guides, limit = 8) {
   const list = Array.isArray(guides) ? [...guides] : [];
   const rankOf = (slug) => {
     const s = String(slug || '');

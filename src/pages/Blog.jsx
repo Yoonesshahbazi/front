@@ -6,7 +6,11 @@ import BlogCover from '../components/BlogCover';
 import EmptyState from '../components/EmptyState';
 import { shortBlogTitle } from '../utils/blogTitle';
 import { isOriginalBlogSource } from '../utils/blogGameLinks';
-import { guideCardCopy, pickGuideCards } from '../utils/guideCardCopy';
+import {
+  guideCardCopy,
+  guideCoverSrc,
+  pickGuideCards,
+} from '../utils/guideCardCopy';
 import Seo from '../components/Seo';
 
 function formatDate(iso) {
@@ -49,7 +53,7 @@ function GuideCard({ post }) {
   return (
     <Link to={`/blog/${post.slug}`} className="blog-guide-card">
       <div className="blog-guide-card-media" aria-hidden="true">
-        <BlogCover src={post.coverImage} />
+        <BlogCover src={guideCoverSrc(post)} />
       </div>
       <div className="blog-guide-card-glass">
         <span className="blog-guide-chip">{chip}</span>
@@ -89,7 +93,7 @@ export default function Blog() {
       if (isOriginalBlogSource(post.sourceUrl)) g.push(post);
       else n.push(post);
     }
-    return { news: n, guides: pickGuideCards(g, 4) };
+    return { news: n, guides: pickGuideCards(g, 8) };
   }, [posts]);
 
   const hero = news[0];
@@ -137,9 +141,15 @@ export default function Blog() {
                   اکانت قانونی چیست؟
                 </Link>
               </div>
-              <div className="blog-guides-grid">
+              <div
+                className="blog-guides-belt"
+                role="list"
+                aria-label="راهنماهای خرید — برای دیدن بیشتر بکشید"
+              >
                 {guides.map((post) => (
-                  <GuideCard key={post.slug} post={post} />
+                  <div key={post.slug} className="blog-guides-belt-item" role="listitem">
+                    <GuideCard post={post} />
+                  </div>
                 ))}
               </div>
             </section>

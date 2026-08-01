@@ -2580,15 +2580,43 @@ button.store-chip:hover {
   margin-bottom: 0.85rem;
 }
 
-.blog-guides-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Horizontal belt: ~4 cards visible, swipe/scroll for the rest */
+.blog-guides-belt {
+  display: flex;
+  flex-direction: row;
   gap: 1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.15rem;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  padding: 0.15rem 0.1rem 0.65rem;
+  margin-inline: -0.1rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 145, 16, 0.45) transparent;
+}
+
+.blog-guides-belt::-webkit-scrollbar {
+  height: 4px;
+}
+
+.blog-guides-belt::-webkit-scrollbar-thumb {
+  background: rgba(255, 145, 16, 0.4);
+  border-radius: 999px;
+}
+
+.blog-guides-belt-item {
+  flex: 0 0 calc((100% - 1rem) / 2);
+  max-width: calc((100% - 1rem) / 2);
+  scroll-snap-align: start;
+  min-width: 0;
 }
 
 @media (min-width: 900px) {
-  .blog-guides-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .blog-guides-belt-item {
+    flex-basis: calc((100% - 3rem) / 4);
+    max-width: calc((100% - 3rem) / 4);
   }
 }
 
