@@ -227,9 +227,10 @@ img {
   justify-content: center;
   flex: 0 0 44px;
   width: 44px;
+  height: 44px;
   min-height: 44px;
   padding: 0;
-  border-radius: 12px;
+  border-radius: 50%;
   background: var(--chip-active-bg);
   border: 1px solid var(--chip-active-border);
   color: var(--chip-active-text);

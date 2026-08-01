@@ -42,5 +42,6 @@ describe('selected filter chip theme', () => {
     expect(body).toContain('background: var(--chip-active-bg)');
     expect(body).toContain('border: 1px solid var(--chip-active-border)');
     expect(body).toContain('color: var(--chip-active-text)');
+    expect(body).toContain('border-radius: 50%');
   });
 });
