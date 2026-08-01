@@ -144,7 +144,7 @@ export default function Blog() {
               <div
                 className="blog-guides-belt"
                 role="list"
-                aria-label="راهنماهای خرید — برای دیدن بیشتر بکشید"
+                aria-label="راهنماهای خرید — بکشید تا بقیه را ببینید"
               >
                 {guides.map((post) => (
                   <div key={post.slug} className="blog-guides-belt-item" role="listitem">
