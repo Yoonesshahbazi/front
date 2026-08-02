@@ -15,11 +15,11 @@ vi.mock('./MediaImage', () => ({
 }));
 
 const telegramSlide = {
-  id: 'campaign-telegram',
+  id: 'campaign-cm-channel',
   kind: 'campaign',
   title: 'Coremega on Telegram',
   titleFa: 'کانال تلگرامی کورمگا فعال شد',
-  banner: '/banners/campaign-telegram.webp',
+  banner: '/banners/campaign-cm-channel.webp',
   label: 'تلگرام',
   linkUrl: 'https://t.me/coremega_game',
   storeId: null,

@@ -6,7 +6,8 @@
       https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/ttf/Vazirmatn-Medium.ttf
     python scripts/build-telegram-banner.py --bg /path/to/art.png
 
-خروجی: public/banners/campaign-telegram.{webp,jpg}
+خروجی: public/banners/campaign-cm-channel.{webp,jpg}
+(مسیر بدون کلمهٔ telegram — بعضی اپراتورهای موبایل این کلمه را در URL فیلتر می‌کنند.)
 """
 
 from __future__ import annotations
@@ -217,7 +218,7 @@ def main() -> None:
     parser.add_argument(
         "--out",
         type=Path,
-        default=Path(__file__).resolve().parents[1] / "public/banners/campaign-telegram",
+        default=Path(__file__).resolve().parents[1] / "public/banners/campaign-cm-channel",
     )
     args = parser.parse_args()
 
