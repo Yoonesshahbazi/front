@@ -42,12 +42,11 @@ function renderCarousel(slides) {
 }
 
 describe('BannerCarousel', () => {
-  it('links an absolute campaign url straight to the external channel', () => {
+  it('links an absolute campaign url in the same tab for mobile in-app browsers', () => {
     const { container } = renderCarousel([telegramSlide]);
     const link = container.querySelector('a.carousel-slide');
     expect(link).toHaveAttribute('href', 'https://t.me/coremega_game');
-    expect(link).toHaveAttribute('target', '_blank');
-    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(link).not.toHaveAttribute('target');
   });
 
   it('keeps the telegram slide bare — artwork already carries the copy', () => {

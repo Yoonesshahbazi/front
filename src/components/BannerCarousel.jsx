@@ -44,15 +44,14 @@ function SlideLink({ item, className, active, suppressClickRef, style, children 
     return false;
   };
 
-  // Our own off-site campaigns (Telegram) — plain anchor, no outbound tracking.
+  // Off-site campaigns (Telegram): same-tab navigation.
+  // target=_blank often fails inside Telegram/Instagram in-app browsers on mobile.
   if (isExternalCampaign(item)) {
     return (
       <a
         href={item.linkUrl}
         className={cls}
         style={style}
-        target="_blank"
-        rel="noopener noreferrer"
         aria-hidden={!active}
         tabIndex={active ? 0 : -1}
         onClick={guardClick}
@@ -228,18 +227,15 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     if (event.target.closest?.('.carousel-nav, .carousel-dots')) return;
 
+    // Do not capture yet — early capture eats tap/click on iOS Safari & in-app browsers.
     pointerRef.current = {
       id: event.pointerId,
       x: event.clientX,
       y: event.clientY,
       tracking: false,
+      target: event.currentTarget,
     };
     setPaused(true);
-    try {
-      event.currentTarget.setPointerCapture(event.pointerId);
-    } catch {
-      /* ignore */
-    }
   };
 
   const onPointerMove = (event) => {
@@ -259,6 +255,11 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
       }
       start.tracking = true;
       setDragging(true);
+      try {
+        start.target?.setPointerCapture?.(event.pointerId);
+      } catch {
+        /* ignore */
+      }
     }
 
     const w = widthOf();
@@ -270,10 +271,12 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
     if (!start || start.id !== event.pointerId) return;
     pointerRef.current = null;
 
-    try {
-      event.currentTarget.releasePointerCapture(event.pointerId);
-    } catch {
-      /* ignore */
+    if (start.tracking) {
+      try {
+        start.target?.releasePointerCapture?.(event.pointerId);
+      } catch {
+        /* ignore */
+      }
     }
 
     if (!start.tracking) {
@@ -306,6 +309,13 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
     const start = pointerRef.current;
     if (!start || start.id !== event.pointerId) return;
     pointerRef.current = null;
+    if (start.tracking) {
+      try {
+        start.target?.releasePointerCapture?.(event.pointerId);
+      } catch {
+        /* ignore */
+      }
+    }
     setDragging(false);
     setDragX(0);
     setPaused(false);
