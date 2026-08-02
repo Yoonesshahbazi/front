@@ -21,6 +21,10 @@ function prefersReducedMotion() {
   }
 }
 
+export function isExternalCampaign(item) {
+  return item.kind === 'campaign' && /^https?:\/\//i.test(item.linkUrl || '');
+}
+
 function SlideLink({ item, className, active, suppressClickRef, style, children }) {
   const { isAuthenticated } = useUserAuth();
   const navigate = useNavigate();
@@ -39,6 +43,24 @@ function SlideLink({ item, className, active, suppressClickRef, style, children 
     }
     return false;
   };
+
+  // Our own off-site campaigns (Telegram) — plain anchor, no outbound tracking.
+  if (isExternalCampaign(item)) {
+    return (
+      <a
+        href={item.linkUrl}
+        className={cls}
+        style={style}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-hidden={!active}
+        tabIndex={active ? 0 : -1}
+        onClick={guardClick}
+      >
+        {children}
+      </a>
+    );
+  }
 
   if (isCampaign && item.linkUrl) {
     return (
@@ -299,7 +321,9 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
   }
 
   const slide = slides[index];
-  const isCampaign = slide.kind === 'campaign';
+  // External campaigns ship their own artwork copy — no chip/caption on top.
+  const bare = isExternalCampaign(slide);
+  const isCampaign = slide.kind === 'campaign' && !bare;
   const isSponsor = slide.kind === 'sponsor';
   const captionTitle = slide.titleFa || slide.title;
   const w = widthOf();
@@ -363,7 +387,7 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
               suppressClickRef={suppressClickRef}
               style={dragStyleFor(i)}
             >
-              {item.kind === 'campaign' ? (
+              {item.kind === 'campaign' && !isExternalCampaign(item) ? (
                 <span className="carousel-campaign-label is-campaign">
                   {item.label || 'کمپین'}
                 </span>
