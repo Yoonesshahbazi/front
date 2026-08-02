@@ -25,6 +25,30 @@ export function isExternalCampaign(item) {
   return item.kind === 'campaign' && /^https?:\/\//i.test(item.linkUrl || '');
 }
 
+/** t.me/foo → tg://resolve?domain=foo (better handoff to Telegram app on phones). */
+export function telegramDeepLink(url) {
+  const m = String(url || '').match(/(?:t\.me|telegram\.me)\/([A-Za-z0-9_]+)/i);
+  return m ? `tg://resolve?domain=${m[1]}` : '';
+}
+
+export function openExternalCampaign(url) {
+  const href = String(url || '').trim();
+  if (!href || typeof window === 'undefined') return;
+  const deep = telegramDeepLink(href);
+  if (deep) {
+    const started = Date.now();
+    window.location.href = deep;
+    window.setTimeout(() => {
+      // If the app didn't take over, fall back to https.
+      if (Date.now() - started < 1600) {
+        window.location.href = href;
+      }
+    }, 700);
+    return;
+  }
+  window.location.href = href;
+}
+
 function SlideLink({ item, className, active, suppressClickRef, style, children }) {
   const { isAuthenticated } = useUserAuth();
   const navigate = useNavigate();
@@ -44,20 +68,24 @@ function SlideLink({ item, className, active, suppressClickRef, style, children 
     return false;
   };
 
-  // Off-site campaigns (Telegram): same-tab navigation.
-  // target=_blank often fails inside Telegram/Instagram in-app browsers on mobile.
+  // Off-site campaigns (Telegram): button + deep link — <a target> is flaky in
+  // Telegram/Instagram in-app browsers and some iOS WebViews.
   if (isExternalCampaign(item)) {
     return (
-      <a
-        href={item.linkUrl}
+      <button
+        type="button"
         className={cls}
         style={style}
         aria-hidden={!active}
         tabIndex={active ? 0 : -1}
-        onClick={guardClick}
+        aria-label={item.titleFa || item.title || 'باز کردن لینک'}
+        onClick={(event) => {
+          if (guardClick(event)) return;
+          openExternalCampaign(item.linkUrl);
+        }}
       >
         {children}
-      </a>
+      </button>
     );
   }
 
