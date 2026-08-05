@@ -29,7 +29,7 @@ describe('Blog page', () => {
           titleFa: 'راهنمای COD',
           excerpt: 'x',
           excerptFa: 'x',
-          sourceUrl: 'https://coremega.ir/original/guide-cod',
+          sourceUrl: 'https://coremega.ir/original/gheymat-account-black-ops-7',
           coverImage: '/media/covers/ps-call-of-duty-black-ops-7.webp',
           publishedAt: '2026-08-01T00:00:00Z',
         },
@@ -64,5 +64,46 @@ describe('Blog page', () => {
     );
     expect(guideImg).toHaveAttribute('loading', 'eager');
     expect(guideImg).toHaveAttribute('fetchpriority', 'high');
+  });
+
+  it('shows writer originals in news, not the buying-guide belt', async () => {
+    api.getBlogPosts.mockResolvedValue({
+      results: [
+        {
+          slug: 'god-of-war',
+          titleFa: 'خالق GOD OF WAR دیگر دیسک نداریم',
+          excerptFa: 'تست نویسنده',
+          sourceUrl: 'https://coremega.ir/original/god-of-war',
+          coverImage: '',
+          publishedAt: '2026-08-05T06:34:54Z',
+        },
+        {
+          slug: 'gheymat-account-fc-27',
+          titleFa: 'راهنمای FC 27',
+          excerptFa: 'ظرفیت',
+          sourceUrl: 'https://coremega.ir/original/gheymat-account-fc-27',
+          coverImage: '/covers/ps-ea-fc-27.jpg',
+          publishedAt: '2026-07-01T00:00:00Z',
+        },
+      ],
+      next: null,
+      count: 2,
+    });
+
+    const { container } = render(
+      <MemoryRouter>
+        <Blog />
+      </MemoryRouter>,
+    );
+
+    await screen.findByRole('heading', { name: 'اخبار بازی' });
+    expect(screen.getByText(/خالق GOD OF WAR/)).toBeTruthy();
+    expect(container.querySelector('.blog-hero')).toBeTruthy();
+    expect(
+      container.querySelector('a.blog-guide-card[href="/blog/god-of-war"]'),
+    ).toBeNull();
+    expect(
+      container.querySelector('a.blog-guide-card[href="/blog/gheymat-account-fc-27"]'),
+    ).toBeTruthy();
   });
 });

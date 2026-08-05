@@ -6,6 +6,7 @@ import BlogCover from '../components/BlogCover';
 import EmptyState from '../components/EmptyState';
 import { shortBlogTitle } from '../utils/blogTitle';
 import { isOriginalBlogSource } from '../utils/blogGameLinks';
+import { SEO_BLOG_SLUGS } from '../utils/blogIndexability';
 import {
   guideCardCopy,
   guideCoverSrc,
@@ -13,6 +14,12 @@ import {
 } from '../utils/guideCardCopy';
 import Seo from '../components/Seo';
 import { resolveMediaUrl } from '../utils/media';
+
+/** Buying-guide belt: seeded SEO originals only. Writer/editorial originals → news. */
+function isBuyingGuidePost(post) {
+  if (!post || !isOriginalBlogSource(post.sourceUrl)) return false;
+  return SEO_BLOG_SLUGS.has(String(post.slug || ''));
+}
 
 /** Fetch enough posts to fill guides + news; render news in smaller chunks. */
 const FETCH_SIZE = 36;
@@ -107,7 +114,9 @@ export default function Blog() {
     const g = [];
     const n = [];
     for (const post of posts) {
-      if (isOriginalBlogSource(post.sourceUrl)) g.push(post);
+      // Primary blog surface = crawled news (+ writer drafts shown as news).
+      // Guide belt stays reserved for hand-seeded SEO buying guides.
+      if (isBuyingGuidePost(post)) g.push(post);
       else n.push(post);
     }
     return { news: n, guides: pickGuideCards(g, 8) };
