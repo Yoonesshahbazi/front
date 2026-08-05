@@ -27,11 +27,11 @@ function siteStaticPath(pathname) {
     : null;
 }
 
-/** Prefer WebP for local banners when API still points at legacy .png/.jpg */
+/** Prefer WebP for local banners/covers when API still points at legacy .png/.jpg */
 export function optimizeStaticImagePath(path) {
   if (!path) return path;
   const p = String(path);
-  if (!p.startsWith('/banners/')) return p;
+  if (!p.startsWith('/banners/') && !p.startsWith('/covers/')) return p;
   if (/\.webp$/i.test(p)) return p;
   if (/\.(png|jpe?g)$/i.test(p)) return p.replace(/\.(png|jpe?g)$/i, '.webp');
   return p;
@@ -42,6 +42,14 @@ export function jpegFallbackPath(path) {
   const p = String(path);
   if (!p.startsWith('/banners/') || !/\.webp$/i.test(p)) return '';
   return p.replace(/\.webp$/i, '.jpg');
+}
+
+/** Responsive srcset for homepage banners displayed ~756–1120 CSS px wide. */
+export function bannerSrcSet(path) {
+  const url = optimizeStaticImagePath(path);
+  if (!url || !url.startsWith('/banners/') || !/\.webp$/i.test(url)) return '';
+  const mid = url.replace(/\.webp$/i, '-800.webp');
+  return `${mid} 800w, ${url} 1120w`;
 }
 
 export function resolveMediaUrl(path) {

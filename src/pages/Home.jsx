@@ -16,6 +16,7 @@ import JsonLd from '../components/JsonLd';
 import { organizationJsonLd, websiteJsonLd } from '../utils/jsonld';
 import { formatSyncDateTime } from '../utils/formatSync';
 import { resolveMediaUrl } from '../utils/media';
+import { HOME_LCP_BANNER } from '../constants/homeLcp';
 
 const HOME_FILTERS = [
   { id: 'popular', label: 'پرطرفدار' },
@@ -41,9 +42,11 @@ export default function Home() {
   const [syncMeta, setSyncMeta] = useState(null);
   const [loading, setLoading] = useState(true);
   const gamesSectionRef = useRef(null);
+  // Prefer live first slide when known; otherwise the static campaign LCP asset
+  // so <link rel=preload> is present from the first React paint (and index.html).
   const lcpBanner = banners[0]?.banner
     ? resolveMediaUrl(banners[0].banner)
-    : '';
+    : HOME_LCP_BANNER;
 
   useEffect(() => {
     let alive = true;

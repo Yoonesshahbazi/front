@@ -4,6 +4,7 @@ import {
   SITE_ORIGIN,
 } from '../components/Seo';
 import {
+  bannerSrcSet,
   jpegFallbackPath,
   optimizeStaticImagePath,
   resolveMediaUrl,
@@ -19,15 +20,22 @@ describe('Seo.absoluteAssetUrl', () => {
 });
 
 describe('media helpers', () => {
-  it('optimizeStaticImagePath prefers webp for banners', () => {
+  it('optimizeStaticImagePath prefers webp for banners and covers', () => {
     expect(optimizeStaticImagePath('/banners/foo.png')).toBe('/banners/foo.webp');
     expect(optimizeStaticImagePath('/banners/foo.webp')).toBe('/banners/foo.webp');
-    expect(optimizeStaticImagePath('/covers/x.jpg')).toBe('/covers/x.jpg');
+    expect(optimizeStaticImagePath('/covers/x.jpg')).toBe('/covers/x.webp');
+    expect(optimizeStaticImagePath('/covers/x.png')).toBe('/covers/x.webp');
   });
 
   it('jpegFallbackPath maps banner webp to jpg', () => {
     expect(jpegFallbackPath('/banners/a.webp')).toBe('/banners/a.jpg');
     expect(jpegFallbackPath('/covers/a.webp')).toBe('');
+  });
+
+  it('bannerSrcSet adds an 800w mobile candidate', () => {
+    expect(bannerSrcSet('/banners/gta-6.webp')).toBe(
+      '/banners/gta-6-800.webp 800w, /banners/gta-6.webp 1120w',
+    );
   });
 
   it('resolveMediaUrl keeps absolute http(s) and rewrites static host paths', () => {

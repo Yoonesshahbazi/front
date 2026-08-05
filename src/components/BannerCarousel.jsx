@@ -163,6 +163,8 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
   const [dragX, setDragX] = useState(0);
   const [dragging, setDragging] = useState(false);
   const [anim, setAnim] = useState(null); // { from, to, dir: 1|-1 }
+  // Defer neighbor image downloads until after LCP / first paint.
+  const [warmNeighbors, setWarmNeighbors] = useState(false);
   const count = slides.length;
   const pointerRef = useRef(null);
   const suppressClickRef = useRef(false);
@@ -175,6 +177,12 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
   useEffect(() => {
     indexRef.current = index;
   }, [index]);
+
+  useEffect(() => {
+    if (!count) return undefined;
+    const id = window.setTimeout(() => setWarmNeighbors(true), 1800);
+    return () => window.clearTimeout(id);
+  }, [count]);
 
   const armClickSuppress = () => {
     suppressClickRef.current = true;
@@ -220,6 +228,7 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
   const go = useCallback(
     (next, dirHint) => {
       if (!count) return;
+      setWarmNeighbors(true);
       const from = indexRef.current;
       const target = ((next % count) + count) % count;
       if (target === from) return;
@@ -263,6 +272,7 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
       tracking: false,
       target: event.currentTarget,
     };
+    setWarmNeighbors(true);
     setPaused(true);
   };
 
@@ -403,8 +413,10 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
           const isFrom = anim?.from === i;
           const isTo = anim?.to === i;
           const isPeek = peekIndex === i;
-          const isNeighbor = i === (index + 1) % count || i === (index - 1 + count) % count;
-          // Only mount slides that can paint — avoids downloading multi‑MB off-screen banners.
+          const isNeighbor =
+            warmNeighbors &&
+            (i === (index + 1) % count || i === (index - 1 + count) % count);
+          // Only mount slides that can paint — skip neighbors until after LCP window.
           if (!(isCurrent || isFrom || isTo || isPeek || isNeighbor)) {
             return null;
           }
@@ -436,7 +448,8 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
                 alt={item.titleFa || item.title || 'بنر'}
                 width={1120}
                 height={630}
-                priority={i === index}
+                sizes="(max-width: 860px) 100vw, 1120px"
+                priority={i === index || (i === 0 && !warmNeighbors)}
               />
             </SlideLink>
           );
