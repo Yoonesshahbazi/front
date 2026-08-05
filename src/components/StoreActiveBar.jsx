@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { api } from '../services/api';
 import SolarIcon from './SolarIcon';
+import StoreFavicon from './StoreFavicon';
 import { getVisitorKey } from '../utils/visitorKey';
 
 function mapsUrl(address) {
@@ -49,13 +50,7 @@ export default function StoreActiveBar({ store, onClear, onStorePatch }) {
     <div className="home-store-filter-bar">
       <div className="store-active-main">
         {store.logo ? (
-          <img
-            src={store.logo}
-            alt=""
-            width={20}
-            height={20}
-            className="store-favicon"
-          />
+          <StoreFavicon src={store.logo} width={20} height={20} loading="eager" />
         ) : null}
         <strong className="store-active-name">
           {store.nameFa || store.name}

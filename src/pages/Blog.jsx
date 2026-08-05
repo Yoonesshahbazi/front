@@ -12,6 +12,11 @@ import {
   pickGuideCards,
 } from '../utils/guideCardCopy';
 import Seo from '../components/Seo';
+import { resolveMediaUrl } from '../utils/media';
+
+/** Fetch enough posts to fill guides + news; render news in smaller chunks. */
+const FETCH_SIZE = 36;
+const NEWS_CHUNK = 12;
 
 function formatDate(iso) {
   if (!iso) return '';
@@ -37,7 +42,7 @@ function PostCard({ post }) {
   return (
     <Link to={`/blog/${post.slug}`} className="blog-card">
       <div className="blog-card-cover">
-        <BlogCover src={post.coverImage} />
+        <BlogCover src={post.coverImage} variant="card" />
       </div>
       <div className="blog-card-body">
         <span className="blog-card-meta">{relativeHint(post.publishedAt)}</span>
@@ -48,12 +53,12 @@ function PostCard({ post }) {
   );
 }
 
-function GuideCard({ post }) {
+function GuideCard({ post, priority = false }) {
   const { chip, title, cta } = guideCardCopy(post);
   return (
     <Link to={`/blog/${post.slug}`} className="blog-guide-card">
       <div className="blog-guide-card-media" aria-hidden="true">
-        <BlogCover src={guideCoverSrc(post)} />
+        <BlogCover src={guideCoverSrc(post)} variant="guide" priority={priority} />
       </div>
       <div className="blog-guide-card-glass">
         <span className="blog-guide-chip">{chip}</span>
@@ -66,17 +71,29 @@ function GuideCard({ post }) {
 
 export default function Blog() {
   const [posts, setPosts] = useState([]);
+  const [page, setPage] = useState(1);
+  const [apiHasMore, setApiHasMore] = useState(false);
+  const [newsVisible, setNewsVisible] = useState(NEWS_CHUNK);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
 
   useEffect(() => {
     let alive = true;
     (async () => {
       try {
-        const data = await api.getBlogPosts({ page: 1, pageSize: 36 });
-        const { results } = unwrapList(data);
-        if (alive) setPosts(results);
+        const data = await api.getBlogPosts({ page: 1, pageSize: FETCH_SIZE });
+        const { results, next } = unwrapList(data);
+        if (alive) {
+          setPosts(results);
+          setPage(1);
+          setApiHasMore(Boolean(next));
+          setNewsVisible(NEWS_CHUNK);
+        }
       } catch {
-        if (alive) setPosts([]);
+        if (alive) {
+          setPosts([]);
+          setApiHasMore(false);
+        }
       } finally {
         if (alive) setLoading(false);
       }
@@ -98,6 +115,45 @@ export default function Blog() {
 
   const hero = news[0];
   const restNews = news.slice(1);
+  const visibleRest = restNews.slice(0, Math.max(0, newsVisible - 1));
+  const hasMoreNews =
+    visibleRest.length < restNews.length || apiHasMore;
+
+  const loadMore = async () => {
+    if (loadingMore || !hasMoreNews) return;
+    if (visibleRest.length < restNews.length) {
+      setNewsVisible((n) => n + NEWS_CHUNK);
+      return;
+    }
+    if (!apiHasMore) return;
+    setLoadingMore(true);
+    const nextPage = page + 1;
+    try {
+      const data = await api.getBlogPosts({ page: nextPage, pageSize: FETCH_SIZE });
+      const { results, next } = unwrapList(data);
+      setPosts((prev) => {
+        const seen = new Set(prev.map((p) => p.slug));
+        const merged = [...prev];
+        for (const post of results) {
+          if (!seen.has(post.slug)) merged.push(post);
+        }
+        return merged;
+      });
+      setPage(nextPage);
+      setApiHasMore(Boolean(next) && results.length > 0);
+      setNewsVisible((n) => n + NEWS_CHUNK);
+    } catch {
+      setApiHasMore(false);
+    } finally {
+      setLoadingMore(false);
+    }
+  };
+
+  const lcpSrc = guides[0]
+    ? resolveMediaUrl(guideCoverSrc(guides[0]))
+    : hero
+      ? resolveMediaUrl(hero.coverImage)
+      : '';
 
   return (
     <div className="page blog-page">
@@ -105,6 +161,7 @@ export default function Blog() {
         title="بلاگ"
         description="اخبار بازی و راهنمای خرید اکانت قانونی — بازنویسی از منابع معتبر و راهنماهای Coremega."
         path="/blog"
+        preloadImage={lcpSrc || undefined}
       />
       <header className="section-head">
         <div>
@@ -116,7 +173,7 @@ export default function Blog() {
       </header>
 
       {loading ? (
-        <div className="loading">در حال بارگذاری...</div>
+        <div className="loading blog-page-loading">در حال بارگذاری...</div>
       ) : posts.length === 0 ? (
         <EmptyState
           icon="blog"
@@ -146,9 +203,9 @@ export default function Blog() {
                 role="list"
                 aria-label="راهنماهای خرید — بکشید تا بقیه را ببینید"
               >
-                {guides.map((post) => (
+                {guides.map((post, i) => (
                   <div key={post.slug} className="blog-guides-belt-item" role="listitem">
-                    <GuideCard post={post} />
+                    <GuideCard post={post} priority={i === 0} />
                   </div>
                 ))}
               </div>
@@ -166,7 +223,7 @@ export default function Blog() {
               {hero ? (
                 <Link to={`/blog/${hero.slug}`} className="blog-hero">
                   <div className="blog-hero-cover">
-                    <BlogCover src={hero.coverImage} priority />
+                    <BlogCover src={hero.coverImage} variant="hero" priority={!guides.length} />
                   </div>
                   <div className="blog-hero-body">
                     <span className="blog-card-meta">{relativeHint(hero.publishedAt)}</span>
@@ -176,11 +233,24 @@ export default function Blog() {
                 </Link>
               ) : null}
               <div className="blog-grid">
-                {restNews.map((post) => (
+                {visibleRest.map((post) => (
                   <PostCard key={post.slug} post={post} />
                 ))}
               </div>
             </>
+          ) : null}
+
+          {hasMoreNews ? (
+            <div className="blog-load-more">
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={loadMore}
+                disabled={loadingMore}
+              >
+                {loadingMore ? 'در حال بارگذاری...' : 'مطالب بیشتر'}
+              </button>
+            </div>
           ) : null}
         </>
       )}

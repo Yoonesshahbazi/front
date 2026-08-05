@@ -13,11 +13,12 @@ import { getOfferOutbound } from '../utils/storeEntry';
 import { openStoreOutbound } from '../utils/openStoreOutbound';
 import { useUserAuth } from '../context/UserAuthContext';
 import GameHero from '../components/GameHero';
+import StoreFavicon from '../components/StoreFavicon';
 import Seo, { absoluteAssetUrl } from '../components/Seo';
 import JsonLd from '../components/JsonLd';
 import GameOffersTable from '../components/GameOffersTable';
 import RelatedBlogLinks from '../components/RelatedBlogLinks';
-import { resolveMediaUrl } from '../utils/media';
+import { guessGameCoverPath, resolveMediaUrl } from '../utils/media';
 import {
   breadcrumbJsonLd,
   faqJsonLd,
@@ -26,6 +27,7 @@ import {
 
 export default function GameDetail() {
   const { id } = useParams();
+  const guessedCover = guessGameCoverPath(id);
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const location = useLocation();
@@ -121,7 +123,36 @@ export default function GameDetail() {
   };
 
   if (loading && !game) {
-    return <div className="page loading">در حال بارگذاری...</div>;
+    return (
+      <div className="page detail-page detail-page--loading">
+        {guessedCover ? (
+          <Seo
+            title="در حال بارگذاری"
+            path={`/game/${id}`}
+            preloadImage={guessedCover}
+            noindex
+          />
+        ) : null}
+        {/* Paint LCP cover before the API returns — matches /covers/{id}.webp convention */}
+        <header className="game-hero game-hero--skeleton" aria-hidden="true">
+          <div className="cover-fallback game-hero-cover">
+            {guessedCover ? (
+              <img
+                src={guessedCover}
+                alt=""
+                width={1200}
+                height={825}
+                sizes="(max-width: 560px) 100vw, 560px"
+                loading="eager"
+                decoding="sync"
+                fetchPriority="high"
+              />
+            ) : null}
+          </div>
+        </header>
+        <div className="loading">در حال بارگذاری...</div>
+      </div>
+    );
   }
   if (!game) {
     return (
@@ -196,6 +227,9 @@ export default function GameDetail() {
         description={seoDesc}
         path={`/game/${game.id}`}
         image={seoImage}
+        preloadImage={
+          resolveMediaUrl(game.cover || game.banner) || guessedCover || undefined
+        }
       />
       <JsonLd
         data={[
@@ -324,12 +358,10 @@ export default function GameDetail() {
                       </strong>
                       <span className="best-deal-card__store store-mini">
                         {game.bestOffer.store?.logo ? (
-                          <img
+                          <StoreFavicon
                             src={game.bestOffer.store.logo}
-                            alt=""
                             width={20}
                             height={20}
-                            className="store-favicon"
                           />
                         ) : null}
                         {game.bestOffer.store?.nameFa}

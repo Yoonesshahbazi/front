@@ -6,6 +6,7 @@ import BannerCarousel from '../components/BannerCarousel';
 import BlogCover from '../components/BlogCover';
 import ChannelTabs from '../components/ChannelTabs';
 import StoreActiveBar from '../components/StoreActiveBar';
+import StoreFavicon from '../components/StoreFavicon';
 import EmptyState from '../components/EmptyState';
 import { useUserAuth } from '../context/UserAuthContext';
 import { unwrapList } from '../utils/pagination';
@@ -119,6 +120,7 @@ export default function Home() {
         description="مقایسه قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس بین فروشگاه‌های واقعی — قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید."
         path="/"
         preloadImage={lcpBanner || undefined}
+        preconnect={['https://api-production-1eef8.up.railway.app']}
       />
       <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       <BannerCarousel slides={banners} />
@@ -305,14 +307,7 @@ export default function Home() {
                 onClick={() => onStoreChipClick(store.id)}
               >
                 {store.logo ? (
-                  <img
-                    src={store.logo}
-                    alt=""
-                    width={16}
-                    height={16}
-                    className="store-favicon"
-                    loading="lazy"
-                  />
+                  <StoreFavicon src={store.logo} width={16} height={16} />
                 ) : null}
                 {store.nameFa || store.name}
               </button>

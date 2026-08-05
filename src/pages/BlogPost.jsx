@@ -166,7 +166,7 @@ export default function BlogPost() {
       </header>
 
       <figure className="blog-detail-cover">
-        <BlogCover src={post.coverImage} priority />
+        <BlogCover src={post.coverImage} variant="detail" priority />
       </figure>
 
       <BlogBody html={bodyHtml} />

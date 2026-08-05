@@ -27,14 +27,36 @@ function siteStaticPath(pathname) {
     : null;
 }
 
-/** Prefer WebP for local banners/covers when API still points at legacy .png/.jpg */
+/** Prefer WebP for local banners/covers/stores when API still points at legacy .png/.jpg */
 export function optimizeStaticImagePath(path) {
   if (!path) return path;
   const p = String(path);
-  if (!p.startsWith('/banners/') && !p.startsWith('/covers/')) return p;
+  if (
+    !p.startsWith('/banners/') &&
+    !p.startsWith('/covers/') &&
+    !p.startsWith('/stores/')
+  ) {
+    return p;
+  }
   if (/\.webp$/i.test(p)) return p;
   if (/\.(png|jpe?g)$/i.test(p)) return p.replace(/\.(png|jpe?g)$/i, '.webp');
   return p;
+}
+
+/** Guess static cover path from game id — used for early LCP preload on /game/:id. */
+export function guessGameCoverPath(gameId) {
+  const id = String(gameId || '')
+    .trim()
+    .toLowerCase();
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) return '';
+  return `/covers/${id}.webp`;
+}
+
+/** PNG sibling when a /stores/*.webp favicon 404s. */
+export function storePngFallback(path) {
+  const p = String(path || '');
+  if (!p.startsWith('/stores/') || !/\.webp$/i.test(p)) return '';
+  return p.replace(/\.webp$/i, '.png');
 }
 
 export function jpegFallbackPath(path) {
@@ -50,6 +72,20 @@ export function bannerSrcSet(path) {
   if (!url || !url.startsWith('/banners/') || !/\.webp$/i.test(url)) return '';
   const mid = url.replace(/\.webp$/i, '-800.webp');
   return `${mid} 800w, ${url} 1120w`;
+}
+
+/**
+ * Prefer the *-800.webp sibling for blog list/guide tiles (API generates these).
+ * Absolute /media/blog/… and same-origin rewrite URLs are supported.
+ */
+export function blogCardCoverUrl(resolvedUrl) {
+  const u = (resolvedUrl || '').trim();
+  if (!u || /-800\.webp(?:$|\?)/i.test(u)) return u;
+  const marker = '/media/blog/';
+  const idx = u.indexOf(marker);
+  if (idx < 0) return u;
+  if (!/\.webp(?:$|\?)/i.test(u)) return u;
+  return u.replace(/\.webp(?=$|\?)/i, '-800.webp');
 }
 
 export function resolveMediaUrl(path) {

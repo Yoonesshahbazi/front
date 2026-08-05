@@ -46,9 +46,15 @@ vi.mock('../context/UserAuthContext', () => ({
   useUserAuth: () => ({ isAuthenticated: true }),
 }));
 
+vi.mock('react-helmet-async', () => ({
+  Helmet: ({ children }) => <>{children}</>,
+}));
+
 vi.mock('../components/MediaImage', () => ({
   default: ({ alt }) => <img alt={alt || ''} />,
 }));
+
+import { api } from '../services/api';
 
 function renderDetail() {
   return render(
@@ -61,6 +67,22 @@ function renderDetail() {
 }
 
 describe('GameDetail layout', () => {
+  it('paints a guessed cover while the game API is loading (LCP)', async () => {
+    let resolveGame;
+    api.getGame.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveGame = resolve;
+        }),
+    );
+    const { container } = renderDetail();
+    const skeleton = container.querySelector('.game-hero--skeleton img');
+    expect(skeleton).toHaveAttribute('src', '/covers/ps-painkiller.webp');
+    expect(skeleton).toHaveAttribute('fetchpriority', 'high');
+    resolveGame(game);
+    await screen.findByRole('tablist');
+  });
+
   it('puts the tabs right after the price sync line', async () => {
     const { container } = renderDetail();
     await screen.findByRole('tablist');

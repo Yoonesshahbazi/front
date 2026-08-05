@@ -23,6 +23,8 @@ export default function Seo({
   image = DEFAULT_IMAGE,
   noindex = false,
   preloadImage,
+  /** Origins to <link rel="preconnect"> — keep homepage-only to avoid unused hints. */
+  preconnect = [],
 }) {
   const fullTitle = title
     ? title.includes('Coremega')
@@ -35,6 +37,7 @@ export default function Seo({
   const preload = preloadImage
     ? absoluteAssetUrl(preloadImage)
     : '';
+  const preconnectOrigins = Array.isArray(preconnect) ? preconnect : [];
 
   return (
     <Helmet>
@@ -42,6 +45,9 @@ export default function Seo({
       <meta name="description" content={description} />
       <meta name="robots" content={robots} />
       <link rel="canonical" href={url} />
+      {preconnectOrigins.map((origin) => (
+        <link key={origin} rel="preconnect" href={origin} crossOrigin="" />
+      ))}
       {preload ? (
         <link
           rel="preload"

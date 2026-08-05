@@ -20,21 +20,31 @@
     <meta property="og:url" content="https://coremega.ir/" />
     <meta property="og:image" content="https://coremega.ir/logo.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://api-production-1eef8.up.railway.app" crossorigin />
+    <!-- API preconnect/dns only on Home via Seo — avoids unused-preconnect on /blog -->
     <link rel="dns-prefetch" href="https://api-production-1eef8.up.railway.app" />
     <!-- Critical above-the-fold paint (full CSS loads async via Vite plugin) -->
     <style>
       html,body{margin:0;background:#1b1b1d;color:#f3f3f6;font-family:Vazirmatn,system-ui,sans-serif}
       #root{min-height:100vh}
+      .app-main{min-height:70vh}
     </style>
-    <!-- LCP candidate: first homepage campaign slide (keep in sync with HOME_LCP_BANNER) -->
-    <link
-      rel="preload"
-      as="image"
-      href="/banners/campaign-cm-channel.webp"
-      type="image/webp"
-      fetchpriority="high"
-    />
+    <!-- Homepage LCP banner preload is injected by Home <Seo preloadImage> — not global -->
+    <!-- Game detail LCP: start cover fetch from the initial HTML for /game/:id -->
+    <script>
+      (function () {
+        try {
+          var m = location.pathname.match(/^\/game\/([a-z0-9][a-z0-9-]*)\/?$/i);
+          if (!m) return;
+          var link = document.createElement('link');
+          link.rel = 'preload';
+          link.as = 'image';
+          link.href = '/covers/' + m[1].toLowerCase() + '.webp';
+          link.type = 'image/webp';
+          link.fetchPriority = 'high';
+          document.head.appendChild(link);
+        } catch (e) {}
+      })();
+    </script>
     <link
       rel="preload"
       as="font"

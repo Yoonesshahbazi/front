@@ -5,9 +5,12 @@ import {
 } from '../components/Seo';
 import {
   bannerSrcSet,
+  blogCardCoverUrl,
+  guessGameCoverPath,
   jpegFallbackPath,
   optimizeStaticImagePath,
   resolveMediaUrl,
+  storePngFallback,
 } from '../utils/media';
 
 describe('Seo.absoluteAssetUrl', () => {
@@ -20,11 +23,24 @@ describe('Seo.absoluteAssetUrl', () => {
 });
 
 describe('media helpers', () => {
-  it('optimizeStaticImagePath prefers webp for banners and covers', () => {
+  it('optimizeStaticImagePath prefers webp for banners, covers, and stores', () => {
     expect(optimizeStaticImagePath('/banners/foo.png')).toBe('/banners/foo.webp');
     expect(optimizeStaticImagePath('/banners/foo.webp')).toBe('/banners/foo.webp');
     expect(optimizeStaticImagePath('/covers/x.jpg')).toBe('/covers/x.webp');
     expect(optimizeStaticImagePath('/covers/x.png')).toBe('/covers/x.webp');
+    expect(optimizeStaticImagePath('/stores/hajigame.png')).toBe(
+      '/stores/hajigame.webp',
+    );
+  });
+
+  it('guessGameCoverPath maps game ids to static webp covers', () => {
+    expect(guessGameCoverPath('ps-astro')).toBe('/covers/ps-astro.webp');
+    expect(guessGameCoverPath('../evil')).toBe('');
+  });
+
+  it('storePngFallback maps store webp back to png', () => {
+    expect(storePngFallback('/stores/hajigame.webp')).toBe('/stores/hajigame.png');
+    expect(storePngFallback('/covers/x.webp')).toBe('');
   });
 
   it('jpegFallbackPath maps banner webp to jpg', () => {
@@ -36,6 +52,22 @@ describe('media helpers', () => {
     expect(bannerSrcSet('/banners/gta-6.webp')).toBe(
       '/banners/gta-6-800.webp 800w, /banners/gta-6.webp 1120w',
     );
+  });
+
+  it('blogCardCoverUrl points list tiles at *-800.webp siblings', () => {
+    expect(
+      blogCardCoverUrl(
+        'https://coremega.ir/media/blog/cover-d553bb739d-2cd8450b97.webp',
+      ),
+    ).toBe(
+      'https://coremega.ir/media/blog/cover-d553bb739d-2cd8450b97-800.webp',
+    );
+    expect(blogCardCoverUrl('/media/covers/ps-foo.webp')).toBe(
+      '/media/covers/ps-foo.webp',
+    );
+    expect(
+      blogCardCoverUrl('/media/blog/cover-abc-800.webp'),
+    ).toBe('/media/blog/cover-abc-800.webp');
   });
 
   it('resolveMediaUrl keeps absolute http(s) and rewrites static host paths', () => {

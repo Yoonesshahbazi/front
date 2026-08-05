@@ -70,5 +70,16 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 5173,
+    /* Mirrors the Vercel rewrite so dev can use VITE_API_BASE_URL=/api/v1.
+       The production API does not allow the localhost origin, so a direct
+       browser fetch would be blocked by CORS. */
+    proxy: {
+      '/api': {
+        target:
+          process.env.DEV_API_TARGET ||
+          'https://api-production-1eef8.up.railway.app',
+        changeOrigin: true,
+      },
+    },
   },
 })

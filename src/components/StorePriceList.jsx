@@ -6,6 +6,7 @@ import { getOfferOutbound } from '../utils/storeEntry';
 import { openStoreOutbound } from '../utils/openStoreOutbound';
 import EmptyState from './EmptyState';
 import SolarIcon from './SolarIcon';
+import StoreFavicon from './StoreFavicon';
 
 export default function StorePriceList({ offers = [], bestStoreId, gameId }) {
   const { isAuthenticated } = useUserAuth();
@@ -43,14 +44,7 @@ export default function StorePriceList({ offers = [], bestStoreId, gameId }) {
               <div className="store-offer-card__identity">
                 <strong className="store-mini">
                   {offer.store?.logo ? (
-                    <img
-                      src={offer.store.logo}
-                      alt=""
-                      width={22}
-                      height={22}
-                      className="store-favicon"
-                      loading="lazy"
-                    />
+                    <StoreFavicon src={offer.store.logo} width={22} height={22} />
                   ) : null}
                   {offer.store?.nameFa ?? offer.storeId}
                 </strong>

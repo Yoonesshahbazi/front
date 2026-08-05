@@ -4,6 +4,7 @@ import { deliveryLabel } from '../utils/delivery';
 import { useCart } from '../context/CartContext';
 import { useUserAuth, savePendingOrder } from '../context/UserAuthContext';
 import MediaImage from './MediaImage';
+import StoreFavicon from './StoreFavicon';
 import { ENABLE_CART_AND_ORDERS } from '../constants/features';
 
 export default function GameCard({
@@ -91,12 +92,10 @@ export default function GameCard({
                   <span className="price">{formatPrice(game.bestOffer.price)}</span>
                   <span className="store-mini">
                     {game.bestOffer.store?.logo ? (
-                      <MediaImage
+                      <StoreFavicon
                         src={game.bestOffer.store.logo}
-                        alt=""
                         width={16}
                         height={16}
-                        className="store-favicon"
                       />
                     ) : null}
                     {game.bestOffer.store?.nameFa ?? 'بهترین قیمت'}
