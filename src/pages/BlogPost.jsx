@@ -11,6 +11,7 @@ import {
   extractGameLinksFromHtml,
   isOriginalBlogSource,
 } from '../utils/blogGameLinks';
+import { isIndexableBlogPost } from '../utils/blogIndexability';
 import { extractBlogFaq } from '../utils/blogFaq';
 import { formatSyncDate } from '../utils/formatSync';
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '../utils/jsonld';
@@ -104,6 +105,7 @@ export default function BlogPost() {
   const gameLinks = extractGameLinksFromHtml(bodyHtml);
   const faqItems = extractBlogFaq(bodyHtml);
   const original = isOriginalBlogSource(post.sourceUrl);
+  const indexable = isIndexableBlogPost(post);
   const sourceLabel =
     post.siteNameFa || post.siteName || (original ? 'کورمگا' : 'سایت معتبر');
 
@@ -114,6 +116,7 @@ export default function BlogPost() {
         description={excerpt}
         path={`/blog/${post.slug}`}
         image={cover}
+        noindex={!indexable}
       />
       <JsonLd
         data={[

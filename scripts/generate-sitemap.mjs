@@ -1,10 +1,15 @@
 /**
  * Build-time sitemap for Coremega (public pages only).
- * Fetches games + blog from production API, writes public/sitemap.xml
+ * Fetches games + indexable blog posts from production API.
+ * Weak hashed rewrite-news are omitted to protect crawl budget.
  */
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  isIndexableBlogPost,
+  SEO_BLOG_SLUGS,
+} from '../src/utils/blogIndexability.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -82,15 +87,57 @@ async function fetchAllGames() {
   return [...ids];
 }
 
-async function fetchBlogSlugs() {
-  const data = await fetchJson(`${API}/blog/?page=1&page_size=200`);
-  const list = Array.isArray(data) ? data : data?.results || [];
-  return list
-    .filter((p) => p?.slug && p?.isPublished !== false)
-    .map((p) => ({
-      slug: p.slug,
-      lastmod: (p.publishedAt || p.published_at || '').slice(0, 10) || undefined,
-    }));
+function blogEntry(p) {
+  return {
+    slug: p.slug,
+    lastmod: (p.publishedAt || p.published_at || '').slice(0, 10) || undefined,
+    priority: String(p.sourceUrl || p.source_url || '').startsWith(
+      'https://coremega.ir/original/',
+    )
+      ? '0.85'
+      : '0.75',
+  };
+}
+
+async function fetchIndexableBlogPosts() {
+  const bySlug = new Map();
+  let skipped = 0;
+  let page = 1;
+  while (page <= 30) {
+    const data = await fetchJson(`${API}/blog/?page=${page}&page_size=100`);
+    const list = Array.isArray(data) ? data : data?.results || [];
+    let added = 0;
+    for (const p of list) {
+      if (!p?.slug) continue;
+      if (isIndexableBlogPost(p)) {
+        if (!bySlug.has(p.slug)) {
+          bySlug.set(p.slug, blogEntry(p));
+          added += 1;
+        }
+      } else if (!bySlug.has(p.slug)) {
+        skipped += 1;
+      }
+    }
+    // Some API builds return the full set every page without `next`.
+    if (!data?.next || list.length === 0 || added === 0) break;
+    page += 1;
+  }
+
+  // Allowlisted SEO guides may be published but missing from the list endpoint.
+  for (const slug of SEO_BLOG_SLUGS) {
+    if (bySlug.has(slug)) continue;
+    try {
+      const p = await fetchJson(`${API}/blog/${encodeURIComponent(slug)}/`);
+      if (p?.slug && isIndexableBlogPost(p)) {
+        bySlug.set(p.slug, blogEntry(p));
+        console.log(`sitemap: recovered SEO post ${slug}`);
+      }
+    } catch (e) {
+      console.warn(`sitemap: SEO post missing ${slug} — ${e.message}`);
+    }
+  }
+
+  return { kept: [...bySlug.values()], skipped };
 }
 
 async function main() {
@@ -106,7 +153,7 @@ async function main() {
         urlEntry({
           path: `/game/${encodeURIComponent(id)}`,
           changefreq: 'daily',
-          priority: '0.8',
+          priority: id === 'ps-gta6' ? '0.95' : '0.8',
           lastmod: today,
         }),
       );
@@ -117,18 +164,20 @@ async function main() {
   }
 
   try {
-    const posts = await fetchBlogSlugs();
-    for (const p of posts) {
+    const { kept, skipped } = await fetchIndexableBlogPosts();
+    for (const p of kept) {
       urls.push(
         urlEntry({
           path: `/blog/${encodeURIComponent(p.slug)}`,
           changefreq: 'weekly',
-          priority: '0.7',
+          priority: p.priority,
           lastmod: p.lastmod || today,
         }),
       );
     }
-    console.log(`sitemap: ${posts.length} blog posts`);
+    console.log(
+      `sitemap: ${kept.length} indexable blog posts (skipped ${skipped} weak/news)`,
+    );
   } catch (e) {
     console.warn('sitemap: blog fetch failed —', e.message);
   }

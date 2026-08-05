@@ -5,6 +5,10 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  isIndexableBlogPost,
+  SEO_BLOG_SLUGS,
+} from '../src/utils/blogIndexability.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -369,6 +373,7 @@ function inject(html, page, { bodyHtml, jsonLd } = {}) {
   let out = html;
   out = out.replace(/<title>[^<]*<\/title>/i, `<title>${t}</title>`);
   out = out.replace(/<meta\s+name="description"[^>]*>/gi, '');
+  out = out.replace(/<meta\s+name="robots"[^>]*>/gi, '');
   out = out.replace(/<link\s+rel="canonical"[^>]*>/gi, '');
   out = out.replace(/<meta\s+property="og:[^"]*"[^>]*>/gi, '');
   out = out.replace(/<meta\s+name="twitter:[^"]*"[^>]*>/gi, '');
@@ -377,8 +382,10 @@ function inject(html, page, { bodyHtml, jsonLd } = {}) {
     '',
   );
 
+  const robots = page.noindex ? 'noindex, nofollow' : 'index, follow';
   const metaBlock = `
     <meta name="description" content="${d}" />
+    <meta name="robots" content="${robots}" />
     <link rel="canonical" href="${u}" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fa_IR" />
@@ -532,9 +539,31 @@ async function fetchGames() {
 }
 
 async function fetchPosts() {
-  const data = await fetchJson(`${API}/blog/?page=1&page_size=200`);
-  const list = Array.isArray(data) ? data : data?.results || [];
-  return list.filter((p) => p?.slug && p?.isPublished !== false);
+  const bySlug = new Map();
+  let page = 1;
+  while (page <= 30) {
+    const data = await fetchJson(`${API}/blog/?page=${page}&page_size=100`);
+    const list = Array.isArray(data) ? data : data?.results || [];
+    let added = 0;
+    for (const p of list) {
+      if (p?.slug && p?.isPublished !== false && !bySlug.has(p.slug)) {
+        bySlug.set(p.slug, p);
+        added += 1;
+      }
+    }
+    if (!data?.next || list.length === 0 || added === 0) break;
+    page += 1;
+  }
+  for (const slug of SEO_BLOG_SLUGS) {
+    if (bySlug.has(slug)) continue;
+    try {
+      const p = await fetchJson(`${API}/blog/${encodeURIComponent(slug)}/`);
+      if (p?.slug) bySlug.set(p.slug, p);
+    } catch {
+      /* optional */
+    }
+  }
+  return [...bySlug.values()];
 }
 
 async function main() {
@@ -591,19 +620,28 @@ async function main() {
 
   try {
     const posts = await fetchPosts();
+    let indexable = 0;
+    let noindex = 0;
     for (const p of posts) {
+      const keep = isIndexableBlogPost(p);
+      if (keep) indexable += 1;
+      else noindex += 1;
       const page = {
         path: `/blog/${p.slug}`,
         title: `${p.titleFa || p.title || p.slug} | Coremega`,
         description: (p.excerptFa || p.excerpt || p.titleFa || '').slice(0, 160),
+        noindex: !keep,
       };
       writeRoute(base, page, {
         bodyHtml: postBodyHtml(p),
-        jsonLd: [articleLd(p), orgLd()],
+        // Skip Article JSON-LD on noindex news so it does not compete in rich results.
+        jsonLd: keep ? [articleLd(p), orgLd()] : [orgLd()],
       });
       n += 1;
     }
-    console.log(`prerender: ${posts.length} posts`);
+    console.log(
+      `prerender: ${posts.length} posts (${indexable} indexable, ${noindex} noindex)`,
+    );
   } catch (e) {
     console.warn('prerender: blog failed —', e.message);
   }
