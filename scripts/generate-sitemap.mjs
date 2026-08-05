@@ -109,9 +109,16 @@ async function fetchIndexableBlogPosts() {
     let added = 0;
     for (const p of list) {
       if (!p?.slug) continue;
-      if (isIndexableBlogPost(p)) {
+      // Normalize camelCase API → helper shape
+      const normalized = {
+        ...p,
+        sourceUrl: p.sourceUrl || p.source_url,
+        isPublished: p.isPublished ?? p.is_published,
+        isIndexable: p.isIndexable ?? p.is_indexable,
+      };
+      if (isIndexableBlogPost(normalized)) {
         if (!bySlug.has(p.slug)) {
-          bySlug.set(p.slug, blogEntry(p));
+          bySlug.set(p.slug, blogEntry(normalized));
           added += 1;
         }
       } else if (!bySlug.has(p.slug)) {

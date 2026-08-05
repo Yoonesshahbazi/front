@@ -26,13 +26,19 @@ export function hasWeakBlogSlug(slug) {
 
 /**
  * Whether Google should index this post (sitemap + robots).
- * Drop hashed rewrite-news that dilutes crawl budget.
+ *
+ * Prefer API `isIndexable` when present (catalog-matched crawl news + SEO).
+ * Fall back to allowlist / original / reject hashed rewrite-news.
  */
 export function isIndexableBlogPost(post) {
   if (!post) return false;
   const slug = String(post.slug || '').trim();
   if (!slug) return false;
   if (post.isPublished === false) return false;
+
+  if (typeof post.isIndexable === 'boolean') {
+    return post.isIndexable;
+  }
 
   if (SEO_BLOG_SLUGS.has(slug)) return true;
 
@@ -41,6 +47,5 @@ export function isIndexableBlogPost(post) {
 
   if (hasWeakBlogSlug(slug)) return false;
 
-  // Clean manual slugs without hex suffix stay indexable.
   return true;
 }

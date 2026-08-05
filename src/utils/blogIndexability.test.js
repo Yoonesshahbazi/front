@@ -37,4 +37,21 @@ describe('blogIndexability', () => {
       }),
     ).toBe(false);
   });
+
+  it('respects API isIndexable for catalog-matched crawl news', () => {
+    expect(
+      isIndexableBlogPost({
+        slug: 'beast-of-reincarnation-a61e725f',
+        sourceUrl: 'https://www.eurogamer.net/articles/x',
+        isIndexable: true,
+      }),
+    ).toBe(true);
+    expect(
+      isIndexableBlogPost({
+        slug: 'beast-of-reincarnation-a61e725f',
+        isIndexable: false,
+      }),
+    ).toBe(false);
+  });
 });
+

@@ -623,7 +623,12 @@ async function main() {
     let indexable = 0;
     let noindex = 0;
     for (const p of posts) {
-      const keep = isIndexableBlogPost(p);
+      const keep = isIndexableBlogPost({
+        ...p,
+        sourceUrl: p.sourceUrl || p.source_url,
+        isPublished: p.isPublished ?? p.is_published,
+        isIndexable: p.isIndexable ?? p.is_indexable,
+      });
       if (keep) indexable += 1;
       else noindex += 1;
       const page = {
