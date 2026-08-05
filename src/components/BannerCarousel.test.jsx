@@ -110,6 +110,13 @@ describe('BannerCarousel', () => {
     expect(screen.getByText('مشاهده مقاله کمپین')).toBeInTheDocument();
     expect(container.querySelector('.carousel-campaign-label')).not.toBeNull();
   });
+
+  it('marks on-site campaign caption for mobile scrim styling', () => {
+    const { container } = renderCarousel([blogSlide]);
+    const caption = container.querySelector('.carousel-caption');
+    expect(caption?.className).toContain('is-visible');
+    expect(caption?.className).toContain('is-campaign');
+  });
 });
 
 describe('openExternalCampaign', () => {

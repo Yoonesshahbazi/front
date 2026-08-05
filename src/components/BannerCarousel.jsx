@@ -487,7 +487,15 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
         ))}
       </div>
 
-      <div className={`carousel-caption${isCampaign ? ' is-visible' : ''}`}>
+      <div
+        className={[
+          'carousel-caption',
+          isCampaign ? 'is-visible is-campaign' : '',
+          isSponsor ? 'is-sponsor' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      >
         <span
           className={
             isCampaign || isSponsor
