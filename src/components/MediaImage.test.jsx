@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { render } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 import MediaImage from './MediaImage';
 
 describe('MediaImage', () => {
@@ -30,5 +30,15 @@ describe('MediaImage', () => {
     const img = container.querySelector('img');
     expect(img).toHaveAttribute('src', '/covers/ps-halo-campaign-evolved.webp');
     expect(img).toHaveAttribute('loading', 'lazy');
+  });
+
+  it('falls back from missing cover webp to jpg', () => {
+    const { container } = render(
+      <MediaImage src="/covers/ps-marvels-wolverine.jpg" alt="Wolverine" />,
+    );
+    const img = container.querySelector('img');
+    expect(img).toHaveAttribute('src', '/covers/ps-marvels-wolverine.webp');
+    fireEvent.error(img);
+    expect(img).toHaveAttribute('src', '/covers/ps-marvels-wolverine.jpg');
   });
 });

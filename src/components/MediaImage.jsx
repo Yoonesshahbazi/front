@@ -22,9 +22,12 @@ export default function MediaImage({
   const url = resolveMediaUrl(src);
   const jpg = jpegFallbackPath(url);
   const [failedWebp, setFailedWebp] = useState(false);
+  // If a cover .webp 404s, fall back to jpg then png (legacy static files).
+  const [coverFallback, setCoverFallback] = useState('');
 
   useEffect(() => {
     setFailedWebp(false);
+    setCoverFallback('');
   }, [url]);
 
   if (!url) return null;
@@ -33,14 +36,25 @@ export default function MediaImage({
   const decoding = priority ? 'sync' : 'async';
   const fetchPriority = priority ? 'high' : 'low';
   const isBanner = url.startsWith('/banners/');
+  const isCover = url.startsWith('/covers/');
   const bannerSizes =
     sizes || (isBanner ? '(max-width: 860px) 100vw, 1120px' : sizes);
-  const webpSrcSet = !failedWebp ? bannerSrcSet(url) : '';
+  const webpSrcSet = !failedWebp && !coverFallback ? bannerSrcSet(url) : '';
 
   const handleWebpError = (event) => {
     if (jpg && !failedWebp) {
       setFailedWebp(true);
       return;
+    }
+    if (isCover && /\.webp$/i.test(url)) {
+      if (!coverFallback) {
+        setCoverFallback(url.replace(/\.webp$/i, '.jpg'));
+        return;
+      }
+      if (coverFallback.endsWith('.jpg')) {
+        setCoverFallback(url.replace(/\.webp$/i, '.png'));
+        return;
+      }
     }
     onError?.(event);
   };
@@ -73,8 +87,8 @@ export default function MediaImage({
 
   return (
     <img
-      src={failedWebp && jpg ? jpg : url}
-      srcSet={!failedWebp && webpSrcSet ? webpSrcSet : undefined}
+      src={coverFallback || (failedWebp && jpg ? jpg : url)}
+      srcSet={!failedWebp && !coverFallback && webpSrcSet ? webpSrcSet : undefined}
       alt={alt}
       className={className}
       width={width}
