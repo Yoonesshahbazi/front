@@ -7,7 +7,7 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  isIndexableBlogPost,
+  shouldIncludeBlogInSitemap,
   SEO_BLOG_SLUGS,
 } from '../src/utils/blogIndexability.js';
 
@@ -16,7 +16,8 @@ const ROOT = join(__dirname, '..');
 const SITE = (process.env.SITE_ORIGIN || 'https://coremega.ir').replace(/\/$/, '');
 const API = (
   process.env.SITEMAP_API_BASE ||
-  'https://api-production-1eef8.up.railway.app/api/v1'
+  // Prefer first-party rewrite — more reliable DNS than the Railway hostname.
+  'https://coremega.ir/api/v1'
 ).replace(/\/$/, '');
 
 const STATIC = [
@@ -99,7 +100,7 @@ function blogEntry(p) {
   };
 }
 
-async function fetchIndexableBlogPosts() {
+async function fetchSitemapBlogPosts() {
   const bySlug = new Map();
   let skipped = 0;
   let page = 1;
@@ -109,14 +110,13 @@ async function fetchIndexableBlogPosts() {
     let added = 0;
     for (const p of list) {
       if (!p?.slug) continue;
-      // Normalize camelCase API → helper shape
       const normalized = {
         ...p,
         sourceUrl: p.sourceUrl || p.source_url,
         isPublished: p.isPublished ?? p.is_published,
         isIndexable: p.isIndexable ?? p.is_indexable,
       };
-      if (isIndexableBlogPost(normalized)) {
+      if (shouldIncludeBlogInSitemap(normalized)) {
         if (!bySlug.has(p.slug)) {
           bySlug.set(p.slug, blogEntry(normalized));
           added += 1;
@@ -126,17 +126,22 @@ async function fetchIndexableBlogPosts() {
       }
     }
     // Some API builds return the full set every page without `next`.
-    if (!data?.next || list.length === 0 || added === 0) break;
+    if (!data?.next || list.length === 0) break;
     page += 1;
   }
 
-  // Allowlisted SEO guides may be published but missing from the list endpoint.
+  // Allowlisted SEO guides may be missing from the list endpoint — fetch direct.
   for (const slug of SEO_BLOG_SLUGS) {
     if (bySlug.has(slug)) continue;
     try {
       const p = await fetchJson(`${API}/blog/${encodeURIComponent(slug)}/`);
-      if (p?.slug && isIndexableBlogPost(p)) {
-        bySlug.set(p.slug, blogEntry(p));
+      const normalized = {
+        ...p,
+        sourceUrl: p.sourceUrl || p.source_url,
+        isPublished: p.isPublished ?? p.is_published,
+      };
+      if (p?.slug && shouldIncludeBlogInSitemap(normalized)) {
+        bySlug.set(p.slug, blogEntry(normalized));
         console.log(`sitemap: recovered SEO post ${slug}`);
       }
     } catch (e) {
@@ -171,7 +176,7 @@ async function main() {
   }
 
   try {
-    const { kept, skipped } = await fetchIndexableBlogPosts();
+    const { kept, skipped } = await fetchSitemapBlogPosts();
     for (const p of kept) {
       urls.push(
         urlEntry({
@@ -183,7 +188,7 @@ async function main() {
       );
     }
     console.log(
-      `sitemap: ${kept.length} indexable blog posts (skipped ${skipped} weak/news)`,
+      `sitemap: ${kept.length} SEO blog posts (skipped ${skipped} crawl/news)`,
     );
   } catch (e) {
     console.warn('sitemap: blog fetch failed —', e.message);

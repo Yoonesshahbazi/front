@@ -25,27 +25,40 @@ export function hasWeakBlogSlug(slug) {
 }
 
 /**
- * Whether Google should index this post (sitemap + robots).
+ * Whether Google should index this post (robots meta on the article page).
  *
- * Prefer API `isIndexable` when present (catalog-matched crawl news + SEO).
- * Fall back to allowlist / original / reject hashed rewrite-news.
+ * Hashed crawl-news slugs are never indexable (protect crawl budget), even if
+ * the API marks them isIndexable for catalog matching / on-site news UI.
  */
 export function isIndexableBlogPost(post) {
   if (!post) return false;
   const slug = String(post.slug || '').trim();
   if (!slug) return false;
   if (post.isPublished === false) return false;
+  if (hasWeakBlogSlug(slug)) return false;
+
+  if (SEO_BLOG_SLUGS.has(slug)) return true;
 
   if (typeof post.isIndexable === 'boolean') {
     return post.isIndexable;
   }
 
-  if (SEO_BLOG_SLUGS.has(slug)) return true;
-
   const source = post.sourceUrl || post.source_url || '';
   if (isOriginalBlogSource(source)) return true;
 
-  if (hasWeakBlogSlug(slug)) return false;
+  return false;
+}
 
-  return true;
+/**
+ * Sitemap allowlist: seeded SEO guides only.
+ * Home / guides / games are added separately by generate-sitemap.mjs.
+ * Crawl news and ad-hoc writer drafts stay out of the sitemap.
+ */
+export function shouldIncludeBlogInSitemap(post) {
+  if (!post) return false;
+  const slug = String(post.slug || '').trim();
+  if (!slug) return false;
+  if (post.isPublished === false) return false;
+  if (hasWeakBlogSlug(slug)) return false;
+  return SEO_BLOG_SLUGS.has(slug);
 }
