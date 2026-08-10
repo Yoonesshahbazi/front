@@ -31,9 +31,7 @@ export default function StorePriceList({ offers = [], bestStoreId, gameId }) {
       {offers.map((offer) => {
         const isBest = bestStoreId != null && offer.storeId === bestStoreId;
         const outbound = getOfferOutbound(offer, gameId);
-        const ctaLabel = isAuthenticated
-          ? 'مشاهده در فروشگاه'
-          : 'ورود و مشاهده در فروشگاه';
+        const ctaLabel = 'مشاهده در فروشگاه';
 
         return (
           <li

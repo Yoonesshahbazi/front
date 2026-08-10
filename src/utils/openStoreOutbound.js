@@ -1,13 +1,14 @@
 import { savePendingOutbound } from '../context/UserAuthContext';
+import { REQUIRE_LOGIN_FOR_STORE } from '../constants/features';
 import { trackOutboundClick } from './trackOutbound';
 import { trackStoreOutbound } from './analytics';
 
 /**
- * Open an external store URL only when the user is logged in.
- * Guests are sent to /auth; after login the pending URL opens via /go/<token>/.
+ * Open an external store URL via /go/<token>/ when possible.
  *
- * Counted clicks require hitting our redirect (goUrl). If intent creation fails,
- * opens the raw URL without counting.
+ * When REQUIRE_LOGIN_FOR_STORE is on, guests go to /auth and the click is
+ * deferred. When off (current default), guests open the store immediately
+ * and the click is tracked as unattributed if the API allows it.
  *
  * @returns {Promise<boolean>} true if navigation to auth was scheduled
  */
@@ -33,7 +34,7 @@ export async function openStoreOutbound({
     sponsorAdId: sponsorAdId || undefined,
   };
 
-  if (!isAuthenticated) {
+  if (REQUIRE_LOGIN_FOR_STORE && !isAuthenticated) {
     savePendingOutbound(payload);
     const next = returnTo || '/';
     navigate(`/auth?tab=login&next=${encodeURIComponent(next)}&reason=store`);

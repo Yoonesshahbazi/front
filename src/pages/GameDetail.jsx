@@ -105,9 +105,7 @@ export default function GameDetail() {
     [game],
   );
   const returnTo = `${location.pathname}${location.search}`;
-  const ctaLabel = isAuthenticated
-    ? 'مشاهده در فروشگاه'
-    : 'ورود و مشاهده در فروشگاه';
+  const ctaLabel = 'مشاهده در فروشگاه';
 
   const goBestStore = () => {
     if (!game?.bestOffer || !bestOutbound) return;

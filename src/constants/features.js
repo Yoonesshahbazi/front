@@ -17,3 +17,10 @@
  * App routes /cart + /dashboard/orders, Auth pending-order.
  */
 export const ENABLE_CART_AND_ORDERS = false;
+
+/**
+ * When true, «مشاهده در فروشگاه» redirects guests to /auth first.
+ * Temporarily OFF so store entry works without signup (growth experiment).
+ * Set true to restore attributed-only outbound clicks.
+ */
+export const REQUIRE_LOGIN_FOR_STORE = false;
