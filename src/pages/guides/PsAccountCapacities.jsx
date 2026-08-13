@@ -115,6 +115,10 @@ export default function PsAccountCapacities() {
             مقایسه قیمت بازی‌ها
           </Link>
           {' · '}
+          <Link to="/guides/kharid-account-ps5" className="link-accent">
+            خرید اکانت PS5
+          </Link>
+          {' · '}
           <Link to="/guides/legal-ps-accounts" className="link-accent">
             اکانت قانونی چیست؟
           </Link>

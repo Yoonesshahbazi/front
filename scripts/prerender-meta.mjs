@@ -34,6 +34,7 @@ const STATIC = [
     links: [
       { href: '/games', label: 'بازی‌های آنلاین' },
       { href: '/games/physical', label: 'بازی‌های حضوری' },
+      { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
       { href: '/guides/ps-account-capacities', label: 'راهنمای ظرفیت ۱، ۲، ۳' },
       { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
       { href: '/guides/gta-6', label: 'جی‌تی‌ای ۶ / GTA 6' },
@@ -49,9 +50,11 @@ const STATIC = [
     h1: 'بازی‌های آنلاین — مقایسه قیمت اکانت قانونی',
     paragraphs: [
       'لیست بازی‌های دارای آفر از فروشگاه‌های آنلاین. قیمت ظرفیت‌ها را مقایسه کنید و به فروشگاه بروید.',
+      'برای خرید اکانت PS5 اول ظرفیت را مشخص کنید، بعد در همین کاتالوگ قیمت فروشگاه‌های واقعی را ببینید.',
     ],
     links: [
       { href: '/games/physical', label: 'فروشگاه‌های حضوری' },
+      { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
       { href: '/guides/ps-account-capacities', label: 'ظرفیت ۱، ۲، ۳ چیست؟' },
       { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
     ],
@@ -89,6 +92,7 @@ const STATIC = [
     ],
     links: [
       { href: '/games', label: 'مشاهده بازی‌ها' },
+      { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
       { href: '/guides/ps-account-capacities', label: 'ظرفیت ۱، ۲، ۳' },
       { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی' },
       { href: '/privacy', label: 'حریم خصوصی' },
@@ -111,6 +115,7 @@ const STATIC = [
     ],
     links: [
       { href: '/games', label: 'مقایسه قیمت بازی‌ها' },
+      { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
       { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
       { href: '/about', label: 'درباره Coremega' },
     ],
@@ -139,6 +144,7 @@ const STATIC = [
     links: [
       { href: '/game/ps-gta6', label: 'قیمت اکانت GTA 6' },
       { href: '/blog/gheymat-account-gta-6', label: 'مقاله کمپین جی‌تی‌ای ۶' },
+      { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
       { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
       { href: '/guides/ps-account-capacities', label: 'ظرفیت ۱، ۲ و ۳' },
     ],
@@ -171,6 +177,7 @@ const STATIC = [
     ],
     links: [
       { href: '/games', label: 'مقایسه قیمت اکانت قانونی' },
+      { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
       { href: '/guides/ps-account-capacities', label: 'ظرفیت ۱، ۲ و ۳' },
       { href: '/blog', label: 'راهنمای خرید در بلاگ' },
       { href: '/about', label: 'درباره Coremega' },
@@ -187,6 +194,41 @@ const STATIC = [
       {
         q: 'قبل از خرید چه چیزی را چک کنم؟',
         a: 'نوع ظرفیت، موجودی، شرایط فروشگاه و قیمت نهایی را در صفحهٔ محصول همان فروشگاه دوباره بررسی کنید.',
+      },
+    ],
+  },
+  {
+    path: '/guides/kharid-account-ps5',
+    title: 'خرید اکانت PS5 | مقایسه قیمت قانونی | Coremega',
+    description:
+      'خرید اکانت PS5 را قبل از پرداخت مقایسه کنید: قیمت اکانت قانونی پلی‌استیشن ۵، ظرفیت ۱ و ۲ و ۳، و لینک فروشگاه‌های واقعی در Coremega.',
+    h1: 'خرید اکانت PS5',
+    paragraphs: [
+      'اگر دنبال خرید اکانت PS5 هستید، اول قیمت و ظرفیت را مقایسه کنید بعد بخرید. Coremega فروشگاه نیست؛ قیمت اکانت قانونی پلی‌استیشن ۵ را بین فروشگاه‌های واقعی یک‌جا نشان می‌دهد.',
+      'خرید اکانت قانونی PS5 یعنی اکانت با ظرفیت مشخص از فروشگاه واقعی — نه دیسک و نه گزینهٔ هکی مبهم. ظرفیت ۱ فقط آفلاین، ظرفیت ۲ آنلاین و آفلاین، ظرفیت ۳ فقط آنلاین است.',
+      'مسیر پیشنهادی: ظرفیت را انتخاب کنید، در کاتالوگ قیمت را مقایسه کنید، سپس با لینک مشاهده در فروشگاه خرید را آنجا تمام کنید. رتبهٔ قیمت دستکاری نمی‌شود.',
+      'برای بازی‌های پرطرفدار مثل جی‌تی‌ای ۶، اسپایدرمن ۲، Battlefield 6 و Borderlands 4 صفحهٔ همان بازی را باز کنید و جدول فروشگاه را ببینید.',
+    ],
+    links: [
+      { href: '/games', label: 'مقایسه قیمت بازی‌های PS5' },
+      { href: '/guides/ps-account-capacities', label: 'ظرفیت ۱، ۲ و ۳' },
+      { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
+      { href: '/game/ps-gta6', label: 'قیمت اکانت GTA 6' },
+      { href: '/game/ps-spiderman2', label: 'اسپایدرمن ۲' },
+      { href: '/blog/checklist-kharid-account-ghanooni', label: 'چک‌لیست خرید اکانت قانونی' },
+    ],
+    faq: [
+      {
+        q: 'خرید اکانت PS5 یعنی چه؟',
+        a: 'تهیهٔ اکانت قانونی بازی پلی‌استیشن ۵ از فروشگاه واقعی با ظرفیت مشخص. در Coremega قیمت را مقایسه می‌کنید و خرید را در سایت فروشگاه تمام می‌کنید.',
+      },
+      {
+        q: 'Coremega اکانت PS5 می‌فروشد؟',
+        a: 'خیر. مقایسه‌گر قیمت است؛ خرید در سایت همان فروشگاه انجام می‌شود.',
+      },
+      {
+        q: 'برای خرید اکانت PS5 کدام ظرفیت را بگیرم؟',
+        a: 'ظرفیت ۲ برای بیشتر گیمرها مناسب است. ظرفیت ۱ فقط آفلاین و ظرفیت ۳ فقط آنلاین است.',
       },
     ],
   },
@@ -338,6 +380,7 @@ function gameBodyHtml(g) {
       <p>ظرفیت ۱ فقط آفلاین، ظرفیت ۲ آنلاین و آفلاین، ظرفیت ۳ فقط آنلاین — <a href="${SITE}/guides/ps-account-capacities">راهنمای ظرفیت‌ها</a>.</p>
       <ul>
         <li><a href="${SITE}/games">همه بازی‌های آنلاین</a></li>
+        <li><a href="${SITE}/guides/kharid-account-ps5">خرید اکانت PS5</a></li>
         <li><a href="${SITE}/guides/legal-ps-accounts">اکانت قانونی چیست؟</a></li>
         <li><a href="${SITE}/about">درباره Coremega</a></li>
         <li><a href="${SITE}/blog">بلاگ</a></li>
@@ -357,7 +400,7 @@ function postBodyHtml(p) {
       <h1 style="font-size:1.5rem;margin:0 0 1rem">${escapeHtml(title)}</h1>
       ${excerpt ? `<p>${escapeHtml(excerpt)}</p>` : ''}
       <p>${byline}</p>
-      <p><a href="${SITE}/games">مقایسه قیمت اکانت قانونی بازی‌ها</a> · <a href="${SITE}/guides/gta-6">جی‌تی‌ای ۶</a> · <a href="${SITE}/guides/legal-ps-accounts">اکانت قانونی</a></p>
+      <p><a href="${SITE}/games">مقایسه قیمت اکانت قانونی بازی‌ها</a> · <a href="${SITE}/guides/kharid-account-ps5">خرید اکانت PS5</a> · <a href="${SITE}/guides/gta-6">جی‌تی‌ای ۶</a> · <a href="${SITE}/guides/legal-ps-accounts">اکانت قانونی</a></p>
     </div>`;
 }
 

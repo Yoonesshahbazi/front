@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import GameCard from '../components/GameCard';
 import ChannelTabs from '../components/ChannelTabs';
@@ -62,7 +63,7 @@ export default function Games({ storeKind = 'online' }) {
         description={
           isPhysical
             ? 'مقایسه قیمت و موجودی اکانت قانونی از فروشگاه‌های حضوری.'
-            : 'مقایسه قیمت و موجودی اکانت قانونی پلی‌استیشن و ایکس‌باکس در فروشگاه‌های آنلاین.'
+            : 'مقایسه قیمت و موجودی اکانت قانونی پلی‌استیشن و ایکس‌باکس در فروشگاه‌های آنلاین. راهنمای خرید اکانت PS5 را قبل از پرداخت بخوانید.'
         }
         path={isPhysical ? '/games/physical' : '/games'}
       />
@@ -72,8 +73,15 @@ export default function Games({ storeKind = 'online' }) {
           <p className="muted" style={{ marginTop: '0.35rem' }}>
             {isPhysical
               ? 'قیمت و موجودی فقط از فروشنده‌های حضوری.'
-              : 'قیمت و موجودی فروشگاه‌های آنلاین.'}
+              : 'قیمت و موجودی فروشگاه‌های آنلاین. برای خرید اکانت PS5 ظرفیت را مشخص کنید، بعد قیمت را مقایسه کنید.'}
           </p>
+          {isPhysical ? null : (
+            <p style={{ marginTop: '0.45rem' }}>
+              <Link to="/guides/kharid-account-ps5" className="link-accent">
+                راهنمای خرید اکانت PS5
+              </Link>
+            </p>
+          )}
         </div>
         <ChannelTabs active={isPhysical ? 'physical' : 'online'} />
       </div>

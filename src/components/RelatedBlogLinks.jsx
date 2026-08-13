@@ -95,6 +95,9 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
             </>
           ) : null}
           <li>
+            <Link to="/guides/kharid-account-ps5">خرید اکانت PS5</Link>
+          </li>
+          <li>
             <Link to="/guides/ps-account-capacities">ظرفیت ۱، ۲ و ۳ چیست؟</Link>
           </li>
           <li>

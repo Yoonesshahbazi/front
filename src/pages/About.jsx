@@ -121,6 +121,10 @@ export default function About() {
           <Link to="/guides/legal-ps-accounts" className="link-accent">
             اکانت قانونی
           </Link>{' '}
+          و{' '}
+          <Link to="/guides/kharid-account-ps5" className="link-accent">
+            خرید اکانت PS5
+          </Link>{' '}
           بیشتر بخوانید.
         </p>
       </section>

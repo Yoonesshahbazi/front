@@ -437,7 +437,14 @@ export default function GameDetail() {
           جزئیات در{' '}
           <Link to="/guides/ps-account-capacities">راهنمای ظرفیت‌ها</Link>. قبل
           از پرداخت در فروشگاه، نوع ظرفیت و شرایط را دوباره چک کنید. دربارهٔ{' '}
-          <Link to="/guides/legal-ps-accounts">اکانت قانونی</Link> و مدل شفافیت
+          <Link to="/guides/legal-ps-accounts">اکانت قانونی</Link>
+          {game.console === 'playstation' ? (
+            <>
+              {' '}
+              و صفحهٔ <Link to="/guides/kharid-account-ps5">خرید اکانت PS5</Link>
+            </>
+          ) : null}{' '}
+          و مدل شفافیت
           رفرال در <Link to="/about">درباره Coremega</Link> بخوانید.
           {isGta6 ? (
             <>

@@ -24,6 +24,10 @@ describe('LegalPsAccounts landing', () => {
       'href',
       '/guides/ps-account-capacities',
     );
+    expect(screen.getByRole('link', { name: 'خرید اکانت PS5' })).toHaveAttribute(
+      'href',
+      '/guides/kharid-account-ps5',
+    );
     expect(screen.getByText('Coremega اکانت می‌فروشد؟')).toBeInTheDocument();
   });
 });

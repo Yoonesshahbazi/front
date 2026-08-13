@@ -78,6 +78,9 @@ export default function Gta6Guide() {
           <Link to="/game/ps-gta6" className="btn-accent">
             قیمت اکانت GTA 6
           </Link>
+          <Link to="/guides/kharid-account-ps5" className="btn-plain">
+            خرید اکانت PS5
+          </Link>
           <Link to="/guides/legal-ps-accounts" className="btn-plain">
             اکانت قانونی چیست؟
           </Link>

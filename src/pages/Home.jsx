@@ -145,8 +145,10 @@ export default function Home() {
             مقایسه قیمت اکانت قانونی
           </h1>
           <p className="brand-strip-lead">
-            پلی‌استیشن و ایکس‌باکس را بین فروشگاه‌های آنلاین ببین؛ چند بازی
-            انتخاب کن و پیشنهاد هوشمند بگیر.
+            پلی‌استیشن ۵ و ایکس‌باکس را بین فروشگاه‌های آنلاین ببین؛ چند بازی
+            انتخاب کن و پیشنهاد هوشمند بگیر. برای{' '}
+            <Link to="/guides/kharid-account-ps5">خرید اکانت PS5</Link> اول ظرفیت و
+            قیمت را مقایسه کن.
           </p>
           <div className="brand-strip-foot">
             <div className="brand-strip-actions">

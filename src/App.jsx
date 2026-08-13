@@ -29,6 +29,7 @@ const BlogPost = lazy(() => import('./pages/BlogPost'));
 const PsAccountCapacities = lazy(() => import('./pages/guides/PsAccountCapacities'));
 const LegalPsAccounts = lazy(() => import('./pages/guides/LegalPsAccounts'));
 const Gta6Guide = lazy(() => import('./pages/guides/Gta6Guide'));
+const KharidAccountPs5 = lazy(() => import('./pages/guides/KharidAccountPs5'));
 const DashboardLayout = lazy(() => import('./pages/dashboard/DashboardLayout'));
 const DashboardHome = lazy(() => import('./pages/dashboard/DashboardHome'));
 const DashboardOrders = lazy(() => import('./pages/dashboard/DashboardOrders'));
@@ -102,6 +103,7 @@ function PublicLayout() {
           </a>
         </nav>
         <nav className="footer-legal" aria-label="قانونی">
+          <Link to="/guides/kharid-account-ps5">خرید اکانت PS5</Link>
           <Link to="/guides/ps-account-capacities">ظرفیت ۱٬ ۲٬ ۳</Link>
           <Link to="/guides/legal-ps-accounts">اکانت قانونی</Link>
           <Link to="/guides/gta-6">جی‌تی‌ای ۶</Link>
@@ -153,6 +155,18 @@ export default function App() {
               <Route path="/guides/gta-6" element={<Gta6Guide />} />
               <Route path="/guides/gta6" element={<Navigate to="/guides/gta-6" replace />} />
               <Route path="/guides/gta-vi" element={<Navigate to="/guides/gta-6" replace />} />
+              <Route
+                path="/guides/kharid-account-ps5"
+                element={<KharidAccountPs5 />}
+              />
+              <Route
+                path="/guides/ps5"
+                element={<Navigate to="/guides/kharid-account-ps5" replace />}
+              />
+              <Route
+                path="/kharid-account-ps5"
+                element={<Navigate to="/guides/kharid-account-ps5" replace />}
+              />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/contact" element={<Contact />} />

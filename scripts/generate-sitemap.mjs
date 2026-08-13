@@ -28,6 +28,7 @@ const STATIC = [
   { path: '/about', changefreq: 'monthly', priority: '0.7' },
   { path: '/guides/ps-account-capacities', changefreq: 'monthly', priority: '0.85' },
   { path: '/guides/legal-ps-accounts', changefreq: 'monthly', priority: '0.85' },
+  { path: '/guides/kharid-account-ps5', changefreq: 'weekly', priority: '0.96' },
   { path: '/guides/gta-6', changefreq: 'weekly', priority: '0.95' },
   { path: '/game/ps-gta6', changefreq: 'daily', priority: '0.95' },
   { path: '/privacy', changefreq: 'monthly', priority: '0.5' },

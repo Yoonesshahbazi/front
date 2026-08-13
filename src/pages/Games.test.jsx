@@ -57,6 +57,9 @@ describe('Games page', () => {
     });
     expect(screen.getByTestId('pagination')).toHaveTextContent('pageSize:24');
     expect(screen.getByText('۴۸ بازی یافت شد')).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'راهنمای خرید اکانت PS5' }),
+    ).toHaveAttribute('href', '/guides/kharid-account-ps5');
   });
 
   it('refilters by console and keeps the live status region', async () => {

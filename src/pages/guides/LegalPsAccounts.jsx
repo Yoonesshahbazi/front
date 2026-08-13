@@ -95,6 +95,9 @@ export default function LegalPsAccounts() {
           <Link to="/games" className="btn-accent">
             مقایسه قیمت اکانت قانونی
           </Link>
+          <Link to="/guides/kharid-account-ps5" className="btn-plain">
+            خرید اکانت PS5
+          </Link>
           <Link to="/guides/ps-account-capacities" className="btn-plain">
             ظرفیت ۱، ۲ و ۳
           </Link>

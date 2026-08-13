@@ -203,9 +203,14 @@ export default function Blog() {
                     چک‌لیست و راهنمای ظرفیت قبل از مقایسه قیمت — نوشتهٔ تیم Coremega
                   </p>
                 </div>
-                <Link to="/guides/legal-ps-accounts" className="link-accent">
-                  اکانت قانونی چیست؟
-                </Link>
+                <div className="guide-hero-actions" style={{ margin: 0 }}>
+                  <Link to="/guides/kharid-account-ps5" className="link-accent">
+                    خرید اکانت PS5
+                  </Link>
+                  <Link to="/guides/legal-ps-accounts" className="link-accent">
+                    اکانت قانونی چیست؟
+                  </Link>
+                </div>
               </div>
               <div
                 className="blog-guides-belt"
