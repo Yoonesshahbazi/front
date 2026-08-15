@@ -1185,6 +1185,63 @@ button.store-chip:hover {
   max-width: 10rem;
 }
 
+.store-hub-crumb {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.store-hub-crumb a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.store-hub-crumb a:hover {
+  color: var(--accent);
+}
+
+.store-hub-hero {
+  margin: 0 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.store-hub-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.store-hub-identity h1 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+}
+
+.store-hub-lead {
+  margin: 0.4rem 0 0;
+  max-width: 40rem;
+  line-height: 1.55;
+}
+
+.store-hub-meta {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+}
+
+.store-hub-hero .home-store-filter-bar {
+  margin: 0;
+}
+
+.store-hub-related {
+  margin-top: 2rem;
+}
+
+.store-hub-related h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.05rem;
+}
+
 /* Filters */
 .filter-tabs {
   display: flex;

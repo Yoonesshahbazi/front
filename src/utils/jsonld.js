@@ -134,3 +134,23 @@ export function faqJsonLd(qaList) {
     })),
   };
 }
+
+/** Store hub page — CollectionPage pointing at Coremega comparison, not the merchant site. */
+export function storeHubJsonLd(store) {
+  if (!store?.id) return null;
+  const name = store.nameFa || store.name || store.id;
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `قیمت اکانت قانونی ${name}`,
+    description: `لیست بازی و موجودی اکانت قانونی از ${name} در کورمگا`,
+    url: `${SITE}/store/${store.id}`,
+    isPartOf: { '@type': 'WebSite', name: 'Coremega', url: SITE },
+  };
+  if (store.logo) {
+    data.image = store.logo.startsWith('http')
+      ? store.logo
+      : `${SITE}${store.logo.startsWith('/') ? '' : '/'}${store.logo}`;
+  }
+  return data;
+}

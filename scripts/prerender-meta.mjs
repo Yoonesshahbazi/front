@@ -34,6 +34,11 @@ const STATIC = [
     links: [
       { href: '/games', label: 'بازی‌های آنلاین' },
       { href: '/games/physical', label: 'بازی‌های حضوری' },
+      { href: '/store/dragonshop', label: 'دراگون شاپ' },
+      { href: '/store/hajigame', label: 'حاجی گیم' },
+      { href: '/store/halagame', label: 'حالا گیم' },
+      { href: '/store/nakhlmarket', label: 'نخل مارکت' },
+      { href: '/store/yungcenter', label: 'یانگ سنتر' },
       { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
       { href: '/guides/ps-account-capacities', label: 'راهنمای ظرفیت ۱، ۲، ۳' },
       { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
@@ -54,6 +59,8 @@ const STATIC = [
     ],
     links: [
       { href: '/games/physical', label: 'فروشگاه‌های حضوری' },
+      { href: '/store/hajigame', label: 'حاجی گیم' },
+      { href: '/store/dragonshop', label: 'دراگون شاپ' },
       { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
       { href: '/guides/ps-account-capacities', label: 'ظرفیت ۱، ۲، ۳ چیست؟' },
       { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
@@ -68,6 +75,93 @@ const STATIC = [
       'آفرهای فروشگاه‌های حضوری را یک‌جا ببینید و قبل از مراجعه یا سفارش، قیمت را مقایسه کنید.',
     ],
     links: [{ href: '/games', label: 'بازی‌های آنلاین' }],
+  },
+  {
+    path: '/store/dragonshop',
+    title: 'قیمت اکانت قانونی دراگون شاپ | Coremega',
+    description:
+      'لیست بازی و موجودی اکانت قانونی از دراگون شاپ در کورمگا — قبل از خرید، قیمت را با فروشگاه‌های دیگر مقایسه کنید.',
+    h1: 'دراگون شاپ — قیمت اکانت قانونی در کورمگا',
+    paragraphs: [
+      'کورمگا فروشگاه نیست؛ قیمت و موجودی بازی‌های دراگون شاپ را اینجا می‌بینید و برای خرید به سایت خود فروشگاه می‌روید.',
+      'قبل از پرداخت، همان بازی را با حاجی گیم، حالا گیم، نخل مارکت و یانگ سنتر هم مقایسه کنید.',
+    ],
+    links: [
+      { href: '/games', label: 'همه بازی‌های آنلاین' },
+      { href: '/store/hajigame', label: 'حاجی گیم' },
+      { href: '/store/halagame', label: 'حالا گیم' },
+      { href: '/store/nakhlmarket', label: 'نخل مارکت' },
+      { href: '/store/yungcenter', label: 'یانگ سنتر' },
+    ],
+  },
+  {
+    path: '/store/hajigame',
+    title: 'قیمت اکانت قانونی حاجی گیم | Coremega',
+    description:
+      'لیست بازی و موجودی اکانت قانونی از حاجی گیم در کورمگا — قبل از خرید، قیمت را با فروشگاه‌های دیگر مقایسه کنید.',
+    h1: 'حاجی گیم — قیمت اکانت قانونی در کورمگا',
+    paragraphs: [
+      'کورمگا فروشگاه نیست؛ قیمت و موجودی بازی‌های حاجی گیم را اینجا می‌بینید و برای خرید به سایت خود فروشگاه می‌روید.',
+      'قبل از پرداخت، همان بازی را با دراگون شاپ و بقیه فروشگاه‌های تحت پوشش هم مقایسه کنید.',
+    ],
+    links: [
+      { href: '/games', label: 'همه بازی‌های آنلاین' },
+      { href: '/store/dragonshop', label: 'دراگون شاپ' },
+      { href: '/store/halagame', label: 'حالا گیم' },
+      { href: '/store/nakhlmarket', label: 'نخل مارکت' },
+      { href: '/store/yungcenter', label: 'یانگ سنتر' },
+    ],
+  },
+  {
+    path: '/store/halagame',
+    title: 'قیمت اکانت قانونی حالا گیم | Coremega',
+    description:
+      'لیست بازی و موجودی اکانت قانونی از حالا گیم در کورمگا — قبل از خرید، قیمت را با فروشگاه‌های دیگر مقایسه کنید.',
+    h1: 'حالا گیم — قیمت اکانت قانونی در کورمگا',
+    paragraphs: [
+      'کورمگا فروشگاه نیست؛ قیمت و موجودی بازی‌های حالا گیم را اینجا می‌بینید و برای خرید به سایت خود فروشگاه می‌روید.',
+    ],
+    links: [
+      { href: '/games', label: 'همه بازی‌های آنلاین' },
+      { href: '/store/hajigame', label: 'حاجی گیم' },
+      { href: '/store/dragonshop', label: 'دراگون شاپ' },
+      { href: '/store/nakhlmarket', label: 'نخل مارکت' },
+      { href: '/store/yungcenter', label: 'یانگ سنتر' },
+    ],
+  },
+  {
+    path: '/store/nakhlmarket',
+    title: 'قیمت اکانت قانونی نخل مارکت | Coremega',
+    description:
+      'لیست بازی و موجودی اکانت قانونی از نخل مارکت در کورمگا — قبل از خرید، قیمت را با فروشگاه‌های دیگر مقایسه کنید.',
+    h1: 'نخل مارکت — قیمت اکانت قانونی در کورمگا',
+    paragraphs: [
+      'کورمگا فروشگاه نیست؛ قیمت و موجودی بازی‌های نخل مارکت را اینجا می‌بینید و برای خرید به سایت خود فروشگاه می‌روید.',
+    ],
+    links: [
+      { href: '/games', label: 'همه بازی‌های آنلاین' },
+      { href: '/store/hajigame', label: 'حاجی گیم' },
+      { href: '/store/dragonshop', label: 'دراگون شاپ' },
+      { href: '/store/halagame', label: 'حالا گیم' },
+      { href: '/store/yungcenter', label: 'یانگ سنتر' },
+    ],
+  },
+  {
+    path: '/store/yungcenter',
+    title: 'قیمت اکانت قانونی یانگ سنتر | Coremega',
+    description:
+      'لیست بازی و موجودی اکانت قانونی از یانگ سنتر در کورمگا — قبل از خرید، قیمت را با فروشگاه‌های دیگر مقایسه کنید.',
+    h1: 'یانگ سنتر — قیمت اکانت قانونی در کورمگا',
+    paragraphs: [
+      'کورمگا فروشگاه نیست؛ قیمت و موجودی بازی‌های یانگ سنتر را اینجا می‌بینید و برای خرید به سایت خود فروشگاه می‌روید.',
+    ],
+    links: [
+      { href: '/games', label: 'همه بازی‌های آنلاین' },
+      { href: '/store/hajigame', label: 'حاجی گیم' },
+      { href: '/store/dragonshop', label: 'دراگون شاپ' },
+      { href: '/store/halagame', label: 'حالا گیم' },
+      { href: '/store/nakhlmarket', label: 'نخل مارکت' },
+    ],
   },
   {
     path: '/blog',

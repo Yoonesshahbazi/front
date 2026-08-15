@@ -89,4 +89,25 @@ describe('Home brand strip', () => {
       }
     });
   });
+
+  it('links store chips to hub pages', async () => {
+    const { api } = await import('../services/api');
+    api.getStores.mockResolvedValueOnce([
+      {
+        id: 'hajigame',
+        nameFa: 'حاجی گیم',
+        logo: '/stores/hajigame.png',
+      },
+    ]);
+    render(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+    );
+    await waitFor(() => {
+      expect(
+        screen.getByRole('link', { name: /حاجی گیم/ }),
+      ).toHaveAttribute('href', '/store/hajigame');
+    });
+  });
 });

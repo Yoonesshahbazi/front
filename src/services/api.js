@@ -69,6 +69,12 @@ export const api = {
     return get('/stores/', params);
   },
 
+  getStore(id, { visitorKey } = {}) {
+    const params = {};
+    if (visitorKey) params.visitor_key = visitorKey;
+    return get(`/stores/${encodeURIComponent(id)}/`, params);
+  },
+
   toggleStoreLike(storeId, visitorKey) {
     return post(`/stores/${storeId}/like/`, { visitorKey });
   },

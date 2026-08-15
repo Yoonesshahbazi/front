@@ -16,6 +16,7 @@ import { ENABLE_CART_AND_ORDERS } from './constants/features';
 
 const Search = lazy(() => import('./pages/Search'));
 const Games = lazy(() => import('./pages/Games'));
+const Store = lazy(() => import('./pages/Store'));
 const GameDetail = lazy(() => import('./pages/GameDetail'));
 const Cart = lazy(() => import('./pages/Cart'));
 const Auth = lazy(() => import('./pages/Auth'));
@@ -134,6 +135,7 @@ export default function App() {
                 path="/games/physical"
                 element={<Games storeKind="physical" />}
               />
+              <Route path="/store/:id" element={<Store />} />
               <Route path="/game/:id" element={<GameDetail />} />
               <Route
                 path="/cart"

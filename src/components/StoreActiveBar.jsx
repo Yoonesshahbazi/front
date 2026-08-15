@@ -11,8 +11,9 @@ function mapsUrl(address) {
 }
 
 /**
- * Compact strip shown when a store chip is selected:
+ * Compact strip for a selected / hub store:
  * site link · heart like+count · navigate/address (if any)
+ * Optional onClear → «حذف فیلتر» (home chip filter).
  */
 export default function StoreActiveBar({ store, onClear, onStorePatch }) {
   const [busyLike, setBusyLike] = useState(false);
@@ -99,9 +100,11 @@ export default function StoreActiveBar({ store, onClear, onStorePatch }) {
           ) : null}
         </div>
       </div>
-      <button type="button" className="link-accent" onClick={onClear}>
-        حذف فیلتر
-      </button>
+      {typeof onClear === 'function' ? (
+        <button type="button" className="link-accent" onClick={onClear}>
+          حذف فیلتر
+        </button>
+      ) : null}
     </div>
   );
 }

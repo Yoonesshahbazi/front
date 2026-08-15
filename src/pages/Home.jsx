@@ -5,7 +5,6 @@ import GameCard from '../components/GameCard';
 import BannerCarousel from '../components/BannerCarousel';
 import BlogCover from '../components/BlogCover';
 import ChannelTabs from '../components/ChannelTabs';
-import StoreActiveBar from '../components/StoreActiveBar';
 import StoreFavicon from '../components/StoreFavicon';
 import EmptyState from '../components/EmptyState';
 import { useUserAuth } from '../context/UserAuthContext';
@@ -18,6 +17,7 @@ import { organizationJsonLd, websiteJsonLd } from '../utils/jsonld';
 import { formatSyncDateTime } from '../utils/formatSync';
 import { resolveMediaUrl } from '../utils/media';
 import { HOME_LCP_BANNER } from '../constants/homeLcp';
+import { FEATURED_ONLINE_STORES } from '../constants/stores';
 
 const HOME_FILTERS = [
   { id: 'popular', label: 'پرطرفدار' },
@@ -35,7 +35,6 @@ const DEFAULT_HOME_FILTER = 'popular';
 export default function Home() {
   const { isAuthenticated, loading: authLoading } = useUserAuth();
   const [filter, setFilter] = useState(DEFAULT_HOME_FILTER);
-  const [storeFilter, setStoreFilter] = useState(null);
   const [games, setGames] = useState([]);
   const [banners, setBanners] = useState([]);
   const [stores, setStores] = useState([]);
@@ -71,12 +70,6 @@ export default function Home() {
     };
   }, []);
 
-  const patchStore = (storeId, patch) => {
-    setStores((prev) =>
-      prev.map((s) => (s.id === storeId ? { ...s, ...patch } : s)),
-    );
-  };
-
   useEffect(() => {
     let alive = true;
     (async () => {
@@ -84,7 +77,6 @@ export default function Home() {
       try {
         const data = await api.getGames({
           label: filter,
-          store: storeFilter || undefined,
           storeKind: 'online',
           page: 1,
           pageSize:
@@ -101,17 +93,9 @@ export default function Home() {
     return () => {
       alive = false;
     };
-  }, [filter, storeFilter]);
+  }, [filter]);
 
-  const activeStore = stores.find((s) => s.id === storeFilter);
-
-  const onStoreChipClick = (storeId) => {
-    setStoreFilter((prev) => (prev === storeId ? null : storeId));
-    // Scroll to games after state update paints
-    requestAnimationFrame(() => {
-      gamesSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  };
+  const stripStores = stores.length ? stores : FEATURED_ONLINE_STORES;
 
   return (
     <div className="page home-page">
@@ -216,14 +200,6 @@ export default function Home() {
           ))}
         </div>
 
-        {activeStore ? (
-          <StoreActiveBar
-            store={activeStore}
-            onClear={() => setStoreFilter(null)}
-            onStorePatch={patchStore}
-          />
-        ) : null}
-
         {loading ? (
           <div
             className="game-grid game-grid--skeleton"
@@ -246,16 +222,8 @@ export default function Home() {
         ) : games.length === 0 ? (
           <EmptyState
             icon="games"
-            title={
-              storeFilter
-                ? 'بازی موجودی از این فروشگاه نیست'
-                : 'بازی‌ای در این فیلتر نیست'
-            }
-            description={
-              storeFilter
-                ? 'فیلتر فروشگاه را بردار یا برچسب دیگری را امتحان کن.'
-                : 'برچسب دیگری را انتخاب کن یا همه بازی‌ها را ببین.'
-            }
+            title="بازی‌ای در این فیلتر نیست"
+            description="برچسب دیگری را انتخاب کن یا همه بازی‌ها را ببین."
             actionLabel="مشاهده همه بازی‌ها"
             actionTo="/games"
           />
@@ -283,38 +251,22 @@ export default function Home() {
       <section className="section stores-strip">
         <h2>فروشگاه‌های آنلاین تحت پوشش</h2>
         <p className="muted stores-strip-hint">
-          روی فروشگاه بزن تا بازی‌های موجود همان فروشگاه فیلتر شود. بازی‌های
-          فروشگاه‌های حضوری در بخش جدا هستند.
+          صفحه هر فروشگاه را باز کن تا بازی‌ها و موجودی همان فروشگاه را ببینی.
+          بازی‌های فروشگاه‌های حضوری در بخش جدا هستند.
         </p>
         <div className="store-chips" role="list">
-          {(stores.length
-            ? stores
-            : [
-                {
-                  id: 'yungcenter',
-                  name: 'Yung Center',
-                  nameFa: 'یانگ سنتر',
-                  logo: '/stores/yungcenter.png',
-                },
-              ]
-          ).map((store) => {
-            const active = storeFilter === store.id;
-            return (
-              <button
-                key={store.id || store.name}
-                type="button"
-                role="listitem"
-                className={active ? 'store-chip active' : 'store-chip'}
-                aria-pressed={active}
-                onClick={() => onStoreChipClick(store.id)}
-              >
-                {store.logo ? (
-                  <StoreFavicon src={store.logo} width={16} height={16} />
-                ) : null}
-                {store.nameFa || store.name}
-              </button>
-            );
-          })}
+          {stripStores.map((store) => (
+            <Link
+              key={store.id || store.name}
+              to={`/store/${store.id}`}
+              className="store-chip"
+            >
+              {store.logo ? (
+                <StoreFavicon src={store.logo} width={16} height={16} />
+              ) : null}
+              {store.nameFa || store.name}
+            </Link>
+          ))}
         </div>
       </section>
 
