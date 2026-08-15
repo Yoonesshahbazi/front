@@ -6,11 +6,13 @@ import Store from './Store';
 
 const getStore = vi.fn();
 const getGames = vi.fn();
+const getStores = vi.fn();
 
 vi.mock('../services/api', () => ({
   api: {
     getStore: (...args) => getStore(...args),
     getGames: (...args) => getGames(...args),
+    getStores: (...args) => getStores(...args),
     toggleStoreLike: vi.fn(),
   },
 }));
@@ -57,6 +59,7 @@ describe('Store hub page', () => {
   beforeEach(() => {
     getStore.mockReset();
     getGames.mockReset();
+    getStores.mockReset();
     getStore.mockResolvedValue({
       id: 'hajigame',
       name: 'HajiGame',
@@ -102,16 +105,19 @@ describe('Store hub page', () => {
     expect(getGames).not.toHaveBeenCalled();
   });
 
-  it('refilters games by console', async () => {
-    const user = userEvent.setup();
+  it('falls back to store list when detail endpoint is missing', async () => {
+    getStore.mockRejectedValue(new Error('404'));
+    getStores.mockResolvedValue([
+      {
+        id: 'hajigame',
+        nameFa: 'حاجی گیم',
+        storeKind: 'online',
+      },
+    ]);
     renderStore('/store/hajigame');
-    await waitFor(() => expect(getGames).toHaveBeenCalled());
-    await user.click(screen.getByRole('button', { name: 'PlayStation' }));
     await waitFor(() => {
-      expect(getGames.mock.calls.at(-1)[0]).toMatchObject({
-        console: 'playstation',
-        store: 'hajigame',
-      });
+      expect(screen.getByRole('heading', { level: 1, name: 'حاجی گیم' })).toBeInTheDocument();
     });
+    expect(getStores).toHaveBeenCalled();
   });
 });

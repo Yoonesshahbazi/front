@@ -58,8 +58,20 @@ export default function Store() {
     setLoadingStore(true);
     (async () => {
       try {
-        const data = await api.getStore(id, { visitorKey: getVisitorKey() });
-        if (alive) setStore(data);
+        let data = null;
+        try {
+          data = await api.getStore(id, { visitorKey: getVisitorKey() });
+        } catch {
+          const list = await api.getStores({
+            kind: 'online',
+            visitorKey: getVisitorKey(),
+          });
+          const rows = Array.isArray(list) ? list : list?.results || [];
+          data = rows.find((s) => s?.id === id) || null;
+        }
+        if (!alive) return;
+        if (!data) setStoreError(true);
+        else setStore(data);
       } catch {
         if (alive) setStoreError(true);
       } finally {
