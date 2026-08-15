@@ -28,6 +28,10 @@ describe('LegalPsAccounts landing', () => {
       'href',
       '/guides/kharid-account-ps5',
     );
+    expect(screen.getByRole('link', { name: 'فیفا ۲۷' })).toHaveAttribute(
+      'href',
+      '/guides/fc-27',
+    );
     expect(screen.getByText('Coremega اکانت می‌فروشد؟')).toBeInTheDocument();
   });
 });

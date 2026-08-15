@@ -1,36 +1,47 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { api } from '../services/api';
 import GameCard from '../components/GameCard';
 import ChannelTabs from '../components/ChannelTabs';
 import EmptyState from '../components/EmptyState';
 import Pagination from '../components/Pagination';
-import { unwrapList } from '../utils/pagination';
+import { catalogListPath, parsePageParam, unwrapList } from '../utils/pagination';
 import Seo from '../components/Seo';
 import { toPersianDigits } from '../utils/digits';
 
 const PAGE_SIZE = 24;
+const CONSOLES = new Set(['all', 'playstation', 'xbox']);
 
 /**
  * Shared games list for online vs physical channels.
  * storeKind: 'online' | 'physical'
+ *
+ * Page + console live in the query string so refresh keeps the page and
+ * browser Back steps one pagination page (not the start of the list).
  */
 export default function Games({ storeKind = 'online' }) {
   const isPhysical = storeKind === 'physical';
-  const [consoleFilter, setConsoleFilter] = useState('all');
-  const [page, setPage] = useState(1);
+  const basePath = isPhysical ? '/games/physical' : '/games';
+  const [params, setParams] = useSearchParams();
+  const consoleFilter = CONSOLES.has(params.get('console'))
+    ? params.get('console')
+    : 'all';
+  const page = parsePageParam(params.get('page'));
   const [games, setGames] = useState([]);
   const [count, setCount] = useState(0);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    setPage(1);
-    setConsoleFilter('all');
-  }, [storeKind]);
-
-  useEffect(() => {
-    setPage(1);
-  }, [consoleFilter]);
+  const patchParams = (patch, { resetPage = false } = {}) => {
+    const next = new URLSearchParams(params);
+    Object.entries(patch).forEach(([key, value]) => {
+      const dropPage = key === 'page' && Number(value) <= 1;
+      const dropAll = key === 'console' && (value == null || value === 'all');
+      if (value == null || value === '' || dropPage || dropAll) next.delete(key);
+      else next.set(key, String(value));
+    });
+    if (resetPage) next.delete('page');
+    setParams(next);
+  };
 
   useEffect(() => {
     let alive = true;
@@ -65,7 +76,7 @@ export default function Games({ storeKind = 'online' }) {
             ? 'مقایسه قیمت و موجودی اکانت قانونی از فروشگاه‌های حضوری.'
             : 'مقایسه قیمت و موجودی اکانت قانونی پلی‌استیشن و ایکس‌باکس در فروشگاه‌های آنلاین. راهنمای خرید اکانت PS5 را قبل از پرداخت بخوانید.'
         }
-        path={isPhysical ? '/games/physical' : '/games'}
+        path={catalogListPath(basePath, { page, consoleFilter })}
       />
       <div className="section-head">
         <div>
@@ -96,7 +107,12 @@ export default function Games({ storeKind = 'online' }) {
             key={tab.id}
             type="button"
             className={consoleFilter === tab.id ? 'tab active' : 'tab'}
-            onClick={() => setConsoleFilter(tab.id)}
+            onClick={() =>
+              patchParams(
+                { console: tab.id === 'all' ? null : tab.id },
+                { resetPage: true },
+              )
+            }
             aria-pressed={consoleFilter === tab.id}
           >
             {tab.label}
@@ -139,7 +155,7 @@ export default function Games({ storeKind = 'online' }) {
             page={page}
             count={count}
             pageSize={PAGE_SIZE}
-            onChange={setPage}
+            onChange={(p) => patchParams({ page: p })}
           />
         </>
       )}

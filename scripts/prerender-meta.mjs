@@ -40,6 +40,7 @@ const STATIC = [
       { href: '/store/nakhlmarket', label: 'نخل مارکت' },
       { href: '/store/yungcenter', label: 'یانگ سنتر' },
       { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
+      { href: '/guides/fc-27', label: 'فیفا ۲۷ / FC 27' },
       { href: '/guides/ps-account-capacities', label: 'راهنمای ظرفیت ۱، ۲، ۳' },
       { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
       { href: '/guides/gta-6', label: 'جی‌تی‌ای ۶ / GTA 6' },
@@ -62,6 +63,7 @@ const STATIC = [
       { href: '/store/hajigame', label: 'حاجی گیم' },
       { href: '/store/dragonshop', label: 'دراگون شاپ' },
       { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
+      { href: '/guides/fc-27', label: 'فیفا ۲۷ / FC 27' },
       { href: '/guides/ps-account-capacities', label: 'ظرفیت ۱، ۲، ۳ چیست؟' },
       { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
     ],
@@ -187,6 +189,7 @@ const STATIC = [
     links: [
       { href: '/games', label: 'مشاهده بازی‌ها' },
       { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
+      { href: '/guides/fc-27', label: 'فیفا ۲۷ / FC 27' },
       { href: '/guides/ps-account-capacities', label: 'ظرفیت ۱، ۲، ۳' },
       { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی' },
       { href: '/privacy', label: 'حریم خصوصی' },
@@ -254,6 +257,40 @@ const STATIC = [
       {
         q: 'GTA 6 و GTA VI یکی هستند؟',
         a: 'بله؛ هر دو به Grand Theft Auto VI اشاره دارند. در فارسی معمولاً جی‌تی‌ای ۶ گفته می‌شود.',
+      },
+    ],
+  },
+  {
+    path: '/guides/fc-27',
+    title: 'فیفا ۲۷ | قیمت اکانت FC 27 و FIFA 27 | Coremega',
+    description:
+      'فیفا ۲۷ همان FC 27 و FIFA 27 است. قبل از خرید اکانت قانونی، قیمت، ظرفیت و ادیشن را بین فروشگاه‌های واقعی در Coremega مقایسه کنید.',
+    image: `${SITE}/covers/ps-ea-fc-27-v2.webp`,
+    h1: 'فیفا ۲۷ (FC 27 / FIFA 27)',
+    paragraphs: [
+      'اگر فیفا، فیفا ۲۷، FC 27 یا FIFA 27 را سرچ کردید، اینجا نقطهٔ شروع Coremega است: همان بازی فوتبال امسال با مسیر مقایسه قیمت اکانت قانونی.',
+      'Coremega فروشنده نیست. در صفحهٔ قیمت EA Sports FC 27 ظرفیت را فیلتر کنید، جدول فروشگاه‌ها را ببینید و خرید را در سایت فروشگاه تمام کنید.',
+      'برای Ultimate Team ظرفیت ۱ (فقط آفلاین) معمولاً مناسب نیست. ادیشن استاندارد و Ultimate را قاطی نکنید.',
+    ],
+    links: [
+      { href: '/game/ps-ea-fc-27', label: 'قیمت اکانت فیفا ۲۷' },
+      { href: '/blog/gheymat-account-fc-27', label: 'راهنمای خرید FC 27' },
+      { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
+      { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
+      { href: '/guides/ps-account-capacities', label: 'ظرفیت ۱، ۲ و ۳' },
+    ],
+    faq: [
+      {
+        q: 'فیفا ۲۷ همان FC 27 است؟',
+        a: 'بله. EA Sports FC 27 همان بازی‌ای است که در ایران فیفا ۲۷ یا FIFA 27 گفته می‌شود.',
+      },
+      {
+        q: 'قیمت اکانت فیفا ۲۷ را از کجا ببینم؟',
+        a: 'در صفحه مقایسه قیمت Coremega برای EA Sports FC 27.',
+      },
+      {
+        q: 'برای Ultimate Team کدام ظرفیت بهتر است؟',
+        a: 'معمولاً ظرفیت ۲ یا ۳. ظرفیت ۱ فقط آفلاین است.',
       },
     ],
   },
@@ -454,8 +491,24 @@ function offersTableHtml(g) {
     </table>`;
 }
 
+function catalogSeoName(g) {
+  const id = g?.id || '';
+  if (
+    id === 'ps-gta6' ||
+    id === 'ps-gta-vi' ||
+    id === 'ps-gta-vi-standard-edition' ||
+    id === 'ps-gta-vi-ultimate-edition'
+  ) {
+    return 'جی‌تی‌ای ۶ (GTA 6 / GTA VI)';
+  }
+  if (id === 'ps-ea-fc-27') {
+    return 'فیفا ۲۷ (FC 27 / FIFA 27)';
+  }
+  return g?.titleFa || g?.title || g?.id || 'بازی';
+}
+
 function gameBodyHtml(g) {
-  const name = g.titleFa || g.title || g.id;
+  const name = catalogSeoName(g);
   const desc = (g.description || '').trim();
   const price = formatToman(g.bestOffer?.price ?? g.bestOffer?.finalPrice);
   const store =
@@ -475,6 +528,8 @@ function gameBodyHtml(g) {
       <ul>
         <li><a href="${SITE}/games">همه بازی‌های آنلاین</a></li>
         <li><a href="${SITE}/guides/kharid-account-ps5">خرید اکانت PS5</a></li>
+        ${g.id === 'ps-ea-fc-27' ? `<li><a href="${SITE}/guides/fc-27">فیفا ۲۷ / FC 27 / FIFA 27</a></li>` : ''}
+        ${g.id === 'ps-gta6' ? `<li><a href="${SITE}/guides/gta-6">جی‌تی‌ای ۶ / GTA 6</a></li>` : ''}
         <li><a href="${SITE}/guides/legal-ps-accounts">اکانت قانونی چیست؟</a></li>
         <li><a href="${SITE}/about">درباره Coremega</a></li>
         <li><a href="${SITE}/blog">بلاگ</a></li>
@@ -593,7 +648,7 @@ function websiteLd() {
 }
 
 function productLd(g) {
-  const name = g.titleFa || g.title || g.id;
+  const name = catalogSeoName(g);
   const prices = (g.offers || [])
     .filter((o) => o && o.inStock !== false && Number(o.price) > 0)
     .map((o) => Number(o.price));
@@ -734,14 +789,19 @@ async function main() {
     });
     for (const g of games) {
       if (!g?.id) continue;
-      const name = g.titleFa || g.title || g.id;
+      const name = catalogSeoName(g);
       const page = {
         path: `/game/${g.id}`,
         title: `قیمت اکانت ${name} | Coremega`,
         description: (
-          g.description ||
-          `خرید و مقایسه قیمت اکانت قانونی ${name} بین فروشگاه‌ها در Coremega.`
+          g.id === 'ps-ea-fc-27'
+            ? 'مقایسه قیمت اکانت قانونی فیفا ۲۷ (FC 27 / FIFA 27) بین فروشگاه‌ها — ظرفیت، ادیشن و لینک خرید در Coremega.'
+            : g.description ||
+              `خرید و مقایسه قیمت اکانت قانونی ${name} بین فروشگاه‌ها در Coremega.`
         ).slice(0, 160),
+        ...(g.id === 'ps-ea-fc-27'
+          ? { image: `${SITE}/covers/ps-ea-fc-27-v2.webp` }
+          : {}),
       };
       writeRoute(base, page, {
         bodyHtml: gameBodyHtml(g),

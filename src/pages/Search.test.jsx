@@ -65,4 +65,16 @@ describe('Search page', () => {
     renderSearch('/search');
     expect(screen.getByText(/چی می‌خوای پیدا کنی/)).toBeInTheDocument();
   });
+
+  it('reads page from the query string', async () => {
+    search.mockResolvedValue({
+      results: [{ id: 'ps-fc-25', title: 'EA Sports FC 25', titleFa: 'اف سی' }],
+      count: 40,
+    });
+    renderSearch('/search?q=FC%2025&page=2');
+    await waitFor(() => {
+      expect(search).toHaveBeenCalled();
+    });
+    expect(search.mock.calls[0][1]).toMatchObject({ page: 2 });
+  });
 });

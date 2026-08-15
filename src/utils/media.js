@@ -21,16 +21,26 @@ function apiOrigin() {
 
 const SITE_STATIC = ['/covers/', '/banners/', '/stores/'];
 
+/** Stale static files (wrong year) → cache-busted replacements. */
+const STATIC_COVER_REWRITES = {
+  '/covers/ps-ea-fc-27.jpg': '/covers/ps-ea-fc-27-v2.webp',
+  '/covers/ps-ea-fc-27.webp': '/covers/ps-ea-fc-27-v2.webp',
+};
+
 function siteStaticPath(pathname) {
   return SITE_STATIC.some((prefix) => pathname.startsWith(prefix))
     ? pathname
     : null;
 }
 
+function rewriteStaticCover(path) {
+  return STATIC_COVER_REWRITES[path] || path;
+}
+
 /** Prefer WebP for local banners/covers/stores when API still points at legacy .png/.jpg */
 export function optimizeStaticImagePath(path) {
   if (!path) return path;
-  const p = String(path);
+  const p = rewriteStaticCover(String(path));
   if (
     !p.startsWith('/banners/') &&
     !p.startsWith('/covers/') &&
@@ -39,7 +49,9 @@ export function optimizeStaticImagePath(path) {
     return p;
   }
   if (/\.webp$/i.test(p)) return p;
-  if (/\.(png|jpe?g)$/i.test(p)) return p.replace(/\.(png|jpe?g)$/i, '.webp');
+  if (/\.(png|jpe?g)$/i.test(p)) {
+    return rewriteStaticCover(p.replace(/\.(png|jpe?g)$/i, '.webp'));
+  }
   return p;
 }
 
@@ -49,7 +61,7 @@ export function guessGameCoverPath(gameId) {
     .trim()
     .toLowerCase();
   if (!/^[a-z0-9][a-z0-9-]*$/.test(id)) return '';
-  return `/covers/${id}.webp`;
+  return rewriteStaticCover(`/covers/${id}.webp`);
 }
 
 /** PNG sibling when a /stores/*.webp favicon 404s. */

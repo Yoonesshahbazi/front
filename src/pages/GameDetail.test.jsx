@@ -135,4 +135,31 @@ describe('GameDetail layout', () => {
     ).toBeNull();
     expect(container.querySelector('.store-price-list')).toBeNull();
   });
+
+  it('names FC 27 as فیفا ۲۷ for SEO copy', async () => {
+    api.getGame.mockResolvedValueOnce({
+      ...game,
+      id: 'ps-ea-fc-27',
+      title: 'EA Sports FC 27',
+      titleFa: 'ای‌ای اسپورتس اف‌سی ۲۷',
+    });
+    render(
+      <MemoryRouter initialEntries={['/game/ps-ea-fc-27']}>
+        <Routes>
+          <Route path="/game/:id" element={<GameDetail />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(
+      await screen.findByRole('heading', {
+        level: 2,
+        name: 'خرید اکانت قانونی فیفا ۲۷ (FC 27 / FIFA 27) — مقایسه قیمت',
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'راهنمای فیفا ۲۷' })).toHaveAttribute(
+      'href',
+      '/guides/fc-27',
+    );
+    expect(screen.getByText('فیفا ۲۷ همان FC 27 است؟')).toBeInTheDocument();
+  });
 });

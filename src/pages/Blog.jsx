@@ -13,6 +13,7 @@ import {
   pickGuideCards,
 } from '../utils/guideCardCopy';
 import Seo from '../components/Seo';
+import GuideQuickLinks from '../components/GuideQuickLinks';
 import { resolveMediaUrl } from '../utils/media';
 
 /** Buying-guide belt: seeded SEO originals only. Writer/editorial originals → news. */
@@ -203,15 +204,8 @@ export default function Blog() {
                     چک‌لیست و راهنمای ظرفیت قبل از مقایسه قیمت — نوشتهٔ تیم Coremega
                   </p>
                 </div>
-                <div className="guide-hero-actions" style={{ margin: 0 }}>
-                  <Link to="/guides/kharid-account-ps5" className="link-accent">
-                    خرید اکانت PS5
-                  </Link>
-                  <Link to="/guides/legal-ps-accounts" className="link-accent">
-                    اکانت قانونی چیست؟
-                  </Link>
-                </div>
               </div>
+              <GuideQuickLinks />
               <div
                 className="blog-guides-belt"
                 role="list"

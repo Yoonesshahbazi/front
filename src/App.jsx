@@ -31,6 +31,7 @@ const PsAccountCapacities = lazy(() => import('./pages/guides/PsAccountCapacitie
 const LegalPsAccounts = lazy(() => import('./pages/guides/LegalPsAccounts'));
 const Gta6Guide = lazy(() => import('./pages/guides/Gta6Guide'));
 const KharidAccountPs5 = lazy(() => import('./pages/guides/KharidAccountPs5'));
+const Fc27Guide = lazy(() => import('./pages/guides/Fc27Guide'));
 const DashboardLayout = lazy(() => import('./pages/dashboard/DashboardLayout'));
 const DashboardHome = lazy(() => import('./pages/dashboard/DashboardHome'));
 const DashboardOrders = lazy(() => import('./pages/dashboard/DashboardOrders'));
@@ -105,6 +106,7 @@ function PublicLayout() {
         </nav>
         <nav className="footer-legal" aria-label="قانونی">
           <Link to="/guides/kharid-account-ps5">خرید اکانت PS5</Link>
+          <Link to="/guides/fc-27">فیفا ۲۷</Link>
           <Link to="/guides/ps-account-capacities">ظرفیت ۱٬ ۲٬ ۳</Link>
           <Link to="/guides/legal-ps-accounts">اکانت قانونی</Link>
           <Link to="/guides/gta-6">جی‌تی‌ای ۶</Link>
@@ -169,6 +171,13 @@ export default function App() {
                 path="/kharid-account-ps5"
                 element={<Navigate to="/guides/kharid-account-ps5" replace />}
               />
+              <Route path="/guides/fc-27" element={<Fc27Guide />} />
+              <Route path="/guides/fifa" element={<Navigate to="/guides/fc-27" replace />} />
+              <Route path="/guides/fifa-27" element={<Navigate to="/guides/fc-27" replace />} />
+              <Route path="/guides/fc27" element={<Navigate to="/guides/fc-27" replace />} />
+              <Route path="/fifa" element={<Navigate to="/guides/fc-27" replace />} />
+              <Route path="/fifa-27" element={<Navigate to="/guides/fc-27" replace />} />
+              <Route path="/fc27" element={<Navigate to="/guides/fc-27" replace />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/contact" element={<Contact />} />

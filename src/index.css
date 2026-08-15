@@ -2213,6 +2213,92 @@ button.store-chip:hover {
   display: block;
 }
 
+.gta6-countdown {
+  --gta6-pink: #f3b4ff;
+  margin: 0 0 0.85rem;
+  padding: 1.6rem 1rem 1.35rem;
+  background: #000;
+  color: var(--gta6-pink);
+  text-align: center;
+  border-radius: var(--radius-sm);
+  font-family: 'Arial Narrow', 'Arial', 'Helvetica Neue', sans-serif;
+}
+
+.gta6-countdown-kicker {
+  margin: 0 0 1.1rem;
+  font-size: clamp(0.72rem, 2.4vw, 0.95rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gta6-countdown-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+}
+
+.gta6-countdown-cell {
+  display: flex;
+  align-items: flex-start;
+}
+
+.gta6-countdown-colon {
+  padding: 0 0.35rem;
+  font-size: clamp(1.8rem, 7vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.gta6-countdown-unit {
+  min-width: 3.4rem;
+}
+
+.gta6-countdown-num {
+  display: block;
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+  font-size: clamp(1.85rem, 8vw, 3.6rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.gta6-countdown-label {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: clamp(0.55rem, 1.8vw, 0.72rem);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.gta6-countdown-date,
+.gta6-countdown-live {
+  margin: 0.95rem 0 0;
+  font-family: 'Vazirmatn', 'Arial Narrow', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.92;
+}
+
+@media (max-width: 520px) {
+  .gta6-countdown {
+    padding: 1.25rem 0.5rem 1.1rem;
+  }
+
+  .gta6-countdown-unit {
+    min-width: 2.6rem;
+  }
+
+  .gta6-countdown-colon {
+    padding: 0 0.18rem;
+  }
+}
+
 .zoomg-body {
   font-size: 1.02rem;
   line-height: 1.95;
@@ -2232,6 +2318,19 @@ button.store-chip:hover {
 
 .zoomg-body p {
   margin: 0 0 1rem;
+}
+
+.zoomg-body .blog-inline-art {
+  margin: 1.5rem 0 1.75rem;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #111;
+}
+
+.zoomg-body .blog-inline-art img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .zoomg-body .blog-h2,
@@ -2740,6 +2839,89 @@ button.store-chip:hover {
 
 .blog-guides-section .section-head {
   margin-bottom: 0.85rem;
+}
+
+.guide-quick-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin: 0 0 1rem;
+  align-items: stretch;
+}
+
+.guide-quick-card {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3.1rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.guide-quick-card:hover,
+.guide-quick-card:focus-visible {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: var(--accent-soft);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.guide-quick-icon {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.guide-quick-label {
+  min-width: 0;
+}
+
+.guide-quick-text {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  min-height: 2.4rem;
+  padding: 0.35rem 0.15rem;
+  color: var(--accent);
+  font-weight: 650;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.guide-quick-text:hover,
+.guide-quick-text:focus-visible {
+  text-decoration: underline;
+}
+
+@media (min-width: 720px) {
+  .guide-quick-links {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
+
+  .guide-quick-text {
+    grid-column: auto;
+    padding-inline: 0.65rem;
+    align-self: center;
+  }
 }
 
 /* Horizontal belt: ~4 cards visible, swipe/scroll for the rest */

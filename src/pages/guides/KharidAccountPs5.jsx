@@ -57,7 +57,7 @@ const POPULAR = [
   { to: '/game/ps-spiderman2', label: 'Marvel’s Spider-Man 2' },
   { to: '/game/ps-battlefield-6', label: 'Battlefield 6' },
   { to: '/game/ps-borderlands4', label: 'Borderlands 4' },
-  { to: '/game/ps-ea-fc-27', label: 'EA Sports FC 27' },
+  { to: '/game/ps-ea-fc-27', label: 'فیفا ۲۷ (FC 27)' },
   { to: '/game/ps-call-of-duty-black-ops-7', label: 'Call of Duty: Black Ops 7' },
   { to: '/game/ps-ghost-of-yotei', label: 'Ghost of Yotei' },
   { to: '/game/ps-resident-evil-requiem', label: 'Resident Evil Requiem' },

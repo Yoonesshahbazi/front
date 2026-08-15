@@ -125,6 +125,10 @@ export default function About() {
           <Link to="/guides/kharid-account-ps5" className="link-accent">
             خرید اکانت PS5
           </Link>{' '}
+          یا{' '}
+          <Link to="/guides/fc-27" className="link-accent">
+            فیفا ۲۷
+          </Link>{' '}
           بیشتر بخوانید.
         </p>
       </section>

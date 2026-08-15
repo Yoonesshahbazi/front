@@ -1,7 +1,17 @@
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import KharidAccountPs5 from './KharidAccountPs5';
+
+const vercel = JSON.parse(
+  readFileSync(
+    join(dirname(fileURLToPath(import.meta.url)), '../../../vercel.json'),
+    'utf8',
+  ),
+);
 
 vi.mock('../../components/Seo', () => ({ default: () => null }));
 vi.mock('../../components/JsonLd', () => ({ default: () => null }));
@@ -33,5 +43,16 @@ describe('KharidAccountPs5 landing', () => {
     expect(
       screen.getByRole('link', { name: 'Grand Theft Auto VI / جی‌تی‌ای ۶' }),
     ).toHaveAttribute('href', '/game/ps-gta6');
+  });
+
+  it('301s short aliases to the canonical PS5 landing so crawlers skip homepage HTML', () => {
+    const aliases = ['/guides/ps5', '/guides/ps5/', '/kharid-account-ps5', '/kharid-account-ps5/'];
+    for (const source of aliases) {
+      const rule = vercel.redirects.find((r) => r.source === source);
+      expect(rule, source).toMatchObject({
+        destination: '/guides/kharid-account-ps5',
+        permanent: true,
+      });
+    }
   });
 });

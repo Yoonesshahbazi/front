@@ -105,5 +105,14 @@ describe('Blog page', () => {
     expect(
       container.querySelector('a.blog-guide-card[href="/blog/gheymat-account-fc-27"]'),
     ).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'خرید اکانت PS5' })).toHaveClass(
+      'guide-quick-card',
+    );
+    expect(screen.getByRole('link', { name: 'فیفا ۲۷' })).toHaveClass(
+      'guide-quick-card',
+    );
+    expect(screen.getByRole('link', { name: 'اکانت قانونی چیست؟' })).toHaveClass(
+      'guide-quick-text',
+    );
   });
 });

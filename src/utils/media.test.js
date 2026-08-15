@@ -38,6 +38,19 @@ describe('media helpers', () => {
     expect(guessGameCoverPath('../evil')).toBe('');
   });
 
+  it('rewrites the FC 25 stand-in cover to the FC 27 v2 file', () => {
+    expect(optimizeStaticImagePath('/covers/ps-ea-fc-27.jpg')).toBe(
+      '/covers/ps-ea-fc-27-v2.webp',
+    );
+    expect(optimizeStaticImagePath('/covers/ps-ea-fc-27.webp')).toBe(
+      '/covers/ps-ea-fc-27-v2.webp',
+    );
+    expect(guessGameCoverPath('ps-ea-fc-27')).toBe('/covers/ps-ea-fc-27-v2.webp');
+    expect(resolveMediaUrl('/covers/ps-ea-fc-27.jpg')).toBe(
+      '/covers/ps-ea-fc-27-v2.webp',
+    );
+  });
+
   it('storePngFallback maps store webp back to png', () => {
     expect(storePngFallback('/stores/hajigame.webp')).toBe('/stores/hajigame.png');
     expect(storePngFallback('/covers/x.webp')).toBe('');

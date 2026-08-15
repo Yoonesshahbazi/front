@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../services/api';
 import BlogCover from '../components/BlogCover';
+import Gta6Countdown from '../components/Gta6Countdown';
 import EmptyState from '../components/EmptyState';
 import { sanitizeHtml } from '../utils/sanitizeHtml';
 import Seo, { absoluteAssetUrl } from '../components/Seo';
@@ -15,6 +16,7 @@ import { isIndexableBlogPost } from '../utils/blogIndexability';
 import { extractBlogFaq } from '../utils/blogFaq';
 import { formatSyncDate } from '../utils/formatSync';
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '../utils/jsonld';
+import { GTA6_CAMPAIGN_SLUG, insertGta6InlineArt } from '../utils/gta6Article';
 
 function readingMinutes(htmlOrText) {
   const text = String(htmlOrText || '')
@@ -95,7 +97,9 @@ export default function BlogPost() {
     );
   }
 
-  const bodyHtml = post.bodyFa || post.excerptFa || '';
+  const rawBody = post.bodyFa || post.excerptFa || '';
+  const bodyHtml =
+    post.slug === GTA6_CAMPAIGN_SLUG ? insertGta6InlineArt(rawBody) : rawBody;
   const mins = readingMinutes(bodyHtml);
   const title = post.titleFa || post.title || 'مطلب بلاگ';
   const excerpt = (post.excerptFa || post.excerpt || title).slice(0, 160);
@@ -167,6 +171,8 @@ export default function BlogPost() {
           )}
         </p>
       </header>
+
+      {post.slug === GTA6_CAMPAIGN_SLUG ? <Gta6Countdown /> : null}
 
       <figure className="blog-detail-cover">
         <BlogCover src={post.coverImage} variant="detail" priority />

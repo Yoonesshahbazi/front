@@ -63,6 +63,12 @@ describe('guideCardCopy', () => {
         coverImage: '',
       }),
     ).toContain('ps-mortal-kombat-1');
+    expect(
+      guideCoverSrc({
+        slug: 'gheymat-account-fc-27',
+        coverImage: '/covers/ps-ea-fc-27.jpg',
+      }),
+    ).toBe('/covers/ps-ea-fc-27-v2.webp');
   });
 });
 

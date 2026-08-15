@@ -179,14 +179,19 @@ export default function GameDetail() {
     'ps-gta-vi-standard-edition',
     'ps-gta-vi-ultimate-edition',
   ].includes(game.id);
+  const isFc27 = game.id === 'ps-ea-fc-27';
   const seoTitle = isGta6
     ? 'جی‌تی‌ای ۶ (GTA 6 / GTA VI)'
-    : game.titleFa || game.title || 'بازی';
+    : isFc27
+      ? 'فیفا ۲۷ (FC 27 / FIFA 27)'
+      : game.titleFa || game.title || 'بازی';
   const seoDesc = (
     isGta6
       ? 'مقایسه قیمت اکانت قانونی جی‌تی‌ای ۶ (GTA 6 / Grand Theft Auto VI) بین فروشگاه‌ها — ظرفیت، موجودی و لینک خرید در Coremega.'
-      : game.description ||
-        `مقایسه قیمت اکانت قانونی ${seoTitle} بین فروشگاه‌ها در Coremega.`
+      : isFc27
+        ? 'مقایسه قیمت اکانت قانونی فیفا ۲۷ (FC 27 / FIFA 27) بین فروشگاه‌ها — ظرفیت، ادیشن Ultimate Team و لینک خرید در Coremega.'
+        : game.description ||
+          `مقایسه قیمت اکانت قانونی ${seoTitle} بین فروشگاه‌ها در Coremega.`
   ).slice(0, 160);
   const seoImage = game.cover || game.banner
     ? absoluteAssetUrl(resolveMediaUrl(game.cover || game.banner))
@@ -212,6 +217,14 @@ export default function GameDetail() {
           },
         ]
       : []),
+    ...(isFc27
+      ? [
+          {
+            q: 'فیفا ۲۷ همان FC 27 است؟',
+            a: 'بله. EA Sports FC 27 همان بازی‌ای است که در ایران فیفا ۲۷ یا FIFA 27 گفته می‌شود.',
+          },
+        ]
+      : []),
   ];
 
   return (
@@ -220,7 +233,9 @@ export default function GameDetail() {
         title={
           isGta6
             ? 'قیمت اکانت قانونی جی‌تی‌ای ۶ (GTA 6 / GTA VI)'
-            : `قیمت اکانت ${seoTitle}`
+            : isFc27
+              ? 'قیمت اکانت قانونی فیفا ۲۷ (FC 27 / FIFA 27)'
+              : `قیمت اکانت ${seoTitle}`
         }
         description={seoDesc}
         path={`/game/${game.id}`}
@@ -452,6 +467,14 @@ export default function GameDetail() {
               برای زمان انتشار، ادیشن‌ها و مسیر خرید{' '}
               <strong>GTA 6 / GTA VI / جی‌تی‌ای ۶</strong> صفحهٔ{' '}
               <Link to="/guides/gta-6">راهنمای جی‌تی‌ای ۶</Link> را ببینید.
+            </>
+          ) : null}
+          {isFc27 ? (
+            <>
+              {' '}
+              برای سرچ‌های <strong>فیفا</strong>، <strong>فیفا ۲۷</strong>،{' '}
+              <strong>FC 27</strong> و <strong>FIFA 27</strong> صفحهٔ{' '}
+              <Link to="/guides/fc-27">راهنمای فیفا ۲۷</Link> را ببینید.
             </>
           ) : null}
         </p>

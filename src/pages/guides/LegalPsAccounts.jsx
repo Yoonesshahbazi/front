@@ -104,6 +104,9 @@ export default function LegalPsAccounts() {
           <Link to="/guides/gta-6" className="btn-plain">
             ویژه جی‌تی‌ای ۶
           </Link>
+          <Link to="/guides/fc-27" className="btn-plain">
+            فیفا ۲۷
+          </Link>
         </div>
       </header>
 

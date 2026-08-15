@@ -68,7 +68,7 @@ export function UserAuthProvider({ children }) {
   const refresh = useCallback(async () => {
     try {
       const me = await userApi.me();
-      setUser(me);
+      setUser(me && me.username ? me : null);
     } catch {
       setUser(null);
     } finally {

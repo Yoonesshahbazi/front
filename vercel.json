@@ -7,6 +7,96 @@
       "permanent": true
     },
     {
+      "source": "/guides/ps5",
+      "destination": "/guides/kharid-account-ps5",
+      "permanent": true
+    },
+    {
+      "source": "/guides/ps5/",
+      "destination": "/guides/kharid-account-ps5",
+      "permanent": true
+    },
+    {
+      "source": "/kharid-account-ps5",
+      "destination": "/guides/kharid-account-ps5",
+      "permanent": true
+    },
+    {
+      "source": "/kharid-account-ps5/",
+      "destination": "/guides/kharid-account-ps5",
+      "permanent": true
+    },
+    {
+      "source": "/guides/fifa",
+      "destination": "/guides/fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/guides/fifa/",
+      "destination": "/guides/fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/guides/fifa-27",
+      "destination": "/guides/fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/guides/fifa-27/",
+      "destination": "/guides/fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/guides/fc27",
+      "destination": "/guides/fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/guides/fc27/",
+      "destination": "/guides/fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/fifa",
+      "destination": "/guides/fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/fifa/",
+      "destination": "/guides/fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/fifa-27",
+      "destination": "/guides/fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/fifa-27/",
+      "destination": "/guides/fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/fc27",
+      "destination": "/guides/fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/fc27/",
+      "destination": "/guides/fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/covers/ps-ea-fc-27.jpg",
+      "destination": "/covers/ps-ea-fc-27-v2.webp",
+      "permanent": true
+    },
+    {
+      "source": "/covers/ps-ea-fc-27.webp",
+      "destination": "/covers/ps-ea-fc-27-v2.webp",
+      "permanent": true
+    },
+    {
       "source": "/banners/:file.png",
       "destination": "/banners/:file.webp",
       "permanent": true
@@ -87,6 +177,15 @@
     },
     {
       "source": "/banners/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/blog-media/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

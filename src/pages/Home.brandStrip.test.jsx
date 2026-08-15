@@ -64,6 +64,10 @@ describe('Home brand strip', () => {
       'href',
       '/partners',
     );
+    expect(screen.getByRole('link', { name: 'فیفا ۲۷' })).toHaveAttribute(
+      'href',
+      '/guides/fc-27',
+    );
     expect(screen.queryByRole('link', { name: 'اکانت قانونی چیست؟' })).toBeNull();
     expect(screen.queryByRole('link', { name: /جی‌تی‌ای ۶/ })).toBeNull();
     expect(screen.queryByRole('link', { name: 'شروع مقایسه' })).toBeNull();

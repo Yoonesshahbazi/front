@@ -17,7 +17,7 @@ export const GUIDE_PRIORITY_SLUGS = [
 
 /** Prefer live game covers when blog cover_image is stale/404. */
 export const GUIDE_COVER_BY_SLUG = {
-  'gheymat-account-fc-27': '/covers/ps-ea-fc-27.jpg',
+  'gheymat-account-fc-27': '/covers/ps-ea-fc-27-v2.webp',
   'gheymat-account-black-ops-7':
     '/media/covers/ps-call-of-duty-black-ops-7-c28c2c27a9.webp',
   'gheymat-account-battlefield-6': '/covers/ps-battlefield-6-v2.jpg',
@@ -40,8 +40,8 @@ export function guideCoverSrc(post) {
 
 const BY_SLUG = {
   'gheymat-account-fc-27': {
-    chip: 'FC 27',
-    title: 'FC 27؛ ظرفیت و ادیشن',
+    chip: 'فیفا ۲۷',
+    title: 'فیفا ۲۷؛ ظرفیت و ادیشن',
     cta: 'مشاهده راهنما',
   },
   'gheymat-account-black-ops-7': {

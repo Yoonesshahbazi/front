@@ -8,7 +8,7 @@ import SegmentedTabs from '../components/SegmentedTabs';
 import Field from '../components/Field';
 import SolarIcon from '../components/SolarIcon';
 import Seo from '../components/Seo';
-import { unwrapList } from '../utils/pagination';
+import { parsePageParam, unwrapList } from '../utils/pagination';
 import { toPersianDigits } from '../utils/digits';
 
 const PAGE_SIZE = 12;
@@ -29,7 +29,7 @@ export default function Search() {
   const q = (params.get('q') ?? '').trim();
   const kind = params.get('kind') === 'physical' ? 'physical' : 'online';
   const consoleFilter = params.get('console') || 'all';
-  const page = Math.max(1, Number(params.get('page') || 1) || 1);
+  const page = parsePageParam(params.get('page'));
 
   const [draft, setDraft] = useState(q);
   const [results, setResults] = useState([]);
@@ -79,14 +79,16 @@ export default function Search() {
     };
   }, [q, page, kind, consoleFilter]);
 
-  const patchParams = (patch, { resetPage = true } = {}) => {
+  const patchParams = (patch, { resetPage = true, replace = true } = {}) => {
     const next = new URLSearchParams(params);
     Object.entries(patch).forEach(([key, value]) => {
-      if (value == null || value === '' || value === 'all') next.delete(key);
-      else next.set(key, String(value));
+      const dropPage = key === 'page' && Number(value) <= 1;
+      if (value == null || value === '' || value === 'all' || dropPage) {
+        next.delete(key);
+      } else next.set(key, String(value));
     });
     if (resetPage) next.delete('page');
-    setParams(next, { replace: true });
+    setParams(next, { replace });
   };
 
   const onSubmit = (e) => {
@@ -128,7 +130,7 @@ export default function Search() {
           type="search"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
-          placeholder="مثلاً فیفا ۲۵، اسپایدرمن، FC 25…"
+          placeholder="مثلاً فیفا ۲۷، اسپایدرمن، FC 27…"
           aria-label="جستجوی بازی"
         />
         <button type="submit" className="btn-search-icon" aria-label="جستجو">
@@ -195,7 +197,9 @@ export default function Search() {
             page={page}
             count={count}
             pageSize={PAGE_SIZE}
-            onChange={(p) => patchParams({ page: p }, { resetPage: false })}
+            onChange={(p) =>
+              patchParams({ page: p }, { resetPage: false, replace: false })
+            }
           />
           <p className="muted search-foot-hint">
             نتیجه‌ها بر اساس نزدیک‌ترین عنوان و موجودی مرتب می‌شن.{' '}

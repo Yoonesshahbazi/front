@@ -51,7 +51,7 @@ export default function Header() {
         <form className="header-search" onSubmit={onSubmit} role="search">
           <Field
             type="search"
-            placeholder="جستجوی بازی… فیفا، اسپایدرمن، FC 25"
+            placeholder="جستجوی بازی… فیفا ۲۷، اسپایدرمن، FC 27"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             aria-label="جستجوی بازی"

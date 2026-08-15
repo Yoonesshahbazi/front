@@ -11,6 +11,8 @@ const GTA6_IDS = new Set([
   'ps-gta-vi-ultimate-edition',
 ]);
 
+const FC27_IDS = new Set(['ps-ea-fc-27']);
+
 function tokensFromGame(game) {
   const raw = [game?.title, game?.titleFa, game?.id]
     .filter(Boolean)
@@ -26,6 +28,9 @@ function tokensFromGame(game) {
   const base = parts.filter((t) => !ban.has(t));
   if (GTA6_IDS.has(game?.id) || /gta\s*6|gta\s*vi|جی.?تی.?ای\s*۶/.test(raw)) {
     base.push('gta', 'gta6', 'جی‌تی‌ای', 'وی');
+  }
+  if (FC27_IDS.has(game?.id) || /fc\s*27|fifa\s*27|فیفا/.test(raw)) {
+    base.push('fc', 'fifa', 'فیفا', 'fc27');
   }
   return [...new Set(base)].slice(0, 10);
 }
@@ -91,6 +96,18 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
               </li>
               <li>
                 <Link to="/guides/gta-6">راهنمای جی‌تی‌ای ۶ / GTA 6</Link>
+              </li>
+            </>
+          ) : null}
+          {FC27_IDS.has(game?.id) ? (
+            <>
+              <li>
+                <Link to="/guides/fc-27">فیفا ۲۷ / FC 27 / FIFA 27</Link>
+              </li>
+              <li>
+                <Link to="/blog/gheymat-account-fc-27">
+                  راهنمای خرید اکانت FC 27
+                </Link>
               </li>
             </>
           ) : null}

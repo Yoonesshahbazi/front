@@ -1,0 +1,201 @@
+import { Link } from 'react-router-dom';
+import Seo from '../../components/Seo';
+import JsonLd from '../../components/JsonLd';
+import { breadcrumbJsonLd, faqJsonLd, organizationJsonLd } from '../../utils/jsonld';
+
+const PATH = '/guides/fc-27';
+
+const FAQ = [
+  {
+    q: 'فیفا ۲۷ همان FC 27 است؟',
+    a: 'بله. EA Sports FC 27 همان بازی فوتبال امسال است. در ایران معمولاً فیفا، فیفا ۲۷ یا FIFA 27 گفته می‌شود؛ FC 27 و fc27 هم به همین بازی اشاره دارند.',
+  },
+  {
+    q: 'قیمت اکانت فیفا ۲۷ را از کجا ببینم؟',
+    a: 'در صفحهٔ مقایسه قیمت Coremega برای EA Sports FC 27 فروشگاه‌های همگام‌شده را یک‌جا می‌بینید. خرید در سایت همان فروشگاه انجام می‌شود.',
+  },
+  {
+    q: 'برای Ultimate Team کدام ظرفیت بهتر است؟',
+    a: 'ظرفیت ۱ فقط آفلاین است و برای UT مناسب نیست. معمولاً ظرفیت ۲ (آنلاین و آفلاین) یا ۳ (فقط آنلاین) انتخاب درست است.',
+  },
+  {
+    q: 'Coremega اکانت فیفا ۲۷ می‌فروشد؟',
+    a: 'خیر. مقایسه‌گر قیمت است؛ رتبهٔ قیمت دستکاری نمی‌شود و خرید در فروشگاه انجام می‌شود.',
+  },
+  {
+    q: 'استاندارد بگیرم یا Ultimate؟',
+    a: 'اگر امتیاز UT یا محتوای اضافه می‌خواهید Ultimate را چک کنید؛ وگرنه استاندارد معمولاً کافی است. اسم دقیق ادیشن را در آفر فروشگاه بخوانید.',
+  },
+];
+
+const KEYWORD_CARDS = [
+  {
+    title: 'قیمت اکانت فیفا ۲۷',
+    body: 'جدول فروشگاه‌ها، ظرفیت و موجودی FC 27 را یک‌جا ببینید؛ بعد با لینک مشاهده در فروشگاه بخرید.',
+    to: '/game/ps-ea-fc-27',
+    cta: 'مقایسه قیمت FC 27',
+  },
+  {
+    title: 'راهنمای خرید FC 27',
+    body: 'ادیشن، Ultimate Team، ظرفیت ۱/۲/۳ و اشتباهات رایج قبل از پرداخت.',
+    to: '/blog/gheymat-account-fc-27',
+    cta: 'خواندن راهنما',
+  },
+  {
+    title: 'ظرفیت مناسب فوتبال آنلاین',
+    body: 'برای UT و بازی آنلاین معمولاً ظرفیت ۲ یا ۳ لازم است؛ جزئیات در راهنمای ظرفیت.',
+    to: '/guides/ps-account-capacities',
+    cta: 'ظرفیت ۱، ۲ و ۳',
+  },
+];
+
+export default function Fc27Guide() {
+  return (
+    <div className="page about-page guide-landing">
+      <Seo
+        title="فیفا ۲۷ | قیمت اکانت FC 27 و FIFA 27 | Coremega"
+        description="فیفا ۲۷ همان FC 27 و FIFA 27 است. قبل از خرید اکانت قانونی، قیمت، ظرفیت و ادیشن را بین فروشگاه‌های واقعی در Coremega مقایسه کنید."
+        path={PATH}
+        image="/covers/ps-ea-fc-27-v2.webp"
+      />
+      <JsonLd
+        data={[
+          organizationJsonLd(),
+          breadcrumbJsonLd([
+            { name: 'خانه', url: '/' },
+            { name: 'فیفا ۲۷', url: PATH },
+          ]),
+          faqJsonLd(FAQ),
+        ]}
+      />
+
+      <header className="guide-hero">
+        <p className="guide-kicker">فوتبال · FC 27 / FIFA 27</p>
+        <h1>فیفا ۲۷ (FC 27 / FIFA 27)</h1>
+        <p className="lead guide-hero-lead">
+          اگر «<strong>فیفا</strong>»، «<strong>فیفا ۲۷</strong>»، «<strong>FC 27</strong>» یا{' '}
+          «<strong>FIFA 27</strong>» را سرچ کردید، اینجا نقطهٔ شروع Coremega است: همان بازی
+          فوتبال امسال، با مسیر مقایسه قیمت اکانت قانونی قبل از پرداخت.
+        </p>
+        <div className="guide-hero-actions">
+          <Link to="/game/ps-ea-fc-27" className="btn-accent">
+            قیمت اکانت فیفا ۲۷
+          </Link>
+          <Link to="/blog/gheymat-account-fc-27" className="btn-plain">
+            راهنمای خرید FC 27
+          </Link>
+          <Link to="/guides/kharid-account-ps5" className="btn-plain">
+            خرید اکانت PS5
+          </Link>
+        </div>
+      </header>
+
+      <section className="about-section guide-pillars" aria-label="کلمات کلیدی فیفا ۲۷">
+        <h2 className="visually-hidden">مسیرهای خرید و قیمت</h2>
+        <div className="guide-pillar-grid">
+          {KEYWORD_CARDS.map((item) => (
+            <article key={item.title} className="guide-pillar-card">
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+              <Link to={item.to} className="link-accent">
+                {item.cta}
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="about-section">
+        <h2>فیفا، FC 27 و FIFA 27 یکی هستند؟</h2>
+        <p>
+          بله. از FC 24 به بعد نام رسمی بازی <strong>EA Sports FC</strong> است، ولی در ایران
+          هنوز «فیفا» گفته می‌شود. <strong>فیفا ۲۷</strong>، <strong>FC 27</strong>،{' '}
+          <strong>fc27</strong> و <strong>FIFA 27</strong> همه به{' '}
+          <Link to="/game/ps-ea-fc-27" className="link-accent">
+            EA Sports FC 27
+          </Link>{' '}
+          اشاره دارند — نسخهٔ ۲۵ یا ۲۶ را با ۲۷ قاطی نکنید.
+        </p>
+      </section>
+
+      <section className="about-section">
+        <h2>قیمت اکانت قانونی فیفا ۲۷ را چطور ببینیم؟</h2>
+        <p>
+          Coremega فروشنده نیست. در صفحهٔ{' '}
+          <Link to="/game/ps-ea-fc-27" className="link-accent">
+            قیمت اکانت فیفا ۲۷
+          </Link>{' '}
+          ظرفیت را فیلتر کنید، جدول فروشگاه‌های واقعی را ببینید و با «مشاهده در فروشگاه»
+          خرید را آنجا تمام کنید. نزدیک رویداد Ultimate Team قیمت سریع عوض می‌شود — به
+          اسکرین قدیمی اعتماد نکنید.
+        </p>
+        <ul className="about-list">
+          <li>
+            اگر Ultimate Team بازی می‌کنید، ظرفیت ۱ (فقط آفلاین) معمولاً به درد نمی‌خورد.
+          </li>
+          <li>
+            ادیشن استاندارد و Ultimate محتویات یکسانی ندارند؛ اسم دقیق را در آفر بخوانید.
+          </li>
+          <li>
+            جزئیات ظرفیت:{' '}
+            <Link to="/guides/ps-account-capacities" className="link-accent">
+              ظرفیت ۱، ۲ و ۳
+            </Link>
+            .
+          </li>
+        </ul>
+      </section>
+
+      <section className="about-section">
+        <h2>راهنمای کامل‌تر</h2>
+        <ul className="about-list">
+          <li>
+            <Link to="/blog/gheymat-account-fc-27" className="link-accent">
+              قیمت اکانت قانونی FC 27 — ظرفیت، ادیشن و مقایسه فروشگاه
+            </Link>
+          </li>
+          <li>
+            <Link to="/blog/checklist-kharid-account-ghanooni" className="link-accent">
+              چک‌لیست خرید اکانت قانونی
+            </Link>
+          </li>
+          <li>
+            <Link to="/guides/legal-ps-accounts" className="link-accent">
+              اکانت قانونی چیست؟
+            </Link>
+          </li>
+        </ul>
+      </section>
+
+      <section className="about-section">
+        <h2>سوالات پرتکرار</h2>
+        <dl className="about-faq">
+          {FAQ.map((item) => (
+            <div key={item.q} className="about-faq-item">
+              <dt>{item.q}</dt>
+              <dd>{item.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="about-section guide-closing">
+        <h2>ادامه مسیر</h2>
+        <p className="guide-closing-lead">
+          اول ظرفیت و ادیشن را مشخص کنید، بعد همان روز قیمت فروشگاه‌ها را مقایسه کنید.
+        </p>
+        <div className="guide-hero-actions">
+          <Link to="/game/ps-ea-fc-27" className="btn-accent">
+            رفتن به قیمت فیفا ۲۷
+          </Link>
+          <Link to="/blog/gheymat-account-fc-27" className="btn-plain">
+            راهنمای FC 27
+          </Link>
+          <Link to="/games" className="btn-plain">
+            کاتالوگ بازی‌ها
+          </Link>
+        </div>
+      </section>
+    </div>
+  );
+}

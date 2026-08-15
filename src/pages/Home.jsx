@@ -132,7 +132,8 @@ export default function Home() {
             پلی‌استیشن ۵ و ایکس‌باکس را بین فروشگاه‌های آنلاین ببین؛ چند بازی
             انتخاب کن و پیشنهاد هوشمند بگیر. برای{' '}
             <Link to="/guides/kharid-account-ps5">خرید اکانت PS5</Link> اول ظرفیت و
-            قیمت را مقایسه کن.
+            قیمت را مقایسه کن. برای{' '}
+            <Link to="/guides/fc-27">فیفا ۲۷</Link> هم قیمت و ظرفیت را یک‌جا ببین.
           </p>
           <div className="brand-strip-foot">
             <div className="brand-strip-actions">
