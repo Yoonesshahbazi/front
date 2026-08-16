@@ -104,7 +104,10 @@ export default function Home() {
         description="مقایسه قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس بین فروشگاه‌های واقعی — قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید."
         path="/"
         preloadImage={lcpBanner || undefined}
-        preconnect={['https://api-production-1eef8.up.railway.app']}
+        preconnect={[
+          'https://coremega-api-staging-4929ecf2dd-coremega-api.apps.ir-central1.arvancaas.ir',
+          'https://coremega-media-staging.s3.ir-thr-at1.arvanstorage.ir',
+        ]}
       />
       <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       <BannerCarousel slides={banners} />
