@@ -6,7 +6,7 @@ export function organizationJsonLd() {
     '@type': 'Organization',
     name: 'Coremega',
     url: SITE,
-    logo: `${SITE}/logo.png`,
+    logo: `${SITE}/icon-512.png`,
     description:
       'مقایسه‌گر قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس بین فروشگاه‌های واقعی',
     sameAs: [],
@@ -117,7 +117,7 @@ export function articleJsonLd(post) {
     publisher: {
       '@type': 'Organization',
       name: 'Coremega',
-      logo: { '@type': 'ImageObject', url: `${SITE}/logo.png` },
+      logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png` },
     },
   };
 }

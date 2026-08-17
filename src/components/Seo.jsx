@@ -4,7 +4,7 @@ export const SITE_ORIGIN = 'https://coremega.ir';
 const DEFAULT_TITLE = 'Coremega | مقایسه قیمت بازی';
 const DEFAULT_DESC =
   'مقایسه قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس بین فروشگاه‌های واقعی — قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید.';
-const DEFAULT_IMAGE = `${SITE_ORIGIN}/logo.png`;
+const DEFAULT_IMAGE = `${SITE_ORIGIN}/icon-512.png`;
 
 /** Make relative media paths absolute for OG crawlers. */
 export function absoluteAssetUrl(url) {
