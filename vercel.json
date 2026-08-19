@@ -131,7 +131,7 @@
       "destination": "https://coremega-media-staging.s3.ir-thr-at1.arvanstorage.ir/media/$1"
     },
     {
-      "source": "/((?!api/|go/|media/|covers/|banners/|assets/|fonts/|stores/|avatars/|robots\\.txt|sitemap\\.xml|site\\.webmanifest|logo\\.png|logo\\.webp|favicon.*\\.png|icon-.*\\.png|apple-touch-icon\\.png).*)",
+      "source": "/((?!api/|go/|media/|covers/|banners/|blog-media/|assets/|fonts/|stores/|avatars/|robots\\.txt|sitemap\\.xml|site\\.webmanifest|logo\\.png|logo\\.webp|favicon.*\\.png|icon-.*\\.png|apple-touch-icon\\.png).*)",
       "destination": "/index.html"
     }
   ],
