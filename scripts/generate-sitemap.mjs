@@ -187,6 +187,7 @@ async function main() {
 
   try {
     const { kept, skipped } = await fetchSitemapBlogPosts();
+    const keptSlugs = new Set(kept.map((p) => p.slug));
     for (const p of kept) {
       urls.push(
         urlEntry({
@@ -197,11 +198,35 @@ async function main() {
         }),
       );
     }
+    // Fallback: ensure SEO slugs always appear even if API missed them.
+    for (const slug of SEO_BLOG_SLUGS) {
+      if (keptSlugs.has(slug)) continue;
+      urls.push(
+        urlEntry({
+          path: `/blog/${encodeURIComponent(slug)}`,
+          changefreq: 'weekly',
+          priority: SEO_NEWS_ORIGINAL_SLUGS.has(slug) ? '0.9' : '0.85',
+          lastmod: today,
+        }),
+      );
+      console.log(`sitemap: fallback entry for ${slug}`);
+    }
     console.log(
       `sitemap: ${kept.length} SEO blog posts (skipped ${skipped} crawl/news)`,
     );
   } catch (e) {
     console.warn('sitemap: blog fetch failed —', e.message);
+    // Hard fallback: always include known SEO slugs.
+    for (const slug of SEO_BLOG_SLUGS) {
+      urls.push(
+        urlEntry({
+          path: `/blog/${encodeURIComponent(slug)}`,
+          changefreq: 'weekly',
+          priority: SEO_NEWS_ORIGINAL_SLUGS.has(slug) ? '0.9' : '0.85',
+          lastmod: today,
+        }),
+      );
+    }
   }
 
   const xml = [
