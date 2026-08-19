@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
+import { deferUntilIdle } from '../utils/deferUntilIdle';
 import { Link, useNavigate } from 'react-router-dom';
 import { useUserAuth } from '../context/UserAuthContext';
 import { buildOutboundUrl } from '../utils/outboundUrl';
@@ -173,6 +174,7 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
   const animatingRef = useRef(false);
   const indexRef = useRef(0);
   const viewportRef = useRef(null);
+  const [autoplayReady, setAutoplayReady] = useState(false);
 
   useEffect(() => {
     indexRef.current = index;
@@ -244,10 +246,15 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
   );
 
   useEffect(() => {
-    if (count <= 1 || paused || anim) return undefined;
+    if (count <= 1) return undefined;
+    return deferUntilIdle(() => setAutoplayReady(true), 4500);
+  }, [count]);
+
+  useEffect(() => {
+    if (!autoplayReady || count <= 1 || paused || anim) return undefined;
     const id = setInterval(() => go(indexRef.current + 1, 1), intervalMs);
     return () => clearInterval(id);
-  }, [count, go, index, intervalMs, paused, anim]);
+  }, [autoplayReady, count, go, index, intervalMs, paused, anim]);
 
   useEffect(
     () => () => {

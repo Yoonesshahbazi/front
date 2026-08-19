@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import {
   shouldIncludeBlogInSitemap,
   SEO_BLOG_SLUGS,
+  SEO_NEWS_ORIGINAL_SLUGS,
 } from '../src/utils/blogIndexability.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -97,14 +98,15 @@ async function fetchAllGames() {
 }
 
 function blogEntry(p) {
+  const source = String(p.sourceUrl || p.source_url || '');
+  const slug = String(p.slug || '');
+  let priority = '0.75';
+  if (SEO_NEWS_ORIGINAL_SLUGS.has(slug)) priority = '0.9';
+  else if (source.startsWith('https://coremega.ir/original/')) priority = '0.85';
   return {
-    slug: p.slug,
+    slug,
     lastmod: (p.publishedAt || p.published_at || '').slice(0, 10) || undefined,
-    priority: String(p.sourceUrl || p.source_url || '').startsWith(
-      'https://coremega.ir/original/',
-    )
-      ? '0.85'
-      : '0.75',
+    priority,
   };
 }
 

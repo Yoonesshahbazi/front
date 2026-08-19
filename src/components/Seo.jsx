@@ -22,6 +22,7 @@ export default function Seo({
   path = '/',
   image = DEFAULT_IMAGE,
   noindex = false,
+  ogType = 'website',
   preloadImage,
   /** Origins to <link rel="preconnect"> — keep homepage-only to avoid unused hints. */
   preconnect = [],
@@ -57,7 +58,7 @@ export default function Seo({
           fetchPriority="high"
         />
       ) : null}
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={ogType || 'website'} />
       <meta property="og:locale" content="fa_IR" />
       <meta property="og:site_name" content="Coremega" />
       <meta property="og:title" content={fullTitle} />

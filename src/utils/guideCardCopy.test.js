@@ -69,6 +69,9 @@ describe('guideCardCopy', () => {
         coverImage: '/covers/ps-ea-fc-27.jpg',
       }),
     ).toBe('/covers/ps-ea-fc-27-v2.webp');
+    expect(guideCardCopy({ slug: 'gheymat-account-battlefield-6' }).title).toBe(
+      'BF6؛ جمعه شب اسکاد',
+    );
   });
 });
 

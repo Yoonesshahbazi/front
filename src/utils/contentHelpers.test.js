@@ -47,4 +47,30 @@ describe('sanitizeHtml', () => {
     expect(out).toContain('<p>ok</p>');
     expect(out).not.toContain('script');
   });
+
+  it('keeps story layout tags used in original pillars', () => {
+    const src = `
+      <section class="blog-story">
+        <blockquote class="blog-story-pull"><p>بیا دیگه.</p></blockquote>
+        <figure class="blog-story-frame">
+          <img src="/covers/ps-battlefield-6-v2.jpg" alt="bf6" />
+          <figcaption>نقشه</figcaption>
+        </figure>
+        <div class="blog-story-beats">
+          <article class="blog-story-beat">
+            <p class="blog-story-beat-label">۲۰۲۷</p>
+            <h3>ناتو</h3>
+            <p>Pax Armata</p>
+          </article>
+        </div>
+      </section>
+    `;
+    const out = sanitizeHtml(src);
+    expect(out).toContain('blog-story-pull');
+    expect(out).toContain('<figure');
+    expect(out).toContain('<figcaption>');
+    expect(out).toContain('بیا دیگه.');
+    expect(out).toContain('blog-story-beats');
+    expect(out).toContain('Pax Armata');
+  });
 });

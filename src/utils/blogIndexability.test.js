@@ -4,6 +4,8 @@ import {
   isIndexableBlogPost,
   shouldIncludeBlogInSitemap,
   SEO_BLOG_SLUGS,
+  SEO_BUYING_GUIDE_SLUGS,
+  SEO_NEWS_ORIGINAL_SLUGS,
 } from './blogIndexability';
 
 describe('blogIndexability', () => {
@@ -21,6 +23,21 @@ describe('blogIndexability', () => {
       }),
     ).toBe(true);
     expect(SEO_BLOG_SLUGS.has('gheymat-account-gta-6')).toBe(true);
+    expect(
+      shouldIncludeBlogInSitemap({
+        slug: 'khabar-gta-6-merkhasi-artesh-amerika',
+        isPublished: true,
+      }),
+    ).toBe(true);
+    expect(
+      isIndexableBlogPost({
+        slug: 'khabar-gta-6-merkhasi-artesh-amerika',
+        isPublished: true,
+      }),
+    ).toBe(true);
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has('khabar-gta-6-merkhasi-artesh-amerika')).toBe(true);
+    expect(SEO_BUYING_GUIDE_SLUGS.has('khabar-gta-6-merkhasi-artesh-amerika')).toBe(false);
+    expect(SEO_BUYING_GUIDE_SLUGS.has('gheymat-account-fc-27')).toBe(true);
     expect(
       isIndexableBlogPost({
         slug: 'custom-clean-guide',

@@ -1,11 +1,20 @@
 import { isOriginalBlogSource } from './blogGameLinks.js';
 
 /**
- * Hand-written SEO buying guides — always keep indexable + in sitemap.
+ * Hand-written SEO posts — always indexable + in sitemap.
+ * Placement on /blog (news vs buying-guide belt) does not change crawl/index rules.
  * Keep in sync with backend apps.common.seo_blog_posts.
  */
+/** Original SEO news stories — indexable, sitemap, but not buying-guide belt tiles. */
+export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
+  'khabar-gta-6-merkhasi-artesh-amerika',
+  'gta-6-netflix-extended-look-27-mordad',
+]);
+
 export const SEO_BLOG_SLUGS = new Set([
   'gheymat-account-gta-6',
+  'khabar-gta-6-merkhasi-artesh-amerika',
+  'gta-6-netflix-extended-look-27-mordad',
   'gheymat-account-fc-27',
   'gheymat-account-black-ops-7',
   'gheymat-account-battlefield-6',
@@ -18,6 +27,11 @@ export const SEO_BLOG_SLUGS = new Set([
   'kharid-account-spiderman-2',
   'doom-dark-ages-zarfiat-account',
 ]);
+
+/** Seeded originals shown in «راهنمای خرید اکانت قانونی» (subset of SEO_BLOG_SLUGS). */
+export const SEO_BUYING_GUIDE_SLUGS = new Set(
+  [...SEO_BLOG_SLUGS].filter((slug) => !SEO_NEWS_ORIGINAL_SLUGS.has(slug)),
+);
 
 /** Auto-crawled news slugs end with a short hex suffix (…-a61e725f). */
 export function hasWeakBlogSlug(slug) {
@@ -50,7 +64,7 @@ export function isIndexableBlogPost(post) {
 }
 
 /**
- * Sitemap allowlist: seeded SEO guides only.
+ * Sitemap allowlist: seeded SEO posts (buying guides + original news).
  * Home / guides / games are added separately by generate-sitemap.mjs.
  * Crawl news and ad-hoc writer drafts stay out of the sitemap.
  */

@@ -46,7 +46,8 @@ export default defineConfig({
             !d.includes('sentry') &&
             !d.includes('BlogPost') &&
             !d.includes('dompurify') &&
-            !d.includes('Dashboard'),
+            !d.includes('Dashboard') &&
+            !d.includes('SolarIconAll'),
         ),
     },
     rollupOptions: {

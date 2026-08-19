@@ -12,7 +12,7 @@ import {
   extractGameLinksFromHtml,
   isOriginalBlogSource,
 } from '../utils/blogGameLinks';
-import { isIndexableBlogPost } from '../utils/blogIndexability';
+import { isIndexableBlogPost, SEO_NEWS_ORIGINAL_SLUGS } from '../utils/blogIndexability';
 import { extractBlogFaq } from '../utils/blogFaq';
 import { formatSyncDate } from '../utils/formatSync';
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '../utils/jsonld';
@@ -121,6 +121,7 @@ export default function BlogPost() {
         path={`/blog/${post.slug}`}
         image={cover}
         noindex={!indexable}
+        ogType="article"
       />
       <JsonLd
         data={[
@@ -152,7 +153,11 @@ export default function BlogPost() {
             </span>
           ) : null}
           <span>{mins} دقیقه مطالعه</span>
-          {original ? <span className="blog-editorial-badge">راهنمای Coremega</span> : null}
+          {original ? (
+            <span className="blog-editorial-badge">
+              {SEO_NEWS_ORIGINAL_SLUGS.has(post.slug) ? 'خبر Coremega' : 'راهنمای Coremega'}
+            </span>
+          ) : null}
         </div>
         <p className="blog-byline">
           {original ? (

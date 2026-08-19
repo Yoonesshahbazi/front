@@ -90,6 +90,11 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
           {GTA6_IDS.has(game?.id) ? (
             <>
               <li>
+                <Link to="/blog/khabar-gta-6-merkhasi-artesh-amerika">
+                  مرخصی جی‌تی‌ای ۶ برای سربازان ارتش آمریکا
+                </Link>
+              </li>
+              <li>
                 <Link to="/blog/gheymat-account-gta-6">
                   کمپین جی‌تی‌ای ۶ — اخبار و قیمت اکانت
                 </Link>

@@ -23,5 +23,8 @@ describe('Gta6Guide landing', () => {
     );
     expect(screen.getAllByText(/GTA 6/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/GTA VI/).length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole('link', { name: 'خواندن خبر' }),
+    ).toHaveAttribute('href', '/blog/khabar-gta-6-merkhasi-artesh-amerika');
   });
 });

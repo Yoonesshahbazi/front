@@ -6,7 +6,8 @@ import BlogCover from '../components/BlogCover';
 import EmptyState from '../components/EmptyState';
 import { shortBlogTitle } from '../utils/blogTitle';
 import { isOriginalBlogSource } from '../utils/blogGameLinks';
-import { SEO_BLOG_SLUGS } from '../utils/blogIndexability';
+import { SEO_BUYING_GUIDE_SLUGS } from '../utils/blogIndexability';
+import { applyPinnedNewsHero } from '../utils/blogPinnedHero';
 import {
   guideCardCopy,
   guideCoverSrc,
@@ -19,7 +20,7 @@ import { resolveMediaUrl } from '../utils/media';
 /** Buying-guide belt: seeded SEO originals only. Writer/editorial originals → news. */
 function isBuyingGuidePost(post) {
   if (!post || !isOriginalBlogSource(post.sourceUrl)) return false;
-  return SEO_BLOG_SLUGS.has(String(post.slug || ''));
+  return SEO_BUYING_GUIDE_SLUGS.has(String(post.slug || ''));
 }
 
 /** Fetch enough posts to fill guides + news; render news in smaller chunks. */
@@ -120,7 +121,7 @@ export default function Blog() {
       if (isBuyingGuidePost(post)) g.push(post);
       else n.push(post);
     }
-    return { news: n, guides: pickGuideCards(g, 8) };
+    return { news: applyPinnedNewsHero(n), guides: pickGuideCards(g, 8) };
   }, [posts]);
 
   const hero = news[0];

@@ -1,3 +1,5 @@
+import { SEO_NEWS_ORIGINAL_SLUGS } from './blogIndexability.js';
+
 const SITE = 'https://coremega.ir';
 
 export function organizationJsonLd() {
@@ -100,9 +102,11 @@ export function articleJsonLd(post) {
   const authorName = original
     ? 'تیم محتوای کورمگا'
     : post.siteNameFa || post.siteName || 'Coremega';
+  const isNews = SEO_NEWS_ORIGINAL_SLUGS.has(String(post.slug || ''));
   return {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': isNews ? 'NewsArticle' : 'Article',
+    inLanguage: 'fa-IR',
     headline: post.titleFa || post.title,
     description: (post.excerptFa || post.excerpt || '').slice(0, 200),
     datePublished: post.publishedAt || undefined,

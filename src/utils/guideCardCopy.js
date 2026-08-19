@@ -51,8 +51,8 @@ const BY_SLUG = {
   },
   'gheymat-account-battlefield-6': {
     chip: 'Battlefield',
-    title: 'BF6؛ ظرفیت آنلاین',
-    cta: 'مشاهده راهنما',
+    title: 'BF6؛ جمعه شب اسکاد',
+    cta: 'خواندن داستان',
   },
   'gheymat-account-ghost-of-yotei': {
     chip: 'Yotei',

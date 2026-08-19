@@ -115,4 +115,54 @@ describe('Blog page', () => {
       'guide-quick-text',
     );
   });
+
+  it('shows GTA 6 army SEO story in news hero, not buying guides', async () => {
+    api.getBlogPosts.mockResolvedValue({
+      results: [
+        {
+          slug: 'nba-2k27-story-a61e725f',
+          titleFa: 'NBA 2K27',
+          excerptFa: 'خبر جدیدتر',
+          sourceUrl: 'https://example.com/nba',
+          coverImage: '/media/blog/nba.webp',
+          publishedAt: '2026-08-19T08:00:00Z',
+        },
+        {
+          slug: 'khabar-gta-6-merkhasi-artesh-amerika',
+          titleFa: 'مرخصی جی‌تی‌ای ۶ برای سربازان ارتش آمریکا',
+          excerptFa: 'Fort Stewart',
+          sourceUrl: 'https://coremega.ir/original/khabar-gta-6-merkhasi-artesh-amerika',
+          coverImage: '/blog-media/gta6-army-esports.webp',
+          publishedAt: '2026-08-18T08:00:00Z',
+        },
+        {
+          slug: 'gheymat-account-fc-27',
+          titleFa: 'راهنمای FC 27',
+          excerptFa: 'ظرفیت',
+          sourceUrl: 'https://coremega.ir/original/gheymat-account-fc-27',
+          coverImage: '/covers/ps-ea-fc-27.jpg',
+          publishedAt: '2026-07-01T00:00:00Z',
+        },
+      ],
+      next: null,
+      count: 3,
+    });
+
+    const { container } = render(
+      <MemoryRouter>
+        <Blog />
+      </MemoryRouter>,
+    );
+
+    await screen.findByRole('heading', { name: 'اخبار بازی' });
+    const hero = container.querySelector('.blog-hero');
+    expect(hero).toBeTruthy();
+    expect(hero.getAttribute('href')).toBe('/blog/khabar-gta-6-merkhasi-artesh-amerika');
+    expect(screen.getByText(/مرخصی جی‌تی‌ای ۶/)).toBeTruthy();
+    expect(
+      container.querySelector(
+        'a.blog-guide-card[href="/blog/khabar-gta-6-merkhasi-artesh-amerika"]',
+      ),
+    ).toBeNull();
+  });
 });

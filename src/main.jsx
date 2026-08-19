@@ -7,10 +7,13 @@ import App from './App.jsx';
 import { installPersianNumberDisplay } from './utils/digits';
 import { initSentry } from './utils/sentry';
 import { initAnalytics } from './utils/analytics';
+import { deferUntilIdle } from './utils/deferUntilIdle';
 
-// Non-blocking: Sentry chunk only downloads when DSN is set.
-void initSentry('coremega-front');
-initAnalytics();
+// After first paint: Sentry/gtag parse is the main TBT hit on mobile Lighthouse.
+deferUntilIdle(() => {
+  void initSentry('coremega-front');
+  initAnalytics();
+});
 
 // Patch Number/Date immediately; DOM walker waits for idle to cut main-thread work.
 installPersianNumberDisplay(null);

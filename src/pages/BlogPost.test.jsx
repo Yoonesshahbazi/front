@@ -81,16 +81,84 @@ describe('BlogPost GTA 6 countdown', () => {
     ).toBe(true);
   });
 
-  it('does not show the countdown on other posts', async () => {
-    api.getBlogPost.mockResolvedValue({
-      slug: 'gheymat-account-fc-27',
-      titleFa: 'FC 27',
-      bodyFa: '<p class="blog-lead">متن</p>',
-      sourceUrl: 'https://coremega.ir/original/gheymat-account-fc-27',
-      publishedAt: '2026-07-01T00:00:00Z',
+    it('does not show the countdown on other posts', async () => {
+      api.getBlogPost.mockResolvedValue({
+        slug: 'gheymat-account-fc-27',
+        titleFa: 'FC 27',
+        bodyFa: '<p class="blog-lead">متن</p>',
+        sourceUrl: 'https://coremega.ir/original/gheymat-account-fc-27',
+        publishedAt: '2026-07-01T00:00:00Z',
+      });
+      renderPost('gheymat-account-fc-27');
+      await screen.findByRole('heading', { name: 'FC 27' });
+      expect(screen.queryByTestId('gta6-countdown')).toBeNull();
     });
-    renderPost('gheymat-account-fc-27');
-    await screen.findByRole('heading', { name: 'FC 27' });
-    expect(screen.queryByTestId('gta6-countdown')).toBeNull();
-  });
+
+    it('keeps the GTA 6 army story indexable and labeled as news', async () => {
+      api.getBlogPost.mockResolvedValue({
+        slug: 'khabar-gta-6-merkhasi-artesh-amerika',
+        titleFa: 'مرخصی جی‌تی‌ای ۶ برای سربازان ارتش آمریکا',
+        excerptFa: 'Fort Stewart',
+        bodyFa: '<p class="blog-lead">خبر</p>',
+        sourceUrl: 'https://coremega.ir/original/khabar-gta-6-merkhasi-artesh-amerika',
+        publishedAt: '2026-08-19T00:00:00Z',
+        isPublished: true,
+      });
+      const { container } = renderPost('khabar-gta-6-merkhasi-artesh-amerika');
+      await screen.findByRole('heading', {
+        name: 'مرخصی جی‌تی‌ای ۶ برای سربازان ارتش آمریکا',
+      });
+      expect(screen.getByText('خبر Coremega')).toBeInTheDocument();
+      const ld = [...container.querySelectorAll('script[type="application/ld+json"]')].map(
+        (el) => JSON.parse(el.textContent || '{}'),
+      );
+      expect(ld.some((obj) => obj['@type'] === 'NewsArticle')).toBe(true);
+    });
+
+    it('renders Battlefield story blocks from HTML', async () => {
+      api.getBlogPost.mockResolvedValue({
+        slug: 'gheymat-account-battlefield-6',
+        titleFa: 'جمعه شب Battlefield 6؛ وقتی اسکاد منتظر توست',
+        bodyFa: `
+          <section class="blog-story">
+            <p class="blog-story-kicker">جمعه شب · اسکاد</p>
+            <p class="blog-lead">داره لود می‌کنه</p>
+            <blockquote class="blog-story-pull"><p>بیا دیگه.</p></blockquote>
+            <figure class="blog-story-frame">
+              <img src="/covers/ps-battlefield-6-v2.jpg" alt="Battlefield 6 — میدان شلوغ و اسکاد" />
+              <figcaption>نقشه پر است.</figcaption>
+            </figure>
+            <h2>خود بازی چه داستانی دارد</h2>
+            <div class="blog-story-beats">
+              <article class="blog-story-beat">
+                <p class="blog-story-beat-label">دشمن</p>
+                <h3>Pax Armata</h3>
+                <p>ارتش قراردادی</p>
+              </article>
+            </div>
+            <div class="blog-story-split">
+              <article class="blog-story-card"><h3>ظرفیت ۱</h3><p>آفلاین</p></article>
+              <article class="blog-story-card is-pick"><h3>ظرفیت ۲</h3><p>آنلاین</p></article>
+            </div>
+          </section>
+        `,
+        sourceUrl: 'https://coremega.ir/original/gheymat-account-battlefield-6',
+        publishedAt: '2026-08-17T00:00:00Z',
+      });
+      renderPost('gheymat-account-battlefield-6');
+      expect(
+        await screen.findByRole('heading', {
+          name: 'جمعه شب Battlefield 6؛ وقتی اسکاد منتظر توست',
+        }),
+      ).toBeInTheDocument();
+      expect(screen.getByText('بیا دیگه.')).toBeInTheDocument();
+      expect(
+        screen.getByRole('img', { name: 'Battlefield 6 — میدان شلوغ و اسکاد' }),
+      ).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'ظرفیت ۲' })).toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', { name: 'خود بازی چه داستانی دارد' }),
+      ).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: 'Pax Armata' })).toBeInTheDocument();
+    });
 });

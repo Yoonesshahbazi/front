@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import {
   isIndexableBlogPost,
   SEO_BLOG_SLUGS,
+  SEO_NEWS_ORIGINAL_SLUGS,
 } from '../src/utils/blogIndexability.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -16,7 +17,8 @@ const DIST = join(ROOT, 'dist');
 const SITE = (process.env.SITE_ORIGIN || 'https://coremega.ir').replace(/\/$/, '');
 const API = (
   process.env.SITEMAP_API_BASE ||
-  'https://api-production-1eef8.up.railway.app/api/v1'
+  // First-party rewrite — Railway API host is gone.
+  'https://coremega.ir/api/v1'
 ).replace(/\/$/, '');
 
 const STATIC = [
@@ -236,10 +238,11 @@ const STATIC = [
     paragraphs: [
       'برای سرچ‌های جی‌تی‌ای ۶، GTA 6 و GTA VI اینجا نقطهٔ شروع Coremega است: تاریخ رسمی ۱۹ نوامبر ۲۰۲۶، مسیر خرید اکانت قانونی، و لینک مستقیم به مقایسه قیمت.',
       'Coremega فروشنده نیست؛ وقتی آفرها فعال شوند در صفحه قیمت Grand Theft Auto VI فروشگاه‌ها را مقایسه می‌کنید و خرید را در سایت فروشگاه تمام می‌کنید.',
-      'قبل از پرداخت ظرفیت ۱/۲/۳ و شرایط فروشگاه را چک کنید. مقاله کمپین جی‌تی‌ای و راهنمای اکانت قانونی را از لینک‌های زیر ببینید.',
+      'قبل از پرداخت ظرفیت ۱/۲/۳ و شرایط فروشگاه را چک کنید. مقاله کمپین جی‌تی‌ای، خبر مرخصی ارتش آمریکا، و راهنمای اکانت قانونی را از لینک‌های زیر ببینید.',
     ],
     links: [
       { href: '/game/ps-gta6', label: 'قیمت اکانت GTA 6' },
+      { href: '/blog/khabar-gta-6-merkhasi-artesh-amerika', label: 'خبر مرخصی جی‌تی‌ای ۶ ارتش آمریکا' },
       { href: '/blog/gheymat-account-gta-6', label: 'مقاله کمپین جی‌تی‌ای ۶' },
       { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
       { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
@@ -555,7 +558,10 @@ function postBodyHtml(p) {
 
 function inject(html, page, { bodyHtml, jsonLd } = {}) {
   const url = `${SITE}${page.path === '/' ? '/' : page.path}`;
-  const img = page.image || `${SITE}/logo.png`;
+  const rawImg = page.image || `${SITE}/logo.png`;
+  const img = /^https?:\/\//i.test(rawImg)
+    ? rawImg
+    : `${SITE}${rawImg.startsWith('/') ? rawImg : `/${rawImg}`}`;
   const desc = (page.description || '').slice(0, 160);
   const t = escapeHtml(page.title);
   const d = escapeHtml(desc);
@@ -579,7 +585,7 @@ function inject(html, page, { bodyHtml, jsonLd } = {}) {
     <meta name="description" content="${d}" />
     <meta name="robots" content="${robots}" />
     <link rel="canonical" href="${u}" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="${escapeHtml(page.ogType || 'website')}" />
     <meta property="og:locale" content="fa_IR" />
     <meta property="og:site_name" content="Coremega" />
     <meta property="og:title" content="${t}" />
@@ -701,12 +707,16 @@ async function mapPool(items, concurrency, fn) {
 }
 
 function articleLd(p) {
+  const isNews = SEO_NEWS_ORIGINAL_SLUGS.has(String(p.slug || ''));
   return {
     '@context': 'https://schema.org',
-    '@type': 'Article',
+    '@type': isNews ? 'NewsArticle' : 'Article',
+    inLanguage: 'fa-IR',
     headline: p.titleFa || p.title,
     description: (p.excerptFa || p.excerpt || '').slice(0, 200),
     datePublished: p.publishedAt || undefined,
+    dateModified: p.updatedAt || p.publishedAt || undefined,
+    image: p.coverImage || undefined,
     mainEntityOfPage: `${SITE}/blog/${p.slug}`,
     publisher: { '@type': 'Organization', name: 'Coremega' },
   };
@@ -833,6 +843,8 @@ async function main() {
         title: `${p.titleFa || p.title || p.slug} | Coremega`,
         description: (p.excerptFa || p.excerpt || p.titleFa || '').slice(0, 160),
         noindex: !keep,
+        ogType: 'article',
+        image: p.coverImage || p.cover_image || undefined,
       };
       writeRoute(base, page, {
         bodyHtml: postBodyHtml(p),

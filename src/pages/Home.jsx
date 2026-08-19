@@ -18,6 +18,8 @@ import { formatSyncDateTime } from '../utils/formatSync';
 import { resolveMediaUrl } from '../utils/media';
 import { HOME_LCP_BANNER } from '../constants/homeLcp';
 import { FEATURED_ONLINE_STORES } from '../constants/stores';
+import { deferUntilIdle } from '../utils/deferUntilIdle';
+import { homeVisibleGameCount } from '../utils/homePaint';
 
 const HOME_FILTERS = [
   { id: 'popular', label: 'پرطرفدار' },
@@ -41,6 +43,7 @@ export default function Home() {
   const [blogPosts, setBlogPosts] = useState([]);
   const [syncMeta, setSyncMeta] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [revealRest, setRevealRest] = useState(false);
   const gamesSectionRef = useRef(null);
   // Prefer live first slide when known; otherwise the static campaign LCP asset
   // so <link rel=preload> is present from the first React paint (and index.html).
@@ -74,6 +77,7 @@ export default function Home() {
     let alive = true;
     (async () => {
       setLoading(true);
+      setRevealRest(false);
       try {
         const data = await api.getGames({
           label: filter,
@@ -95,7 +99,16 @@ export default function Home() {
     };
   }, [filter]);
 
+  useEffect(() => {
+    if (loading) return undefined;
+    return deferUntilIdle(() => setRevealRest(true), 2500);
+  }, [loading, filter]);
+
   const stripStores = stores.length ? stores : FEATURED_ONLINE_STORES;
+  const visibleGames = games.slice(
+    0,
+    homeVisibleGameCount(games.length, revealRest),
+  );
 
   return (
     <div className="page home-page">
@@ -234,11 +247,11 @@ export default function Home() {
         ) : (
           <>
             <div className="game-grid">
-              {games.map((game) => (
+              {visibleGames.map((game, i) => (
                 <GameCard
                   key={game.id}
                   game={game}
-                  priority={false}
+                  priority={i === 0}
                   storeKind="online"
                 />
               ))}
