@@ -6,7 +6,11 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Fc27Guide from './Fc27Guide';
 
-vi.mock('../../components/Seo', () => ({ default: () => null }));
+vi.mock('../../components/Seo', () => ({
+  default: ({ title, description }) => (
+    <div data-testid="seo" data-title={title} data-description={description} />
+  ),
+}));
 vi.mock('../../components/JsonLd', () => ({ default: () => null }));
 
 const vercel = JSON.parse(
@@ -36,6 +40,23 @@ describe('Fc27Guide landing', () => {
     );
     expect(screen.getByText('فیفا ۲۷ همان FC 27 است؟')).toBeInTheDocument();
     expect(screen.getAllByText(/FIFA 27/).length).toBeGreaterThan(0);
+  });
+
+  it('uses purchase-intent title and description for CTR', () => {
+    render(
+      <MemoryRouter>
+        <Fc27Guide />
+      </MemoryRouter>,
+    );
+    const seo = screen.getByTestId('seo');
+    expect(seo).toHaveAttribute(
+      'data-title',
+      'خرید فیفا ۲۷ | قیمت اکانت قانونی FC 27',
+    );
+    expect(seo).toHaveAttribute(
+      'data-description',
+      'قیمت اکانت قانونی فیفا ۲۷ (FC 27) را بین فروشگاه‌های واقعی مقایسه کنید؛ ظرفیت و ادیشن را ببینید، بعد مستقیم به صفحهٔ خرید بروید.',
+    );
   });
 
   it('301s stale FC 25 stand-in cover files to the FC 27 v2 asset', () => {

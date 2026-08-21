@@ -53,8 +53,8 @@ export default function Fc27Guide() {
   return (
     <div className="page about-page guide-landing">
       <Seo
-        title="فیفا ۲۷ | قیمت اکانت FC 27 و FIFA 27 | Coremega"
-        description="فیفا ۲۷ همان FC 27 و FIFA 27 است. قبل از خرید اکانت قانونی، قیمت، ظرفیت و ادیشن را بین فروشگاه‌های واقعی در Coremega مقایسه کنید."
+        title="خرید فیفا ۲۷ | قیمت اکانت قانونی FC 27"
+        description="قیمت اکانت قانونی فیفا ۲۷ (FC 27) را بین فروشگاه‌های واقعی مقایسه کنید؛ ظرفیت و ادیشن را ببینید، بعد مستقیم به صفحهٔ خرید بروید."
         path={PATH}
         image="/covers/ps-ea-fc-27-v2.webp"
       />
