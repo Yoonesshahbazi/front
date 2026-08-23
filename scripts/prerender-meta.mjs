@@ -242,6 +242,7 @@ const STATIC = [
     ],
     links: [
       { href: '/game/ps-gta6', label: 'قیمت اکانت GTA 6' },
+      { href: '/blog/khabar-gta-6-cyberleek-lik-rakstar', label: 'خبر لیک سایبرلیک GTA 6' },
       { href: '/blog/khabar-gta-6-merkhasi-artesh-amerika', label: 'خبر مرخصی جی‌تی‌ای ۶ ارتش آمریکا' },
       { href: '/blog/gheymat-account-gta-6', label: 'مقاله کمپین جی‌تی‌ای ۶' },
       { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },

@@ -28,10 +28,16 @@ const FAQ = [
 
 const KEYWORD_CARDS = [
   {
+    title: 'لیک سایبرلیک و تعقیب راکستار',
+    body: 'کلیپ گیم‌پلی GTA 6، تهدید انتشار کل بازی، و احضاریه مایکروسافت و دیسکورد.',
+    to: '/blog/khabar-gta-6-cyberleek-lik-rakstar',
+    cta: 'خواندن خبر',
+  },
+  {
     title: 'خبر مرخصی جی‌تی‌ای ۶ — ارتش آمریکا',
     body: 'یگان فورت استوارت برای تمدید خدمت چهار روز مرخصی داده؛ جزئیات و واکنش شبکه‌ها.',
     to: '/blog/khabar-gta-6-merkhasi-artesh-amerika',
-    cta: 'خواندن خبر',
+    cta: 'خبر ارتش',
   },
   {
     title: 'قیمت اکانت قانونی GTA 6',
@@ -154,6 +160,11 @@ export default function Gta6Guide() {
       <section className="about-section">
         <h2>مقاله کمپین</h2>
         <ul className="about-list">
+          <li>
+            <Link to="/blog/khabar-gta-6-cyberleek-lik-rakstar" className="link-accent">
+              خبر لیک سایبرلیک — راکستار دنبال اسمشه
+            </Link>
+          </li>
           <li>
             <Link to="/blog/gheymat-account-gta-6" className="link-accent">
               جی‌تی‌ای ۶ — اخبار، قیمت اکانت قانونی و مسیر خرید

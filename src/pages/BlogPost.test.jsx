@@ -94,6 +94,28 @@ describe('BlogPost GTA 6 countdown', () => {
       expect(screen.queryByTestId('gta6-countdown')).toBeNull();
     });
 
+    it('keeps the GTA 6 cyberleek story indexable and labeled as news', async () => {
+      api.getBlogPost.mockResolvedValue({
+        slug: 'khabar-gta-6-cyberleek-lik-rakstar',
+        titleFa: 'سایبرلیک GTA 6 رو لیک کرد؛ راکستار دنبال اسمشه',
+        excerptFa: 'لیک و تعقیب',
+        bodyFa: '<p class="blog-lead">خبر</p><p class="blog-story-punch"><strong>فکت جدا از شایعه.</strong></p>',
+        sourceUrl: 'https://coremega.ir/original/khabar-gta-6-cyberleek-lik-rakstar',
+        publishedAt: '2026-08-23T00:00:00Z',
+        isPublished: true,
+      });
+      const { container } = renderPost('khabar-gta-6-cyberleek-lik-rakstar');
+      await screen.findByRole('heading', {
+        name: 'سایبرلیک GTA 6 رو لیک کرد؛ راکستار دنبال اسمشه',
+      });
+      expect(screen.getByText('خبر Coremega')).toBeInTheDocument();
+      expect(container.querySelector('.blog-story-punch')).toBeTruthy();
+      const ld = [...container.querySelectorAll('script[type="application/ld+json"]')].map(
+        (el) => JSON.parse(el.textContent || '{}'),
+      );
+      expect(ld.some((obj) => obj['@type'] === 'NewsArticle')).toBe(true);
+    });
+
     it('keeps the GTA 6 army story indexable and labeled as news', async () => {
       api.getBlogPost.mockResolvedValue({
         slug: 'khabar-gta-6-merkhasi-artesh-amerika',

@@ -13,14 +13,15 @@ describe('blogPinnedHero', () => {
   ];
 
   it('pins hero slug first while active', () => {
-    const beforeExpiry = Date.parse('2026-08-20T12:00:00+08:00');
+    const beforeExpiry = Date.parse('2026-08-25T12:00:00+08:00');
     expect(isPinnedNewsHeroActive(beforeExpiry)).toBe(true);
     const reordered = applyPinnedNewsHero(posts, beforeExpiry);
     expect(reordered[0].slug).toBe(PINNED_NEWS_HERO.slug);
+    expect(PINNED_NEWS_HERO.slug).toBe('khabar-gta-6-cyberleek-lik-rakstar');
   });
 
   it('does not reorder after pin expiry', () => {
-    const afterExpiry = Date.parse('2026-08-22T00:00:00+08:00');
+    const afterExpiry = Date.parse('2026-09-06T00:00:00+03:30');
     expect(isPinnedNewsHeroActive(afterExpiry)).toBe(false);
     expect(applyPinnedNewsHero(posts, afterExpiry)).toEqual(posts);
   });

@@ -2394,6 +2394,17 @@ button.store-chip:hover {
   color: var(--text);
 }
 
+.zoomg-body .blog-story-punch {
+  margin: 1.15rem 0 1.25rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.zoomg-body .blog-story-punch strong {
+  font-weight: 750;
+  color: var(--text);
+}
+
 .zoomg-body .blog-story-frame {
   margin: 1.4rem 0 1.6rem;
   border-radius: var(--radius-sm);

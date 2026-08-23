@@ -116,7 +116,7 @@ describe('Blog page', () => {
     );
   });
 
-  it('shows GTA 6 army SEO story in news hero, not buying guides', async () => {
+  it('shows GTA 6 cyberleek SEO story in news hero, not buying guides', async () => {
     api.getBlogPosts.mockResolvedValue({
       results: [
         {
@@ -125,7 +125,15 @@ describe('Blog page', () => {
           excerptFa: 'خبر جدیدتر',
           sourceUrl: 'https://example.com/nba',
           coverImage: '/media/blog/nba.webp',
-          publishedAt: '2026-08-19T08:00:00Z',
+          publishedAt: '2026-08-24T08:00:00Z',
+        },
+        {
+          slug: 'khabar-gta-6-cyberleek-lik-rakstar',
+          titleFa: 'سایبرلیک GTA 6 رو لیک کرد؛ راکستار دنبال اسمشه',
+          excerptFa: 'لیک و تعقیب',
+          sourceUrl: 'https://coremega.ir/original/khabar-gta-6-cyberleek-lik-rakstar',
+          coverImage: '/blog-media/gta6-cyberleek-cover.jpg',
+          publishedAt: '2026-08-23T08:00:00Z',
         },
         {
           slug: 'khabar-gta-6-merkhasi-artesh-amerika',
@@ -145,7 +153,7 @@ describe('Blog page', () => {
         },
       ],
       next: null,
-      count: 3,
+      count: 4,
     });
 
     const { container } = render(
@@ -157,8 +165,13 @@ describe('Blog page', () => {
     await screen.findByRole('heading', { name: 'اخبار بازی' });
     const hero = container.querySelector('.blog-hero');
     expect(hero).toBeTruthy();
-    expect(hero.getAttribute('href')).toBe('/blog/khabar-gta-6-merkhasi-artesh-amerika');
-    expect(screen.getByText(/مرخصی جی‌تی‌ای ۶/)).toBeTruthy();
+    expect(hero.getAttribute('href')).toBe('/blog/khabar-gta-6-cyberleek-lik-rakstar');
+    expect(screen.getByText(/سایبرلیک GTA 6/)).toBeTruthy();
+    expect(
+      container.querySelector(
+        'a.blog-guide-card[href="/blog/khabar-gta-6-cyberleek-lik-rakstar"]',
+      ),
+    ).toBeNull();
     expect(
       container.querySelector(
         'a.blog-guide-card[href="/blog/khabar-gta-6-merkhasi-artesh-amerika"]',
