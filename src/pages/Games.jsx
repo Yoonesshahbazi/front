@@ -8,6 +8,7 @@ import Pagination from '../components/Pagination';
 import { catalogListPath, parsePageParam, unwrapList } from '../utils/pagination';
 import Seo from '../components/Seo';
 import { toPersianDigits } from '../utils/digits';
+import { withGta6LegalTable } from '../utils/gta6Catalog';
 
 const PAGE_SIZE = 24;
 const CONSOLES = new Set(['all', 'playstation', 'xbox']);
@@ -54,9 +55,15 @@ export default function Games({ storeKind = 'online' }) {
           storeKind,
         });
         const { results, count: total } = unwrapList(data);
+        const pinned = await withGta6LegalTable(results, total, {
+          page,
+          storeKind,
+          consoleFilter,
+          getGame: api.getGame,
+        });
         if (alive) {
-          setGames(results);
-          setCount(total);
+          setGames(pinned.list);
+          setCount(pinned.count);
         }
       } finally {
         if (alive) setLoading(false);
@@ -90,6 +97,14 @@ export default function Games({ storeKind = 'online' }) {
             <p style={{ marginTop: '0.45rem' }}>
               <Link to="/guides/kharid-account-ps5" className="link-accent">
                 راهنمای خرید اکانت PS5
+              </Link>
+              {' · '}
+              <Link to="/guides/gta-6" className="link-accent">
+                مسیر خرید GTA 6
+              </Link>
+              {' · '}
+              <Link to="/game/ps-gta6" className="link-accent">
+                جدول قیمت جی‌تی‌ای ۶
               </Link>
             </p>
           )}

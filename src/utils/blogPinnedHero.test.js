@@ -8,7 +8,7 @@ import {
 describe('blogPinnedHero', () => {
   const posts = [
     { slug: 'news-newer', titleFa: 'جدیدتر' },
-    { slug: PINNED_NEWS_HERO.slug, titleFa: 'GTA 6 ارتش' },
+    { slug: PINNED_NEWS_HERO.slug, titleFa: 'GTA 6 نت‌فلیکس' },
     { slug: 'news-older', titleFa: 'قدیمی‌تر' },
   ];
 
@@ -17,11 +17,11 @@ describe('blogPinnedHero', () => {
     expect(isPinnedNewsHeroActive(beforeExpiry)).toBe(true);
     const reordered = applyPinnedNewsHero(posts, beforeExpiry);
     expect(reordered[0].slug).toBe(PINNED_NEWS_HERO.slug);
-    expect(PINNED_NEWS_HERO.slug).toBe('khabar-gta-6-cyberleek-lik-rakstar');
+    expect(PINNED_NEWS_HERO.slug).toBe('khabar-gta-6-netflix-pasfarda');
   });
 
   it('does not reorder after pin expiry', () => {
-    const afterExpiry = Date.parse('2026-09-06T00:00:00+03:30');
+    const afterExpiry = Date.parse('2026-08-30T00:00:00+03:30');
     expect(isPinnedNewsHeroActive(afterExpiry)).toBe(false);
     expect(applyPinnedNewsHero(posts, afterExpiry)).toEqual(posts);
   });

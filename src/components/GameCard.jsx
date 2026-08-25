@@ -6,6 +6,7 @@ import { useUserAuth, savePendingOrder } from '../context/UserAuthContext';
 import MediaImage from './MediaImage';
 import StoreFavicon from './StoreFavicon';
 import { ENABLE_CART_AND_ORDERS } from '../constants/features';
+import { gta6CanonicalGameId } from '../utils/pageSeo';
 
 export default function GameCard({
   game,
@@ -17,10 +18,11 @@ export default function GameCard({
   const { isAuthenticated } = useUserAuth();
   const navigate = useNavigate();
   const inCart = ENABLE_CART_AND_ORDERS && has(game.id);
+  const catalogId = gta6CanonicalGameId(game.id);
   const detailPath =
     storeKind === 'physical'
-      ? `/game/${game.id}?kind=physical`
-      : `/game/${game.id}`;
+      ? `/game/${catalogId}?kind=physical`
+      : `/game/${catalogId}`;
   const consoleSrc = consoleIconSrc(game.console);
   const consoleName = consoleLabel(game.console);
 

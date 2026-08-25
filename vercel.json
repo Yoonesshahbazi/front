@@ -115,6 +115,46 @@
       "source": "/blog/gta-6-zaman-enteshar",
       "destination": "/blog/gheymat-account-gta-6",
       "permanent": true
+    },
+    {
+      "source": "/blog/khabar-gta-6-cyberleek-lik-rakstar",
+      "destination": "/blog/khabar-gta-6-cyberleek-lik-rockstar",
+      "permanent": true
+    },
+    {
+      "source": "/blog/khabar-gta-6-cyberleek-lik-rakstar/",
+      "destination": "/blog/khabar-gta-6-cyberleek-lik-rockstar",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-gta-vi",
+      "destination": "/game/ps-gta6",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-gta-vi/",
+      "destination": "/game/ps-gta6",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-gta-vi-standard-edition",
+      "destination": "/game/ps-gta6",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-gta-vi-standard-edition/",
+      "destination": "/game/ps-gta6",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-gta-vi-ultimate-edition",
+      "destination": "/game/ps-gta6",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-gta-vi-ultimate-edition/",
+      "destination": "/game/ps-gta6",
+      "permanent": true
     }
   ],
   "rewrites": [

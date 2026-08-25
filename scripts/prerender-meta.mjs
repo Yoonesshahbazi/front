@@ -10,6 +10,15 @@ import {
   SEO_BLOG_SLUGS,
   SEO_NEWS_ORIGINAL_SLUGS,
 } from '../src/utils/blogIndexability.js';
+import {
+  ALWAYS_INDEX_GAME_IDS,
+  GTA6_CANONICAL_GAME_ID,
+  gameDetailSeoTitle,
+  gta6LegalPathSeoDesc,
+  isGta6GameId,
+  shouldNoindexGamePage,
+} from '../src/utils/pageSeo.js';
+import { howToJsonLd } from '../src/utils/jsonld.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -66,6 +75,8 @@ const STATIC = [
       { href: '/store/dragonshop', label: 'دراگون شاپ' },
       { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
       { href: '/guides/fc-27', label: 'فیفا ۲۷ / FC 27' },
+      { href: '/guides/gta-6', label: 'جی‌تی‌ای ۶ / GTA 6' },
+      { href: '/game/ps-gta6', label: 'قیمت اکانت GTA 6' },
       { href: '/guides/ps-account-capacities', label: 'ظرفیت ۱، ۲، ۳ چیست؟' },
       { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
     ],
@@ -82,7 +93,7 @@ const STATIC = [
   },
   {
     path: '/store/dragonshop',
-    title: 'قیمت اکانت قانونی دراگون شاپ | Coremega',
+    title: 'فروشگاه دراگون شاپ در کورمگا | Coremega',
     description:
       'لیست بازی و موجودی اکانت قانونی از دراگون شاپ در کورمگا — قبل از خرید، قیمت را با فروشگاه‌های دیگر مقایسه کنید.',
     h1: 'دراگون شاپ — قیمت اکانت قانونی در کورمگا',
@@ -100,7 +111,7 @@ const STATIC = [
   },
   {
     path: '/store/hajigame',
-    title: 'قیمت اکانت قانونی حاجی گیم | Coremega',
+    title: 'فروشگاه حاجی گیم در کورمگا | Coremega',
     description:
       'لیست بازی و موجودی اکانت قانونی از حاجی گیم در کورمگا — قبل از خرید، قیمت را با فروشگاه‌های دیگر مقایسه کنید.',
     h1: 'حاجی گیم — قیمت اکانت قانونی در کورمگا',
@@ -118,7 +129,7 @@ const STATIC = [
   },
   {
     path: '/store/halagame',
-    title: 'قیمت اکانت قانونی حالا گیم | Coremega',
+    title: 'فروشگاه حالا گیم در کورمگا | Coremega',
     description:
       'لیست بازی و موجودی اکانت قانونی از حالا گیم در کورمگا — قبل از خرید، قیمت را با فروشگاه‌های دیگر مقایسه کنید.',
     h1: 'حالا گیم — قیمت اکانت قانونی در کورمگا',
@@ -135,7 +146,7 @@ const STATIC = [
   },
   {
     path: '/store/nakhlmarket',
-    title: 'قیمت اکانت قانونی نخل مارکت | Coremega',
+    title: 'فروشگاه نخل مارکت در کورمگا | Coremega',
     description:
       'لیست بازی و موجودی اکانت قانونی از نخل مارکت در کورمگا — قبل از خرید، قیمت را با فروشگاه‌های دیگر مقایسه کنید.',
     h1: 'نخل مارکت — قیمت اکانت قانونی در کورمگا',
@@ -152,7 +163,7 @@ const STATIC = [
   },
   {
     path: '/store/yungcenter',
-    title: 'قیمت اکانت قانونی یانگ سنتر | Coremega',
+    title: 'فروشگاه یانگ سنتر در کورمگا | Coremega',
     description:
       'لیست بازی و موجودی اکانت قانونی از یانگ سنتر در کورمگا — قبل از خرید، قیمت را با فروشگاه‌های دیگر مقایسه کنید.',
     h1: 'یانگ سنتر — قیمت اکانت قانونی در کورمگا',
@@ -211,11 +222,14 @@ const STATIC = [
       'ظرفیت ۲ · آنلاین و آفلاین — پیشنهاد اصلی بیشتر گیمرها؛ هم آفلاین و هم آنلاین.',
       'ظرفیت ۳ · فقط آنلاین — وابسته به اینترنت؛ اغلب اقتصادی‌ترین گزینه برای تجربه آنلاین.',
       'در Coremega بازی را باز کنید، ظرفیت را فیلتر کنید، جدول قیمت فروشگاه‌ها را ببینید و خرید را در سایت همان فروشگاه انجام دهید.',
+      'برای جی‌تی‌ای ۶ بعد از انتخاب ظرفیت به جدول قیمت GTA 6 بروید؛ مسیر کامل خرید قانونی در راهنمای جی‌تی‌ای ۶ است.',
     ],
     links: [
       { href: '/games', label: 'مقایسه قیمت بازی‌ها' },
       { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
       { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
+      { href: '/guides/gta-6', label: 'خرید قانونی جی‌تی‌ای ۶' },
+      { href: '/game/ps-gta6', label: 'جدول قیمت GTA 6' },
       { href: '/about', label: 'درباره Coremega' },
     ],
     faq: [
@@ -233,16 +247,21 @@ const STATIC = [
     path: '/guides/gta-6',
     title: 'جی‌تی‌ای ۶ (GTA 6 / GTA VI) | قیمت اکانت قانونی و زمان انتشار | Coremega',
     description:
-      'همه‌چیز درباره جی‌تی‌ای ۶ (GTA 6 / Grand Theft Auto VI): تاریخ ۱۹ نوامبر ۲۰۲۶، قیمت اکانت قانونی، ظرفیت و مقایسه فروشگاه‌ها در Coremega.',
+      'جی‌تی‌ای ۶ (GTA 6 / GTA VI): تاریخ ۱۹ نوامبر ۲۰۲۶، استاندارد ۷۹.۹۹ و آلتیمیت ۹۹.۹۹ دلار، PC با تأخیر، قیمت اکانت قانونی و ظرفیت در Coremega.',
     h1: 'جی‌تی‌ای ۶ (GTA 6 / GTA VI)',
+    image: `${SITE}/banners/gta-6.webp`,
     paragraphs: [
-      'برای سرچ‌های جی‌تی‌ای ۶، GTA 6 و GTA VI اینجا نقطهٔ شروع Coremega است: تاریخ رسمی ۱۹ نوامبر ۲۰۲۶، مسیر خرید اکانت قانونی، و لینک مستقیم به مقایسه قیمت.',
-      'Coremega فروشنده نیست؛ وقتی آفرها فعال شوند در صفحه قیمت Grand Theft Auto VI فروشگاه‌ها را مقایسه می‌کنید و خرید را در سایت فروشگاه تمام می‌کنید.',
-      'قبل از پرداخت ظرفیت ۱/۲/۳ و شرایط فروشگاه را چک کنید. مقاله کمپین جی‌تی‌ای، خبر مرخصی ارتش آمریکا، و راهنمای اکانت قانونی را از لینک‌های زیر ببینید.',
+      'مسیر خرید قانونی GTA 6 در ایران چهار قدم است: ادیشن استاندارد یا Ultimate، ظرفیت ۱/۲/۳، جدول قیمت فروشگاه‌ها، خرید در سایت فروشگاه.',
+      'راکستار دو نسخه اعلام کرده: استاندارد ۷۹.۹۹ دلار و Ultimate Edition با ۹۹.۹۹ دلار. ارتقا حدود ۲۰ دلار است. قیمت دلار رسمی با تومان فروشگاه‌های ایران یکی نیست.',
+      'لانچ ۱۹ نوامبر ۲۰۲۶ فقط PS5 و Xbox Series است؛ نسخه PC همزمان نمی‌آید. نگاه تمدیدشده نت‌فلیکس ۲۷ اوت ۲۲:۳۰ به وقت ایران است و پخش عمومی ۲۸ اوت ۴:۳۰.',
+      'Coremega فروشنده نیست؛ در صفحه قیمت GTA 6 فروشگاه‌ها را مقایسه می‌کنید و با مشاهده در فروشگاه خرید را آنجا تمام می‌کنید.',
+      'قبل از پرداخت ظرفیت ۱/۲/۳، اسم ادیشن و شرایط فروشگاه را چک کنید. مقاله کمپین جی‌تی‌ای، خبر نت‌فلیکس و راهنمای اکانت قانونی را از لینک‌های زیر ببینید.',
     ],
     links: [
       { href: '/game/ps-gta6', label: 'قیمت اکانت GTA 6' },
-      { href: '/blog/khabar-gta-6-cyberleek-lik-rakstar', label: 'خبر لیک سایبرلیک GTA 6' },
+      { href: '/blog/khabar-gta-6-netflix-pasfarda', label: 'پس‌فردا GTA 6 روی نت‌فلیکس' },
+      { href: '/blog/khabar-gta-6-cyberleek-lik-rockstar', label: 'خبر لیک سایبرلیک GTA 6' },
+      { href: '/blog/gta-6-netflix-extended-look-27-mordad', label: 'نگاه تمدیدشده نت‌فلیکس' },
       { href: '/blog/khabar-gta-6-merkhasi-artesh-amerika', label: 'خبر مرخصی جی‌تی‌ای ۶ ارتش آمریکا' },
       { href: '/blog/gheymat-account-gta-6', label: 'مقاله کمپین جی‌تی‌ای ۶' },
       { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
@@ -259,8 +278,16 @@ const STATIC = [
         a: 'در صفحه مقایسه قیمت Coremega برای Grand Theft Auto VI / GTA VI.',
       },
       {
-        q: 'GTA 6 و GTA VI یکی هستند؟',
-        a: 'بله؛ هر دو به Grand Theft Auto VI اشاره دارند. در فارسی معمولاً جی‌تی‌ای ۶ گفته می‌شود.',
+        q: 'GTA 6 و GTA VI و جی تی ای 6 یکی هستند؟',
+        a: 'بله. جی‌تی‌ای ۶، جی تی ای 6، GTA 6 و GTA VI همه به Grand Theft Auto VI اشاره دارند.',
+      },
+      {
+        q: 'استاندارد بگیرم یا Ultimate؟',
+        a: 'استاندارد ۷۹.۹۹ دلار و Ultimate ۹۹.۹۹ دلار است. محتویات یکی نیست؛ اسم ادیشن را در آفر فروشگاه بخوانید.',
+      },
+      {
+        q: 'نسخه PC بازی GTA 6 کی می‌آید؟',
+        a: 'روی تاریخ لانچ کنسول‌ها نمی‌آید. Rockstar هنوز تاریخ PC اعلام نکرده.',
       },
     ],
   },
@@ -274,6 +301,7 @@ const STATIC = [
     paragraphs: [
       'اگر فیفا، فیفا ۲۷، FC 27 یا FIFA 27 را سرچ کردید، اینجا نقطهٔ شروع Coremega است: همان بازی فوتبال امسال با مسیر مقایسه قیمت اکانت قانونی.',
       'Coremega فروشنده نیست. در صفحهٔ قیمت EA Sports FC 27 ظرفیت را فیلتر کنید، جدول فروشگاه‌ها را ببینید و خرید را در سایت فروشگاه تمام کنید.',
+      'فیفا ۲۵ و ۲۶ همان فیفا ۲۷ نیستند. اگر در عنوان آفر عدد ۲۵ یا ۲۶ دیدی، همان را نخر.',
       'برای Ultimate Team ظرفیت ۱ (فقط آفلاین) معمولاً مناسب نیست. ادیشن استاندارد و Ultimate را قاطی نکنید.',
     ],
     links: [
@@ -296,6 +324,10 @@ const STATIC = [
         q: 'برای Ultimate Team کدام ظرفیت بهتر است؟',
         a: 'معمولاً ظرفیت ۲ یا ۳. ظرفیت ۱ فقط آفلاین است.',
       },
+      {
+        q: 'فیفا ۲۵ یا ۲۶ را با فیفا ۲۷ قاطی نکنم؟',
+        a: 'نه. FC 25 و FC 26 بازی‌های سال‌های قبل‌اند. قیمت فیفا ۲۷ فقط برای EA Sports FC 27 است.',
+      },
     ],
   },
   {
@@ -309,11 +341,14 @@ const STATIC = [
       'Coremega فروشنده نیست؛ مقایسه‌گر قیمت است. قیمت و موجودی را بین فروشگاه‌ها می‌بینید و خرید را در سایت همان فروشگاه انجام می‌دهید.',
       'رتبهٔ قیمت دستکاری نمی‌شود. درآمد از مدل رفرال است. قبل از پرداخت، ظرفیت و شرایط همان فروشگاه را دوباره چک کنید.',
       'مسیر پیشنهادی: ظرفیت را بشناسید، در کاتالوگ قیمت را مقایسه کنید، سپس در فروشگاه بخرید.',
+      'برای جی‌تی‌ای ۶: ادیشن و ظرفیت در راهنمای GTA 6، بعد جدول قیمت اکانت قانونی، خرید در فروشگاه آنلاین.',
     ],
     links: [
       { href: '/games', label: 'مقایسه قیمت اکانت قانونی' },
       { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
       { href: '/guides/ps-account-capacities', label: 'ظرفیت ۱، ۲ و ۳' },
+      { href: '/guides/gta-6', label: 'راهنمای GTA 6' },
+      { href: '/game/ps-gta6', label: 'جدول قیمت اکانت قانونی GTA 6' },
       { href: '/blog', label: 'راهنمای خرید در بلاگ' },
       { href: '/about', label: 'درباره Coremega' },
     ],
@@ -482,15 +517,19 @@ function offersTableHtml(g) {
         o.store?.nameFa || o.store?.name || o.storeId || 'فروشگاه';
       const best = o.storeId === bestId ? ' (بهترین)' : '';
       const stock = o.inStock === false ? 'ناموجود' : 'موجود';
+      const href = o.productUrl || o.product_url || '';
+      const shop = href
+        ? `<a href="${escapeHtml(href)}">مشاهده در فروشگاه</a>`
+        : '—';
       return `<tr><td>${escapeHtml(store)}${best}</td><td>${escapeHtml(
         CAP_LABEL[o.capacity] || `ظرفیت ${o.capacity}`,
-      )}</td><td>${escapeHtml(formatToman(o.price) || '—')}</td><td>${stock}</td></tr>`;
+      )}</td><td>${escapeHtml(formatToman(o.price) || '—')}</td><td>${stock}</td><td>${shop}</td></tr>`;
     })
     .join('');
   return `
     <h2>جدول مقایسه قیمت فروشگاه‌ها</h2>
     <table border="1" cellpadding="6" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:0.9rem">
-      <thead><tr><th>فروشگاه</th><th>ظرفیت</th><th>قیمت</th><th>موجودی</th></tr></thead>
+      <thead><tr><th>فروشگاه</th><th>ظرفیت</th><th>قیمت</th><th>موجودی</th><th>خرید</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>`;
 }
@@ -511,29 +550,98 @@ function catalogSeoName(g) {
   return g?.titleFa || g?.title || g?.id || 'بازی';
 }
 
+function onlineOffersOnly(g) {
+  const offers = (g.offers || []).filter((o) => {
+    const kind = o?.store?.storeKind || o?.store?.store_kind || o?.storeKind;
+    return kind !== 'physical';
+  });
+  const bestKind =
+    g.bestOffer?.store?.storeKind ||
+    g.bestOffer?.store?.store_kind ||
+    g.bestOffer?.storeKind;
+  const bestOffer = bestKind === 'physical' ? null : g.bestOffer || null;
+  return { ...g, offers, bestOffer };
+}
+
+function gta6HowToLd() {
+  return howToJsonLd({
+    name: 'مسیر خرید قانونی GTA 6 در ایران',
+    description:
+      'ادیشن، ظرفیت، جدول قیمت فروشگاه‌های آنلاین، خرید در سایت فروشگاه.',
+    path: '/game/ps-gta6',
+    steps: [
+      {
+        name: 'ادیشن',
+        text: 'استاندارد ۷۹.۹۹ یا Ultimate ۹۹.۹۹ دلار؛ اسم ادیشن را با آفر فروشگاه یکی کن.',
+        url: '/guides/gta-6#gta6-editions-heading',
+      },
+      {
+        name: 'ظرفیت',
+        text: 'ظرفیت ۱، ۲ یا ۳ را با نیاز آنلاین/آفلاین هماهنگ کن.',
+        url: '/guides/ps-account-capacities',
+      },
+      {
+        name: 'جدول قیمت',
+        text: 'قیمت اکانت قانونی آنلاین را در /game/ps-gta6 مقایسه کن. آگهی تلگرام مسیر جداست.',
+        url: '/game/ps-gta6',
+      },
+      {
+        name: 'خرید در فروشگاه',
+        text: 'Coremega فروشنده نیست. پرداخت را در سایت فروشگاه تمام کن.',
+        url: '/guides/legal-ps-accounts',
+      },
+    ],
+  });
+}
+
 function gameBodyHtml(g) {
   const name = catalogSeoName(g);
-  const desc = (g.description || '').trim();
-  const price = formatToman(g.bestOffer?.price ?? g.bestOffer?.finalPrice);
+  const gta = isGta6GameId(g.id);
+  const priced = gta ? onlineOffersOnly(g) : g;
+  const desc = (priced.description || '').trim();
+  const price = formatToman(
+    priced.bestOffer?.price ?? priced.bestOffer?.finalPrice,
+  );
   const store =
-    g.bestOffer?.store?.nameFa ||
-    g.bestOffer?.store?.name ||
-    g.bestOffer?.storeNameFa ||
+    priced.bestOffer?.store?.nameFa ||
+    priced.bestOffer?.store?.name ||
+    priced.bestOffer?.storeNameFa ||
     '';
+  const shopHref =
+    priced.bestOffer?.productUrl || priced.bestOffer?.product_url || '';
+  const priceLine = price
+    ? `<p>بهترین قیمت فعلی${store ? ` از ${escapeHtml(store)}` : ''}: <strong>${escapeHtml(price)}</strong>${
+        shopHref
+          ? ` — <a href="${escapeHtml(shopHref)}">مشاهده در فروشگاه</a>`
+          : ''
+      }</p>`
+    : '';
+  const gtaPath = gta
+    ? `
+      <h2>مسیر خرید قانونی GTA 6 در ایران</h2>
+      <ol>
+        <li>ادیشن استاندارد ۷۹.۹۹ یا Ultimate ۹۹.۹۹ دلار را مشخص کن.</li>
+        <li>ظرفیت ۱، ۲ یا ۳ را انتخاب کن.</li>
+        <li>جدول قیمت فروشگاه‌های <strong>آنلاین</strong> همین صفحه را ببین.</li>
+        <li>خرید را در سایت فروشگاه تمام کن. Coremega فروشنده نیست.</li>
+      </ol>
+      <p>آگهی تلگرام و حضوری مسیر جدا است — پیش‌فرض این صفحه جدول قانونی آنلاین است.</p>`
+    : '';
   return `
     <div id="seo-static" data-seo-static="1" style="max-width:48rem;margin:1.5rem auto;padding:0 1rem;font-family:Tahoma,Vazirmatn,sans-serif;line-height:1.8;color:#f3f3f6;background:#1b1b1d">
-      <h1 style="font-size:1.5rem;margin:0 0 1rem">قیمت اکانت ${escapeHtml(name)}</h1>
-      <p>اگر دنبال <strong>قیمت اکانت ${escapeHtml(name)}</strong> یا خرید اکانت قانونی این بازی هستید، در Coremega قیمت فروشگاه‌ها را مقایسه کنید. ما فروشگاه نیستیم؛ مقایسه‌گر قیمت هستیم.</p>
-      ${price ? `<p>بهترین قیمت فعلی${store ? ` از ${escapeHtml(store)}` : ''}: <strong>${escapeHtml(price)}</strong></p>` : ''}
-      ${g.syncedAt ? `<p>آخرین به‌روزرسانی قیمت: ${escapeHtml(String(g.syncedAt))}</p>` : ''}
-      ${offersTableHtml(g)}
+      <h1 style="font-size:1.5rem;margin:0 0 1rem">قیمت اکانت قانونی ${escapeHtml(name)}</h1>
+      ${gtaPath}
+      <p>اگر دنبال <strong>قیمت اکانت قانونی ${escapeHtml(name)}</strong> یا خرید اکانت قانونی این بازی هستید، در Coremega قیمت فروشگاه‌ها را مقایسه کنید. ما فروشگاه نیستیم؛ مقایسه‌گر قیمت هستیم.</p>
+      ${priceLine}
+      ${priced.syncedAt ? `<p>آخرین به‌روزرسانی قیمت: ${escapeHtml(String(priced.syncedAt))}</p>` : ''}
+      ${offersTableHtml(priced)}
       ${desc ? `<p>${escapeHtml(desc.slice(0, 500))}${desc.length > 500 ? '…' : ''}</p>` : ''}
       <p>ظرفیت ۱ فقط آفلاین، ظرفیت ۲ آنلاین و آفلاین، ظرفیت ۳ فقط آنلاین — <a href="${SITE}/guides/ps-account-capacities">راهنمای ظرفیت‌ها</a>.</p>
       <ul>
         <li><a href="${SITE}/games">همه بازی‌های آنلاین</a></li>
         <li><a href="${SITE}/guides/kharid-account-ps5">خرید اکانت PS5</a></li>
         ${g.id === 'ps-ea-fc-27' ? `<li><a href="${SITE}/guides/fc-27">فیفا ۲۷ / FC 27 / FIFA 27</a></li>` : ''}
-        ${g.id === 'ps-gta6' ? `<li><a href="${SITE}/guides/gta-6">جی‌تی‌ای ۶ / GTA 6</a></li>` : ''}
+        ${gta ? `<li><a href="${SITE}/guides/gta-6">جی‌تی‌ای ۶ / GTA 6</a></li>` : ''}
         <li><a href="${SITE}/guides/legal-ps-accounts">اکانت قانونی چیست؟</a></li>
         <li><a href="${SITE}/about">درباره Coremega</a></li>
         <li><a href="${SITE}/blog">بلاگ</a></li>
@@ -655,17 +763,22 @@ function websiteLd() {
 }
 
 function productLd(g) {
-  const name = catalogSeoName(g);
-  const prices = (g.offers || [])
+  const priced = isGta6GameId(g.id) ? onlineOffersOnly(g) : g;
+  const name = catalogSeoName(priced);
+  const prices = (priced.offers || [])
     .filter((o) => o && o.inStock !== false && Number(o.price) > 0)
     .map((o) => Number(o.price));
   const data = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name,
-    description: (g.description || `قیمت اکانت قانونی ${name}`).slice(0, 300),
-    sku: String(g.id),
-    url: `${SITE}/game/${g.id}`,
+    description: (
+      isGta6GameId(priced.id)
+        ? gta6LegalPathSeoDesc()
+        : priced.description || `قیمت اکانت قانونی ${name}`
+    ).slice(0, 300),
+    sku: String(priced.id),
+    url: `${SITE}/game/${priced.id}`,
   };
   if (prices.length >= 2) {
     data.offers = {
@@ -675,17 +788,17 @@ function productLd(g) {
       highPrice: String(Math.round(Math.max(...prices))),
       offerCount: String(prices.length),
       availability: 'https://schema.org/InStock',
-      url: `${SITE}/game/${g.id}`,
+      url: `${SITE}/game/${priced.id}`,
     };
   } else {
-    const price = g.bestOffer?.price ?? prices[0];
+    const price = priced.bestOffer?.price ?? prices[0];
     if (price != null && Number(price) > 0) {
       data.offers = {
         '@type': 'Offer',
         priceCurrency: 'IRR',
         price: String(Math.round(Number(price))),
         availability: 'https://schema.org/InStock',
-        url: `${SITE}/game/${g.id}`,
+        url: `${SITE}/game/${priced.id}`,
       };
     }
   }
@@ -732,11 +845,19 @@ async function fetchGames() {
         `${API}/games/?page=${page}&page_size=100&store_kind=${storeKind}`,
       );
       for (const g of data?.results || []) {
-        if (g?.id) map.set(String(g.id), g);
+        if (!g?.id) continue;
+        const id = String(g.id);
+        // Default /game/:id is the online legal table — do not let physical
+        // listing overwrite online (or inject Telegram as "best price").
+        if (storeKind === 'physical' && map.has(id)) continue;
+        map.set(id, g);
       }
       if (!data?.next) break;
       page += 1;
     }
+  }
+  for (const id of ALWAYS_INDEX_GAME_IDS) {
+    if (!map.has(id)) map.set(id, { id });
   }
   return [...map.values()];
 }
@@ -791,32 +912,49 @@ async function main() {
     const games = await mapPool(listed, 8, async (g) => {
       try {
         const detail = await fetchJson(
-          `${API}/games/${encodeURIComponent(g.id)}/`,
+          `${API}/games/${encodeURIComponent(g.id)}/?store_kind=online`,
         );
-        return { ...g, ...detail, offers: detail.offers || g.offers || [] };
+        return {
+          ...g,
+          ...detail,
+          offers: detail.offers || [],
+          bestOffer: detail.bestOffer ?? null,
+        };
       } catch {
-        return g;
+        return { ...g, offers: [], bestOffer: null };
       }
     });
     for (const g of games) {
       if (!g?.id) continue;
+      if (isGta6GameId(g.id) && g.id !== GTA6_CANONICAL_GAME_ID) continue;
       const name = catalogSeoName(g);
+      const hide = shouldNoindexGamePage(g);
       const page = {
         path: `/game/${g.id}`,
-        title: `قیمت اکانت ${name} | Coremega`,
+        title: `${gameDetailSeoTitle({ id: g.id, seoTitle: name })} | Coremega`,
         description: (
-          g.id === 'ps-ea-fc-27'
-            ? 'مقایسه قیمت اکانت قانونی فیفا ۲۷ (FC 27 / FIFA 27) بین فروشگاه‌ها — ظرفیت، ادیشن و لینک خرید در Coremega.'
-            : g.description ||
-              `خرید و مقایسه قیمت اکانت قانونی ${name} بین فروشگاه‌ها در Coremega.`
+          isGta6GameId(g.id)
+            ? gta6LegalPathSeoDesc()
+            : g.id === 'ps-ea-fc-27'
+              ? 'مقایسه قیمت اکانت قانونی فیفا ۲۷ (FC 27 / FIFA 27) بین فروشگاه‌ها — ظرفیت، ادیشن و لینک خرید در Coremega.'
+              : g.description ||
+                `خرید و مقایسه قیمت اکانت قانونی ${name} بین فروشگاه‌ها در Coremega.`
         ).slice(0, 160),
+        noindex: hide,
         ...(g.id === 'ps-ea-fc-27'
           ? { image: `${SITE}/covers/ps-ea-fc-27-v2.webp` }
-          : {}),
+          : g.id === 'ps-gta6'
+            ? { image: `${SITE}/banners/gta-6.webp` }
+            : {}),
       };
+      const jsonLd = hide
+        ? [orgLd()]
+        : [productLd(g), orgLd(), ...(isGta6GameId(g.id) ? [gta6HowToLd()] : [])].filter(
+            Boolean,
+          );
       writeRoute(base, page, {
         bodyHtml: gameBodyHtml(g),
-        jsonLd: [productLd(g), orgLd()],
+        jsonLd,
       });
       n += 1;
     }

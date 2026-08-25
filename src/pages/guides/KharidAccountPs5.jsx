@@ -198,7 +198,11 @@ export default function KharidAccountPs5() {
         <h2>بازی‌های پرطرفدار برای خرید اکانت PS5</h2>
         <p>
           از این صفحات وارد مقایسه قیمت شوید؛ هر کدام جدول فروشگاه و ظرفیت همان بازی
-          را دارد.
+          را دارد. برای جی‌تی‌ای ۶ مسیر کامل خرید قانونی — ادیشن، ظرفیت، جدول — در{' '}
+          <Link to="/guides/gta-6" className="link-accent">
+            راهنمای جی‌تی‌ای ۶
+          </Link>{' '}
+          است.
         </p>
         <ul className="about-list">
           {POPULAR.map((item) => (

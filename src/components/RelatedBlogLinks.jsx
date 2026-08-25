@@ -90,7 +90,12 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
           {GTA6_IDS.has(game?.id) ? (
             <>
               <li>
-                <Link to="/blog/khabar-gta-6-cyberleek-lik-rakstar">
+                <Link to="/blog/khabar-gta-6-netflix-pasfarda">
+                  پس‌فردا GTA 6 روی نت‌فلیکس؛ لیک کنسلش نکرد
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/khabar-gta-6-cyberleek-lik-rockstar">
                   لیک سایبرلیک؛ راکستار دنبال اسمشه
                 </Link>
               </li>

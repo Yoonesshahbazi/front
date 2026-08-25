@@ -59,4 +59,22 @@ describe('GameCard', () => {
     expect(container.textContent).not.toContain('مقایسه قیمت');
     expect(container.querySelector('.game-card-cta')).toBeNull();
   });
+
+  it('sends GTA 6 alias cards to the canonical legal table', () => {
+    render(
+      <MemoryRouter>
+        <GameCard
+          game={{
+            ...baseGame,
+            id: 'ps-gta-vi',
+            title: 'GTA VI',
+          }}
+        />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('link', { name: /GTA VI/ })).toHaveAttribute(
+      'href',
+      '/game/ps-gta6',
+    );
+  });
 });

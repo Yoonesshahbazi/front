@@ -5,6 +5,7 @@ import { useUserAuth } from '../context/UserAuthContext';
 import { buildOutboundUrl } from '../utils/outboundUrl';
 import { openStoreOutbound } from '../utils/openStoreOutbound';
 import MediaImage from './MediaImage';
+import { gta6CampaignHref } from '../utils/gta6Catalog';
 
 const SWIPE_THRESHOLD_PX = 48;
 const SWIPE_MAX_VERTICAL_RATIO = 1.15;
@@ -53,9 +54,10 @@ export function openExternalCampaign(url) {
 function SlideLink({ item, className, active, suppressClickRef, style, children }) {
   const { isAuthenticated } = useUserAuth();
   const navigate = useNavigate();
+  const campaignTo = gta6CampaignHref(item);
   const isCampaign =
     item.kind === 'campaign' ||
-    (typeof item.linkUrl === 'string' && item.linkUrl.startsWith('/'));
+    (typeof campaignTo === 'string' && campaignTo.startsWith('/'));
   const isSponsor =
     !isCampaign && (item.kind === 'sponsor' || Boolean(item.linkUrl && !item.gameId));
   const cls = `carousel-slide${className ? ` ${className}` : ''}`;
@@ -90,10 +92,10 @@ function SlideLink({ item, className, active, suppressClickRef, style, children 
     );
   }
 
-  if (isCampaign && item.linkUrl) {
+  if (isCampaign && campaignTo) {
     return (
       <Link
-        to={item.linkUrl}
+        to={campaignTo}
         className={cls}
         style={style}
         aria-hidden={!active}
@@ -519,7 +521,9 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
         <strong>{captionTitle}</strong>
         <span className="caption-hint">
           {isCampaign
-            ? 'مشاهده مقاله کمپین'
+            ? slide.id === 'campaign-gta6'
+              ? 'مسیر خرید قانونی'
+              : 'مشاهده مقاله کمپین'
             : isSponsor
               ? 'فروشگاه ویژه روی Coremega'
               : 'مشاهده قیمت فروشگاه‌ها'}

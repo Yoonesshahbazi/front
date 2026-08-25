@@ -81,6 +81,16 @@ export default defineConfig({
           'https://api-production-1eef8.up.railway.app',
         changeOrigin: true,
       },
+      '/go': {
+        target:
+          process.env.DEV_API_TARGET ||
+          'https://coremega-api-staging-4929ecf2dd-coremega-api.apps.ir-central1.arvancaas.ir',
+        changeOrigin: true,
+      },
+      '/media': {
+        target: 'https://coremega-media-staging.s3.ir-thr-at1.arvanstorage.ir',
+        changeOrigin: true,
+      },
     },
   },
 })

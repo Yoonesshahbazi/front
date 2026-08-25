@@ -116,7 +116,7 @@ describe('Blog page', () => {
     );
   });
 
-  it('shows GTA 6 cyberleek SEO story in news hero, not buying guides', async () => {
+  it('shows GTA 6 Netflix countdown in news hero, not buying guides', async () => {
     api.getBlogPosts.mockResolvedValue({
       results: [
         {
@@ -128,10 +128,18 @@ describe('Blog page', () => {
           publishedAt: '2026-08-24T08:00:00Z',
         },
         {
-          slug: 'khabar-gta-6-cyberleek-lik-rakstar',
+          slug: 'khabar-gta-6-netflix-pasfarda',
+          titleFa: 'پس‌فردا GTA 6 روی نت‌فلیکس؛ لیک کنسلش نکرد',
+          excerptFa: 'نت‌فلیکس ۲۷ اوت',
+          sourceUrl: 'https://coremega.ir/original/khabar-gta-6-netflix-pasfarda',
+          coverImage: '/media/blog-media/gta6-netflix-cover.jpg',
+          publishedAt: '2026-08-25T08:00:00Z',
+        },
+        {
+          slug: 'khabar-gta-6-cyberleek-lik-rockstar',
           titleFa: 'سایبرلیک GTA 6 رو لیک کرد؛ راکستار دنبال اسمشه',
           excerptFa: 'لیک و تعقیب',
-          sourceUrl: 'https://coremega.ir/original/khabar-gta-6-cyberleek-lik-rakstar',
+          sourceUrl: 'https://coremega.ir/original/khabar-gta-6-cyberleek-lik-rockstar',
           coverImage: '/blog-media/gta6-cyberleek-cover.jpg',
           publishedAt: '2026-08-23T08:00:00Z',
         },
@@ -153,7 +161,7 @@ describe('Blog page', () => {
         },
       ],
       next: null,
-      count: 4,
+      count: 5,
     });
 
     const { container } = render(
@@ -165,11 +173,16 @@ describe('Blog page', () => {
     await screen.findByRole('heading', { name: 'اخبار بازی' });
     const hero = container.querySelector('.blog-hero');
     expect(hero).toBeTruthy();
-    expect(hero.getAttribute('href')).toBe('/blog/khabar-gta-6-cyberleek-lik-rakstar');
-    expect(screen.getByText(/سایبرلیک GTA 6/)).toBeTruthy();
+    expect(hero.getAttribute('href')).toBe('/blog/khabar-gta-6-netflix-pasfarda');
+    expect(screen.getByText(/پس‌فردا GTA 6/)).toBeTruthy();
     expect(
       container.querySelector(
-        'a.blog-guide-card[href="/blog/khabar-gta-6-cyberleek-lik-rakstar"]',
+        'a.blog-guide-card[href="/blog/khabar-gta-6-netflix-pasfarda"]',
+      ),
+    ).toBeNull();
+    expect(
+      container.querySelector(
+        'a.blog-guide-card[href="/blog/khabar-gta-6-cyberleek-lik-rockstar"]',
       ),
     ).toBeNull();
     expect(

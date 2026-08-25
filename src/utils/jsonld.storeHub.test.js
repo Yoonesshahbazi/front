@@ -10,7 +10,7 @@ describe('storeHubJsonLd', () => {
     });
     expect(data).toMatchObject({
       '@type': 'CollectionPage',
-      name: 'قیمت اکانت قانونی دراگون شاپ',
+    name: 'فروشگاه دراگون شاپ در کورمگا',
       url: 'https://coremega.ir/store/dragonshop',
     });
     expect(data.image).toBe('https://coremega.ir/stores/dragonshop.png');
@@ -48,5 +48,37 @@ describe('articleJsonLd', () => {
       sourceUrl: 'https://coremega.ir/original/gheymat-account-fc-27',
     });
     expect(data['@type']).toBe('Article');
+  });
+});
+
+import { howToJsonLd } from './jsonld';
+
+describe('howToJsonLd', () => {
+  it('builds a HowTo for the GTA 6 legal buy path', () => {
+    const data = howToJsonLd({
+      name: 'خرید اکانت قانونی GTA 6 در ایران',
+      description: 'ادیشن، ظرفیت، جدول، فروشگاه',
+      path: '/guides/gta-6',
+      steps: [
+        { name: 'ادیشن', text: 'استاندارد یا Ultimate', url: '/guides/gta-6#gta6-editions-heading' },
+        { name: 'ظرفیت', text: '۱ یا ۲ یا ۳', url: '/guides/ps-account-capacities' },
+      ],
+    });
+    expect(data).toMatchObject({
+      '@type': 'HowTo',
+      name: 'خرید اکانت قانونی GTA 6 در ایران',
+      url: 'https://coremega.ir/guides/gta-6',
+      inLanguage: 'fa-IR',
+    });
+    expect(data.step).toHaveLength(2);
+    expect(data.step[0]).toMatchObject({
+      '@type': 'HowToStep',
+      position: 1,
+      url: 'https://coremega.ir/guides/gta-6#gta6-editions-heading',
+    });
+  });
+
+  it('returns null without steps', () => {
+    expect(howToJsonLd({ name: 'x' })).toBeNull();
   });
 });

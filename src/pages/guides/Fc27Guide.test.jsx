@@ -39,6 +39,14 @@ describe('Fc27Guide landing', () => {
       '/blog/gheymat-account-fc-27',
     );
     expect(screen.getByText('فیفا ۲۷ همان FC 27 است؟')).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: 'فیفا ۲۵ و ۲۶ همان فیفا ۲۷ نیستند',
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'فیفا ۲۷ کی می‌آید؟' })).toBeInTheDocument();
+    expect(screen.getByText(/۲۵ سپتامبر ۲۰۲۶/)).toBeInTheDocument();
     expect(screen.getAllByText(/FIFA 27/).length).toBeGreaterThan(0);
   });
 

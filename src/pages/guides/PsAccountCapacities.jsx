@@ -78,6 +78,22 @@ export default function PsAccountCapacities() {
       </section>
 
       <section className="about-section">
+        <h2>ظرفیت جی‌تی‌ای ۶</h2>
+        <p>
+          برای <strong>GTA 6</strong> اگر بیشتر استوری آفلاین می‌خواهید ظرفیت ۱ معمولاً
+          کافی است؛ برای آنلاین و GTA Online معمولاً ۲ یا ۳. بعد از انتخاب ظرفیت بروید به{' '}
+          <Link to="/game/ps-gta6" className="link-accent">
+            جدول قیمت GTA 6
+          </Link>
+          . مسیر کامل:{' '}
+          <Link to="/guides/gta-6" className="link-accent">
+            خرید قانونی جی‌تی‌ای ۶
+          </Link>
+          .
+        </p>
+      </section>
+
+      <section className="about-section">
         <h2>چطور در Coremega انتخاب کنید</h2>
         <ol className="about-list">
           <li>بازی را در کاتالوگ باز کنید و ظرفیت مورد نظر را فیلتر کنید.</li>
@@ -121,6 +137,10 @@ export default function PsAccountCapacities() {
           {' · '}
           <Link to="/guides/legal-ps-accounts" className="link-accent">
             اکانت قانونی چیست؟
+          </Link>
+          {' · '}
+          <Link to="/guides/gta-6" className="link-accent">
+            جی‌تی‌ای ۶
           </Link>
           {' · '}
           <Link to="/blog" className="link-accent">

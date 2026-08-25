@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import Home from './Home';
 
@@ -68,14 +68,54 @@ describe('Home brand strip', () => {
       'href',
       '/guides/fc-27',
     );
-    expect(screen.queryByRole('link', { name: 'اکانت قانونی چیست؟' })).toBeNull();
-    expect(screen.queryByRole('link', { name: /جی‌تی‌ای ۶/ })).toBeNull();
+    const strip = document.querySelector('.brand-strip');
+    expect(strip).toBeTruthy();
+    expect(within(strip).queryByRole('link', { name: 'اکانت قانونی چیست؟' })).toBeNull();
+    expect(within(strip).queryByRole('link', { name: /جی‌تی‌ای ۶/ })).toBeNull();
     expect(screen.queryByRole('link', { name: 'شروع مقایسه' })).toBeNull();
+    expect(screen.getByTestId('home-gta6-path')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /راهنمای جی‌تی‌ای ۶/ })).toHaveAttribute(
+      'href',
+      '/guides/gta-6',
+    );
+    expect(
+      screen.getByRole('link', { name: 'جدول قیمت اکانت قانونی' }),
+    ).toHaveAttribute('href', '/game/ps-gta6');
 
     await waitFor(() => {
       expect(screen.getByText(/به‌روز/)).toBeInTheDocument();
       expect(screen.getByText(/آفر/)).toBeInTheDocument();
     });
+  });
+
+  it('places the GTA 6 path below the blog section', async () => {
+    const { api } = await import('../services/api');
+    api.getBlogHome.mockResolvedValueOnce([
+      {
+        slug: 'sample-post',
+        title: 'نمونه',
+        titleFa: 'نمونه',
+        excerpt: 'خلاصه',
+        excerptFa: 'خلاصه',
+        publishedAt: '2026-08-01T00:00:00.000Z',
+      },
+    ]);
+    render(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+    );
+
+    const blog = await waitFor(() => {
+      const el = document.querySelector('.home-blog');
+      expect(el).toBeTruthy();
+      return el;
+    });
+    const gta = screen.getByTestId('home-gta6-path');
+    expect(blog.compareDocumentPosition(gta) & Node.DOCUMENT_POSITION_FOLLOWING).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    expect(gta.compareDocumentPosition(blog) & Node.DOCUMENT_POSITION_FOLLOWING).toBe(0);
   });
 
   it('shows view-all games links when the home grid has games', async () => {

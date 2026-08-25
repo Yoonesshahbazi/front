@@ -1,4 +1,5 @@
 import { API_BASE } from '../services/http';
+import { toSameOriginGoUrl } from './siteProxy';
 
 /**
  * Create a pending outbound intent; returns goUrl for the redirect hop.
@@ -45,8 +46,9 @@ export async function trackOutboundClick({
     if (!res.ok) return null;
     const data = await res.json();
     if (data?.goUrl) {
+      const goUrl = toSameOriginGoUrl(data.goUrl);
       return {
-        goUrl: data.goUrl,
+        goUrl,
         destinationUrl: data.destinationUrl || url,
         id: data.id,
         token: data.token,

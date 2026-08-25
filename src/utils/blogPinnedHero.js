@@ -3,9 +3,9 @@
  * Update `until` when pinning a new campaign hero (ISO 8601, any TZ).
  */
 export const PINNED_NEWS_HERO = {
-  slug: 'khabar-gta-6-cyberleek-lik-rakstar',
-  /** Pin through Sept 5 — day after Microsoft/Discord subpoena deadline */
-  until: '2026-09-05T23:59:00+03:30',
+  slug: 'khabar-gta-6-netflix-pasfarda',
+  /** Pin through Aug 29 — day after Netflix Extended Look */
+  until: '2026-08-29T23:59:00+03:30',
 };
 
 export function isPinnedNewsHeroActive(nowMs = Date.now()) {

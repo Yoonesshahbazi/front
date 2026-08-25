@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams, useSearchParams, Navigate } from 'react-router-dom';
 import { api } from '../services/api';
 import StorePriceList from '../components/StorePriceList';
 import StoreReviews from '../components/StoreReviews';
@@ -24,6 +24,13 @@ import {
   faqJsonLd,
   gameProductJsonLd,
 } from '../utils/jsonld';
+import {
+  gameDetailSeoTitle,
+  gta6LegalPathSeoDesc,
+  isGta6GameId,
+  GTA6_CANONICAL_GAME_ID,
+  shouldNoindexGamePage,
+} from '../utils/pageSeo';
 
 export default function GameDetail() {
   const { id } = useParams();
@@ -36,6 +43,8 @@ export default function GameDetail() {
     searchParams.get('kind') === 'physical' ? 'physical' : 'online';
   const isPhysical = storeKind === 'physical';
   const listPath = isPhysical ? '/games/physical' : '/games';
+  const aliasToCanonical =
+    isGta6GameId(id) && id !== GTA6_CANONICAL_GAME_ID;
   const detailTabs = [
     { id: 'stores', label: 'مقایسه قیمت', icon: 'shop' },
     { id: 'story', label: 'داستان', icon: 'info' },
@@ -54,6 +63,7 @@ export default function GameDetail() {
   }, [id, storeKind]);
 
   useEffect(() => {
+    if (aliasToCanonical) return undefined;
     let alive = true;
     (async () => {
       setLoading(true);
@@ -68,12 +78,13 @@ export default function GameDetail() {
     return () => {
       alive = false;
     };
-  }, [id, capacity, storeKind]);
+  }, [id, capacity, storeKind, aliasToCanonical]);
 
   // لینک‌های بدون ?kind=physical (مثلاً از کانال تلگرام) وقتی فقط موجودی
   // حضوری/تلگرامی دارند، به کانال حضوری هدایت می‌شوند.
   useEffect(() => {
     if (loading || !game || storeKind !== 'online') return;
+    if (isGta6GameId(id)) return;
     const hasOnline =
       Boolean(game.bestOffer) ||
       (game.capacities || []).some((c) => c.available);
@@ -120,6 +131,15 @@ export default function GameDetail() {
     });
   };
 
+  if (aliasToCanonical) {
+    return (
+      <Navigate
+        to={`/game/${GTA6_CANONICAL_GAME_ID}${isPhysical ? '?kind=physical' : ''}`}
+        replace
+      />
+    );
+  }
+
   if (loading && !game) {
     return (
       <div className="page detail-page detail-page--loading">
@@ -155,6 +175,12 @@ export default function GameDetail() {
   if (!game) {
     return (
       <div className="page">
+        <Seo
+          title="بازی پیدا نشد"
+          description="ممکن است حذف شده باشد یا شناسه اشتباه باشد."
+          path={`/game/${id}`}
+          noindex
+        />
         <EmptyState
           icon="games"
           title="بازی پیدا نشد"
@@ -173,12 +199,7 @@ export default function GameDetail() {
     (game.capacities || []).find((c) => c.id === selected)?.label ||
     (selected ? `ظرفیت ${selected}` : '');
 
-  const isGta6 = [
-    'ps-gta6',
-    'ps-gta-vi',
-    'ps-gta-vi-standard-edition',
-    'ps-gta-vi-ultimate-edition',
-  ].includes(game.id);
+  const isGta6 = isGta6GameId(game.id);
   const isFc27 = game.id === 'ps-ea-fc-27';
   const seoTitle = isGta6
     ? 'جی‌تی‌ای ۶ (GTA 6 / GTA VI)'
@@ -187,7 +208,7 @@ export default function GameDetail() {
       : game.titleFa || game.title || 'بازی';
   const seoDesc = (
     isGta6
-      ? 'مقایسه قیمت اکانت قانونی جی‌تی‌ای ۶ (GTA 6 / Grand Theft Auto VI) بین فروشگاه‌ها — ظرفیت، موجودی و لینک خرید در Coremega.'
+      ? gta6LegalPathSeoDesc()
       : isFc27
         ? 'مقایسه قیمت اکانت قانونی فیفا ۲۷ (FC 27 / FIFA 27) بین فروشگاه‌ها — ظرفیت، ادیشن Ultimate Team و لینک خرید در Coremega.'
         : game.description ||
@@ -213,7 +234,11 @@ export default function GameDetail() {
       ? [
           {
             q: 'جی‌تی‌ای ۶ کی منتشر می‌شود؟',
-            a: 'طبق اعلام Rockstar، GTA 6 برای پاییز ۲۰۲۶ (حدود آبان ۱۴۰۵) برنامه‌ریزی شده است. جزئیات بیشتر در راهنمای جی‌تی‌ای ۶.',
+            a: 'طبق اعلام Rockstar، ۱۹ نوامبر ۲۰۲۶ (حدود ۲۸ آبان ۱۴۰۵) روی PS5 و Xbox Series. نسخه PC همزمان نمی‌آید. جزئیات در راهنمای جی‌تی‌ای ۶.',
+          },
+          {
+            q: 'استاندارد بگیرم یا Ultimate؟',
+            a: 'استاندارد ۷۹.۹۹ دلار و Ultimate ۹۹.۹۹ دلار است. محتویات یکی نیست؛ اسم ادیشن را در آفر فروشگاه بخوان.',
           },
         ]
       : []),
@@ -230,16 +255,11 @@ export default function GameDetail() {
   return (
     <div className={`page detail-page${bestOutbound ? ' has-sticky-cta' : ''}`}>
       <Seo
-        title={
-          isGta6
-            ? 'قیمت اکانت قانونی جی‌تی‌ای ۶ (GTA 6 / GTA VI)'
-            : isFc27
-              ? 'قیمت اکانت قانونی فیفا ۲۷ (FC 27 / FIFA 27)'
-              : `قیمت اکانت ${seoTitle}`
-        }
+        title={gameDetailSeoTitle({ id: game.id, seoTitle })}
         description={seoDesc}
         path={`/game/${game.id}`}
         image={seoImage}
+        noindex={shouldNoindexGamePage(game)}
         preloadImage={
           resolveMediaUrl(game.cover || game.banner) || guessedCover || undefined
         }
@@ -266,6 +286,32 @@ export default function GameDetail() {
       </div>
 
       <GameHero game={game} bestOffer={game.bestOffer} />
+
+      {isGta6 ? (
+        <aside className="game-gta-path" data-testid="gta6-legal-path">
+          <p>
+            این صفحه جدول <strong>اکانت قانونی آنلاین</strong> جی‌تی‌ای ۶ است. اول
+            ادیشن و ظرفیت را در راهنما مشخص کنید، بعد همین‌جا قیمت فروشگاه را ببینید.
+          </p>
+          <p>
+            <Link to="/guides/gta-6">راهنمای مسیر خرید GTA 6</Link>
+            {' · '}
+            <Link to="/guides/ps-account-capacities">ظرفیت ۱، ۲ و ۳</Link>
+            {!isPhysical && !game.bestOffer ? (
+              <>
+                {' · '}
+                <Link to={`/game/${game.id}?kind=physical`}>آگهی حضوری / تلگرام</Link>
+              </>
+            ) : null}
+          </p>
+          {!isPhysical && !game.bestOffer ? (
+            <p className="muted">
+              آفر فروشگاه آنلاین هنوز ثبت نشده. آگهی تلگرام مسیر جداست؛ این صفحه را
+              بوکمارک کنید تا جدول قانونی پر شود.
+            </p>
+          ) : null}
+        </aside>
+      ) : null}
 
       <div className="detail-info">
         {game.syncedAt ? (
@@ -398,7 +444,11 @@ export default function GameDetail() {
                 </section>
               ) : (
                 <div className="best-banner empty">
-                  <span>موجودی لحظه‌ای برای این بازی/ظرفیت یافت نشد</span>
+                  <span>
+                    {isGta6 && !isPhysical
+                      ? 'آفر فروشگاه آنلاین برای GTA 6 هنوز نیامده — مسیر خرید قانونی را از راهنما دنبال کنید.'
+                      : 'موجودی لحظه‌ای برای این بازی/ظرفیت یافت نشد'}
+                  </span>
                 </div>
               )}
 
@@ -440,6 +490,48 @@ export default function GameDetail() {
 
       <section className="game-seo-block" aria-label="راهنمای خرید">
         <h2>خرید اکانت قانونی {seoTitle} — مقایسه قیمت</h2>
+        {isGta6 ? (
+          <ol className="guide-steps game-gta-buy-path">
+            <li className="guide-step">
+              <span className="guide-step-n" aria-hidden="true">
+                ۱
+              </span>
+              <div className="guide-step-body">
+                <h3>ادیشن</h3>
+                <p>استاندارد یا Ultimate؛ جزئیات در راهنمای جی‌تی‌ای ۶.</p>
+                <Link to="/guides/gta-6">مسیر خرید قانونی GTA 6</Link>
+              </div>
+            </li>
+            <li className="guide-step">
+              <span className="guide-step-n" aria-hidden="true">
+                ۲
+              </span>
+              <div className="guide-step-body">
+                <h3>ظرفیت</h3>
+                <p>۱ آفلاین، ۲ آنلاین و آفلاین، ۳ فقط آنلاین.</p>
+                <Link to="/guides/ps-account-capacities">ظرفیت ۱، ۲ و ۳</Link>
+              </div>
+            </li>
+            <li className="guide-step">
+              <span className="guide-step-n" aria-hidden="true">
+                ۳
+              </span>
+              <div className="guide-step-body">
+                <h3>جدول همین صفحه</h3>
+                <p>قیمت فروشگاه‌های واقعی را فیلتر کنید؛ دلار رسمی با تومان یکی نیست.</p>
+              </div>
+            </li>
+            <li className="guide-step">
+              <span className="guide-step-n" aria-hidden="true">
+                ۴
+              </span>
+              <div className="guide-step-body">
+                <h3>خرید در فروشگاه</h3>
+                <p>Coremega فروشنده نیست؛ با مشاهده در فروشگاه پرداخت را آنجا تمام کنید.</p>
+              </div>
+            </li>
+          </ol>
+        ) : null}
         <p>
           اگر دنبال <strong>قیمت اکانت {seoTitle}</strong> یا خرید اکانت قانونی
           این بازی هستید، در Coremega قیمت فروشگاه‌های{' '}

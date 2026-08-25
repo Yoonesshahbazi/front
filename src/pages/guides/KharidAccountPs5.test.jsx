@@ -43,6 +43,9 @@ describe('KharidAccountPs5 landing', () => {
     expect(
       screen.getByRole('link', { name: 'Grand Theft Auto VI / جی‌تی‌ای ۶' }),
     ).toHaveAttribute('href', '/game/ps-gta6');
+    expect(
+      screen.getByRole('link', { name: 'راهنمای جی‌تی‌ای ۶' }),
+    ).toHaveAttribute('href', '/guides/gta-6');
   });
 
   it('301s short aliases to the canonical PS5 landing so crawlers skip homepage HTML', () => {

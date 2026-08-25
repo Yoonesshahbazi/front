@@ -1,0 +1,72 @@
+/** Game IDs that stay indexable even before offers exist (launch hubs). */
+export const ALWAYS_INDEX_GAME_IDS = new Set([
+  'ps-gta6',
+  'ps-ea-fc-27',
+]);
+
+export const GTA6_CANONICAL_GAME_ID = 'ps-gta6';
+
+export function isGta6GameId(id) {
+  return (
+    id === 'ps-gta6' ||
+    id === 'ps-gta-vi' ||
+    id === 'ps-gta-vi-standard-edition' ||
+    id === 'ps-gta-vi-ultimate-edition'
+  );
+}
+
+export function gta6CanonicalGameId(id) {
+  return isGta6GameId(id) ? GTA6_CANONICAL_GAME_ID : id;
+}
+
+/** GTA 6 / VI buy intent — not a bare «gta» that should keep GTA V. */
+export function isGta6SearchQuery(raw) {
+  const s = String(raw || '')
+    .replace(/[\u200c\u200d]/g, ' ')
+    .replace(/[۰-۹]/g, (ch) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(ch))
+    .replace(/[٠-٩]/g, (ch) => '٠١٢٣٤٥٦٧٨٩'.indexOf(ch))
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!s) return false;
+  return (
+    /\bgta\s*6\b/.test(s) ||
+    /\bgta6\b/.test(s) ||
+    /\bgta\s*vi\b/.test(s) ||
+    /\bgtavi\b/.test(s) ||
+    /grand theft auto\s*(6|vi)\b/.test(s) ||
+    /جی\s*تی\s*ای\s*6/.test(s)
+  );
+}
+
+export function gta6LegalPathSeoDesc() {
+  return 'مقایسه قیمت اکانت قانونی جی‌تی‌ای ۶ (GTA 6 / GTA VI) — ظرفیت، ادیشن استاندارد/آلتیمیت و لینک خرید در Coremega.';
+}
+
+export function gameDetailSeoTitle({ id, seoTitle }) {
+  if (isGta6GameId(id)) {
+    return 'قیمت اکانت قانونی جی‌تی‌ای ۶ (GTA 6 / GTA VI)';
+  }
+  if (id === 'ps-ea-fc-27') {
+    return 'قیمت اکانت قانونی فیفا ۲۷ (FC 27 / FIFA 27)';
+  }
+  return `قیمت اکانت قانونی ${seoTitle}`;
+}
+
+export function storeHubSeoTitle(name) {
+  const n = String(name || '').trim();
+  return n ? `فروشگاه ${n} در کورمگا` : 'فروشگاه';
+}
+
+export function gameHasIndexableOffers(game) {
+  if (!game) return false;
+  if (ALWAYS_INDEX_GAME_IDS.has(game.id)) return true;
+  if (game.bestOffer) return true;
+  return (game.offers || []).length > 0;
+}
+
+export function shouldNoindexGamePage(game, { notFound = false } = {}) {
+  if (notFound) return true;
+  if (!game) return false;
+  return !gameHasIndexableOffers(game);
+}

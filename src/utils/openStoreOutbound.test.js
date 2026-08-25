@@ -41,7 +41,7 @@ describe('openStoreOutbound (guest allowed)', () => {
     expect(savePendingOutbound).not.toHaveBeenCalled();
     expect(trackOutboundClick).toHaveBeenCalled();
     expect(window.open).toHaveBeenCalledWith(
-      'https://api.example/go/t/',
+      `${window.location.origin}/go/t/`,
       '_blank',
       'noopener,noreferrer',
     );

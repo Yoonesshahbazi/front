@@ -105,9 +105,9 @@ describe('BannerCarousel', () => {
   it('keeps on-site campaigns on the router', () => {
     const { container } = renderCarousel([blogSlide]);
     const link = container.querySelector('a.carousel-slide');
-    expect(link).toHaveAttribute('href', '/blog/gheymat-account-gta-6');
+    expect(link).toHaveAttribute('href', '/guides/gta-6');
     expect(link).not.toHaveAttribute('target');
-    expect(screen.getByText('مشاهده مقاله کمپین')).toBeInTheDocument();
+    expect(screen.getByText('مسیر خرید قانونی')).toBeInTheDocument();
     expect(container.querySelector('.carousel-campaign-label')).not.toBeNull();
   });
 

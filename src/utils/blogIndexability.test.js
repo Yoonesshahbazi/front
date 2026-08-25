@@ -31,7 +31,7 @@ describe('blogIndexability', () => {
     ).toBe(true);
     expect(
       shouldIncludeBlogInSitemap({
-        slug: 'khabar-gta-6-cyberleek-lik-rakstar',
+        slug: 'khabar-gta-6-cyberleek-lik-rockstar',
         isPublished: true,
       }),
     ).toBe(true);
@@ -42,10 +42,15 @@ describe('blogIndexability', () => {
       }),
     ).toBe(true);
     expect(SEO_NEWS_ORIGINAL_SLUGS.has('khabar-gta-6-merkhasi-artesh-amerika')).toBe(true);
-    expect(SEO_NEWS_ORIGINAL_SLUGS.has('khabar-gta-6-cyberleek-lik-rakstar')).toBe(true);
-    expect(SEO_BLOG_SLUGS.has('khabar-gta-6-cyberleek-lik-rakstar')).toBe(true);
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has('khabar-gta-6-netflix-pasfarda')).toBe(true);
+    expect(SEO_BLOG_SLUGS.has('khabar-gta-6-netflix-pasfarda')).toBe(true);
+    expect(SEO_BUYING_GUIDE_SLUGS.has('khabar-gta-6-netflix-pasfarda')).toBe(false);
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has('khabar-gta-6-cyberleek-lik-rockstar')).toBe(true);
+    expect(SEO_BLOG_SLUGS.has('khabar-gta-6-cyberleek-lik-rockstar')).toBe(true);
     expect(SEO_BUYING_GUIDE_SLUGS.has('khabar-gta-6-merkhasi-artesh-amerika')).toBe(false);
-    expect(SEO_BUYING_GUIDE_SLUGS.has('khabar-gta-6-cyberleek-lik-rakstar')).toBe(false);
+    expect(SEO_BUYING_GUIDE_SLUGS.has('khabar-gta-6-cyberleek-lik-rockstar')).toBe(false);
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has('khabar-gta-6-cyberleek-lik-rakstar')).toBe(false);
+    expect(SEO_BLOG_SLUGS.has('khabar-gta-6-cyberleek-lik-rakstar')).toBe(false);
     expect(SEO_BUYING_GUIDE_SLUGS.has('gheymat-account-fc-27')).toBe(true);
     expect(
       isIndexableBlogPost({

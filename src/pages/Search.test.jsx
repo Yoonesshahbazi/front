@@ -5,10 +5,12 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import Search from './Search';
 
 const search = vi.fn();
+const getGame = vi.fn();
 
 vi.mock('../services/api', () => ({
   api: {
     search: (...args) => search(...args),
+    getGame: (...args) => getGame(...args),
   },
 }));
 
@@ -33,6 +35,8 @@ function renderSearch(path = '/search?q=FC%2025') {
 describe('Search page', () => {
   beforeEach(() => {
     search.mockReset();
+    getGame.mockReset();
+    getGame.mockResolvedValue(null);
     search.mockResolvedValue({
       results: [{ id: 'ps-fc-25', title: 'EA Sports FC 25', titleFa: 'اف سی' }],
       count: 1,
@@ -76,5 +80,34 @@ describe('Search page', () => {
       expect(search).toHaveBeenCalled();
     });
     expect(search.mock.calls[0][1]).toMatchObject({ page: 2 });
+  });
+
+  it('shows the GTA 6 legal buy path for GTA 6 queries', async () => {
+    search.mockResolvedValue({
+      results: [
+        { id: 'ps-grand-theft-auto-v', title: 'Grand Theft Auto V' },
+        { id: 'ps-gta-vi', title: 'GTA VI' },
+      ],
+      count: 2,
+    });
+    getGame.mockResolvedValue({
+      id: 'ps-gta6',
+      title: 'Grand Theft Auto VI',
+    });
+    renderSearch('/search?q=gta%206');
+    expect(await screen.findByTestId('search-gta6-path')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /راهنمای جی‌تی‌ای ۶/ })).toHaveAttribute(
+      'href',
+      '/guides/gta-6',
+    );
+    expect(screen.getByRole('link', { name: /ps-gta6/ })).toHaveAttribute(
+      'href',
+      '/game/ps-gta6',
+    );
+    expect(await screen.findByTestId('game-ps-gta6')).toBeInTheDocument();
+    const cards = screen.getAllByTestId(/game-/);
+    expect(cards[0]).toHaveAttribute('data-testid', 'game-ps-gta6');
+    expect(getGame).toHaveBeenCalledWith('ps-gta6', null, { storeKind: 'online' });
+    expect(screen.queryByTestId('game-ps-gta-vi')).toBeNull();
   });
 });

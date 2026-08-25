@@ -11,6 +11,10 @@ import {
   SEO_BLOG_SLUGS,
   SEO_NEWS_ORIGINAL_SLUGS,
 } from '../src/utils/blogIndexability.js';
+import {
+  GTA6_CANONICAL_GAME_ID,
+  isGta6GameId,
+} from '../src/utils/pageSeo.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -171,6 +175,7 @@ async function main() {
   try {
     const gameIds = await fetchAllGames();
     for (const id of gameIds) {
+      if (isGta6GameId(id) && id !== GTA6_CANONICAL_GAME_ID) continue;
       urls.push(
         urlEntry({
           path: `/game/${encodeURIComponent(id)}`,

@@ -10,6 +10,7 @@ import { catalogListPath, parsePageParam, unwrapList } from '../utils/pagination
 import { toPersianDigits } from '../utils/digits';
 import { getVisitorKey } from '../utils/visitorKey';
 import { breadcrumbJsonLd, storeHubJsonLd } from '../utils/jsonld';
+import { storeHubSeoTitle } from '../utils/pageSeo';
 import { FEATURED_ONLINE_STORES } from '../constants/stores';
 import Seo from '../components/Seo';
 import JsonLd from '../components/JsonLd';
@@ -124,9 +125,7 @@ export default function Store() {
     page,
     consoleFilter,
   });
-  const seoTitle = store
-    ? `قیمت اکانت قانونی ${name}`
-    : 'فروشگاه';
+  const seoTitle = storeHubSeoTitle(store ? name : '');
   const seoDesc = store
     ? `لیست بازی و موجودی اکانت قانونی از ${name} در کورمگا — قبل از خرید، قیمت را با فروشگاه‌های دیگر مقایسه کنید.`
     : 'صفحه فروشگاه در کورمگا.';

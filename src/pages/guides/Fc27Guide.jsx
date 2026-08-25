@@ -26,6 +26,10 @@ const FAQ = [
     q: 'استاندارد بگیرم یا Ultimate؟',
     a: 'اگر امتیاز UT یا محتوای اضافه می‌خواهید Ultimate را چک کنید؛ وگرنه استاندارد معمولاً کافی است. اسم دقیق ادیشن را در آفر فروشگاه بخوانید.',
   },
+  {
+    q: 'فیفا ۲۵ یا ۲۶ را با فیفا ۲۷ قاطی نکنم؟',
+    a: 'نه. FC 25 و FC 26 بازی‌های سال‌های قبل‌اند. قیمت و آفر فیفا ۲۷ فقط برای EA Sports FC 27 است؛ نسخه را در عنوان آفر بخوان.',
+  },
 ];
 
 const KEYWORD_CARDS = [
@@ -119,6 +123,20 @@ export default function Fc27Guide() {
       </section>
 
       <section className="about-section">
+        <h2>فیفا ۲۵ و ۲۶ همان فیفا ۲۷ نیستند</h2>
+        <p>
+          سرچ «فیفا» هنوز خیلی‌ها را به نسخهٔ پارسال می‌رساند. <strong>FC 25</strong> و{' '}
+          <strong>FC 26</strong> بازی جدا هستند؛ Ultimate Team، ادیشن و قیمت‌شان به{' '}
+          <strong>FC 27</strong> ربطی ندارد. اگر در عنوان آفر عدد ۲۵ یا ۲۶ دیدی، همان را
+          نخر — برو{' '}
+          <Link to="/game/ps-ea-fc-27" className="link-accent">
+            جدول قیمت فیفا ۲۷
+          </Link>
+          .
+        </p>
+      </section>
+
+      <section className="about-section">
         <h2>قیمت اکانت قانونی فیفا ۲۷ را چطور ببینیم؟</h2>
         <p>
           Coremega فروشنده نیست. در صفحهٔ{' '}
@@ -144,6 +162,19 @@ export default function Fc27Guide() {
             .
           </li>
         </ul>
+      </section>
+
+      <section className="about-section">
+        <h2>فیفا ۲۷ کی می‌آید؟</h2>
+        <p>
+          عرضه جهانی <strong>۲۵ سپتامبر ۲۰۲۶</strong> است. Ultimate و Ultimate Plus از{' '}
+          <strong>۱۸ سپتامبر</strong> ارلی‌اکسس می‌دهند.           ریتینگ تاپ ۲۷ و کلاس ICON سال ۲۷ اعلام
+          شده؛ جزئیات ادیشن و ظرفیت در{' '}
+          <Link to="/blog/gheymat-account-fc-27" className="link-accent">
+            مقاله قیمت و ظرفیت FC 27
+          </Link>
+          .
+        </p>
       </section>
 
       <section className="about-section">

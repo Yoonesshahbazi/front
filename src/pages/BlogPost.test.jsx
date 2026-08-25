@@ -1,7 +1,17 @@
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import BlogPost from './BlogPost';
+
+const vercel = JSON.parse(
+  readFileSync(
+    join(dirname(fileURLToPath(import.meta.url)), '../../vercel.json'),
+    'utf8',
+  ),
+);
 
 vi.mock('../services/api', () => ({
   api: {
@@ -96,15 +106,15 @@ describe('BlogPost GTA 6 countdown', () => {
 
     it('keeps the GTA 6 cyberleek story indexable and labeled as news', async () => {
       api.getBlogPost.mockResolvedValue({
-        slug: 'khabar-gta-6-cyberleek-lik-rakstar',
+        slug: 'khabar-gta-6-cyberleek-lik-rockstar',
         titleFa: 'سایبرلیک GTA 6 رو لیک کرد؛ راکستار دنبال اسمشه',
         excerptFa: 'لیک و تعقیب',
         bodyFa: '<p class="blog-lead">خبر</p><p class="blog-story-punch"><strong>فکت جدا از شایعه.</strong></p>',
-        sourceUrl: 'https://coremega.ir/original/khabar-gta-6-cyberleek-lik-rakstar',
+        sourceUrl: 'https://coremega.ir/original/khabar-gta-6-cyberleek-lik-rockstar',
         publishedAt: '2026-08-23T00:00:00Z',
         isPublished: true,
       });
-      const { container } = renderPost('khabar-gta-6-cyberleek-lik-rakstar');
+      const { container } = renderPost('khabar-gta-6-cyberleek-lik-rockstar');
       await screen.findByRole('heading', {
         name: 'سایبرلیک GTA 6 رو لیک کرد؛ راکستار دنبال اسمشه',
       });
@@ -183,4 +193,33 @@ describe('BlogPost GTA 6 countdown', () => {
       ).toBeInTheDocument();
       expect(screen.getByRole('heading', { name: 'Pax Armata' })).toBeInTheDocument();
     });
+});
+
+describe('Cyberleek slug redirect', () => {
+  it('301s the rakstar typo to rockstar', () => {
+    for (const source of [
+      '/blog/khabar-gta-6-cyberleek-lik-rakstar',
+      '/blog/khabar-gta-6-cyberleek-lik-rakstar/',
+    ]) {
+      const rule = vercel.redirects.find((r) => r.source === source);
+      expect(rule, source).toMatchObject({
+        destination: '/blog/khabar-gta-6-cyberleek-lik-rockstar',
+        permanent: true,
+      });
+    }
+  });
+
+  it('301s GTA 6 alias catalog URLs to the legal table', () => {
+    for (const source of [
+      '/game/ps-gta-vi',
+      '/game/ps-gta-vi-standard-edition',
+      '/game/ps-gta-vi-ultimate-edition',
+    ]) {
+      const rule = vercel.redirects.find((r) => r.source === source);
+      expect(rule, source).toMatchObject({
+        destination: '/game/ps-gta6',
+        permanent: true,
+      });
+    }
+  });
 });

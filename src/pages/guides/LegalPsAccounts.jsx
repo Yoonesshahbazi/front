@@ -134,6 +134,17 @@ export default function LegalPsAccounts() {
           شده‌اند تا قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید — برای پلی‌استیشن و
           ایکس‌باکس.
         </p>
+        <p>
+          برای جی‌تی‌ای ۶ مسیر مشخص است: ادیشن و ظرفیت در{' '}
+          <Link to="/guides/gta-6" className="link-accent">
+            راهنمای GTA 6
+          </Link>
+          ، بعد{' '}
+          <Link to="/game/ps-gta6" className="link-accent">
+            جدول قیمت اکانت قانونی
+          </Link>
+          ، خرید در سایت فروشگاه آنلاین.
+        </p>
       </section>
 
       <section className="about-section">

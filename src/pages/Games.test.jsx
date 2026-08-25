@@ -5,10 +5,12 @@ import { MemoryRouter, RouterProvider, createMemoryRouter, useSearchParams } fro
 import Games from './Games';
 
 const getGamesByConsole = vi.fn();
+const getGame = vi.fn();
 
 vi.mock('../services/api', () => ({
   api: {
     getGamesByConsole: (...args) => getGamesByConsole(...args),
+    getGame: (...args) => getGame(...args),
   },
 }));
 
@@ -52,6 +54,8 @@ function renderGames(path = '/games') {
 describe('Games page', () => {
   beforeEach(() => {
     getGamesByConsole.mockReset();
+    getGame.mockReset();
+    getGame.mockResolvedValue(null);
     getGamesByConsole.mockResolvedValue({
       results: [{ id: 'ps-control', title: 'Control' }],
       count: 48,
@@ -74,6 +78,14 @@ describe('Games page', () => {
     expect(
       screen.getByRole('link', { name: 'راهنمای خرید اکانت PS5' }),
     ).toHaveAttribute('href', '/guides/kharid-account-ps5');
+    expect(screen.getByRole('link', { name: 'مسیر خرید GTA 6' })).toHaveAttribute(
+      'href',
+      '/guides/gta-6',
+    );
+    expect(screen.getByRole('link', { name: 'جدول قیمت جی‌تی‌ای ۶' })).toHaveAttribute(
+      'href',
+      '/game/ps-gta6',
+    );
   });
 
   it('refilters by console and keeps the live status region', async () => {
@@ -153,5 +165,13 @@ describe('Games page', () => {
       expect(router.state.location.search).toBe('');
       expect(getGamesByConsole.mock.calls.at(-1)[1]).toMatchObject({ page: 1 });
     });
+  });
+
+  it('pins the GTA 6 legal table on the first online page', async () => {
+    getGame.mockResolvedValue({ id: 'ps-gta6', title: 'Grand Theft Auto VI' });
+    renderGames();
+    expect(await screen.findByTestId('game-ps-gta6')).toBeInTheDocument();
+    const cards = screen.getAllByTestId(/game-/);
+    expect(cards[0]).toHaveAttribute('data-testid', 'game-ps-gta6');
   });
 });

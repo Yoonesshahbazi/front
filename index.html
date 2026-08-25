@@ -24,8 +24,7 @@
     <meta property="og:url" content="https://coremega.ir/" />
     <meta property="og:image" content="https://coremega.ir/icon-512.png?v=2" />
     <meta name="twitter:card" content="summary_large_image" />
-    <!-- API preconnect/dns only on Home via Seo — avoids unused-preconnect on /blog -->
-    <link rel="dns-prefetch" href="https://coremega-api-staging-4929ecf2dd-coremega-api.apps.ir-central1.arvancaas.ir" />
+    <!-- Do not dns-prefetch Arvan API/S3 — in-region TLS to those hosts often hangs -->
     <!-- Critical above-the-fold paint (full CSS loads async via Vite plugin) -->
     <style>
       html,body{margin:0;background:#1b1b1d;color:#f3f3f6;font-family:Vazirmatn,system-ui,sans-serif}

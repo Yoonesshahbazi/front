@@ -8,6 +8,7 @@ import {
 } from '../context/UserAuthContext';
 import { useCart } from '../context/CartContext';
 import { trackOutboundClick } from '../utils/trackOutbound';
+import { toSameOriginGoUrl } from '../utils/siteProxy';
 import { ENABLE_CART_AND_ORDERS } from '../constants/features';
 import Field, {
   toAsciiDigits,
@@ -67,7 +68,7 @@ export default function Auth() {
     const pendingClick = consumePendingOutbound();
     if (!pendingClick?.url || !pendingClick?.storeId) return;
     const tracked = await trackOutboundClick(pendingClick);
-    const openUrl = tracked?.goUrl || pendingClick.url;
+    const openUrl = toSameOriginGoUrl(tracked?.goUrl || pendingClick.url);
     try {
       window.open(openUrl, '_blank', 'noopener,noreferrer');
     } catch {

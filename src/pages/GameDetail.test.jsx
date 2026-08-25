@@ -136,13 +136,153 @@ describe('GameDetail layout', () => {
     expect(container.querySelector('.store-price-list')).toBeNull();
   });
 
+  it('names GTA 6 editions and the exact launch date', async () => {
+    const gta = {
+      ...game,
+      id: 'ps-gta6',
+      title: 'Grand Theft Auto VI',
+      titleFa: 'جی‌تی‌ای ۶',
+    };
+    api.getGame.mockImplementation(async () => gta);
+    render(
+      <MemoryRouter initialEntries={['/game/ps-gta6']}>
+        <Routes>
+          <Route path="/game/:id" element={<GameDetail />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(
+      await screen.findByRole('link', { name: 'مسیر خرید قانونی GTA 6' }),
+    ).toHaveAttribute('href', '/guides/gta-6');
+    expect(
+      screen.getByRole('link', { name: 'راهنمای جی‌تی‌ای ۶' }),
+    ).toHaveAttribute('href', '/guides/gta-6');
+    expect(screen.getByText('جی‌تی‌ای ۶ کی منتشر می‌شود؟')).toBeInTheDocument();
+    expect(screen.getByText(/۱۹ نوامبر ۲۰۲۶/)).toBeInTheDocument();
+    expect(screen.getByText('استاندارد بگیرم یا Ultimate؟')).toBeInTheDocument();
+    expect(screen.getByText(/۷۹\.۹۹ دلار/)).toBeInTheDocument();
+    api.getGame.mockImplementation(async () => game);
+  });
+
+  it('keeps GTA 6 on the online legal table when only telegram ads exist', async () => {
+    const gtaEmpty = {
+      ...game,
+      id: 'ps-gta6',
+      title: 'Grand Theft Auto VI',
+      titleFa: 'جی‌تی‌ای ۶',
+      bestOffer: null,
+      offers: [],
+      capacities: [],
+    };
+    api.getGame.mockImplementation(async (_id, _cap, opts = {}) => {
+      if (opts.storeKind === 'physical') {
+        return {
+          ...gtaEmpty,
+          bestOffer: {
+            price: 3499000,
+            capacity: 3,
+            storeId: 'tg-overlordzone',
+            store: { nameFa: 'OVERLORD ZONE', productUrl: 'https://t.me/x' },
+            productUrl: 'https://t.me/x',
+          },
+        };
+      }
+      return gtaEmpty;
+    });
+    render(
+      <MemoryRouter initialEntries={['/game/ps-gta6']}>
+        <Routes>
+          <Route path="/game/:id" element={<GameDetail />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(await screen.findByTestId('gta6-legal-path')).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'راهنمای مسیر خرید GTA 6' }),
+    ).toHaveAttribute('href', '/guides/gta-6');
+    await waitFor(() => {
+      expect(screen.queryByText(/حضوری ·/)).toBeNull();
+    });
+    expect(
+      screen.getByText(/آفر فروشگاه آنلاین هنوز ثبت نشده/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/آفر فروشگاه آنلاین برای GTA 6 هنوز نیامده/),
+    ).toBeInTheDocument();
+    api.getGame.mockImplementation(async () => game);
+  });
+
+  it('shows shop buy CTA when GTA 6 has an online legal offer', async () => {
+    const gtaLive = {
+      ...game,
+      id: 'ps-gta6',
+      title: 'GTA 6',
+      titleFa: 'جی‌تی‌ای ۶',
+      selectedCapacity: 1,
+      capacities: [
+        {
+          id: 1,
+          label: 'ظرفیت ۱',
+          short: 'آفلاین',
+          description: 'فقط آفلاین',
+          available: true,
+          bestPrice: 2500000,
+        },
+      ],
+      bestOffer: {
+        price: 2500000,
+        capacity: 1,
+        storeId: 'yungcenter',
+        inStock: true,
+        store: {
+          nameFa: 'یانگ سنتر',
+          storeKind: 'online',
+          url: 'https://yungcenter.com/',
+          referralParam: 'ref',
+          referralCode: 'coremega',
+        },
+        productUrl: 'https://yungcenter.com/product/gta-6-ps5/',
+      },
+      offers: [
+        {
+          price: 2500000,
+          capacity: 1,
+          storeId: 'yungcenter',
+          inStock: true,
+          store: {
+            nameFa: 'یانگ سنتر',
+            storeKind: 'online',
+            url: 'https://yungcenter.com/',
+          },
+          productUrl: 'https://yungcenter.com/product/gta-6-ps5/',
+        },
+      ],
+    };
+    api.getGame.mockImplementation(async () => gtaLive);
+    render(
+      <MemoryRouter initialEntries={['/game/ps-gta6']}>
+        <Routes>
+          <Route path="/game/:id" element={<GameDetail />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(await screen.findByTestId('gta6-legal-path')).toBeInTheDocument();
+    expect(screen.queryByText(/آفر فروشگاه آنلاین هنوز ثبت نشده/)).toBeNull();
+    expect(screen.queryByText(/آفر فروشگاه آنلاین برای GTA 6 هنوز نیامده/)).toBeNull();
+    const shop = await screen.findAllByRole('button', { name: 'مشاهده در فروشگاه' });
+    expect(shop.length).toBeGreaterThan(0);
+    expect(screen.getAllByText('یانگ سنتر').length).toBeGreaterThan(0);
+    api.getGame.mockImplementation(async () => game);
+  });
+
   it('names FC 27 as فیفا ۲۷ for SEO copy', async () => {
-    api.getGame.mockResolvedValueOnce({
+    const fc = {
       ...game,
       id: 'ps-ea-fc-27',
       title: 'EA Sports FC 27',
       titleFa: 'ای‌ای اسپورتس اف‌سی ۲۷',
-    });
+    };
+    api.getGame.mockImplementation(async () => fc);
     render(
       <MemoryRouter initialEntries={['/game/ps-ea-fc-27']}>
         <Routes>
@@ -161,5 +301,74 @@ describe('GameDetail layout', () => {
       '/guides/fc-27',
     );
     expect(screen.getByText('فیفا ۲۷ همان FC 27 است؟')).toBeInTheDocument();
+    api.getGame.mockImplementation(async () => game);
+  });
+
+  it('uses قانونی in the document title for catalog games', async () => {
+    renderDetail();
+    await screen.findByRole('tablist');
+    expect(document.querySelector('title')?.textContent).toBe(
+      'قیمت اکانت قانونی پین‌کیلر | Coremega',
+    );
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe(
+      'index, follow',
+    );
+  });
+
+  it('noindexes catalog games that have no offers', async () => {
+    const empty = {
+      ...game,
+      id: 'ps-obscure',
+      titleFa: 'ابهام',
+      bestOffer: null,
+      offers: [],
+      capacities: [],
+    };
+    api.getGame.mockImplementation(async () => empty);
+    render(
+      <MemoryRouter initialEntries={['/game/ps-obscure']}>
+        <Routes>
+          <Route path="/game/:id" element={<GameDetail />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    await screen.findByRole('heading', {
+      level: 2,
+      name: 'خرید اکانت قانونی ابهام — مقایسه قیمت',
+    });
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe(
+      'noindex, nofollow',
+    );
+    api.getGame.mockImplementation(async () => game);
+  });
+
+  it('sends GTA 6 alias catalog rows to the legal table', async () => {
+    const gta = {
+      ...game,
+      id: 'ps-gta6',
+      title: 'Grand Theft Auto VI',
+      titleFa: 'جی‌تی‌ای ۶',
+      bestOffer: null,
+      offers: [],
+      capacities: [],
+    };
+    api.getGame.mockImplementation(async (id) => {
+      expect(id).toBe('ps-gta6');
+      return gta;
+    });
+    render(
+      <MemoryRouter initialEntries={['/game/ps-gta-vi']}>
+        <Routes>
+          <Route path="/game/:id" element={<GameDetail />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(await screen.findByTestId('gta6-legal-path')).toBeInTheDocument();
+    expect(api.getGame).toHaveBeenCalledWith(
+      'ps-gta6',
+      expect.anything(),
+      expect.objectContaining({ storeKind: 'online' }),
+    );
+    api.getGame.mockImplementation(async () => game);
   });
 });

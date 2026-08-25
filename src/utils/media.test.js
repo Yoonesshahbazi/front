@@ -89,4 +89,12 @@ describe('media helpers', () => {
     );
     expect(resolveMediaUrl('/media/covers/a.webp')).toContain('/media/covers/a.webp');
   });
+
+  it('resolveMediaUrl proxies Arvan S3 covers through same-origin /media', () => {
+    expect(
+      resolveMediaUrl(
+        'https://coremega-media-staging.s3.ir-thr-at1.arvanstorage.ir/media/covers/ps-foo.webp',
+      ),
+    ).toBe('/media/covers/ps-foo.webp');
+  });
 });

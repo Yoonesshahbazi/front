@@ -33,5 +33,12 @@ describe('LegalPsAccounts landing', () => {
       '/guides/fc-27',
     );
     expect(screen.getByText('Coremega اکانت می‌فروشد؟')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'راهنمای GTA 6' })).toHaveAttribute(
+      'href',
+      '/guides/gta-6',
+    );
+    expect(
+      screen.getByRole('link', { name: 'جدول قیمت اکانت قانونی' }),
+    ).toHaveAttribute('href', '/game/ps-gta6');
   });
 });

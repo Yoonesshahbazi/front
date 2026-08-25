@@ -117,10 +117,6 @@ export default function Home() {
         description="مقایسه قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس بین فروشگاه‌های واقعی — قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید."
         path="/"
         preloadImage={lcpBanner || undefined}
-        preconnect={[
-          'https://coremega-api-staging-4929ecf2dd-coremega-api.apps.ir-central1.arvancaas.ir',
-          'https://coremega-media-staging.s3.ir-thr-at1.arvanstorage.ir',
-        ]}
       />
       <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       <BannerCarousel slides={banners} />
@@ -315,6 +311,18 @@ export default function Home() {
           </div>
         </section>
       ) : null}
+
+      <aside className="game-gta-path home-gta-path" data-testid="home-gta6-path">
+        <p>
+          مسیر خرید قانونی <strong>GTA 6</strong> در ایران: ادیشن، ظرفیت، جدول قیمت،
+          خرید در فروشگاه.
+        </p>
+        <p>
+          <Link to="/guides/gta-6">راهنمای جی‌تی‌ای ۶</Link>
+          {' · '}
+          <Link to="/game/ps-gta6">جدول قیمت اکانت قانونی</Link>
+        </p>
+      </aside>
     </div>
   );
 }

@@ -126,6 +126,29 @@ export function articleJsonLd(post) {
   };
 }
 
+export function howToJsonLd({ name, description, path, steps } = {}) {
+  if (!name || !steps?.length) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name,
+    description: description || undefined,
+    inLanguage: 'fa-IR',
+    url: path ? `${SITE}${path}` : undefined,
+    step: steps.map((step, i) => ({
+      '@type': 'HowToStep',
+      position: i + 1,
+      name: step.name,
+      text: step.text,
+      url: step.url
+        ? step.url.startsWith('http')
+          ? step.url
+          : `${SITE}${step.url}`
+        : undefined,
+    })),
+  };
+}
+
 export function faqJsonLd(qaList) {
   if (!qaList?.length) return null;
   return {
@@ -146,7 +169,7 @@ export function storeHubJsonLd(store) {
   const data = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: `قیمت اکانت قانونی ${name}`,
+    name: `فروشگاه ${name} در کورمگا`,
     description: `لیست بازی و موجودی اکانت قانونی از ${name} در کورمگا`,
     url: `${SITE}/store/${store.id}`,
     isPartOf: { '@type': 'WebSite', name: 'Coremega', url: SITE },

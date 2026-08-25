@@ -10,6 +10,8 @@ import SolarIcon from '../components/SolarIcon';
 import Seo from '../components/Seo';
 import { parsePageParam, unwrapList } from '../utils/pagination';
 import { toPersianDigits } from '../utils/digits';
+import { isGta6SearchQuery } from '../utils/pageSeo';
+import { withGta6LegalTable } from '../utils/gta6Catalog';
 
 const PAGE_SIZE = 12;
 
@@ -60,9 +62,16 @@ export default function Search() {
           console: consoleFilter,
         });
         const { results: list, count: total } = unwrapList(data);
+        const pinned = await withGta6LegalTable(list, total, {
+          page,
+          storeKind: kind,
+          consoleFilter,
+          query: q,
+          getGame: api.getGame,
+        });
         if (alive) {
-          setResults(list);
-          setCount(total);
+          setResults(pinned.list);
+          setCount(pinned.count);
         }
       } catch {
         if (alive) {
@@ -103,6 +112,8 @@ export default function Search() {
     return `${toPersianDigits(count)} نتیجه`;
   }, [q, loading, error, count]);
 
+  const showGta6Path = isGta6SearchQuery(q);
+
   return (
     <div className="page search-page">
       <Seo
@@ -130,7 +141,7 @@ export default function Search() {
           type="search"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
-          placeholder="مثلاً فیفا ۲۷، اسپایدرمن، FC 27…"
+          placeholder="مثلاً GTA 6، فیفا ۲۷، اسپایدرمن…"
           aria-label="جستجوی بازی"
         />
         <button type="submit" className="btn-search-icon" aria-label="جستجو">
@@ -153,6 +164,20 @@ export default function Search() {
         />
       </div>
 
+      {showGta6Path ? (
+        <aside className="game-gta-path" data-testid="search-gta6-path">
+          <p>
+            مسیر خرید قانونی <strong>GTA 6</strong> در ایران: ادیشن، ظرفیت، جدول قیمت،
+            خرید در فروشگاه.
+          </p>
+          <p>
+            <Link to="/guides/gta-6">راهنمای جی‌تی‌ای ۶</Link>
+            {' · '}
+            <Link to="/game/ps-gta6">جدول قیمت /game/ps-gta6</Link>
+          </p>
+        </aside>
+      ) : null}
+
       {loading && <div className="loading">در حال جستجو...</div>}
 
       {!loading && error && (
@@ -165,7 +190,7 @@ export default function Search() {
         />
       )}
 
-      {!loading && !error && q && results.length === 0 && (
+      {!loading && !error && q && results.length === 0 && !showGta6Path && (
         <EmptyState
           icon="games"
           title="نتیجه‌ای پیدا نشد"
