@@ -39,7 +39,7 @@ const STATIC = [
   { path: '/guides/ps-account-capacities', changefreq: 'monthly', priority: '0.85' },
   { path: '/guides/legal-ps-accounts', changefreq: 'monthly', priority: '0.85' },
   { path: '/guides/kharid-account-ps5', changefreq: 'weekly', priority: '0.96' },
-  { path: '/guides/gta-6', changefreq: 'weekly', priority: '0.95' },
+  { path: '/landing/gta6', changefreq: 'daily', priority: '0.98' },
   { path: '/guides/fc-27', changefreq: 'weekly', priority: '0.95' },
   { path: '/game/ps-gta6', changefreq: 'daily', priority: '0.95' },
   { path: '/game/ps-ea-fc-27', changefreq: 'daily', priority: '0.95' },

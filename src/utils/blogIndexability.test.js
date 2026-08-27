@@ -42,16 +42,88 @@ describe('blogIndexability', () => {
       }),
     ).toBe(true);
     expect(SEO_NEWS_ORIGINAL_SLUGS.has('khabar-gta-6-merkhasi-artesh-amerika')).toBe(true);
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has('khabar-gta-6-gameplay-netflix')).toBe(true);
+    expect(SEO_BLOG_SLUGS.has('khabar-gta-6-gameplay-netflix')).toBe(true);
+    expect(SEO_BUYING_GUIDE_SLUGS.has('khabar-gta-6-gameplay-netflix')).toBe(false);
     expect(SEO_NEWS_ORIGINAL_SLUGS.has('khabar-gta-6-netflix-pasfarda')).toBe(true);
     expect(SEO_BLOG_SLUGS.has('khabar-gta-6-netflix-pasfarda')).toBe(true);
     expect(SEO_BUYING_GUIDE_SLUGS.has('khabar-gta-6-netflix-pasfarda')).toBe(false);
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has('khabar-gta-6-netflix-saat-iran')).toBe(true);
+    expect(SEO_BLOG_SLUGS.has('khabar-gta-6-netflix-saat-iran')).toBe(true);
+    expect(SEO_BUYING_GUIDE_SLUGS.has('khabar-gta-6-netflix-saat-iran')).toBe(false);
+    expect(hasWeakBlogSlug('gta-6-8ad08b98')).toBe(true);
+    expect(
+      isIndexableBlogPost({
+        slug: 'gta-6-8ad08b98',
+        isPublished: true,
+        isIndexable: true,
+      }),
+    ).toBe(false);
+    expect(
+      isIndexableBlogPost({
+        slug: 'khabar-gta-6-netflix-saat-iran',
+        isPublished: true,
+      }),
+    ).toBe(true);
+    expect(
+      shouldIncludeBlogInSitemap({
+        slug: 'khabar-gta-6-netflix-saat-iran',
+        isPublished: true,
+      }),
+    ).toBe(true);
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has('gta-6-netflix-extended-look-27-mordad')).toBe(false);
+    expect(SEO_BLOG_SLUGS.has('gta-6-netflix-extended-look-27-mordad')).toBe(false);
     expect(SEO_NEWS_ORIGINAL_SLUGS.has('khabar-gta-6-cyberleek-lik-rockstar')).toBe(true);
     expect(SEO_BLOG_SLUGS.has('khabar-gta-6-cyberleek-lik-rockstar')).toBe(true);
     expect(SEO_BUYING_GUIDE_SLUGS.has('khabar-gta-6-merkhasi-artesh-amerika')).toBe(false);
     expect(SEO_BUYING_GUIDE_SLUGS.has('khabar-gta-6-cyberleek-lik-rockstar')).toBe(false);
     expect(SEO_NEWS_ORIGINAL_SLUGS.has('khabar-gta-6-cyberleek-lik-rakstar')).toBe(false);
     expect(SEO_BLOG_SLUGS.has('khabar-gta-6-cyberleek-lik-rakstar')).toBe(false);
-    expect(SEO_BUYING_GUIDE_SLUGS.has('gheymat-account-fc-27')).toBe(true);
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has('khabar-gta-6-taaviz-lucia-jason')).toBe(true);
+    expect(SEO_BLOG_SLUGS.has('khabar-gta-6-taaviz-lucia-jason')).toBe(true);
+    expect(SEO_BUYING_GUIDE_SLUGS.has('khabar-gta-6-taaviz-lucia-jason')).toBe(false);
+    expect(hasWeakBlogSlug('gta-6-d327e1b8')).toBe(true);
+    expect(
+      isIndexableBlogPost({
+        slug: 'gta-6-d327e1b8',
+        isPublished: true,
+        isIndexable: true,
+      }),
+    ).toBe(false);
+    expect(
+      isIndexableBlogPost({
+        slug: 'khabar-gta-6-taaviz-lucia-jason',
+        isPublished: true,
+      }),
+    ).toBe(true);
+    expect(
+      shouldIncludeBlogInSitemap({
+        slug: 'khabar-gta-6-taaviz-lucia-jason',
+        isPublished: true,
+      }),
+    ).toBe(true);
+    expect(SEO_BLOG_SLUGS.has('khabar-gta-6-lucia-katesin')).toBe(true);
+    expect(SEO_BUYING_GUIDE_SLUGS.has('khabar-gta-6-lucia-katesin')).toBe(false);
+    expect(hasWeakBlogSlug('gta-6-60b32619')).toBe(true);
+    expect(
+      isIndexableBlogPost({
+        slug: 'gta-6-60b32619',
+        isPublished: true,
+        isIndexable: true,
+      }),
+    ).toBe(false);
+    expect(
+      isIndexableBlogPost({
+        slug: 'khabar-gta-6-lucia-katesin',
+        isPublished: true,
+      }),
+    ).toBe(true);
+    expect(
+      shouldIncludeBlogInSitemap({
+        slug: 'khabar-gta-6-lucia-katesin',
+        isPublished: true,
+      }),
+    ).toBe(true);
     expect(
       isIndexableBlogPost({
         slug: 'custom-clean-guide',

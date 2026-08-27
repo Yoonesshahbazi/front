@@ -17,6 +17,7 @@ import { extractBlogFaq } from '../utils/blogFaq';
 import { formatSyncDate } from '../utils/formatSync';
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '../utils/jsonld';
 import { GTA6_CAMPAIGN_SLUG, insertGta6InlineArt } from '../utils/gta6Article';
+import { getSeoBlogFallback } from '../constants/seoBlogFallback';
 
 function readingMinutes(htmlOrText) {
   const text = String(htmlOrText || '')
@@ -63,9 +64,18 @@ export default function BlogPost() {
       setLoading(true);
       try {
         const data = await api.getBlogPost(slug);
-        if (alive) setPost(data);
+        if (alive) {
+          setPost(data);
+          setError('');
+        }
       } catch (e) {
-        if (alive) setError(e.message || 'مطلب پیدا نشد');
+        const fallback = getSeoBlogFallback(slug);
+        if (alive && fallback) {
+          setPost(fallback);
+          setError('');
+        } else if (alive) {
+          setError(e.message || 'مطلب پیدا نشد');
+        }
       } finally {
         if (alive) setLoading(false);
       }
@@ -159,22 +169,15 @@ export default function BlogPost() {
             </span>
           ) : null}
         </div>
-        <p className="blog-byline">
-          {original ? (
-            <>
-              نویسنده:{' '}
-              <Link to="/about" className="link-accent">
-                تیم محتوای کورمگا
-              </Link>
-              {' · '}روش مقایسه قیمت و شفافیت رفرال در درباره ما
-            </>
-          ) : (
-            <>
-              منبع: <strong>{sourceLabel}</strong>
-              {' · '}بازنشر/ترجمه در Coremega — قیمت اکانت را در کاتالوگ ما مقایسه کنید
-            </>
-          )}
-        </p>
+        {original ? (
+          <p className="blog-byline">
+            نویسنده:{' '}
+            <Link to="/about" className="link-accent">
+              تیم محتوای کورمگا
+            </Link>
+            {' · '}روش مقایسه قیمت و شفافیت رفرال در درباره ما
+          </p>
+        ) : null}
       </header>
 
       {post.slug === GTA6_CAMPAIGN_SLUG ? <Gta6Countdown /> : null}
@@ -214,6 +217,11 @@ export default function BlogPost() {
           بعد از خواندن مطلب، قیمت اکانت را مقایسه کنید و در فروشگاه بخرید.
         </p>
         <ul className="related-blog-list">
+          {SEO_NEWS_ORIGINAL_SLUGS.has(post.slug) ? (
+            <li>
+              <Link to="/landing/gta6">خبر اصلی انتشار جی‌تی‌ای ۶</Link>
+            </li>
+          ) : null}
           {gameLinks.map((g) => (
             <li key={g.id}>
               <Link to={g.to}>{g.label}</Link>

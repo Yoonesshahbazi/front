@@ -69,6 +69,7 @@
   --muted: #b0b0ba;
   --accent: #ff9110;
   --accent-soft: rgba(255, 145, 16, 0.16);
+  --link-inline: #6ea8ff;
   --border: rgba(255, 255, 255, 0.12);
   --radius: 18px;
   --radius-sm: 12px;
@@ -180,6 +181,8 @@ img {
 }
 
 .app-shell {
+  position: relative;
+  z-index: 2;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -475,6 +478,31 @@ summary:focus-visible,
 .link-accent {
   color: var(--accent);
   font-weight: 600;
+}
+
+/* Mid-sentence links — blue, not orange CTA */
+p a:not(.btn-accent):not(.btn-plain):not(.blog-cta-link),
+li a:not(.btn-accent):not(.btn-plain):not(.blog-cta-link),
+dd a,
+p .link-accent,
+li .link-accent,
+.zoomg-body a:not(.blog-cta-link),
+.about-body a,
+.game-seo-block a {
+  color: var(--link-inline);
+  text-decoration: none;
+  font-weight: 650;
+}
+
+p a:not(.btn-accent):not(.btn-plain):not(.blog-cta-link):hover,
+li a:not(.btn-accent):not(.btn-plain):not(.blog-cta-link):hover,
+dd a:hover,
+p .link-accent:hover,
+li .link-accent:hover,
+.zoomg-body a:not(.blog-cta-link):hover,
+.about-body a:hover,
+.game-seo-block a:hover {
+  color: #9cc4ff;
 }
 
 /* Hero */
@@ -2342,6 +2370,28 @@ button.store-chip:hover {
   color: var(--accent);
 }
 
+.zoomg-body p.blog-x-post {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.1rem 0 1.35rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: var(--radius-sm);
+  background: #fff;
+  color: #111;
+  box-shadow: 0 0 0 1px rgba(15, 15, 15, 0.08);
+}
+
+.zoomg-body p.blog-x-post a {
+  color: #111;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.zoomg-body p.blog-x-post a:hover {
+  text-decoration: underline;
+}
+
 .zoomg-body .blog-cta {
   margin: 1.25rem 0 1.5rem;
 }
@@ -2586,13 +2636,13 @@ button.store-chip:hover {
 }
 
 .blog-source-main a {
-  color: var(--accent);
+  color: var(--link-inline);
   text-decoration: none;
   font-size: 0.9rem;
 }
 
 .blog-source-main a:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .blog-editorial-badge {
@@ -2687,7 +2737,7 @@ button.store-chip:hover {
 }
 
 .game-seo-block a {
-  color: var(--accent);
+  color: var(--link-inline);
 }
 
 .game-seo-sync {
@@ -2785,12 +2835,12 @@ button.store-chip:hover {
 }
 
 .about-body a {
-  color: var(--accent);
+  color: var(--link-inline);
   text-decoration: none;
 }
 
 .about-body a:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .dashboard-nav-link {
@@ -3664,10 +3714,6 @@ button.store-chip:hover {
     min-height: 300px;
     border-radius: 20px;
   }
-
-  .game-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* Banner carousel (first fold) — 16:9 frame matches current sponsor assets */
@@ -3830,8 +3876,8 @@ button.store-chip:hover {
   top: 50%;
   transform: translateY(-50%);
   z-index: 3;
-  width: 42px;
-  height: 42px;
+  width: 48px;
+  height: 48px;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: rgba(27, 27, 29, 0.72);
@@ -3867,18 +3913,37 @@ button.store-chip:hover {
 }
 
 .carousel-dots .dot {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+
+.carousel-dots .dot::after {
+  content: '';
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  border: none;
   background: rgba(255, 255, 255, 0.35);
-  cursor: pointer;
-  padding: 0;
 }
 
-.carousel-dots .dot.active {
+.carousel-dots .dot.active::after {
   width: 22px;
   background: var(--accent);
+}
+
+.carousel-slide-hit {
+  position: absolute;
+  inset: 0 0 3.5rem 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 
 .carousel-campaign-label {

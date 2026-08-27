@@ -29,14 +29,24 @@ export function isGta6SearchQuery(raw) {
     .replace(/\s+/g, ' ')
     .trim();
   if (!s) return false;
-  return (
+  const gta6Core =
     /\bgta\s*6\b/.test(s) ||
     /\bgta6\b/.test(s) ||
     /\bgta\s*vi\b/.test(s) ||
     /\bgtavi\b/.test(s) ||
     /grand theft auto\s*(6|vi)\b/.test(s) ||
-    /جی\s*تی\s*ای\s*6/.test(s)
-  );
+    /جی\s*تی\s*ای\s*6/.test(s);
+  if (gta6Core) return true;
+  if (/\blucia\b/.test(s) || /لوسیا/.test(s)) return true;
+  const gtaFamily = /\bgta\b/.test(s) || /جی\s*تی\s*ای/.test(s) || /grand theft/.test(s);
+  const notGtaV =
+    !/\bgta\s*5\b/.test(s) &&
+    !/\bgta\s*v\b/.test(s) &&
+    !/جی\s*تی\s*ای\s*5/.test(s);
+  if (gtaFamily && notGtaV && (/پیش\s*فروش/.test(s) || /انتشار/.test(s))) {
+    return true;
+  }
+  return false;
 }
 
 export function gta6LegalPathSeoDesc() {

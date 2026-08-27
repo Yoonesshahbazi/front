@@ -1,0 +1,61 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const root = process.cwd();
+
+describe('GTA 6 landing SEO crawl targets', () => {
+  it('puts /landing/gta6 in the sitemap as a high-priority daily URL', () => {
+    const sitemapGen = readFileSync(join(root, 'scripts/generate-sitemap.mjs'), 'utf8');
+    const sitemapXml = readFileSync(join(root, 'public/sitemap.xml'), 'utf8');
+    expect(sitemapGen).toMatch(
+      /path: '\/landing\/gta6', changefreq: 'daily', priority: '0\.98'/,
+    );
+    expect(sitemapXml).toContain('https://coremega.ir/landing/gta6');
+    expect(sitemapXml).not.toContain('https://coremega.ir/guides/gta-6');
+  });
+
+  it('prerenders indexable copy for انتشار، پیش‌فروش، لوسیا and GTA 6', () => {
+    const prerender = readFileSync(join(root, 'scripts/prerender-meta.mjs'), 'utf8');
+    const start = prerender.indexOf("path: '/landing/gta6'");
+    const end = prerender.indexOf("path: '/blog/khabar-gta-6-gameplay-netflix'");
+    const block = prerender.slice(start, end);
+    expect(block).toContain("path: '/landing/gta6'");
+    expect(block).toContain('انتشار جی‌تی‌ای ۶');
+    expect(block).toContain('پیش‌فروش');
+    expect(block).toContain('لوسیا');
+    expect(block).toContain('GTA 6');
+    expect(block).toContain("h2: 'انتشار جی‌تی‌ای ۶ کی است؟'");
+    expect(block).toContain("h2: 'لوسیا در جی‌تی‌ای ۶'");
+    expect(block).toContain("h2: 'سیستم‌های GTA VI'");
+    expect(block).toContain('/blog/khabar-gta-6-taaviz-lucia-jason');
+    expect(block).toContain('/blog/khabar-gta-6-gameplay-netflix');
+    expect(block).toContain('/blog/khabar-gta-6-netflix-saat-iran');
+    expect(block).not.toContain('noindex');
+  });
+
+  it('keeps the gameplay news slug in prerender and sitemap even if API is stale', () => {
+    const prerender = readFileSync(join(root, 'scripts/prerender-meta.mjs'), 'utf8');
+    const sitemap = readFileSync(join(root, 'public/sitemap.xml'), 'utf8');
+    const indexability = readFileSync(join(root, 'src/utils/blogIndexability.js'), 'utf8');
+    expect(prerender).toContain("path: '/blog/khabar-gta-6-gameplay-netflix'");
+    expect(sitemap).toContain('https://coremega.ir/blog/khabar-gta-6-gameplay-netflix');
+    expect(indexability).toContain("'khabar-gta-6-gameplay-netflix'");
+  });
+
+  it('301s /guides/gta-6 aliases to /landing/gta6', () => {
+    const vercel = JSON.parse(readFileSync(join(root, 'vercel.json'), 'utf8'));
+    for (const source of [
+      '/guides/gta-6',
+      '/guides/gta-6/',
+      '/guides/gta6',
+      '/guides/gta-vi',
+    ]) {
+      const rule = vercel.redirects.find((r) => r.source === source);
+      expect(rule, source).toMatchObject({
+        destination: '/landing/gta6',
+        permanent: true,
+      });
+    }
+  });
+});

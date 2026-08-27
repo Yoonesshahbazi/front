@@ -1,29 +1,35 @@
 import { useEffect, useState } from 'react';
-import { blogCardCoverUrl, resolveMediaUrl } from '../utils/media';
+import {
+  BLOG_HERO_SIZES,
+  BLOG_TILE_SIZES,
+  blogCoverSrcSet,
+  resolveMediaUrl,
+  tileCoverUrl,
+} from '../utils/media';
 
 /** Storefront brand mark — used when a blog has no crawlable cover. */
 export const BLOG_COVER_FALLBACK = '/logo.webp';
 
 const VARIANT = {
-  // Blog index cards ~400×225 CSS px
+  // Blog index cards ~50vw phone / 25vw desktop
   card: {
-    width: 800,
-    height: 450,
-    sizes: '(max-width: 520px) 100vw, (max-width: 900px) 50vw, 400px',
+    width: 400,
+    height: 225,
+    sizes: BLOG_TILE_SIZES,
     preferCard: true,
   },
-  // Horizontal guide belt tiles
+  // Horizontal guide belt tiles (2-up phone, 4-up desktop)
   guide: {
-    width: 480,
-    height: 340,
-    sizes: '(max-width: 700px) 70vw, 280px',
+    width: 400,
+    height: 500,
+    sizes: BLOG_TILE_SIZES,
     preferCard: true,
   },
   // Featured news hero
   hero: {
     width: 1200,
     height: 675,
-    sizes: '(max-width: 860px) 100vw, 756px',
+    sizes: BLOG_HERO_SIZES,
     preferCard: false,
   },
   // Post detail
@@ -37,7 +43,8 @@ const VARIANT = {
 
 /**
  * Blog cover image. Falls back to Coremega logo when missing or broken.
- * Card/guide variants prefer /media/blog/*-800.webp when available.
+ * Card/guide variants prefer 400w tiles (static /covers /blog-media /media/covers)
+ * or *-800.webp for durable /media/blog/ covers.
  */
 export default function BlogCover({
   src,
@@ -49,7 +56,8 @@ export default function BlogCover({
   const resolved = resolveMediaUrl(src);
   const dims = VARIANT[variant] || VARIANT.card;
   const preferred =
-    dims.preferCard && resolved ? blogCardCoverUrl(resolved) : resolved;
+    dims.preferCard && resolved ? tileCoverUrl(resolved) : resolved;
+  const srcSet = resolved ? blogCoverSrcSet(resolved) : '';
 
   const [failedPreferred, setFailedPreferred] = useState(false);
   const [failedFull, setFailedFull] = useState(false);
@@ -69,6 +77,7 @@ export default function BlogCover({
   return (
     <img
       src={url}
+      srcSet={useFallback || failedPreferred ? undefined : srcSet || undefined}
       alt={alt}
       className={`blog-cover-img ${useFallback ? 'blog-cover-fallback' : ''} ${className}`.trim()}
       width={useFallback ? 308 : dims.width}
@@ -76,7 +85,7 @@ export default function BlogCover({
       sizes={dims.sizes}
       loading={priority ? 'eager' : 'lazy'}
       decoding={priority ? 'sync' : 'async'}
-      fetchPriority={priority ? 'high' : 'low'}
+      fetchPriority={priority ? 'high' : undefined}
       referrerPolicy="no-referrer"
       onError={() => {
         if (useFallback) return;

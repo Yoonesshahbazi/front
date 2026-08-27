@@ -8,6 +8,9 @@ export default function SeoStaticCleanup() {
   useEffect(() => {
     const el = document.getElementById('seo-static');
     if (el) el.setAttribute('hidden', '');
+    // Keep #lcp-home-banner and #lcp-blog-guide in the document: Lighthouse
+    // ignores aria-hidden / hidden images for LCP. .app-shell stacks above
+    // them after hydrate.
   }, []);
   return null;
 }

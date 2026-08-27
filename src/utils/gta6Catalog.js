@@ -20,22 +20,26 @@ export async function withGta6LegalTable(
   if (query != null && !isGta6SearchQuery(query)) {
     return { list, count };
   }
+  const rest = (list || []).filter((g) => !isGta6GameId(g.id));
+  const existing = (list || []).find((g) => g.id === GTA6_CANONICAL_GAME_ID);
+  if (existing) {
+    return { list: [existing, ...rest], count };
+  }
   try {
     const hub = await getGame(GTA6_CANONICAL_GAME_ID, null, { storeKind });
     if (hub?.id !== GTA6_CANONICAL_GAME_ID) return { list, count };
-    const rest = (list || []).filter((g) => !isGta6GameId(g.id));
-    const wasListed = rest.length !== (list || []).length;
+    const hadAlias = rest.length !== (list || []).length;
     return {
       list: [hub, ...rest],
-      count: wasListed ? count : (count || 0) + 1,
+      count: hadAlias ? count : (count || 0) + 1,
     };
   } catch {
     return { list, count };
   }
 }
 
-/** Homepage GTA campaign goes to the buy-path hub, not the long article. */
+/** Homepage GTA buy-path campaign stays on the hub; timed news slides use API linkUrl. */
 export function gta6CampaignHref(item) {
-  if (item?.id === 'campaign-gta6') return '/guides/gta-6';
+  if (item?.id === 'campaign-gta6') return '/landing/gta6';
   return item?.linkUrl || '';
 }

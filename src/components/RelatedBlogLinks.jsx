@@ -90,8 +90,18 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
           {GTA6_IDS.has(game?.id) ? (
             <>
               <li>
+                <Link to="/blog/khabar-gta-6-gameplay-netflix">
+                  هشت سیستم GTA 6 از نگاه تمدیدشده نت‌فلیکس
+                </Link>
+              </li>
+              <li>
                 <Link to="/blog/khabar-gta-6-netflix-pasfarda">
                   پس‌فردا GTA 6 روی نت‌فلیکس؛ لیک کنسلش نکرد
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/khabar-gta-6-netflix-saat-iran">
+                  نگاه تمدیدشده GTA 6؛ یوتیوب ۴:۳۰ بامداد ایران
                 </Link>
               </li>
               <li>
@@ -105,12 +115,22 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
                 </Link>
               </li>
               <li>
+                <Link to="/blog/khabar-gta-6-taaviz-lucia-jason">
+                  تعویض Lucia و Jason در GTA 6
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/khabar-gta-6-lucia-katesin">
+                  لیک شبانه و کات‌سین Lucia
+                </Link>
+              </li>
+              <li>
                 <Link to="/blog/gheymat-account-gta-6">
                   کمپین جی‌تی‌ای ۶ — اخبار و قیمت اکانت
                 </Link>
               </li>
               <li>
-                <Link to="/guides/gta-6">راهنمای جی‌تی‌ای ۶ / GTA 6</Link>
+                <Link to="/landing/gta6">انتشار جی‌تی‌ای ۶ / GTA 6</Link>
               </li>
             </>
           ) : null}

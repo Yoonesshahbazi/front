@@ -22,12 +22,28 @@ function apiOrigin() {
   }
 }
 
-const SITE_STATIC = ['/covers/', '/banners/', '/stores/'];
+const SITE_STATIC = ['/covers/', '/banners/', '/stores/', '/blog-media/'];
+
+/** First buying-guide tile on /blog — prerender + React preload this 400w file. */
+export const BLOG_LCP_COVER = '/covers/ps-ea-fc-27-v2-400.webp';
+export const BLOG_TILE_SIZES = '(max-width: 899px) 50vw, 25vw';
+export const BLOG_HERO_SIZES = '(max-width: 860px) 100vw, 756px';
 
 /** Stale static files (wrong year) → cache-busted replacements. */
 const STATIC_COVER_REWRITES = {
   '/covers/ps-ea-fc-27.jpg': '/covers/ps-ea-fc-27-v2.webp',
   '/covers/ps-ea-fc-27.webp': '/covers/ps-ea-fc-27-v2.webp',
+  '/covers/ps-gta6.png': '/covers/ps-gta6-v2.webp',
+  '/covers/ps-gta6.jpg': '/covers/ps-gta6-v2.webp',
+  '/covers/ps-gta6.webp': '/covers/ps-gta6-v2.webp',
+  '/media/blog-media/gta6-netflix-cover.jpg': '/banners/gta6-netflix-cover.webp',
+  '/blog-media/gta6-netflix-cover.jpg': '/banners/gta6-netflix-cover.webp',
+  '/blog-media/gta6-leaks-lucia-jason.jpg': '/blog-media/gta6-leaks-lucia-jason.webp',
+  '/media/blog-media/gta6-leaks-lucia-jason.jpg':
+    '/blog-media/gta6-leaks-lucia-jason.webp',
+  '/blog-media/gta6-cyberleek-cover.jpg': '/blog-media/gta6-cyberleek-cover.webp',
+  '/media/blog-media/gta6-cyberleek-cover.jpg':
+    '/blog-media/gta6-cyberleek-cover.webp',
 };
 
 function siteStaticPath(pathname) {
@@ -40,14 +56,15 @@ function rewriteStaticCover(path) {
   return STATIC_COVER_REWRITES[path] || path;
 }
 
-/** Prefer WebP for local banners/covers/stores when API still points at legacy .png/.jpg */
+/** Prefer WebP for local banners/covers/stores/blog-media when API still points at legacy .png/.jpg */
 export function optimizeStaticImagePath(path) {
   if (!path) return path;
   const p = rewriteStaticCover(String(path));
   if (
     !p.startsWith('/banners/') &&
     !p.startsWith('/covers/') &&
-    !p.startsWith('/stores/')
+    !p.startsWith('/stores/') &&
+    !p.startsWith('/blog-media/')
   ) {
     return p;
   }
@@ -89,6 +106,23 @@ export function bannerSrcSet(path) {
   return `${mid} 800w, ${url} 1120w`;
 }
 
+/** Game-card srcset: 400w sibling + original (typically 600w). */
+export const GAME_CARD_SIZES =
+  '(max-width: 639px) 50vw, (max-width: 959px) 33vw, 25vw';
+
+function to400Webp(url) {
+  return String(url).replace(/\.webp(?=$|\?)/i, '-400.webp');
+}
+
+export function coverSrcSet(path) {
+  const url = String(optimizeStaticImagePath(path) || '');
+  if (!url || !/\.webp(?:$|\?)/i.test(url) || /-400\.webp(?:$|\?)/i.test(url)) {
+    return '';
+  }
+  if (!url.includes('/media/covers/')) return '';
+  return `${to400Webp(url)} 400w, ${url} 600w`;
+}
+
 /**
  * Prefer the *-800.webp sibling for blog list/guide tiles (API generates these).
  * Absolute /media/blog/… and same-origin rewrite URLs are supported.
@@ -103,6 +137,38 @@ export function blogCardCoverUrl(resolvedUrl) {
   return u.replace(/\.webp(?=$|\?)/i, '-800.webp');
 }
 
+/** List/guide tiles: 400w sibling for static covers and durable S3 covers. */
+export function tileCoverUrl(resolvedUrl) {
+  const u = (resolvedUrl || '').trim();
+  if (!u || /-400\.webp(?:$|\?)/i.test(u)) return u;
+  const path = u.replace(/^https?:\/\/[^/]+/i, '');
+  if (
+    /\.webp(?:$|\?)/i.test(u) &&
+    (path.startsWith('/covers/') ||
+      path.startsWith('/blog-media/') ||
+      path.includes('/media/covers/'))
+  ) {
+    return to400Webp(u);
+  }
+  return blogCardCoverUrl(u);
+}
+
+export function blogCoverSrcSet(path) {
+  const url = String(optimizeStaticImagePath(path) || '');
+  const banner = bannerSrcSet(url);
+  if (banner) return banner;
+  if (
+    url &&
+    /\.webp(?:$|\?)/i.test(url) &&
+    !/-400\.webp(?:$|\?)/i.test(url) &&
+    (url.startsWith('/covers/') || url.startsWith('/blog-media/'))
+  ) {
+    const largeW = url.startsWith('/blog-media/') ? 800 : 900;
+    return `${to400Webp(url)} 400w, ${url} ${largeW}w`;
+  }
+  return coverSrcSet(url);
+}
+
 export function resolveMediaUrl(path) {
   if (!path) return '';
   const p = String(path).trim();
@@ -113,14 +179,13 @@ export function resolveMediaUrl(path) {
     try {
       const href = p.startsWith('//') ? `https:${p}` : p;
       const u = new URL(href);
+      const rewritten = rewriteStaticCover(u.pathname);
+      if (rewritten !== u.pathname) return optimizeStaticImagePath(rewritten);
       const staticPath = siteStaticPath(u.pathname);
       // API (or any host) wrongly hosting front-static paths → load from site
       if (staticPath) return optimizeStaticImagePath(staticPath);
       const proxied = toSameOriginMediaUrl(href);
       if (proxied !== href) {
-        // #region agent log
-        fetch('http://127.0.0.1:7640/ingest/89c02922-2cd3-484b-a984-db19aef3106b',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'70cede'},body:JSON.stringify({sessionId:'70cede',runId:'post-fix',hypothesisId:'B',location:'media.js:resolveMediaUrl',message:'rewrote arvan media to /media',data:{fromHost:u.host,to:String(proxied).slice(0,80)},timestamp:Date.now()})}).catch(()=>{});
-        // #endregion
         return proxied;
       }
       return href;
@@ -129,7 +194,7 @@ export function resolveMediaUrl(path) {
     }
   }
 
-  const normalized = p.startsWith('/') ? p : `/${p}`;
+  const normalized = rewriteStaticCover(p.startsWith('/') ? p : `/${p}`);
   if (siteStaticPath(normalized)) return optimizeStaticImagePath(normalized);
 
   if (normalized.startsWith('/media/')) {

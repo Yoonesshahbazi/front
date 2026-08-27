@@ -76,23 +76,11 @@ function jsonHeaders(extra = {}) {
 
 export async function get(path, params) {
   const url = buildUrl(path, params);
-  const t0 = Date.now();
-  try {
-    const res = await fetch(url, {
-      headers: jsonHeaders(),
-      credentials: 'include',
-    });
-    const data = await parseResponse(res);
-    // #region agent log
-    fetch('http://127.0.0.1:7640/ingest/89c02922-2cd3-484b-a984-db19aef3106b',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'70cede'},body:JSON.stringify({sessionId:'70cede',runId:'perf-repro',hypothesisId:'C',location:'http.js:get',message:'api get ok',data:{path,status:res.status,ms:Date.now()-t0,host:(()=>{try{return new URL(url).host}catch{return ''}})()},timestamp:Date.now()})}).catch(()=>{});
-    // #endregion
-    return data;
-  } catch (err) {
-    // #region agent log
-    fetch('http://127.0.0.1:7640/ingest/89c02922-2cd3-484b-a984-db19aef3106b',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'70cede'},body:JSON.stringify({sessionId:'70cede',runId:'perf-repro',hypothesisId:'A',location:'http.js:get',message:'api get fail',data:{path,ms:Date.now()-t0,err:String(err&&err.message||err).slice(0,180)},timestamp:Date.now()})}).catch(()=>{});
-    // #endregion
-    throw err;
-  }
+  const res = await fetch(url, {
+    headers: jsonHeaders(),
+    credentials: 'include',
+  });
+  return parseResponse(res);
 }
 
 export async function post(path, body) {

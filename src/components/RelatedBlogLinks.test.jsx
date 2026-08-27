@@ -1,0 +1,37 @@
+import { describe, expect, it, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import RelatedBlogLinks from './RelatedBlogLinks';
+
+vi.mock('../services/api', () => ({
+  api: {
+    getBlogPosts: vi.fn().mockResolvedValue({ results: [] }),
+  },
+}));
+
+describe('RelatedBlogLinks', () => {
+  it('falls back to GTA 6 release hub and switch news when the API is empty', async () => {
+    render(
+      <MemoryRouter>
+        <RelatedBlogLinks game={{ id: 'ps-gta6', title: 'GTA 6' }} />
+      </MemoryRouter>,
+    );
+
+    expect(
+      await screen.findByRole('link', { name: 'انتشار جی‌تی‌ای ۶ / GTA 6' }),
+    ).toHaveAttribute('href', '/landing/gta6');
+    expect(
+      screen.getByRole('link', { name: 'تعویض Lucia و Jason در GTA 6' }),
+    ).toHaveAttribute('href', '/blog/khabar-gta-6-taaviz-lucia-jason');
+    expect(
+      screen.getByRole('link', {
+        name: 'هشت سیستم GTA 6 از نگاه تمدیدشده نت‌فلیکس',
+      }),
+    ).toHaveAttribute('href', '/blog/khabar-gta-6-gameplay-netflix');
+    expect(
+      screen.getByRole('link', {
+        name: 'نگاه تمدیدشده GTA 6؛ یوتیوب ۴:۳۰ بامداد ایران',
+      }),
+    ).toHaveAttribute('href', '/blog/khabar-gta-6-netflix-saat-iran');
+  });
+});

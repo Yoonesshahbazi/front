@@ -7,18 +7,24 @@ import { isOriginalBlogSource } from './blogGameLinks.js';
  */
 /** Original SEO news stories — indexable, sitemap, but not buying-guide belt tiles. */
 export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
+  'khabar-gta-6-gameplay-netflix',
   'khabar-gta-6-netflix-pasfarda',
+  'khabar-gta-6-netflix-saat-iran',
   'khabar-gta-6-cyberleek-lik-rockstar',
   'khabar-gta-6-merkhasi-artesh-amerika',
-  'gta-6-netflix-extended-look-27-mordad',
+  'khabar-gta-6-lucia-katesin',
+  'khabar-gta-6-taaviz-lucia-jason',
 ]);
 
 export const SEO_BLOG_SLUGS = new Set([
   'gheymat-account-gta-6',
+  'khabar-gta-6-gameplay-netflix',
   'khabar-gta-6-netflix-pasfarda',
+  'khabar-gta-6-netflix-saat-iran',
   'khabar-gta-6-cyberleek-lik-rockstar',
   'khabar-gta-6-merkhasi-artesh-amerika',
-  'gta-6-netflix-extended-look-27-mordad',
+  'khabar-gta-6-lucia-katesin',
+  'khabar-gta-6-taaviz-lucia-jason',
   'gheymat-account-fc-27',
   'gheymat-account-black-ops-7',
   'gheymat-account-battlefield-6',

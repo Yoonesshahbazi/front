@@ -4,6 +4,7 @@ import Header from './components/Header';
 import { CartProvider } from './context/CartContext';
 import { UserAuthProvider, useUserAuth } from './context/UserAuthContext';
 import Home from './pages/Home';
+import Blog from './pages/Blog';
 import SolarIcon from './components/SolarIcon';
 import Snackbar from './components/Snackbar';
 import ReferralCapture from './components/ReferralCapture';
@@ -25,11 +26,10 @@ const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Partners = lazy(() => import('./pages/Partners'));
-const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const PsAccountCapacities = lazy(() => import('./pages/guides/PsAccountCapacities'));
 const LegalPsAccounts = lazy(() => import('./pages/guides/LegalPsAccounts'));
-const Gta6Guide = lazy(() => import('./pages/guides/Gta6Guide'));
+const Gta6Landing = lazy(() => import('./pages/landing/Gta6Landing'));
 const KharidAccountPs5 = lazy(() => import('./pages/guides/KharidAccountPs5'));
 const Fc27Guide = lazy(() => import('./pages/guides/Fc27Guide'));
 const DashboardLayout = lazy(() => import('./pages/dashboard/DashboardLayout'));
@@ -109,7 +109,7 @@ function PublicLayout() {
           <Link to="/guides/fc-27">فیفا ۲۷</Link>
           <Link to="/guides/ps-account-capacities">ظرفیت ۱٬ ۲٬ ۳</Link>
           <Link to="/guides/legal-ps-accounts">اکانت قانونی</Link>
-          <Link to="/guides/gta-6">جی‌تی‌ای ۶</Link>
+          <Link to="/landing/gta6">جی‌تی‌ای ۶</Link>
           <Link to="/contact">تماس</Link>
           <Link to="/privacy">حریم خصوصی</Link>
           <Link to="/terms">قوانین</Link>
@@ -156,9 +156,12 @@ export default function App() {
                 path="/guides/legal-ps-accounts"
                 element={<LegalPsAccounts />}
               />
-              <Route path="/guides/gta-6" element={<Gta6Guide />} />
-              <Route path="/guides/gta6" element={<Navigate to="/guides/gta-6" replace />} />
-              <Route path="/guides/gta-vi" element={<Navigate to="/guides/gta-6" replace />} />
+              <Route path="/landing/gta6" element={<Gta6Landing />} />
+              <Route path="/landing/gta-6" element={<Navigate to="/landing/gta6" replace />} />
+              <Route path="/landing/gta-vi" element={<Navigate to="/landing/gta6" replace />} />
+              <Route path="/guides/gta-6" element={<Navigate to="/landing/gta6" replace />} />
+              <Route path="/guides/gta6" element={<Navigate to="/landing/gta6" replace />} />
+              <Route path="/guides/gta-vi" element={<Navigate to="/landing/gta6" replace />} />
               <Route
                 path="/guides/kharid-account-ps5"
                 element={<KharidAccountPs5 />}

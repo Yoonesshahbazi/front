@@ -17,6 +17,56 @@
       "permanent": true
     },
     {
+      "source": "/guides/gta-6",
+      "destination": "/landing/gta6",
+      "permanent": true
+    },
+    {
+      "source": "/guides/gta-6/",
+      "destination": "/landing/gta6",
+      "permanent": true
+    },
+    {
+      "source": "/guides/gta6",
+      "destination": "/landing/gta6",
+      "permanent": true
+    },
+    {
+      "source": "/guides/gta6/",
+      "destination": "/landing/gta6",
+      "permanent": true
+    },
+    {
+      "source": "/guides/gta-vi",
+      "destination": "/landing/gta6",
+      "permanent": true
+    },
+    {
+      "source": "/guides/gta-vi/",
+      "destination": "/landing/gta6",
+      "permanent": true
+    },
+    {
+      "source": "/landing/gta-6",
+      "destination": "/landing/gta6",
+      "permanent": true
+    },
+    {
+      "source": "/landing/gta-6/",
+      "destination": "/landing/gta6",
+      "permanent": true
+    },
+    {
+      "source": "/landing/gta-vi",
+      "destination": "/landing/gta6",
+      "permanent": true
+    },
+    {
+      "source": "/landing/gta-vi/",
+      "destination": "/landing/gta6",
+      "permanent": true
+    },
+    {
       "source": "/kharid-account-ps5",
       "destination": "/guides/kharid-account-ps5",
       "permanent": true
@@ -127,6 +177,56 @@
       "permanent": true
     },
     {
+      "source": "/blog/gta-6-netflix-extended-look-27-mordad",
+      "destination": "/blog/khabar-gta-6-netflix-pasfarda",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gta-6-netflix-extended-look-27-mordad/",
+      "destination": "/blog/khabar-gta-6-netflix-pasfarda",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gta-6-8909eb21",
+      "destination": "/blog/khabar-gta-6-netflix-pasfarda",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gta-6-8909eb21/",
+      "destination": "/blog/khabar-gta-6-netflix-pasfarda",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gta-6-60b32619",
+      "destination": "/blog/khabar-gta-6-lucia-katesin",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gta-6-60b32619/",
+      "destination": "/blog/khabar-gta-6-lucia-katesin",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gta-6-8ad08b98",
+      "destination": "/blog/khabar-gta-6-netflix-saat-iran",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gta-6-8ad08b98/",
+      "destination": "/blog/khabar-gta-6-netflix-saat-iran",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gta-6-d327e1b8",
+      "destination": "/blog/khabar-gta-6-taaviz-lucia-jason",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gta-6-d327e1b8/",
+      "destination": "/blog/khabar-gta-6-taaviz-lucia-jason",
+      "permanent": true
+    },
+    {
       "source": "/game/ps-gta-vi",
       "destination": "/game/ps-gta6",
       "permanent": true
@@ -192,6 +292,15 @@
       "source": "/sitemap.xml",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/site.webmanifest",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
+        }
       ]
     },
     {
@@ -270,11 +379,20 @@
       ]
     },
     {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=120, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
       "source": "/index.html",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
+          "value": "public, max-age=0, s-maxage=120, stale-while-revalidate=86400"
         }
       ]
     }

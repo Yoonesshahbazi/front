@@ -71,24 +71,23 @@ function SlideLink({ item, className, active, suppressClickRef, style, children 
     return false;
   };
 
-  // Off-site campaigns (Telegram): button + deep link — <a target> is flaky in
-  // Telegram/Instagram in-app browsers and some iOS WebViews.
+  // Off-site campaigns (Telegram): deep link via an inset hit control so the
+  // full-slide <button> does not overlap carousel dots (Lighthouse tap targets).
   if (isExternalCampaign(item)) {
     return (
-      <button
-        type="button"
-        className={cls}
-        style={style}
-        aria-hidden={!active}
-        tabIndex={active ? 0 : -1}
-        aria-label={item.titleFa || item.title || 'باز کردن لینک'}
-        onClick={(event) => {
-          if (guardClick(event)) return;
-          openExternalCampaign(item.linkUrl);
-        }}
-      >
+      <div className={cls} style={style} aria-hidden={!active}>
         {children}
-      </button>
+        <button
+          type="button"
+          className="carousel-slide-hit"
+          tabIndex={active ? 0 : -1}
+          aria-label={item.titleFa || item.title || 'باز کردن لینک'}
+          onClick={(event) => {
+            if (guardClick(event)) return;
+            openExternalCampaign(item.linkUrl);
+          }}
+        />
+      </div>
     );
   }
 
@@ -458,7 +457,7 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
                 width={1120}
                 height={630}
                 sizes="(max-width: 860px) 100vw, 1120px"
-                priority={i === index || (i === 0 && !warmNeighbors)}
+                priority={i === 0 || i === index}
               />
             </SlideLink>
           );
@@ -521,9 +520,11 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
         <strong>{captionTitle}</strong>
         <span className="caption-hint">
           {isCampaign
-            ? slide.id === 'campaign-gta6'
-              ? 'مسیر خرید قانونی'
-              : 'مشاهده مقاله کمپین'
+            ? slide.id === 'campaign-gta6-netflix'
+              ? 'گزارش گیم‌پلی روی بلاگ'
+              : slide.id === 'campaign-gta6'
+                ? 'مسیر خرید قانونی'
+                : 'مشاهده مقاله کمپین'
             : isSponsor
               ? 'فروشگاه ویژه روی Coremega'
               : 'مشاهده قیمت فروشگاه‌ها'}

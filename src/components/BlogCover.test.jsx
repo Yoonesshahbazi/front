@@ -15,9 +15,10 @@ describe('BlogCover', () => {
       'src',
       'https://coremega.ir/media/blog/cover-abc-800.webp',
     );
-    expect(img).toHaveAttribute('width', '800');
+    expect(img).toHaveAttribute('width', '400');
     expect(img).toHaveAttribute('loading', 'lazy');
-    expect(img).toHaveAttribute('fetchpriority', 'low');
+    expect(img.getAttribute('fetchpriority')).toBeNull();
+    expect(img.getAttribute('sizes')).toContain('50vw');
   });
 
   it('marks the first guide tile as LCP-friendly when priority', () => {
@@ -29,8 +30,23 @@ describe('BlogCover', () => {
       />,
     );
     const img = container.querySelector('img');
+    expect(img.getAttribute('src')).toContain(
+      '/media/covers/ps-call-of-duty-black-ops-7-400.webp',
+    );
     expect(img).toHaveAttribute('loading', 'eager');
     expect(img).toHaveAttribute('fetchpriority', 'high');
+    expect(img.getAttribute('srcset')).toContain('-400.webp 400w');
+  });
+
+  it('serves the FC 27 guide tile from the 400w WebP', () => {
+    const { container } = render(
+      <BlogCover src="/covers/ps-ea-fc-27-v2.webp" variant="guide" priority />,
+    );
+    const img = container.querySelector('img');
+    expect(img).toHaveAttribute('src', '/covers/ps-ea-fc-27-v2-400.webp');
+    expect(img.getAttribute('srcset')).toContain(
+      '/covers/ps-ea-fc-27-v2-400.webp 400w',
+    );
   });
 
   it('falls back from missing card variant to full cover, then logo', () => {

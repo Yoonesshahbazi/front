@@ -48,8 +48,13 @@ describe('pageSeo', () => {
     expect(isGta6SearchQuery('gta 6')).toBe(true);
     expect(isGta6SearchQuery('جی تی ای ۶')).toBe(true);
     expect(isGta6SearchQuery('GTA VI')).toBe(true);
+    expect(isGta6SearchQuery('انتشار جی تی ای ۶')).toBe(true);
+    expect(isGta6SearchQuery('پیش فروش GTA 6')).toBe(true);
+    expect(isGta6SearchQuery('لوسیا')).toBe(true);
+    expect(isGta6SearchQuery('lucia')).toBe(true);
     expect(isGta6SearchQuery('gta')).toBe(false);
     expect(isGta6SearchQuery('gta 5')).toBe(false);
+    expect(isGta6SearchQuery('انتشار gta 5')).toBe(false);
     expect(gta6LegalPathSeoDesc()).toMatch(/جی‌تی‌ای ۶/);
     expect(gta6CanonicalGameId('ps-gta-vi')).toBe('ps-gta6');
     expect(

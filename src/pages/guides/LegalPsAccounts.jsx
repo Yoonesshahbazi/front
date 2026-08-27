@@ -101,7 +101,7 @@ export default function LegalPsAccounts() {
           <Link to="/guides/ps-account-capacities" className="btn-plain">
             ظرفیت ۱، ۲ و ۳
           </Link>
-          <Link to="/guides/gta-6" className="btn-plain">
+          <Link to="/landing/gta6" className="btn-plain">
             ویژه جی‌تی‌ای ۶
           </Link>
           <Link to="/guides/fc-27" className="btn-plain">
@@ -136,7 +136,7 @@ export default function LegalPsAccounts() {
         </p>
         <p>
           برای جی‌تی‌ای ۶ مسیر مشخص است: ادیشن و ظرفیت در{' '}
-          <Link to="/guides/gta-6" className="link-accent">
+          <Link to="/landing/gta6" className="link-accent">
             راهنمای GTA 6
           </Link>
           ، بعد{' '}

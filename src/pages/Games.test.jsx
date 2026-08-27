@@ -80,7 +80,7 @@ describe('Games page', () => {
     ).toHaveAttribute('href', '/guides/kharid-account-ps5');
     expect(screen.getByRole('link', { name: 'مسیر خرید GTA 6' })).toHaveAttribute(
       'href',
-      '/guides/gta-6',
+      '/landing/gta6',
     );
     expect(screen.getByRole('link', { name: 'جدول قیمت جی‌تی‌ای ۶' })).toHaveAttribute(
       'href',

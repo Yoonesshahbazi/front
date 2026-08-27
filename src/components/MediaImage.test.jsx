@@ -23,6 +23,15 @@ describe('MediaImage', () => {
     expect(img).toHaveAttribute('fetchpriority', 'high');
   });
 
+  it('does not mark non-LCP images fetchpriority=low', () => {
+    const { container } = render(
+      <MediaImage src="/banners/campaign-cm-channel.webp" alt="بنر" />,
+    );
+    const img = container.querySelector('img');
+    expect(img).toHaveAttribute('loading', 'lazy');
+    expect(img).not.toHaveAttribute('fetchpriority', 'low');
+  });
+
   it('rewrites legacy cover png/jpg paths to webp', () => {
     const { container } = render(
       <MediaImage src="/covers/ps-halo-campaign-evolved.png" alt="Halo" />,
@@ -30,6 +39,22 @@ describe('MediaImage', () => {
     const img = container.querySelector('img');
     expect(img).toHaveAttribute('src', '/covers/ps-halo-campaign-evolved.webp');
     expect(img).toHaveAttribute('loading', 'lazy');
+  });
+
+  it('serves media covers with a 400w srcset candidate', () => {
+    const { container } = render(
+      <MediaImage
+        src="/media/covers/ps-doom-eternal-fe1bd5b40a.webp"
+        alt="DOOM Eternal"
+      />,
+    );
+    const img = container.querySelector('img');
+    expect(img.getAttribute('srcset')).toContain(
+      'ps-doom-eternal-fe1bd5b40a-400.webp 400w',
+    );
+    expect(img.getAttribute('srcset')).toContain(
+      'ps-doom-eternal-fe1bd5b40a.webp 600w',
+    );
   });
 
   it('falls back from missing cover webp to jpg', () => {

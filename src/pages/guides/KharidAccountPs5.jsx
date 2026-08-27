@@ -199,7 +199,7 @@ export default function KharidAccountPs5() {
         <p>
           از این صفحات وارد مقایسه قیمت شوید؛ هر کدام جدول فروشگاه و ظرفیت همان بازی
           را دارد. برای جی‌تی‌ای ۶ مسیر کامل خرید قانونی — ادیشن، ظرفیت، جدول — در{' '}
-          <Link to="/guides/gta-6" className="link-accent">
+          <Link to="/landing/gta6" className="link-accent">
             راهنمای جی‌تی‌ای ۶
           </Link>{' '}
           است.
@@ -244,7 +244,7 @@ export default function KharidAccountPs5() {
           <Link to="/games" className="btn-accent">
             رفتن به کاتالوگ PS5
           </Link>
-          <Link to="/guides/gta-6" className="btn-plain">
+          <Link to="/landing/gta6" className="btn-plain">
             ویژه جی‌تی‌ای ۶
           </Link>
           <Link to="/about" className="btn-plain">

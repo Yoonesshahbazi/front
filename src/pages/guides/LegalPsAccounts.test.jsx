@@ -35,7 +35,7 @@ describe('LegalPsAccounts landing', () => {
     expect(screen.getByText('Coremega اکانت می‌فروشد؟')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'راهنمای GTA 6' })).toHaveAttribute(
       'href',
-      '/guides/gta-6',
+      '/landing/gta6',
     );
     expect(
       screen.getByRole('link', { name: 'جدول قیمت اکانت قانونی' }),

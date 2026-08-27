@@ -24,6 +24,8 @@ export default function Seo({
   noindex = false,
   ogType = 'website',
   preloadImage,
+  preloadSrcSet,
+  preloadSizes,
   /** Origins to <link rel="preconnect"> — keep homepage-only to avoid unused hints. */
   preconnect = [],
 }) {
@@ -54,6 +56,8 @@ export default function Seo({
           rel="preload"
           as="image"
           href={preload}
+          imageSrcSet={preloadSrcSet || undefined}
+          imageSizes={preloadSrcSet ? preloadSizes || undefined : undefined}
           type={preload.endsWith('.webp') ? 'image/webp' : undefined}
           fetchPriority="high"
         />

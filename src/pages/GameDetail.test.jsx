@@ -153,10 +153,10 @@ describe('GameDetail layout', () => {
     );
     expect(
       await screen.findByRole('link', { name: 'مسیر خرید قانونی GTA 6' }),
-    ).toHaveAttribute('href', '/guides/gta-6');
+    ).toHaveAttribute('href', '/landing/gta6');
     expect(
       screen.getByRole('link', { name: 'راهنمای جی‌تی‌ای ۶' }),
-    ).toHaveAttribute('href', '/guides/gta-6');
+    ).toHaveAttribute('href', '/landing/gta6');
     expect(screen.getByText('جی‌تی‌ای ۶ کی منتشر می‌شود؟')).toBeInTheDocument();
     expect(screen.getByText(/۱۹ نوامبر ۲۰۲۶/)).toBeInTheDocument();
     expect(screen.getByText('استاندارد بگیرم یا Ultimate؟')).toBeInTheDocument();
@@ -199,7 +199,7 @@ describe('GameDetail layout', () => {
     expect(await screen.findByTestId('gta6-legal-path')).toBeInTheDocument();
     expect(
       screen.getByRole('link', { name: 'راهنمای مسیر خرید GTA 6' }),
-    ).toHaveAttribute('href', '/guides/gta-6');
+    ).toHaveAttribute('href', '/landing/gta6');
     await waitFor(() => {
       expect(screen.queryByText(/حضوری ·/)).toBeNull();
     });

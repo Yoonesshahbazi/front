@@ -18,7 +18,7 @@ import {
   isGta6GameId,
   shouldNoindexGamePage,
 } from '../src/utils/pageSeo.js';
-import { howToJsonLd } from '../src/utils/jsonld.js';
+import { gameProductJsonLd, howToJsonLd } from '../src/utils/jsonld.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -54,7 +54,7 @@ const STATIC = [
       { href: '/guides/fc-27', label: 'فیفا ۲۷ / FC 27' },
       { href: '/guides/ps-account-capacities', label: 'راهنمای ظرفیت ۱، ۲، ۳' },
       { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
-      { href: '/guides/gta-6', label: 'جی‌تی‌ای ۶ / GTA 6' },
+      { href: '/landing/gta6', label: 'جی‌تی‌ای ۶ / GTA 6' },
       { href: '/about', label: 'درباره ما' },
       { href: '/blog', label: 'بلاگ' },
     ],
@@ -75,7 +75,7 @@ const STATIC = [
       { href: '/store/dragonshop', label: 'دراگون شاپ' },
       { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
       { href: '/guides/fc-27', label: 'فیفا ۲۷ / FC 27' },
-      { href: '/guides/gta-6', label: 'جی‌تی‌ای ۶ / GTA 6' },
+      { href: '/landing/gta6', label: 'جی‌تی‌ای ۶ / GTA 6' },
       { href: '/game/ps-gta6', label: 'قیمت اکانت GTA 6' },
       { href: '/guides/ps-account-capacities', label: 'ظرفیت ۱، ۲، ۳ چیست؟' },
       { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
@@ -228,7 +228,7 @@ const STATIC = [
       { href: '/games', label: 'مقایسه قیمت بازی‌ها' },
       { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
       { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
-      { href: '/guides/gta-6', label: 'خرید قانونی جی‌تی‌ای ۶' },
+      { href: '/landing/gta6', label: 'خرید قانونی جی‌تی‌ای ۶' },
       { href: '/game/ps-gta6', label: 'جدول قیمت GTA 6' },
       { href: '/about', label: 'درباره Coremega' },
     ],
@@ -244,12 +244,30 @@ const STATIC = [
     ],
   },
   {
-    path: '/guides/gta-6',
-    title: 'جی‌تی‌ای ۶ (GTA 6 / GTA VI) | قیمت اکانت قانونی و زمان انتشار | Coremega',
+    path: '/landing/gta6',
+    title: 'انتشار جی‌تی‌ای ۶ | پیش‌فروش، لوسیا و قیمت اکانت GTA 6 | Coremega',
     description:
-      'جی‌تی‌ای ۶ (GTA 6 / GTA VI): تاریخ ۱۹ نوامبر ۲۰۲۶، استاندارد ۷۹.۹۹ و آلتیمیت ۹۹.۹۹ دلار، PC با تأخیر، قیمت اکانت قانونی و ظرفیت در Coremega.',
-    h1: 'جی‌تی‌ای ۶ (GTA 6 / GTA VI)',
+      'انتشار جی‌تی‌ای ۶ (GTA 6) ۱۹ نوامبر ۲۰۲۶ است. پیش‌فروش و پاداش راکستار، لوسیا و جیسون، قیمت اکانت قانونی را اینجا جمع کردیم.',
+    h1: 'خوش آمدید به جی‌تی‌ای ۶ (GTA 6 / GTA VI)',
     image: `${SITE}/banners/gta-6.webp`,
+    sections: [
+      {
+        h2: 'سیستم‌های GTA VI',
+        p: 'هشت سیستم نگاه تمدیدشده رسمی: جفت لوسیا و جیسون، تعامل با دنیا، Wanted شش‌ستاره، Waink، Combat و Focus، Criminal Profile، فعالیت فرعی، Vice City زنده.',
+      },
+      {
+        h2: 'انتشار جی‌تی‌ای ۶ کی است؟',
+        p: 'انتشار جی‌تی‌ای ۶ (GTA 6 / GTA VI) طبق اعلام Rockstar روز ۱۹ نوامبر ۲۰۲۶ است؛ حدود ۲۸ آبان ۱۴۰۵ روی PlayStation 5 و Xbox Series X|S. نسخه PC همزمان نمی‌آید.',
+      },
+      {
+        h2: 'پیش‌فروش GTA 6 و پاداش راکستار',
+        p: 'پیش‌فروش رسمی راکستار تا ۲۰ نوامبر ۲۰۲۶ بسته Vintage Vice City Pack می‌دهد. پیش‌فروش اکانت قانونی در فروشگاه‌های ایران را از جدول قیمت چک کن؛ تا آفر نباشد عدد تومان نساز.',
+      },
+      {
+        h2: 'لوسیا در جی‌تی‌ای ۶',
+        p: 'لوسیا (Lucia) یکی از دو شخصیت اصلی رسمی GTA 6 است، کنار Jason. تریلرهای Rockstar و نگاه تمدیدشده این را تأیید کرده‌اند. تعویض Lucia و Jason را در خبر جدا بخوان.',
+      },
+    ],
     paragraphs: [
       'مسیر خرید قانونی GTA 6 در ایران چهار قدم است: ادیشن استاندارد یا Ultimate، ظرفیت ۱/۲/۳، جدول قیمت فروشگاه‌ها، خرید در سایت فروشگاه.',
       'راکستار دو نسخه اعلام کرده: استاندارد ۷۹.۹۹ دلار و Ultimate Edition با ۹۹.۹۹ دلار. ارتقا حدود ۲۰ دلار است. قیمت دلار رسمی با تومان فروشگاه‌های ایران یکی نیست.',
@@ -259,9 +277,11 @@ const STATIC = [
     ],
     links: [
       { href: '/game/ps-gta6', label: 'قیمت اکانت GTA 6' },
+      { href: '/blog/khabar-gta-6-taaviz-lucia-jason', label: 'تعویض Lucia و Jason در GTA 6' },
+      { href: '/blog/khabar-gta-6-gameplay-netflix', label: 'هشت سیستم GTA 6 از نگاه تمدیدشده' },
       { href: '/blog/khabar-gta-6-netflix-pasfarda', label: 'پس‌فردا GTA 6 روی نت‌فلیکس' },
+      { href: '/blog/khabar-gta-6-netflix-saat-iran', label: 'یوتیوب GTA 6؛ ساعت ایران' },
       { href: '/blog/khabar-gta-6-cyberleek-lik-rockstar', label: 'خبر لیک سایبرلیک GTA 6' },
-      { href: '/blog/gta-6-netflix-extended-look-27-mordad', label: 'نگاه تمدیدشده نت‌فلیکس' },
       { href: '/blog/khabar-gta-6-merkhasi-artesh-amerika', label: 'خبر مرخصی جی‌تی‌ای ۶ ارتش آمریکا' },
       { href: '/blog/gheymat-account-gta-6', label: 'مقاله کمپین جی‌تی‌ای ۶' },
       { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
@@ -270,8 +290,16 @@ const STATIC = [
     ],
     faq: [
       {
-        q: 'جی‌تی‌ای ۶ کی منتشر می‌شود؟',
-        a: 'طبق اعلام Rockstar، تاریخ انتشار ۱۹ نوامبر ۲۰۲۶ (حدود ۲۸ آبان ۱۴۰۵) است.',
+        q: 'انتشار جی‌تی‌ای ۶ کی است؟',
+        a: 'انتشار جی‌تی‌ای ۶ (GTA 6 / GTA VI) طبق اعلام Rockstar روز ۱۹ نوامبر ۲۰۲۶ است؛ حدود ۲۸ آبان ۱۴۰۵ روی PS5 و Xbox Series X|S.',
+      },
+      {
+        q: 'پیش فروش GTA 6 شروع شده؟',
+        a: 'راکستار تا ۲۰ نوامبر ۲۰۲۶ برای پیش‌خرید یا خرید، بسته Vintage Vice City Pack می‌دهد. پیش‌فروش اکانت قانونی را از جدول قیمت چک کن.',
+      },
+      {
+        q: 'لوسیا در جی‌تی‌ای ۶ کیست؟',
+        a: 'لوسیا (Lucia) یکی از دو شخصیت اصلی رسمی GTA 6 است، کنار Jason. لیک گیم‌پلی را با داستان رسمی قاطی نکن.',
       },
       {
         q: 'قیمت اکانت قانونی GTA 6 را از کجا ببینم؟',
@@ -289,6 +317,24 @@ const STATIC = [
         q: 'نسخه PC بازی GTA 6 کی می‌آید؟',
         a: 'روی تاریخ لانچ کنسول‌ها نمی‌آید. Rockstar هنوز تاریخ PC اعلام نکرده.',
       },
+    ],
+  },
+  {
+    path: '/blog/khabar-gta-6-gameplay-netflix',
+    title: 'هشت سیستم GTA 6 که نگاه تمدیدشده نت‌فلیکس نشان داد | Coremega',
+    description:
+      'نگاه تمدیدشده رسمی GTA 6 روی نت‌فلیکس آمد: حدود ۲۶ دقیقه گیم‌پلی از PS5. هشت سیستمی که نحوه بازی را نسبت به GTA 5 عوض می‌کند.',
+    h1: 'هشت سیستم GTA 6 که نگاه تمدیدشده نت‌فلیکس نشان داد',
+    image: `${SITE}/media/blog-media/gta6-netflix-cover.jpg`,
+    paragraphs: [
+      'راکستار ویدیوی رسمی Grand Theft Auto VI: An Extended Look را ۲۷ اوت ۲۰۲۶ اول روی نت‌فلیکس گذاشت. حدود ۲۶ دقیقه است. ضبط از PS5.',
+      'هشت سیستم: جفت Jason و Lucia، دنیای زنده، Wanted شش‌ستاره، دزدی ماشین با Waink، Combat و Focus، Criminal Profile، فعالیت فرعی، و Vice City زنده.',
+      'مسیر خرید عوض نشده. ادیشن و ظرفیت را مشخص کن، بعد قیمت فروشگاه را در Coremega مقایسه کن. کورمگا فروشنده نیست.',
+    ],
+    links: [
+      { href: '/game/ps-gta6', label: 'جدول قیمت GTA 6' },
+      { href: '/landing/gta6', label: 'لندینگ جی‌تی‌ای ۶' },
+      { href: '/blog/gheymat-account-gta-6', label: 'مقاله کمپین جی‌تی‌ای ۶' },
     ],
   },
   {
@@ -347,7 +393,7 @@ const STATIC = [
       { href: '/games', label: 'مقایسه قیمت اکانت قانونی' },
       { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
       { href: '/guides/ps-account-capacities', label: 'ظرفیت ۱، ۲ و ۳' },
-      { href: '/guides/gta-6', label: 'راهنمای GTA 6' },
+      { href: '/landing/gta6', label: 'راهنمای GTA 6' },
       { href: '/game/ps-gta6', label: 'جدول قیمت اکانت قانونی GTA 6' },
       { href: '/blog', label: 'راهنمای خرید در بلاگ' },
       { href: '/about', label: 'درباره Coremega' },
@@ -473,6 +519,12 @@ function faqLd(items) {
 }
 
 function staticBodyHtml(page) {
+  const sections = (page.sections || [])
+    .map(
+      (s) =>
+        `<section><h2>${escapeHtml(s.h2)}</h2><p>${escapeHtml(s.p)}</p></section>`,
+    )
+    .join('\n');
   const paras = (page.paragraphs || [])
     .map((p) => `<p>${escapeHtml(p)}</p>`)
     .join('\n');
@@ -491,6 +543,7 @@ function staticBodyHtml(page) {
   return `
     <div id="seo-static" data-seo-static="1" style="max-width:42rem;margin:1.5rem auto;padding:0 1rem;font-family:Tahoma,Vazirmatn,sans-serif;line-height:1.8;color:#f3f3f6;background:#1b1b1d">
       <h1 style="font-size:1.5rem;margin:0 0 1rem">${escapeHtml(page.h1 || page.title)}</h1>
+      ${sections}
       ${paras}
       ${faq ? `<h2>سوالات پرتکرار</h2>${faq}` : ''}
       ${links ? `<ul>${links}</ul>` : ''}
@@ -573,7 +626,7 @@ function gta6HowToLd() {
       {
         name: 'ادیشن',
         text: 'استاندارد ۷۹.۹۹ یا Ultimate ۹۹.۹۹ دلار؛ اسم ادیشن را با آفر فروشگاه یکی کن.',
-        url: '/guides/gta-6#gta6-editions-heading',
+        url: '/landing/gta6#gta6-editions-heading',
       },
       {
         name: 'ظرفیت',
@@ -641,7 +694,7 @@ function gameBodyHtml(g) {
         <li><a href="${SITE}/games">همه بازی‌های آنلاین</a></li>
         <li><a href="${SITE}/guides/kharid-account-ps5">خرید اکانت PS5</a></li>
         ${g.id === 'ps-ea-fc-27' ? `<li><a href="${SITE}/guides/fc-27">فیفا ۲۷ / FC 27 / FIFA 27</a></li>` : ''}
-        ${gta ? `<li><a href="${SITE}/guides/gta-6">جی‌تی‌ای ۶ / GTA 6</a></li>` : ''}
+        ${gta ? `<li><a href="${SITE}/landing/gta6">جی‌تی‌ای ۶ / GTA 6</a></li>` : ''}
         <li><a href="${SITE}/guides/legal-ps-accounts">اکانت قانونی چیست؟</a></li>
         <li><a href="${SITE}/about">درباره Coremega</a></li>
         <li><a href="${SITE}/blog">بلاگ</a></li>
@@ -661,7 +714,7 @@ function postBodyHtml(p) {
       <h1 style="font-size:1.5rem;margin:0 0 1rem">${escapeHtml(title)}</h1>
       ${excerpt ? `<p>${escapeHtml(excerpt)}</p>` : ''}
       <p>${byline}</p>
-      <p><a href="${SITE}/games">مقایسه قیمت اکانت قانونی بازی‌ها</a> · <a href="${SITE}/guides/kharid-account-ps5">خرید اکانت PS5</a> · <a href="${SITE}/guides/gta-6">جی‌تی‌ای ۶</a> · <a href="${SITE}/guides/legal-ps-accounts">اکانت قانونی</a></p>
+      <p><a href="${SITE}/games">مقایسه قیمت اکانت قانونی بازی‌ها</a> · <a href="${SITE}/guides/kharid-account-ps5">خرید اکانت PS5</a> · <a href="${SITE}/landing/gta6">جی‌تی‌ای ۶</a> · <a href="${SITE}/guides/legal-ps-accounts">اکانت قانونی</a></p>
     </div>`;
 }
 
@@ -690,6 +743,26 @@ function inject(html, page, { bodyHtml, jsonLd } = {}) {
   );
 
   const robots = page.noindex ? 'noindex, nofollow' : 'index, follow';
+  const lcpPreload =
+    page.path === '/'
+      ? `
+    <link rel="preload" as="image" href="/banners/gta6-netflix-cover-800.webp" type="image/webp" imagesrcset="/banners/gta6-netflix-cover-800.webp 800w, /banners/gta6-netflix-cover.webp 1120w" imagesizes="(max-width: 860px) 100vw, 1120px" fetchpriority="high" />`
+      : page.path === '/blog'
+        ? `
+    <link rel="preload" as="image" href="/covers/ps-ea-fc-27-v2-400.webp" type="image/webp" imagesrcset="/covers/ps-ea-fc-27-v2-400.webp 400w" imagesizes="(max-width: 899px) 50vw, 25vw" fetchpriority="high" />`
+        : '';
+  const lcpShell =
+    page.path === '/'
+      ? `
+    <div id="lcp-home-banner" style="position:absolute;top:72px;left:0;right:0;z-index:0;padding:0 1rem;pointer-events:none">
+      <img src="/banners/gta6-netflix-cover-800.webp" alt="پس‌فردا GTA 6 روی نت‌فلیکس" width="1120" height="630" fetchpriority="high" loading="eager" decoding="sync" style="display:block;width:min(1120px,100%);margin:0 auto;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:24px;background:#111"/>
+    </div>`
+      : page.path === '/blog'
+        ? `
+    <div id="lcp-blog-guide" style="position:absolute;top:72px;left:0;right:0;z-index:0;padding:1.25rem 1rem;pointer-events:none;max-width:1120px;margin:0 auto;box-sizing:border-box">
+      <img src="/covers/ps-ea-fc-27-v2-400.webp" alt="فیفا ۲۷" width="400" height="500" fetchpriority="high" loading="eager" decoding="sync" style="display:block;width:min(48%,280px);aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:22px;background:#111"/>
+    </div>`
+        : '';
   const metaBlock = `
     <meta name="description" content="${d}" />
     <meta name="robots" content="${robots}" />
@@ -707,9 +780,13 @@ function inject(html, page, { bodyHtml, jsonLd } = {}) {
     <meta name="twitter:image" content="${i}" />
     ${(jsonLd || []).map(jsonLdScript).join('\n    ')}`;
 
-  out = out.replace('</head>', `${metaBlock}\n  </head>`);
+  out = out.replace('</head>', `${metaBlock}${lcpPreload}\n  </head>`);
 
   const body = bodyHtml || staticBodyHtml(page);
+  const rootWithLcp = `${lcpShell}\n    <div id="root"></div>`;
+  if (out.includes('<div id="root"></div>')) {
+    out = out.replace('<div id="root"></div>', rootWithLcp);
+  }
   if (out.includes('id="seo-static"')) {
     out = out.replace(
       /<div id="seo-static"[\s\S]*?<\/div>/i,
@@ -717,8 +794,8 @@ function inject(html, page, { bodyHtml, jsonLd } = {}) {
     );
   } else {
     out = out.replace(
-      '<div id="root"></div>',
-      `<div id="root"></div>\n${body}`,
+      '</body>',
+      `${body}\n  </body>`,
     );
   }
   return out;
@@ -765,44 +842,13 @@ function websiteLd() {
 function productLd(g) {
   const priced = isGta6GameId(g.id) ? onlineOffersOnly(g) : g;
   const name = catalogSeoName(priced);
-  const prices = (priced.offers || [])
-    .filter((o) => o && o.inStock !== false && Number(o.price) > 0)
-    .map((o) => Number(o.price));
-  const data = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name,
-    description: (
-      isGta6GameId(priced.id)
-        ? gta6LegalPathSeoDesc()
-        : priced.description || `قیمت اکانت قانونی ${name}`
-    ).slice(0, 300),
-    sku: String(priced.id),
-    url: `${SITE}/game/${priced.id}`,
-  };
-  if (prices.length >= 2) {
-    data.offers = {
-      '@type': 'AggregateOffer',
-      priceCurrency: 'IRR',
-      lowPrice: String(Math.round(Math.min(...prices))),
-      highPrice: String(Math.round(Math.max(...prices))),
-      offerCount: String(prices.length),
-      availability: 'https://schema.org/InStock',
-      url: `${SITE}/game/${priced.id}`,
-    };
-  } else {
-    const price = priced.bestOffer?.price ?? prices[0];
-    if (price != null && Number(price) > 0) {
-      data.offers = {
-        '@type': 'Offer',
-        priceCurrency: 'IRR',
-        price: String(Math.round(Number(price))),
-        availability: 'https://schema.org/InStock',
-        url: `${SITE}/game/${priced.id}`,
-      };
-    }
-  }
-  return data;
+  return gameProductJsonLd({
+    ...priced,
+    titleFa: name,
+    description: isGta6GameId(priced.id)
+      ? gta6LegalPathSeoDesc()
+      : priced.description || `قیمت اکانت قانونی ${name}`,
+  });
 }
 
 async function mapPool(items, concurrency, fn) {

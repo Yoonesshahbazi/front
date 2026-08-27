@@ -76,7 +76,7 @@ describe('Home brand strip', () => {
     expect(screen.getByTestId('home-gta6-path')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /راهنمای جی‌تی‌ای ۶/ })).toHaveAttribute(
       'href',
-      '/guides/gta-6',
+      '/landing/gta6',
     );
     expect(
       screen.getByRole('link', { name: 'جدول قیمت اکانت قانونی' }),

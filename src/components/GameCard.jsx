@@ -7,6 +7,7 @@ import MediaImage from './MediaImage';
 import StoreFavicon from './StoreFavicon';
 import { ENABLE_CART_AND_ORDERS } from '../constants/features';
 import { gta6CanonicalGameId } from '../utils/pageSeo';
+import { GAME_CARD_SIZES } from '../utils/media';
 
 export default function GameCard({
   game,
@@ -53,7 +54,7 @@ export default function GameCard({
               alt={game.title || game.titleFa || ''}
               width={600}
               height={900}
-              sizes="(max-width: 520px) 100vw, (max-width: 960px) 33vw, 240px"
+              sizes={GAME_CARD_SIZES}
               priority={priority}
               onError={(e) => {
                 e.currentTarget.style.display = 'none';

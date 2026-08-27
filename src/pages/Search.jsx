@@ -171,7 +171,7 @@ export default function Search() {
             خرید در فروشگاه.
           </p>
           <p>
-            <Link to="/guides/gta-6">راهنمای جی‌تی‌ای ۶</Link>
+            <Link to="/landing/gta6">راهنمای جی‌تی‌ای ۶</Link>
             {' · '}
             <Link to="/game/ps-gta6">جدول قیمت /game/ps-gta6</Link>
           </p>

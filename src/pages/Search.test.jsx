@@ -98,7 +98,7 @@ describe('Search page', () => {
     expect(await screen.findByTestId('search-gta6-path')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /راهنمای جی‌تی‌ای ۶/ })).toHaveAttribute(
       'href',
-      '/guides/gta-6',
+      '/landing/gta6',
     );
     expect(screen.getByRole('link', { name: /ps-gta6/ })).toHaveAttribute(
       'href',
@@ -109,5 +109,29 @@ describe('Search page', () => {
     expect(cards[0]).toHaveAttribute('data-testid', 'game-ps-gta6');
     expect(getGame).toHaveBeenCalledWith('ps-gta6', null, { storeKind: 'online' });
     expect(screen.queryByTestId('game-ps-gta-vi')).toBeNull();
+  });
+
+  it('routes Lucia and Persian GTA 6 SEO queries to the buy-path hub', async () => {
+    search.mockResolvedValue({ results: [], count: 0 });
+    getGame.mockResolvedValue({
+      id: 'ps-gta6',
+      title: 'Grand Theft Auto VI',
+    });
+    renderSearch('/search?q=%D9%84%D9%88%D8%B3%DB%8C%D8%A7');
+    expect(await screen.findByTestId('search-gta6-path')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /راهنمای جی‌تی‌ای ۶/ })).toHaveAttribute(
+      'href',
+      '/landing/gta6',
+    );
+  });
+
+  it('does not refetch GTA 6 when search already returned the hub', async () => {
+    search.mockResolvedValue({
+      results: [{ id: 'ps-gta6', title: 'GTA 6' }],
+      count: 1,
+    });
+    renderSearch('/search?q=gta%206');
+    expect(await screen.findByTestId('game-ps-gta6')).toBeInTheDocument();
+    expect(getGame).not.toHaveBeenCalled();
   });
 });

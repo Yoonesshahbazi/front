@@ -294,7 +294,7 @@ export default function GameDetail() {
             ادیشن و ظرفیت را در راهنما مشخص کنید، بعد همین‌جا قیمت فروشگاه را ببینید.
           </p>
           <p>
-            <Link to="/guides/gta-6">راهنمای مسیر خرید GTA 6</Link>
+            <Link to="/landing/gta6">راهنمای مسیر خرید GTA 6</Link>
             {' · '}
             <Link to="/guides/ps-account-capacities">ظرفیت ۱، ۲ و ۳</Link>
             {!isPhysical && !game.bestOffer ? (
@@ -499,7 +499,7 @@ export default function GameDetail() {
               <div className="guide-step-body">
                 <h3>ادیشن</h3>
                 <p>استاندارد یا Ultimate؛ جزئیات در راهنمای جی‌تی‌ای ۶.</p>
-                <Link to="/guides/gta-6">مسیر خرید قانونی GTA 6</Link>
+                <Link to="/landing/gta6">مسیر خرید قانونی GTA 6</Link>
               </div>
             </li>
             <li className="guide-step">
@@ -558,7 +558,7 @@ export default function GameDetail() {
               {' '}
               برای زمان انتشار، ادیشن‌ها و مسیر خرید{' '}
               <strong>GTA 6 / GTA VI / جی‌تی‌ای ۶</strong> صفحهٔ{' '}
-              <Link to="/guides/gta-6">راهنمای جی‌تی‌ای ۶</Link> را ببینید.
+              <Link to="/landing/gta6">راهنمای جی‌تی‌ای ۶</Link> را ببینید.
             </>
           ) : null}
           {isFc27 ? (

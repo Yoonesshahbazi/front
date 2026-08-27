@@ -15,7 +15,8 @@ import {
 } from '../utils/guideCardCopy';
 import Seo from '../components/Seo';
 import GuideQuickLinks from '../components/GuideQuickLinks';
-import { resolveMediaUrl } from '../utils/media';
+import { BLOG_LCP_COVER, BLOG_TILE_SIZES } from '../utils/media';
+import { BLOG_LCP_GUIDE_POST } from '../constants/blogLcp';
 
 /** Buying-guide belt: seeded SEO originals only. Writer/editorial originals → news. */
 function isBuyingGuidePost(post) {
@@ -66,7 +67,10 @@ function GuideCard({ post, priority = false }) {
   const { chip, title, cta } = guideCardCopy(post);
   return (
     <Link to={`/blog/${post.slug}`} className="blog-guide-card">
-      <div className="blog-guide-card-media" aria-hidden="true">
+      <div
+        className="blog-guide-card-media"
+        aria-hidden={priority ? undefined : 'true'}
+      >
         <BlogCover src={guideCoverSrc(post)} variant="guide" priority={priority} />
       </div>
       <div className="blog-guide-card-glass">
@@ -129,6 +133,8 @@ export default function Blog() {
   const visibleRest = restNews.slice(0, Math.max(0, newsVisible - 1));
   const hasMoreNews =
     visibleRest.length < restNews.length || apiHasMore;
+  const displayGuides =
+    guides.length > 0 ? guides : loading ? [BLOG_LCP_GUIDE_POST] : [];
 
   const loadMore = async () => {
     if (loadingMore || !hasMoreNews) return;
@@ -160,11 +166,8 @@ export default function Blog() {
     }
   };
 
-  const lcpSrc = guides[0]
-    ? resolveMediaUrl(guideCoverSrc(guides[0]))
-    : hero
-      ? resolveMediaUrl(hero.coverImage)
-      : '';
+  const lcpSrc = BLOG_LCP_COVER;
+  const lcpSrcSet = `${BLOG_LCP_COVER} 400w`;
 
   return (
     <div className="page blog-page">
@@ -172,7 +175,9 @@ export default function Blog() {
         title="بلاگ"
         description="اخبار بازی و راهنمای خرید اکانت قانونی — بازنویسی از منابع معتبر و راهنماهای Coremega."
         path="/blog"
-        preloadImage={lcpSrc || undefined}
+        preloadImage={lcpSrc}
+        preloadSrcSet={lcpSrcSet}
+        preloadSizes={BLOG_TILE_SIZES}
       />
       <header className="section-head">
         <div>
@@ -182,6 +187,31 @@ export default function Blog() {
           </p>
         </div>
       </header>
+
+      {displayGuides.length > 0 ? (
+        <section className="blog-guides-section" aria-labelledby="blog-guides-title">
+          <div className="section-head">
+            <div>
+              <h2 id="blog-guides-title">راهنمای خرید اکانت قانونی</h2>
+              <p className="muted">
+                چک‌لیست و راهنمای ظرفیت قبل از مقایسه قیمت — نوشتهٔ تیم Coremega
+              </p>
+            </div>
+          </div>
+          <GuideQuickLinks />
+          <div
+            className="blog-guides-belt"
+            role="list"
+            aria-label="راهنماهای خرید — بکشید تا بقیه را ببینید"
+          >
+            {displayGuides.map((post, i) => (
+              <div key={post.slug} className="blog-guides-belt-item" role="listitem">
+                <GuideCard post={post} priority={i === 0} />
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       {loading ? (
         <div className="loading blog-page-loading">در حال بارگذاری...</div>
@@ -194,75 +224,50 @@ export default function Blog() {
           actionTo="/"
           actionClassName="btn-ghost"
         />
-      ) : (
+      ) : news.length > 0 ? (
         <>
-          {guides.length > 0 ? (
-            <section className="blog-guides-section" aria-labelledby="blog-guides-title">
-              <div className="section-head">
-                <div>
-                  <h2 id="blog-guides-title">راهنمای خرید اکانت قانونی</h2>
-                  <p className="muted">
-                    چک‌لیست و راهنمای ظرفیت قبل از مقایسه قیمت — نوشتهٔ تیم Coremega
-                  </p>
-                </div>
-              </div>
-              <GuideQuickLinks />
-              <div
-                className="blog-guides-belt"
-                role="list"
-                aria-label="راهنماهای خرید — بکشید تا بقیه را ببینید"
-              >
-                {guides.map((post, i) => (
-                  <div key={post.slug} className="blog-guides-belt-item" role="listitem">
-                    <GuideCard post={post} priority={i === 0} />
-                  </div>
-                ))}
-              </div>
-            </section>
-          ) : null}
-
-          {news.length > 0 ? (
-            <>
-              <header className="section-head">
-                <div>
-                  <h2>اخبار بازی</h2>
-                  <p className="muted">بازنویسی فارسی از منابع معتبر</p>
-                </div>
-              </header>
-              {hero ? (
-                <Link to={`/blog/${hero.slug}`} className="blog-hero">
-                  <div className="blog-hero-cover">
-                    <BlogCover src={hero.coverImage} variant="hero" priority={!guides.length} />
-                  </div>
-                  <div className="blog-hero-body">
-                    <span className="blog-card-meta">{relativeHint(hero.publishedAt)}</span>
-                    <h2>{shortBlogTitle(hero.titleFa || hero.title, 68)}</h2>
-                    <p>{hero.excerptFa || hero.excerpt}</p>
-                  </div>
-                </Link>
-              ) : null}
-              <div className="blog-grid">
-                {visibleRest.map((post) => (
-                  <PostCard key={post.slug} post={post} />
-                ))}
-              </div>
-            </>
-          ) : null}
-
-          {hasMoreNews ? (
-            <div className="blog-load-more">
-              <button
-                type="button"
-                className="btn-ghost"
-                onClick={loadMore}
-                disabled={loadingMore}
-              >
-                {loadingMore ? 'در حال بارگذاری...' : 'مطالب بیشتر'}
-              </button>
+          <header className="section-head">
+            <div>
+              <h2>اخبار بازی</h2>
+              <p className="muted">بازنویسی فارسی از منابع معتبر</p>
             </div>
+          </header>
+          {hero ? (
+            <Link to={`/blog/${hero.slug}`} className="blog-hero">
+              <div className="blog-hero-cover">
+                <BlogCover
+                  src={hero.coverImage}
+                  variant="hero"
+                  priority={!displayGuides.length}
+                />
+              </div>
+              <div className="blog-hero-body">
+                <span className="blog-card-meta">{relativeHint(hero.publishedAt)}</span>
+                <h2>{shortBlogTitle(hero.titleFa || hero.title, 68)}</h2>
+                <p>{hero.excerptFa || hero.excerpt}</p>
+              </div>
+            </Link>
           ) : null}
+          <div className="blog-grid">
+            {visibleRest.map((post) => (
+              <PostCard key={post.slug} post={post} />
+            ))}
+          </div>
         </>
-      )}
+      ) : null}
+
+      {!loading && hasMoreNews ? (
+        <div className="blog-load-more">
+          <button
+            type="button"
+            className="btn-ghost"
+            onClick={loadMore}
+            disabled={loadingMore}
+          >
+            {loadingMore ? 'در حال بارگذاری...' : 'مطالب بیشتر'}
+          </button>
+        </div>
+      ) : null}
     </div>
   );
 }

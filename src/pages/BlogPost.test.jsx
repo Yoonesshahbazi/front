@@ -126,6 +126,65 @@ describe('BlogPost GTA 6 countdown', () => {
       expect(ld.some((obj) => obj['@type'] === 'NewsArticle')).toBe(true);
     });
 
+    it('keeps the GTA 6 gameplay Extended Look story indexable and labeled as news', async () => {
+      api.getBlogPost.mockResolvedValue({
+        slug: 'khabar-gta-6-gameplay-netflix',
+        titleFa: 'هشت سیستم GTA 6 که نگاه تمدیدشده نت‌فلیکس نشان داد',
+        excerptFa: 'نگاه تمدیدشده رسمی',
+        bodyFa: '<p class="blog-lead">خبر</p><p class="blog-story-punch"><strong>Waink و Wanted.</strong></p>',
+        sourceUrl: 'https://coremega.ir/original/khabar-gta-6-gameplay-netflix',
+        publishedAt: '2026-08-28T00:00:00Z',
+        isPublished: true,
+      });
+      const { container } = renderPost('khabar-gta-6-gameplay-netflix');
+      await screen.findByRole('heading', {
+        name: 'هشت سیستم GTA 6 که نگاه تمدیدشده نت‌فلیکس نشان داد',
+      });
+      expect(screen.getByText('خبر Coremega')).toBeInTheDocument();
+      expect(
+        await screen.findByRole('link', { name: 'خبر اصلی انتشار جی‌تی‌ای ۶' }),
+      ).toHaveAttribute('href', '/landing/gta6');
+      const ld = [...container.querySelectorAll('script[type="application/ld+json"]')].map(
+        (el) => JSON.parse(el.textContent || '{}'),
+      );
+      expect(ld.some((obj) => obj['@type'] === 'NewsArticle')).toBe(true);
+    });
+
+    it('renders the gameplay post from static fallback when the API 404s', async () => {
+      api.getBlogPost.mockRejectedValue(new Error('مطلب پیدا نشد'));
+      renderPost('khabar-gta-6-gameplay-netflix');
+      await screen.findByRole('heading', {
+        name: 'هشت سیستم GTA 6 که نگاه تمدیدشده نت‌فلیکس نشان داد',
+      });
+      expect(screen.getAllByText(/Waink/).length).toBeGreaterThan(0);
+      expect(screen.getByRole('link', { name: 'لندینگ جی‌تی‌ای ۶' })).toHaveAttribute(
+        'href',
+        '/landing/gta6',
+      );
+      expect(screen.queryByText('مطلب پیدا نشد')).toBeNull();
+    });
+
+    it('keeps the GTA 6 Iran-time Netflix watch story indexable and labeled as news', async () => {
+      api.getBlogPost.mockResolvedValue({
+        slug: 'khabar-gta-6-netflix-saat-iran',
+        titleFa: 'نگاه تمدیدشده GTA 6؛ یوتیوب ۴:۳۰ بامداد ایران',
+        excerptFa: 'ساعت ایران',
+        bodyFa: '<p class="blog-lead">خبر</p><p class="blog-story-punch"><strong>۲۲:۳۰ و ۴:۳۰.</strong></p>',
+        sourceUrl: 'https://coremega.ir/original/khabar-gta-6-netflix-saat-iran',
+        publishedAt: '2026-08-27T00:00:00Z',
+        isPublished: true,
+      });
+      const { container } = renderPost('khabar-gta-6-netflix-saat-iran');
+      await screen.findByRole('heading', {
+        name: 'نگاه تمدیدشده GTA 6؛ یوتیوب ۴:۳۰ بامداد ایران',
+      });
+      expect(screen.getByText('خبر Coremega')).toBeInTheDocument();
+      const ld = [...container.querySelectorAll('script[type="application/ld+json"]')].map(
+        (el) => JSON.parse(el.textContent || '{}'),
+      );
+      expect(ld.some((obj) => obj['@type'] === 'NewsArticle')).toBe(true);
+    });
+
     it('keeps the GTA 6 army story indexable and labeled as news', async () => {
       api.getBlogPost.mockResolvedValue({
         slug: 'khabar-gta-6-merkhasi-artesh-amerika',
@@ -145,6 +204,63 @@ describe('BlogPost GTA 6 countdown', () => {
         (el) => JSON.parse(el.textContent || '{}'),
       );
       expect(ld.some((obj) => obj['@type'] === 'NewsArticle')).toBe(true);
+    });
+
+    it('connects GTA 6 original news to the release hub', async () => {
+      api.getBlogPost.mockResolvedValue({
+        slug: 'khabar-gta-6-taaviz-lucia-jason',
+        titleFa: 'تعویض Lucia و Jason وسط تعقیب GTA 6 چطوره؟',
+        excerptFa: 'تعویض شخصیت',
+        bodyFa: '<p class="blog-lead">خبر</p>',
+        sourceUrl: 'https://coremega.ir/original/khabar-gta-6-taaviz-lucia-jason',
+        publishedAt: '2026-08-27T00:00:00Z',
+        isPublished: true,
+      });
+      renderPost('khabar-gta-6-taaviz-lucia-jason');
+      expect(
+        await screen.findByRole('link', { name: 'خبر اصلی انتشار جی‌تی‌ای ۶' }),
+      ).toHaveAttribute('href', '/landing/gta6');
+    });
+
+    it('does not show the republish catalog CTA on translated posts', async () => {
+      api.getBlogPost.mockResolvedValue({
+        slug: 'gta-6-leaks-c170f861',
+        titleFa: 'GTA 6 Leaks',
+        bodyFa: '<p class="blog-lead">لیک</p>',
+        sourceUrl: 'https://www.gamesradar.com/gta-6-leaks/',
+        siteNameFa: 'گیمزرادار',
+        publishedAt: '2026-08-20T00:00:00Z',
+        isPublished: true,
+      });
+      renderPost('gta-6-leaks-c170f861');
+      await screen.findByRole('heading', { name: 'GTA 6 Leaks' });
+      expect(
+        screen.queryByText(/بازنشر\/ترجمه در Coremega/),
+      ).toBeNull();
+      expect(
+        screen.queryByText(/قیمت اکانت را در کاتالوگ ما مقایسه کنید/),
+      ).toBeNull();
+    });
+
+    it('renders the X post link inside the white-box wrapper', async () => {
+      api.getBlogPost.mockResolvedValue({
+        slug: 'gta-6-leaks-c170f861',
+        titleFa: 'GTA 6 Leaks',
+        bodyFa:
+          '<p class="blog-lead">لیک</p>'
+          + '<p class="blog-x-post"><a href="https://twitter.com/StopKilingGames/status/2089892615923622375?s=20" target="_blank" rel="noopener noreferrer">پُست در ایکس</a></p>',
+        sourceUrl: 'https://www.gamespot.com/articles/gta-6-leaks',
+        publishedAt: '2026-08-20T00:00:00Z',
+        isPublished: true,
+      });
+      const { container } = renderPost('gta-6-leaks-c170f861');
+      const link = await screen.findByRole('link', { name: 'پُست در ایکس' });
+      expect(link).toHaveAttribute(
+        'href',
+        'https://twitter.com/StopKilingGames/status/2089892615923622375?s=20',
+      );
+      expect(container.querySelector('.blog-x-post')).toBeTruthy();
+      expect(screen.queryByText('پُست در توییتر')).toBeNull();
     });
 
     it('renders Battlefield story blocks from HTML', async () => {
@@ -204,6 +320,59 @@ describe('Cyberleek slug redirect', () => {
       const rule = vercel.redirects.find((r) => r.source === source);
       expect(rule, source).toMatchObject({
         destination: '/blog/khabar-gta-6-cyberleek-lik-rockstar',
+        permanent: true,
+      });
+    }
+  });
+
+    it('301s the old Netflix look article to the live countdown story', () => {
+      for (const source of [
+        '/blog/gta-6-netflix-extended-look-27-mordad',
+        '/blog/gta-6-netflix-extended-look-27-mordad/',
+      ]) {
+        const rule = vercel.redirects.find((r) => r.source === source);
+        expect(rule, source).toMatchObject({
+          destination: '/blog/khabar-gta-6-netflix-pasfarda',
+          permanent: true,
+        });
+      }
+    });
+
+    it('301s the hashed Lucia leak to the indexable news slug', () => {
+      for (const source of ['/blog/gta-6-60b32619', '/blog/gta-6-60b32619/']) {
+        const rule = vercel.redirects.find((r) => r.source === source);
+        expect(rule, source).toMatchObject({
+          destination: '/blog/khabar-gta-6-lucia-katesin',
+          permanent: true,
+        });
+      }
+    });
+
+    it('301s the hashed Netflix watch-guide crawl to the Iran-time news slug', () => {
+      for (const source of ['/blog/gta-6-8ad08b98', '/blog/gta-6-8ad08b98/']) {
+        const rule = vercel.redirects.find((r) => r.source === source);
+        expect(rule, source).toMatchObject({
+          destination: '/blog/khabar-gta-6-netflix-saat-iran',
+          permanent: true,
+        });
+      }
+    });
+
+    it('301s the hashed protagonist-switch leak to the indexable news slug', () => {
+      for (const source of ['/blog/gta-6-d327e1b8', '/blog/gta-6-d327e1b8/']) {
+        const rule = vercel.redirects.find((r) => r.source === source);
+        expect(rule, source).toMatchObject({
+          destination: '/blog/khabar-gta-6-taaviz-lucia-jason',
+          permanent: true,
+        });
+      }
+    });
+
+    it('301s the Kotaku RSS stub to the Netflix news post', () => {
+    for (const source of ['/blog/gta-6-8909eb21', '/blog/gta-6-8909eb21/']) {
+      const rule = vercel.redirects.find((r) => r.source === source);
+      expect(rule, source).toMatchObject({
+        destination: '/blog/khabar-gta-6-netflix-pasfarda',
         permanent: true,
       });
     }

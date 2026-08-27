@@ -73,4 +73,13 @@ describe('sanitizeHtml', () => {
     expect(out).toContain('blog-story-beats');
     expect(out).toContain('Pax Armata');
   });
+
+  it('keeps the X post white-box wrapper', () => {
+    const out = sanitizeHtml(
+      '<p class="blog-x-post"><a href="https://twitter.com/StopKilingGames/status/2089892615923622375?s=20" target="_blank" rel="noopener noreferrer">پُست در ایکس</a></p>',
+    );
+    expect(out).toContain('blog-x-post');
+    expect(out).toContain('پُست در ایکس');
+    expect(out).toContain('twitter.com/StopKilingGames/status/2089892615923622375');
+  });
 });

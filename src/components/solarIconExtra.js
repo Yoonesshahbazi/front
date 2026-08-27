@@ -15,6 +15,9 @@ import UserPlusLinear from '../assets/icons/user-plus-linear.svg?react';
 import UserPlusBold from '../assets/icons/user-plus-bold.svg?react';
 import CopyLinear from '../assets/icons/copy-linear.svg?react';
 import CopyBold from '../assets/icons/copy-bold.svg?react';
+import SettingsLinear from '../assets/icons/settings-linear.svg?react';
+import WidgetLinear from '../assets/icons/widget-2-linear.svg?react';
+import WidgetBold from '../assets/icons/widget-2-bold.svg?react';
 
 export const EXTRA_ICONS = {
   orders: { linear: OrdersLinear, bold: OrdersBold },
@@ -25,4 +28,6 @@ export const EXTRA_ICONS = {
   dislike: { linear: DislikeLinear, bold: DislikeBold },
   invite: { linear: UserPlusLinear, bold: UserPlusBold },
   copy: { linear: CopyLinear, bold: CopyBold },
+  settings: { linear: SettingsLinear, bold: SettingsLinear },
+  widget: { linear: WidgetLinear, bold: WidgetBold },
 };

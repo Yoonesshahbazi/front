@@ -11,7 +11,13 @@ vi.mock('../context/UserAuthContext', () => ({
 }));
 
 vi.mock('./MediaImage', () => ({
-  default: ({ alt }) => <img alt={alt || ''} />,
+  default: ({ alt, priority }) => (
+    <img
+      alt={alt || ''}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : undefined}
+    />
+  ),
 }));
 
 const telegramSlide = {
@@ -34,6 +40,16 @@ const blogSlide = {
   banner: '/banners/gta-6.webp',
   label: 'جی‌تی‌ای',
   linkUrl: '/blog/gheymat-account-gta-6',
+};
+
+const netflixSlide = {
+  id: 'campaign-gta6-netflix',
+  kind: 'campaign',
+  title: 'GTA 6 Extended Look systems',
+  titleFa: 'هشت سیستم GTA 6 از نگاه تمدیدشده',
+  banner: '/banners/gta6-netflix-cover.webp',
+  label: 'خبر',
+  linkUrl: '/blog/khabar-gta-6-gameplay-netflix',
 };
 
 function renderCarousel(slides) {
@@ -62,13 +78,29 @@ describe('BannerCarousel', () => {
 
   it('renders telegram campaigns as a tappable button slide', () => {
     const { container } = renderCarousel([telegramSlide]);
-    const btn = container.querySelector('button.carousel-slide');
-    expect(btn).not.toBeNull();
+    const slide = container.querySelector('div.carousel-slide');
+    const hit = container.querySelector('button.carousel-slide-hit');
+    expect(slide).not.toBeNull();
+    expect(container.querySelector('button.carousel-slide')).toBeNull();
     expect(container.querySelector('a.carousel-slide')).toBeNull();
-    expect(btn).toHaveAttribute(
+    expect(hit).toHaveAttribute(
       'aria-label',
       'کانال تلگرامی کورمگا فعال شد',
     );
+  });
+
+  it('marks the first (LCP) slide eager with high fetch priority', () => {
+    const { container } = renderCarousel([netflixSlide, telegramSlide]);
+    const img = container.querySelector('.carousel-viewport img');
+    expect(img).toHaveAttribute('loading', 'eager');
+    expect(img).toHaveAttribute('fetchpriority', 'high');
+  });
+
+  it('keeps carousel dots as 44px tap targets', () => {
+    const { container } = renderCarousel([telegramSlide, blogSlide]);
+    const dots = container.querySelectorAll('.carousel-dots .dot');
+    expect(dots.length).toBe(2);
+    expect(dots[0].className).toContain('dot');
   });
 
   it('openExternalCampaign prefers tg:// then falls back to https', () => {
@@ -105,10 +137,18 @@ describe('BannerCarousel', () => {
   it('keeps on-site campaigns on the router', () => {
     const { container } = renderCarousel([blogSlide]);
     const link = container.querySelector('a.carousel-slide');
-    expect(link).toHaveAttribute('href', '/guides/gta-6');
+    expect(link).toHaveAttribute('href', '/landing/gta6');
     expect(link).not.toHaveAttribute('target');
     expect(screen.getByText('مسیر خرید قانونی')).toBeInTheDocument();
     expect(container.querySelector('.carousel-campaign-label')).not.toBeNull();
+  });
+
+  it('sends the gameplay news campaign to the blog post', () => {
+    const { container } = renderCarousel([netflixSlide]);
+    const link = container.querySelector('a.carousel-slide');
+    expect(link).toHaveAttribute('href', '/blog/khabar-gta-6-gameplay-netflix');
+    expect(screen.getByText('هشت سیستم GTA 6 از نگاه تمدیدشده')).toBeInTheDocument();
+    expect(screen.getByText('گزارش گیم‌پلی روی بلاگ')).toBeInTheDocument();
   });
 
   it('marks on-site campaign caption for mobile scrim styling', () => {

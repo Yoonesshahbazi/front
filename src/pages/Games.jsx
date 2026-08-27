@@ -99,7 +99,7 @@ export default function Games({ storeKind = 'online' }) {
                 راهنمای خرید اکانت PS5
               </Link>
               {' · '}
-              <Link to="/guides/gta-6" className="link-accent">
+              <Link to="/landing/gta6" className="link-accent">
                 مسیر خرید GTA 6
               </Link>
               {' · '}

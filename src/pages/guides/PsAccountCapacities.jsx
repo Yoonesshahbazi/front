@@ -86,7 +86,7 @@ export default function PsAccountCapacities() {
             جدول قیمت GTA 6
           </Link>
           . مسیر کامل:{' '}
-          <Link to="/guides/gta-6" className="link-accent">
+          <Link to="/landing/gta6" className="link-accent">
             خرید قانونی جی‌تی‌ای ۶
           </Link>
           .
@@ -139,7 +139,7 @@ export default function PsAccountCapacities() {
             اکانت قانونی چیست؟
           </Link>
           {' · '}
-          <Link to="/guides/gta-6" className="link-accent">
+          <Link to="/landing/gta6" className="link-accent">
             جی‌تی‌ای ۶
           </Link>
           {' · '}

@@ -15,8 +15,8 @@ import Seo from '../components/Seo';
 import JsonLd from '../components/JsonLd';
 import { organizationJsonLd, websiteJsonLd } from '../utils/jsonld';
 import { formatSyncDateTime } from '../utils/formatSync';
-import { resolveMediaUrl } from '../utils/media';
-import { HOME_LCP_BANNER } from '../constants/homeLcp';
+import { bannerSrcSet, resolveMediaUrl } from '../utils/media';
+import { homeLcpBanner, homeLcpSlide, mergeHomeBanners } from '../constants/homeLcp';
 import { FEATURED_ONLINE_STORES } from '../constants/stores';
 import { deferUntilIdle } from '../utils/deferUntilIdle';
 import { homeVisibleGameCount } from '../utils/homePaint';
@@ -38,7 +38,7 @@ export default function Home() {
   const { isAuthenticated, loading: authLoading } = useUserAuth();
   const [filter, setFilter] = useState(DEFAULT_HOME_FILTER);
   const [games, setGames] = useState([]);
-  const [banners, setBanners] = useState([]);
+  const [banners, setBanners] = useState(() => [homeLcpSlide()]);
   const [stores, setStores] = useState([]);
   const [blogPosts, setBlogPosts] = useState([]);
   const [syncMeta, setSyncMeta] = useState(null);
@@ -49,7 +49,7 @@ export default function Home() {
   // so <link rel=preload> is present from the first React paint (and index.html).
   const lcpBanner = banners[0]?.banner
     ? resolveMediaUrl(banners[0].banner)
-    : HOME_LCP_BANNER;
+    : homeLcpBanner();
 
   useEffect(() => {
     let alive = true;
@@ -63,7 +63,7 @@ export default function Home() {
         api.getSyncMeta().catch(() => null),
       ]);
       if (!alive) return;
-      setBanners(Array.isArray(bannerList) ? bannerList : []);
+      setBanners(mergeHomeBanners(bannerList));
       setStores(Array.isArray(storeList) ? storeList : storeList?.results || []);
       setBlogPosts(Array.isArray(blogList) ? blogList : []);
       setSyncMeta(sync && typeof sync === 'object' ? sync : null);
@@ -117,6 +117,8 @@ export default function Home() {
         description="مقایسه قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس بین فروشگاه‌های واقعی — قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید."
         path="/"
         preloadImage={lcpBanner || undefined}
+        preloadSrcSet={lcpBanner ? bannerSrcSet(lcpBanner) : undefined}
+        preloadSizes="(max-width: 860px) 100vw, 1120px"
       />
       <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       <BannerCarousel slides={banners} />
@@ -243,11 +245,10 @@ export default function Home() {
         ) : (
           <>
             <div className="game-grid">
-              {visibleGames.map((game, i) => (
+              {visibleGames.map((game) => (
                 <GameCard
                   key={game.id}
                   game={game}
-                  priority={i === 0}
                   storeKind="online"
                 />
               ))}
@@ -318,7 +319,7 @@ export default function Home() {
           خرید در فروشگاه.
         </p>
         <p>
-          <Link to="/guides/gta-6">راهنمای جی‌تی‌ای ۶</Link>
+          <Link to="/landing/gta6">راهنمای جی‌تی‌ای ۶</Link>
           {' · '}
           <Link to="/game/ps-gta6">جدول قیمت اکانت قانونی</Link>
         </p>

@@ -20,6 +20,28 @@ describe('Blog page', () => {
     api.getBlogPosts.mockReset();
   });
 
+  it('paints the FC 27 LCP guide before the posts API returns', () => {
+    api.getBlogPosts.mockImplementation(() => new Promise(() => {}));
+    const { container } = render(
+      <MemoryRouter>
+        <Blog />
+      </MemoryRouter>,
+    );
+    const card = container.querySelector(
+      'a.blog-guide-card[href="/blog/gheymat-account-fc-27"]',
+    );
+    const img = card?.querySelector('img');
+    const mediaHidden = card
+      ?.querySelector('.blog-guide-card-media')
+      ?.getAttribute('aria-hidden');
+    const newsLoading = Boolean(container.querySelector('.blog-page-loading'));
+    expect(card).toBeTruthy();
+    expect(img).toHaveAttribute('loading', 'eager');
+    expect(img.getAttribute('src')).toContain('ps-ea-fc-27-v2-400.webp');
+    expect(mediaHidden).toBeNull();
+    expect(newsLoading).toBe(true);
+  });
+
   it('requests a smaller first page and prioritizes the first guide cover', async () => {
     api.getBlogPosts.mockResolvedValue({
       results: [
@@ -64,6 +86,7 @@ describe('Blog page', () => {
     );
     expect(guideImg).toHaveAttribute('loading', 'eager');
     expect(guideImg).toHaveAttribute('fetchpriority', 'high');
+    expect(guideImg.getAttribute('src')).toContain('-400.webp');
   });
 
   it('shows writer originals in news, not the buying-guide belt', async () => {
@@ -116,7 +139,7 @@ describe('Blog page', () => {
     );
   });
 
-  it('shows GTA 6 Netflix countdown in news hero, not buying guides', async () => {
+  it('shows GTA 6 gameplay breakdown in news hero, not buying guides', async () => {
     api.getBlogPosts.mockResolvedValue({
       results: [
         {
@@ -126,6 +149,14 @@ describe('Blog page', () => {
           sourceUrl: 'https://example.com/nba',
           coverImage: '/media/blog/nba.webp',
           publishedAt: '2026-08-24T08:00:00Z',
+        },
+        {
+          slug: 'khabar-gta-6-gameplay-netflix',
+          titleFa: 'هشت سیستم GTA 6 که نگاه تمدیدشده نت‌فلیکس نشان داد',
+          excerptFa: 'نگاه تمدیدشده رسمی',
+          sourceUrl: 'https://coremega.ir/original/khabar-gta-6-gameplay-netflix',
+          coverImage: '/media/blog-media/gta6-netflix-cover.jpg',
+          publishedAt: '2026-08-28T08:00:00Z',
         },
         {
           slug: 'khabar-gta-6-netflix-pasfarda',
@@ -161,7 +192,7 @@ describe('Blog page', () => {
         },
       ],
       next: null,
-      count: 5,
+      count: 6,
     });
 
     const { container } = render(
@@ -173,8 +204,13 @@ describe('Blog page', () => {
     await screen.findByRole('heading', { name: 'اخبار بازی' });
     const hero = container.querySelector('.blog-hero');
     expect(hero).toBeTruthy();
-    expect(hero.getAttribute('href')).toBe('/blog/khabar-gta-6-netflix-pasfarda');
-    expect(screen.getByText(/پس‌فردا GTA 6/)).toBeTruthy();
+    expect(hero.getAttribute('href')).toBe('/blog/khabar-gta-6-gameplay-netflix');
+    expect(screen.getByText(/هشت سیستم GTA 6/)).toBeTruthy();
+    expect(
+      container.querySelector(
+        'a.blog-guide-card[href="/blog/khabar-gta-6-gameplay-netflix"]',
+      ),
+    ).toBeNull();
     expect(
       container.querySelector(
         'a.blog-guide-card[href="/blog/khabar-gta-6-netflix-pasfarda"]',
@@ -187,8 +223,13 @@ describe('Blog page', () => {
     ).toBeNull();
     expect(
       container.querySelector(
-        'a.blog-guide-card[href="/blog/khabar-gta-6-merkhasi-artesh-amerika"]',
-      ),
-    ).toBeNull();
+        'a.blog-guide-card[href="/blog/gheymat-account-fc-27"] img',
+      ).getAttribute('src'),
+    ).toBe('/covers/ps-ea-fc-27-v2-400.webp');
+    const heroImg = container.querySelector('.blog-hero img');
+    expect(heroImg.getAttribute('src')).toBe('/banners/gta6-netflix-cover.webp');
+    expect(heroImg.getAttribute('srcset')).toContain(
+      '/banners/gta6-netflix-cover-800.webp 800w',
+    );
   });
 });

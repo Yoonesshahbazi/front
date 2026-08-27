@@ -49,47 +49,32 @@ export function breadcrumbJsonLd(items) {
 export function gameProductJsonLd(game, { storeKind = 'online' } = {}) {
   if (!game?.id) return null;
   const name = game.titleFa || game.title || game.id;
-  const offers = (game.offers || []).filter(
-    (o) => o && o.inStock !== false && Number(o.price) > 0,
-  );
-  const best = game.bestOffer;
-  const prices = offers.map((o) => Number(o.price)).filter((n) => n > 0);
+  const pageUrl = `${SITE}/game/${game.id}`;
+  const about = {
+    '@type': 'VideoGame',
+    name,
+    sku: String(game.id),
+  };
+  if (storeKind === 'physical') {
+    about.gamePlatform = 'PlayStation / Xbox (in-person stores)';
+  }
   const data = {
     '@context': 'https://schema.org',
-    '@type': 'Product',
-    name,
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    name: `قیمت اکانت قانونی ${name}`,
     description: (game.description || `مقایسه قیمت اکانت قانونی ${name}`).slice(
       0,
       300,
     ),
-    sku: String(game.id),
-    url: `${SITE}/game/${game.id}`,
-    category: storeKind === 'physical' ? 'Physical stores' : 'Online stores',
+    url: pageUrl,
+    isPartOf: { '@type': 'WebSite', name: 'Coremega', url: SITE },
+    about,
   };
   if (game.cover || game.banner) {
-    data.image = [game.cover || game.banner].filter(Boolean);
-  }
-  if (prices.length >= 2) {
-    data.offers = {
-      '@type': 'AggregateOffer',
-      priceCurrency: 'IRR',
-      lowPrice: String(Math.round(Math.min(...prices))),
-      highPrice: String(Math.round(Math.max(...prices))),
-      offerCount: String(prices.length),
-      availability: 'https://schema.org/InStock',
-      url: `${SITE}/game/${game.id}`,
-    };
-  } else {
-    const price = best?.price ?? best?.finalPrice ?? prices[0];
-    if (price != null && Number(price) > 0) {
-      data.offers = {
-        '@type': 'Offer',
-        priceCurrency: 'IRR',
-        price: String(Math.round(Number(price))),
-        availability: 'https://schema.org/InStock',
-        url: `${SITE}/game/${game.id}`,
-      };
-    }
+    const image = [game.cover || game.banner].filter(Boolean);
+    data.image = image;
+    about.image = image;
   }
   return data;
 }

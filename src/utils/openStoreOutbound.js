@@ -45,13 +45,6 @@ export async function openStoreOutbound({
   const tracked = await trackOutboundClick(payload);
   const rawGo = tracked?.goUrl || url;
   const openUrl = toSameOriginGoUrl(rawGo);
-  // #region agent log
-  try {
-    const rawU = rawGo ? new URL(rawGo, typeof window !== 'undefined' ? window.location.origin : 'https://coremega.ir') : null;
-    const outU = openUrl ? new URL(openUrl, typeof window !== 'undefined' ? window.location.origin : 'https://coremega.ir') : null;
-    fetch('http://127.0.0.1:7640/ingest/89c02922-2cd3-484b-a984-db19aef3106b',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'70cede'},body:JSON.stringify({sessionId:'70cede',runId:'post-fix',hypothesisId:'A',location:'openStoreOutbound.js:open',message:'outbound window.open url',data:{rawHost:rawU?rawU.host:'',outHost:outU?outU.host:'',path:(outU&&outU.pathname||'').slice(0,80)},timestamp:Date.now()})}).catch(()=>{});
-  } catch { /* ignore */ }
-  // #endregion
   trackStoreOutbound({ storeId, gameId, source });
   if (typeof window !== 'undefined') {
     window.open(openUrl, '_blank', 'noopener,noreferrer');

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { storeHubJsonLd } from './jsonld';
+import { gameProductJsonLd, storeHubJsonLd } from './jsonld';
 
 describe('storeHubJsonLd', () => {
   it('builds CollectionPage for an active store hub', () => {
@@ -19,6 +19,41 @@ describe('storeHubJsonLd', () => {
   it('returns null without store id', () => {
     expect(storeHubJsonLd(null)).toBeNull();
     expect(storeHubJsonLd({})).toBeNull();
+  });
+});
+
+describe('gameProductJsonLd', () => {
+  it('marks a comparison game page as WebPage, not a merchant Product', () => {
+    const data = gameProductJsonLd({
+      id: 'ps-gta6',
+      titleFa: 'جی‌تی‌ای ۶ (GTA 6 / GTA VI)',
+      description: 'مقایسه قیمت اکانت قانونی',
+      cover: '/covers/ps-gta6.webp',
+      offers: [
+        { price: 1800000, inStock: true },
+        { price: 7500000, inStock: true },
+      ],
+      bestOffer: { price: 1800000 },
+    });
+    expect(data).toMatchObject({
+      '@type': 'WebPage',
+      '@id': 'https://coremega.ir/game/ps-gta6#webpage',
+      url: 'https://coremega.ir/game/ps-gta6',
+    });
+    expect(data.about).toMatchObject({
+      '@type': 'VideoGame',
+      sku: 'ps-gta6',
+      name: 'جی‌تی‌ای ۶ (GTA 6 / GTA VI)',
+    });
+    expect(data.offers).toBeUndefined();
+    expect(JSON.stringify(data)).not.toContain('AggregateOffer');
+    expect(JSON.stringify(data)).not.toContain('"@type":"Product"');
+    expect(JSON.stringify(data)).not.toContain('"@type":"Offer"');
+  });
+
+  it('returns null without game id', () => {
+    expect(gameProductJsonLd(null)).toBeNull();
+    expect(gameProductJsonLd({})).toBeNull();
   });
 });
 
@@ -58,23 +93,23 @@ describe('howToJsonLd', () => {
     const data = howToJsonLd({
       name: 'خرید اکانت قانونی GTA 6 در ایران',
       description: 'ادیشن، ظرفیت، جدول، فروشگاه',
-      path: '/guides/gta-6',
+      path: '/landing/gta6',
       steps: [
-        { name: 'ادیشن', text: 'استاندارد یا Ultimate', url: '/guides/gta-6#gta6-editions-heading' },
+        { name: 'ادیشن', text: 'استاندارد یا Ultimate', url: '/landing/gta6#gta6-editions-heading' },
         { name: 'ظرفیت', text: '۱ یا ۲ یا ۳', url: '/guides/ps-account-capacities' },
       ],
     });
     expect(data).toMatchObject({
       '@type': 'HowTo',
       name: 'خرید اکانت قانونی GTA 6 در ایران',
-      url: 'https://coremega.ir/guides/gta-6',
+      url: 'https://coremega.ir/landing/gta6',
       inLanguage: 'fa-IR',
     });
     expect(data.step).toHaveLength(2);
     expect(data.step[0]).toMatchObject({
       '@type': 'HowToStep',
       position: 1,
-      url: 'https://coremega.ir/guides/gta-6#gta6-editions-heading',
+      url: 'https://coremega.ir/landing/gta6#gta6-editions-heading',
     });
   });
 

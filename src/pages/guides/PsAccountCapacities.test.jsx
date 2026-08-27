@@ -23,6 +23,6 @@ describe('PsAccountCapacities guide', () => {
     );
     expect(
       screen.getByRole('link', { name: 'خرید قانونی جی‌تی‌ای ۶' }),
-    ).toHaveAttribute('href', '/guides/gta-6');
+    ).toHaveAttribute('href', '/landing/gta6');
   });
 });
