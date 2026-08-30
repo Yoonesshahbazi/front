@@ -227,6 +227,16 @@
       "permanent": true
     },
     {
+      "source": "/blog/gta-6-eb6d75c5",
+      "destination": "/blog/khabar-gta-6-faaliat-janebi",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gta-6-eb6d75c5/",
+      "destination": "/blog/khabar-gta-6-faaliat-janebi",
+      "permanent": true
+    },
+    {
       "source": "/game/ps-gta-vi",
       "destination": "/game/ps-gta6",
       "permanent": true
@@ -277,7 +287,109 @@
   ],
   "headers": [
     {
-      "source": "/api/(.*)",
+      "source": "/api/v1/banners",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=30, s-maxage=60, stale-while-revalidate=300"
+        }
+      ]
+    },
+    {
+      "source": "/api/v1/banners/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=30, s-maxage=60, stale-while-revalidate=300"
+        }
+      ]
+    },
+    {
+      "source": "/api/v1/blog/home",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=30, s-maxage=60, stale-while-revalidate=300"
+        }
+      ]
+    },
+    {
+      "source": "/api/v1/blog/home/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=30, s-maxage=60, stale-while-revalidate=300"
+        }
+      ]
+    },
+    {
+      "source": "/api/v1/meta/sync",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=30, s-maxage=60, stale-while-revalidate=300"
+        }
+      ]
+    },
+    {
+      "source": "/api/v1/meta/sync/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=30, s-maxage=60, stale-while-revalidate=300"
+        }
+      ]
+    },
+    {
+      "source": "/api/v1/games",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=30, s-maxage=60, stale-while-revalidate=300"
+        }
+      ]
+    },
+    {
+      "source": "/api/v1/games/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=30, s-maxage=60, stale-while-revalidate=300"
+        }
+      ]
+    },
+    {
+      "source": "/api/v1/auth/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-store" }
+      ]
+    },
+    {
+      "source": "/api/v1/manage/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-store" }
+      ]
+    },
+    {
+      "source": "/api/v1/partner/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-store" }
+      ]
+    },
+    {
+      "source": "/api/v1/accounts/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-store" }
+      ]
+    },
+    {
+      "source": "/api/v1/cart/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "private, no-store" }
+      ]
+    },
+    {
+      "source": "/api/v1/orders/(.*)",
       "headers": [
         { "key": "Cache-Control", "value": "private, no-store" }
       ]
@@ -383,7 +495,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, s-maxage=120, stale-while-revalidate=86400"
+          "value": "public, max-age=0, s-maxage=300, stale-while-revalidate=86400"
         }
       ]
     },
@@ -392,7 +504,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=0, s-maxage=120, stale-while-revalidate=86400"
+          "value": "public, max-age=0, s-maxage=300, stale-while-revalidate=86400"
         }
       ]
     }

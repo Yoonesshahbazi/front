@@ -1,13 +1,20 @@
 /**
- * Keep browser traffic on the storefront origin.
+ * Keep browser traffic on browser-reachable hosts.
  * Vercel already proxies /go and /media; Iranian clients often cannot TLS
  * to *.arvancaas.ir or *.arvanstorage.ir directly.
+ * Prefer custom domains (api.coremega.ir / media CDN) — see product/iran-edge-cutover.md.
  */
 
 const DEAD_BROWSER_HOST = /(?:^|\.)(?:arvancaas|arvanstorage)\.ir$/i;
 
 export function isBrowserDeadHost(host) {
   return DEAD_BROWSER_HOST.test(String(host || ''));
+}
+
+/** True when host is our first-party API subdomain (safe for credentialed fetch). */
+export function isCoreMegaApiHost(host) {
+  const h = String(host || '').toLowerCase();
+  return h === 'api.coremega.ir' || h.endsWith('.api.coremega.ir');
 }
 
 export function toSameOriginGoUrl(

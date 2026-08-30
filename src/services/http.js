@@ -83,6 +83,19 @@ export async function get(path, params) {
   return parseResponse(res);
 }
 
+/**
+ * Public catalog GETs — omit cookies so shared CDN / browser caches can reuse
+ * homepage payloads (banners, games, blog teaser, sync meta).
+ */
+export async function getPublic(path, params) {
+  const url = buildUrl(path, params);
+  const res = await fetch(url, {
+    headers: jsonHeaders(),
+    credentials: 'omit',
+  });
+  return parseResponse(res);
+}
+
 export async function post(path, body) {
   const res = await fetch(buildUrl(path), {
     method: 'POST',

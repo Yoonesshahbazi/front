@@ -1,23 +1,23 @@
-import { get, post, postAnonymous } from './http';
+import { get, getPublic, post, postAnonymous } from './http';
 
 export const api = {
   getBanners() {
-    return get('/banners/');
+    return getPublic('/banners/');
   },
 
   getTrendingGames({ storeKind = 'online' } = {}) {
-    return get('/games/trending/', { store_kind: storeKind });
+    return getPublic('/games/trending/', { store_kind: storeKind });
   },
 
   getFeaturedGames({ storeKind = 'online' } = {}) {
-    return get('/games/featured/', { store_kind: storeKind });
+    return getPublic('/games/featured/', { store_kind: storeKind });
   },
 
   getGamesByConsole(
     consoleType,
     { page = 1, pageSize = 10, storeKind = 'online' } = {},
   ) {
-    return get('/games/', {
+    return getPublic('/games/', {
       console: consoleType || 'all',
       page,
       page_size: pageSize,
@@ -41,7 +41,7 @@ export const api = {
     if (label && label !== 'all') params.label = label;
     if (consoleType && consoleType !== 'all') params.console = consoleType;
     if (store) params.store = store;
-    return get('/games/', params);
+    return getPublic('/games/', params);
   },
 
   search(query, { page = 1, pageSize = 10, storeKind = 'online', console: consoleType } = {}) {
@@ -52,14 +52,14 @@ export const api = {
       store_kind: storeKind,
     };
     if (consoleType && consoleType !== 'all') params.console = consoleType;
-    return get('/games/search/', params);
+    return getPublic('/games/search/', params);
   },
 
   getGame(id, capacity, { storeKind } = {}) {
     const params = {};
     if (capacity != null) params.capacity = capacity;
     if (storeKind) params.store_kind = storeKind;
-    return get(`/games/${id}/`, params);
+    return getPublic(`/games/${id}/`, params);
   },
 
   getStores({ kind, visitorKey } = {}) {
@@ -84,23 +84,23 @@ export const api = {
   },
 
   getSyncMeta() {
-    return get('/meta/sync/');
+    return getPublic('/meta/sync/');
   },
 
   getPage(key) {
-    return get(`/pages/${key}/`);
+    return getPublic(`/pages/${key}/`);
   },
 
   getBlogHome() {
-    return get('/blog/home/');
+    return getPublic('/blog/home/');
   },
 
   getBlogPosts({ page = 1, pageSize = 12 } = {}) {
-    return get('/blog/', { page, page_size: pageSize });
+    return getPublic('/blog/', { page, page_size: pageSize });
   },
 
   getBlogPost(slug) {
-    return get(`/blog/${slug}/`);
+    return getPublic(`/blog/${slug}/`);
   },
 
   optimizeCart(items) {

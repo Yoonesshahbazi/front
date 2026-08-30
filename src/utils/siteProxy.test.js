@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   isBrowserDeadHost,
+  isCoreMegaApiHost,
   toSameOriginGoUrl,
   toSameOriginMediaUrl,
 } from './siteProxy';
@@ -16,6 +17,12 @@ describe('siteProxy', () => {
       isBrowserDeadHost('coremega-media-staging.s3.ir-thr-at1.arvanstorage.ir'),
     ).toBe(true);
     expect(isBrowserDeadHost('coremega.ir')).toBe(false);
+  });
+
+  it('treats api.coremega.ir as a browser-safe API host', () => {
+    expect(isCoreMegaApiHost('api.coremega.ir')).toBe(true);
+    expect(isCoreMegaApiHost('coremega.ir')).toBe(false);
+    expect(isBrowserDeadHost('api.coremega.ir')).toBe(false);
   });
 
   it('rewrites API /go/ URLs onto the site origin', () => {
