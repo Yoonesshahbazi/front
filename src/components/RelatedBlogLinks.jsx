@@ -91,7 +91,7 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
             <>
               <li>
                 <Link to="/blog/khabar-gta-6-gameplay-netflix">
-                  هشت سیستم GTA 6 از نگاه تمدیدشده نت‌فلیکس
+                  نقد و بررسی جی‌تی‌ای ۶
                 </Link>
               </li>
               <li>
@@ -122,6 +122,11 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
               <li>
                 <Link to="/blog/khabar-gta-6-lucia-katesin">
                   لیک شبانه و کات‌سین Lucia
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/khabar-gta-6-faaliat-janebi">
+                  فعالیت‌های جانبی GTA 6
                 </Link>
               </li>
               <li>

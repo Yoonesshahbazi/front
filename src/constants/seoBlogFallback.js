@@ -5,18 +5,18 @@
 export const SEO_BLOG_FALLBACKS = {
   'khabar-gta-6-gameplay-netflix': {
     slug: 'khabar-gta-6-gameplay-netflix',
-    title: 'GTA 6 Extended Look: eight systems',
-    titleFa: 'هشت سیستم GTA 6 که نگاه تمدیدشده نت‌فلیکس نشان داد',
+    title: 'GTA 6 gameplay review',
+    titleFa: 'نقد و بررسی جی‌تی‌ای ۶؛ گیم‌پلی رسمی GTA 6',
     excerptFa:
-      'نگاه تمدیدشده رسمی GTA 6 روی نت‌فلیکس آمد: حدود ۲۶ دقیقه گیم‌پلی از PS5. اینجا هشت سیستمی را جدا می‌کنیم که نحوه بازی را نسبت به GTA 5 عوض می‌کند.',
+      'نقد و بررسی جی‌تی‌ای ۶ (GTA 6 / GTA VI) از نگاه تمدیدشده نت‌فلیکس: حدود ۲۶ دقیقه از PS5. هشت سیستمی که نحوه بازی را نسبت به GTA 5 عوض می‌کند.',
     coverImage: '/media/blog-media/gta6-netflix-cover.jpg',
     sourceUrl: 'https://coremega.ir/original/khabar-gta-6-gameplay-netflix',
     publishedAt: '2026-08-28T00:00:00+03:30',
     isPublished: true,
     isIndexable: true,
     bodyFa: `
-<section class="blog-story" aria-label="هشت سیستم GTA 6 از نگاه تمدیدشده نت‌فلیکس">
-<p class="blog-story-kicker">خبر · GTA 6 · نت‌فلیکس</p>
+<section class="blog-story" aria-label="نقد و بررسی جی‌تی‌ای ۶">
+<p class="blog-story-kicker">نقد و بررسی · جی‌تی‌ای ۶ · GTA 6 · نت‌فلیکس</p>
 <p class="blog-lead">راکستار ویدیوی رسمی <strong>Grand Theft Auto VI: An Extended Look</strong> را ۲۷ اوت ۲۰۲۶ اول روی نت‌فلیکس گذاشت. حدود ۲۶ دقیقه است. ضبط از <strong>PS5</strong>.</p>
 <p class="blog-story-punch"><strong>هشت سیستم: جفت Jason و Lucia، دنیای زنده، Wanted شش‌ستاره، دزدی ماشین با Waink، Combat و Focus، Criminal Profile، فعالیت فرعی، و Vice City زنده.</strong></p>
 <h2>دو قهرمان به‌عنوان یک واحد</h2>
@@ -37,8 +37,9 @@ export const SEO_BLOG_FALLBACKS = {
 <p>ترافیک و کلاب متراکم است. شبکه اجتماعی داخل بازی کار می‌کند.</p>
 <p>مسیر خرید عوض نشده. ادیشن و ظرفیت را مشخص کن، بعد قیمت فروشگاه را همان روز ببین. کورمگا اکانت نمی‌فروشد.</p>
 <ul>
+<li><a href="/landing/gta6">خوشه اصلی جی‌تی‌ای ۶ — انتشار، ادیشن، قیمت</a></li>
 <li><a href="/game/ps-gta6">مقایسه قیمت اکانت قانونی GTA 6</a></li>
-<li><a href="/landing/gta6">لندینگ جی‌تی‌ای ۶</a></li>
+<li><a href="/blog/khabar-gta-6-faaliat-janebi">فعالیت‌های جانبی GTA 6 از همان فوتیج</a></li>
 <li><a href="/blog/gheymat-account-gta-6">مقاله کمپین — تاریخ تا قیمت</a></li>
 </ul>
 </section>

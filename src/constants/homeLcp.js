@@ -24,8 +24,8 @@ export function homeLcpSlide(nowMs = Date.now()) {
     return {
       id: 'campaign-gta6-netflix',
       kind: 'campaign',
-      title: 'GTA 6 Extended Look systems',
-      titleFa: 'هشت سیستم GTA 6 از نگاه تمدیدشده',
+      title: 'GTA 6 gameplay review',
+      titleFa: 'نقد و بررسی جی‌تی‌ای ۶؛ گیم‌پلی رسمی GTA 6',
       banner,
       label: 'خبر',
       linkUrl: '/blog/khabar-gta-6-gameplay-netflix',

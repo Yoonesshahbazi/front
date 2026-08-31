@@ -14,6 +14,7 @@ export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
   'khabar-gta-6-merkhasi-artesh-amerika',
   'khabar-gta-6-lucia-katesin',
   'khabar-gta-6-taaviz-lucia-jason',
+  'khabar-gta-6-faaliat-janebi',
 ]);
 
 export const SEO_BLOG_SLUGS = new Set([
@@ -25,6 +26,7 @@ export const SEO_BLOG_SLUGS = new Set([
   'khabar-gta-6-merkhasi-artesh-amerika',
   'khabar-gta-6-lucia-katesin',
   'khabar-gta-6-taaviz-lucia-jason',
+  'khabar-gta-6-faaliat-janebi',
   'gheymat-account-fc-27',
   'gheymat-account-black-ops-7',
   'gheymat-account-battlefield-6',

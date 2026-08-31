@@ -129,7 +129,7 @@ describe('BlogPost GTA 6 countdown', () => {
     it('keeps the GTA 6 gameplay Extended Look story indexable and labeled as news', async () => {
       api.getBlogPost.mockResolvedValue({
         slug: 'khabar-gta-6-gameplay-netflix',
-        titleFa: 'هشت سیستم GTA 6 که نگاه تمدیدشده نت‌فلیکس نشان داد',
+        titleFa: 'نقد و بررسی جی‌تی‌ای ۶؛ گیم‌پلی رسمی GTA 6',
         excerptFa: 'نگاه تمدیدشده رسمی',
         bodyFa: '<p class="blog-lead">خبر</p><p class="blog-story-punch"><strong>Waink و Wanted.</strong></p>',
         sourceUrl: 'https://coremega.ir/original/khabar-gta-6-gameplay-netflix',
@@ -138,7 +138,7 @@ describe('BlogPost GTA 6 countdown', () => {
       });
       const { container } = renderPost('khabar-gta-6-gameplay-netflix');
       await screen.findByRole('heading', {
-        name: 'هشت سیستم GTA 6 که نگاه تمدیدشده نت‌فلیکس نشان داد',
+        name: 'نقد و بررسی جی‌تی‌ای ۶؛ گیم‌پلی رسمی GTA 6',
       });
       expect(screen.getByText('خبر Coremega')).toBeInTheDocument();
       expect(
@@ -154,13 +154,12 @@ describe('BlogPost GTA 6 countdown', () => {
       api.getBlogPost.mockRejectedValue(new Error('مطلب پیدا نشد'));
       renderPost('khabar-gta-6-gameplay-netflix');
       await screen.findByRole('heading', {
-        name: 'هشت سیستم GTA 6 که نگاه تمدیدشده نت‌فلیکس نشان داد',
+        name: 'نقد و بررسی جی‌تی‌ای ۶؛ گیم‌پلی رسمی GTA 6',
       });
       expect(screen.getAllByText(/Waink/).length).toBeGreaterThan(0);
-      expect(screen.getByRole('link', { name: 'لندینگ جی‌تی‌ای ۶' })).toHaveAttribute(
-        'href',
-        '/landing/gta6',
-      );
+      expect(
+        screen.getByRole('link', { name: /خوشه اصلی جی‌تی‌ای ۶/ }),
+      ).toHaveAttribute('href', '/landing/gta6');
       expect(screen.queryByText('مطلب پیدا نشد')).toBeNull();
     });
 
@@ -363,6 +362,16 @@ describe('Cyberleek slug redirect', () => {
         const rule = vercel.redirects.find((r) => r.source === source);
         expect(rule, source).toMatchObject({
           destination: '/blog/khabar-gta-6-taaviz-lucia-jason',
+          permanent: true,
+        });
+      }
+    });
+
+    it('301s the hashed side-activities crawl to the indexable news slug', () => {
+      for (const source of ['/blog/gta-6-eb6d75c5', '/blog/gta-6-eb6d75c5/']) {
+        const rule = vercel.redirects.find((r) => r.source === source);
+        expect(rule, source).toMatchObject({
+          destination: '/blog/khabar-gta-6-faaliat-janebi',
           permanent: true,
         });
       }

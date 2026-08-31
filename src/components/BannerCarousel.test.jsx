@@ -46,7 +46,7 @@ const netflixSlide = {
   id: 'campaign-gta6-netflix',
   kind: 'campaign',
   title: 'GTA 6 Extended Look systems',
-  titleFa: 'هشت سیستم GTA 6 از نگاه تمدیدشده',
+  titleFa: 'نقد و بررسی جی‌تی‌ای ۶؛ گیم‌پلی رسمی GTA 6',
   banner: '/banners/gta6-netflix-cover.webp',
   label: 'خبر',
   linkUrl: '/blog/khabar-gta-6-gameplay-netflix',
@@ -147,8 +147,8 @@ describe('BannerCarousel', () => {
     const { container } = renderCarousel([netflixSlide]);
     const link = container.querySelector('a.carousel-slide');
     expect(link).toHaveAttribute('href', '/blog/khabar-gta-6-gameplay-netflix');
-    expect(screen.getByText('هشت سیستم GTA 6 از نگاه تمدیدشده')).toBeInTheDocument();
-    expect(screen.getByText('گزارش گیم‌پلی روی بلاگ')).toBeInTheDocument();
+    expect(screen.getByText('نقد و بررسی جی‌تی‌ای ۶؛ گیم‌پلی رسمی GTA 6')).toBeInTheDocument();
+    expect(screen.getByText('نقد و بررسی جی‌تی‌ای ۶')).toBeInTheDocument();
   });
 
   it('marks on-site campaign caption for mobile scrim styling', () => {

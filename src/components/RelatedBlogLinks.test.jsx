@@ -25,7 +25,7 @@ describe('RelatedBlogLinks', () => {
     ).toHaveAttribute('href', '/blog/khabar-gta-6-taaviz-lucia-jason');
     expect(
       screen.getByRole('link', {
-        name: 'هشت سیستم GTA 6 از نگاه تمدیدشده نت‌فلیکس',
+        name: 'نقد و بررسی جی‌تی‌ای ۶',
       }),
     ).toHaveAttribute('href', '/blog/khabar-gta-6-gameplay-netflix');
     expect(
@@ -33,5 +33,8 @@ describe('RelatedBlogLinks', () => {
         name: 'نگاه تمدیدشده GTA 6؛ یوتیوب ۴:۳۰ بامداد ایران',
       }),
     ).toHaveAttribute('href', '/blog/khabar-gta-6-netflix-saat-iran');
+    expect(
+      screen.getByRole('link', { name: 'فعالیت‌های جانبی GTA 6' }),
+    ).toHaveAttribute('href', '/blog/khabar-gta-6-faaliat-janebi');
   });
 });

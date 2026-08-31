@@ -152,7 +152,7 @@ describe('Blog page', () => {
         },
         {
           slug: 'khabar-gta-6-gameplay-netflix',
-          titleFa: 'هشت سیستم GTA 6 که نگاه تمدیدشده نت‌فلیکس نشان داد',
+          titleFa: 'نقد و بررسی جی‌تی‌ای ۶؛ گیم‌پلی رسمی GTA 6',
           excerptFa: 'نگاه تمدیدشده رسمی',
           sourceUrl: 'https://coremega.ir/original/khabar-gta-6-gameplay-netflix',
           coverImage: '/media/blog-media/gta6-netflix-cover.jpg',
@@ -205,7 +205,7 @@ describe('Blog page', () => {
     const hero = container.querySelector('.blog-hero');
     expect(hero).toBeTruthy();
     expect(hero.getAttribute('href')).toBe('/blog/khabar-gta-6-gameplay-netflix');
-    expect(screen.getByText(/هشت سیستم GTA 6/)).toBeTruthy();
+    expect(screen.getByText(/نقد و بررسی جی‌تی‌ای ۶/)).toBeTruthy();
     expect(
       container.querySelector(
         'a.blog-guide-card[href="/blog/khabar-gta-6-gameplay-netflix"]',

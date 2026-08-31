@@ -1,4 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Navigate, Route, Routes } from 'react-router-dom';
 import Gta6Landing, { GTA6_LANDING_PATH } from './Gta6Landing';
@@ -50,12 +52,20 @@ describe('GTA 6 landing', () => {
       'href',
       '#gta6-features-heading',
     );
+    expect(screen.getAllByRole('link', { name: 'فروشگاه رسمی Rockstar' })[0]).toHaveAttribute(
+      'href',
+      'https://store.rockstargames.com/game/buy-gta-vi',
+    );
+    expect(screen.getByRole('navigation', { name: 'پرش به بخش‌ها' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'جزئیات بازی' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'تریلر' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'اسکرین‌شات' })).toBeInTheDocument();
+    expect(screen.getByText(/پیش‌لود ۱۲ نوامبر ۲۰۲۶/)).toBeInTheDocument();
     expect(screen.getAllByText(/GTA 6/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/GTA VI/).length).toBeGreaterThan(0);
-    expect(screen.getByRole('link', { name: /خواندن گزارش/ })).toHaveAttribute(
-      'href',
-      '/blog/khabar-gta-6-gameplay-netflix',
-    );
+    expect(
+      screen.getAllByRole('link', { name: 'نقد و بررسی جی‌تی‌ای ۶' })[0],
+    ).toHaveAttribute('href', '/blog/khabar-gta-6-gameplay-netflix');
     expect(screen.getByRole('link', { name: /خواندن خبر/ })).toHaveAttribute(
       'href',
       '/blog/khabar-gta-6-netflix-pasfarda',
@@ -68,24 +78,34 @@ describe('GTA 6 landing', () => {
       'href',
       '/blog/khabar-gta-6-merkhasi-artesh-amerika',
     );
+    expect(screen.getByRole('link', { name: /لیست فعالیت/ })).toHaveAttribute(
+      'href',
+      '/blog/khabar-gta-6-faaliat-janebi',
+    );
     const switchLinks = screen.getAllByRole('link', { name: /خبر تعویض/ });
     expect(switchLinks.length).toBeGreaterThanOrEqual(2);
     for (const link of switchLinks) {
       expect(link).toHaveAttribute('href', '/blog/khabar-gta-6-taaviz-lucia-jason');
     }
-    expect(
-      screen.getByRole('link', { name: 'گزارش نگاه تمدیدشده' }),
-    ).toHaveAttribute('href', '/blog/khabar-gta-6-gameplay-netflix');
-    expect(
-      screen.getAllByRole('link', { name: /هشت سیستم GTA 6 از نگاه تمدیدشده/ }).length,
-    ).toBeGreaterThan(0);
+    const reviewLinks = screen.getAllByRole('link', { name: /نقد و بررسی جی‌تی‌ای ۶/ });
+    expect(reviewLinks.length).toBeGreaterThan(0);
+    for (const link of reviewLinks) {
+      expect(link).toHaveAttribute('href', '/blog/khabar-gta-6-gameplay-netflix');
+    }
+    const sideLinks = screen.getAllByRole('link', { name: 'فعالیت‌های جانبی GTA 6' });
+    expect(sideLinks.length).toBeGreaterThan(0);
+    for (const link of sideLinks) {
+      expect(link).toHaveAttribute('href', '/blog/khabar-gta-6-faaliat-janebi');
+    }
+    expect(screen.getByText('نقد و بررسی جی‌تی‌ای ۶ از کجا بخوانم؟')).toBeInTheDocument();
+    expect(screen.getByText('فعالیت‌های جانبی GTA 6 کدام‌اند؟')).toBeInTheDocument();
     expect(screen.getByTestId('seo')).toHaveAttribute(
       'data-title',
-      'انتشار جی‌تی‌ای ۶ | پیش‌فروش، لوسیا و قیمت اکانت GTA 6',
+      'انتشار جی‌تی‌ای ۶ | نقد و بررسی، پیش‌فروش و قیمت GTA 6',
     );
     expect(screen.getByTestId('seo')).toHaveAttribute('data-path', '/landing/gta6');
     expect(screen.getByTestId('seo').getAttribute('data-description')).toMatch(
-      /انتشار جی‌تی‌ای ۶.*پیش‌فروش.*لوسیا/,
+      /نقد و بررسی جی‌تی‌ای ۶.*پیش‌فروش.*لوسیا/,
     );
     expect(
       screen.getByRole('heading', { level: 2, name: 'انتشار جی‌تی‌ای ۶ کی است؟' }),
@@ -121,6 +141,7 @@ describe('GTA 6 landing', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'سیستم‌های GTA VI' })).toBeInTheDocument();
     const grid = screen.getByTestId('gta6-features');
     expect(grid.querySelectorAll('.gta6-feat-card')).toHaveLength(8);
+    expect(grid.querySelectorAll('[data-tone]')).toHaveLength(0);
     expect(screen.getByRole('heading', { name: 'جفت لوسیا و جیسون' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'تعامل با دنیا' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Wanted شش‌ستاره' })).toBeInTheDocument();
@@ -132,14 +153,39 @@ describe('GTA 6 landing', () => {
     expect(screen.queryByText(/Online Multiplayer/)).toBeNull();
   });
 
+  it('paints every system card with the Coremega orange accent', () => {
+    const css = readFileSync(join(process.cwd(), 'src/pages/landing/Gta6Landing.css'), 'utf8');
+    expect(css).toContain('--feat: var(--accent);');
+    expect(css).not.toContain("[data-tone='magenta']");
+    expect(css).not.toContain("[data-tone='lime']");
+    expect(css).not.toContain("[data-tone='cyan']");
+    expect(css).not.toContain("[data-tone='violet']");
+  });
+
   it('lays out hero art, countdown, and image slots', () => {
     renderLanding();
+    expect(
+      screen.getByText(/فریم‌های رسمی نگاه تمدیدشده، از خود گیم‌پلی/),
+    ).toBeInTheDocument();
     expect(screen.getByTestId('gta6-guide-countdown')).toBeInTheDocument();
     expect(screen.getByTestId('gta6-countdown')).toBeInTheDocument();
     expect(screen.getAllByText('۱۹ نوامبر ۲۰۲۶').length).toBeGreaterThan(0);
     expect(
       screen.getByRole('img', { name: 'بنر جی‌تی‌ای ۶ — وایس سیتی و لوگو GTA VI' }),
     ).toHaveAttribute('src', '/banners/gta-6.webp');
+    const shots = [...screen.getByTestId('gta6-shots').querySelectorAll('img')];
+    expect(shots).toHaveLength(4);
+    expect(shots.map((img) => img.getAttribute('src'))).toEqual([
+      '/blog-media/gta6-side-parachute.webp',
+      '/blog-media/gta6-side-basketball.webp',
+      '/blog-media/gta6-side-gym.webp',
+      '/blog-media/gta6-side-airboat.webp',
+    ]);
+    expect(shots.every((img) => img.getAttribute('src').includes('gta6-side-'))).toBe(true);
+    expect(shots.some((img) => (img.getAttribute('src') || '').includes('netflix'))).toBe(
+      false,
+    );
+    expect(shots.some((img) => img.getAttribute('src') === '/banners/gta-6.webp')).toBe(false);
     expect(
       screen.getByRole('heading', { level: 2, name: 'خبر داغ' }),
     ).toBeInTheDocument();

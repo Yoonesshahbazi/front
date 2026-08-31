@@ -28,8 +28,13 @@ describe('GTA 6 landing SEO crawl targets', () => {
     expect(block).toContain("h2: 'انتشار جی‌تی‌ای ۶ کی است؟'");
     expect(block).toContain("h2: 'لوسیا در جی‌تی‌ای ۶'");
     expect(block).toContain("h2: 'سیستم‌های GTA VI'");
+    expect(block).toContain("h2: 'اسکرین‌شات'");
+    expect(block).toContain('اسکرین‌شات گیم‌پلی رسمی نگاه تمدیدشده');
+    expect(block).not.toContain('فریم‌های Vice City، نگاه تمدیدشده، لوسیا و جیسون');
     expect(block).toContain('/blog/khabar-gta-6-taaviz-lucia-jason');
+    expect(block).toContain('/blog/khabar-gta-6-faaliat-janebi');
     expect(block).toContain('/blog/khabar-gta-6-gameplay-netflix');
+    expect(block).toContain('نقد و بررسی جی‌تی‌ای ۶');
     expect(block).toContain('/blog/khabar-gta-6-netflix-saat-iran');
     expect(block).not.toContain('noindex');
   });
@@ -39,8 +44,11 @@ describe('GTA 6 landing SEO crawl targets', () => {
     const sitemap = readFileSync(join(root, 'public/sitemap.xml'), 'utf8');
     const indexability = readFileSync(join(root, 'src/utils/blogIndexability.js'), 'utf8');
     expect(prerender).toContain("path: '/blog/khabar-gta-6-gameplay-netflix'");
+    expect(prerender).toContain("path: '/blog/khabar-gta-6-faaliat-janebi'");
     expect(sitemap).toContain('https://coremega.ir/blog/khabar-gta-6-gameplay-netflix');
+    expect(sitemap).toContain('https://coremega.ir/blog/khabar-gta-6-faaliat-janebi');
     expect(indexability).toContain("'khabar-gta-6-gameplay-netflix'");
+    expect(indexability).toContain("'khabar-gta-6-faaliat-janebi'");
   });
 
   it('301s /guides/gta-6 aliases to /landing/gta6', () => {

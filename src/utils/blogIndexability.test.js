@@ -102,6 +102,23 @@ describe('blogIndexability', () => {
         isPublished: true,
       }),
     ).toBe(true);
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has('khabar-gta-6-faaliat-janebi')).toBe(true);
+    expect(SEO_BLOG_SLUGS.has('khabar-gta-6-faaliat-janebi')).toBe(true);
+    expect(SEO_BUYING_GUIDE_SLUGS.has('khabar-gta-6-faaliat-janebi')).toBe(false);
+    expect(hasWeakBlogSlug('gta-6-eb6d75c5')).toBe(true);
+    expect(
+      isIndexableBlogPost({
+        slug: 'gta-6-eb6d75c5',
+        isPublished: true,
+        isIndexable: true,
+      }),
+    ).toBe(false);
+    expect(
+      isIndexableBlogPost({
+        slug: 'khabar-gta-6-faaliat-janebi',
+        isPublished: true,
+      }),
+    ).toBe(true);
     expect(SEO_BLOG_SLUGS.has('khabar-gta-6-lucia-katesin')).toBe(true);
     expect(SEO_BUYING_GUIDE_SLUGS.has('khabar-gta-6-lucia-katesin')).toBe(false);
     expect(hasWeakBlogSlug('gta-6-60b32619')).toBe(true);

@@ -521,7 +521,7 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
         <span className="caption-hint">
           {isCampaign
             ? slide.id === 'campaign-gta6-netflix'
-              ? 'گزارش گیم‌پلی روی بلاگ'
+              ? 'نقد و بررسی جی‌تی‌ای ۶'
               : slide.id === 'campaign-gta6'
                 ? 'مسیر خرید قانونی'
                 : 'مشاهده مقاله کمپین'

@@ -45,6 +45,14 @@ const FAQ = [
     a: 'روی تاریخ لانچ کنسول‌ها نمی‌آید. Rockstar هنوز تاریخ PC اعلام نکرده. صفحهٔ قیمت Coremega برای اکانت قانونی پلی‌استیشن است.',
   },
   {
+    q: 'نقد و بررسی جی‌تی‌ای ۶ از کجا بخوانم؟',
+    a: 'نقد و بررسی جی‌تی‌ای ۶ (GTA 6 / GTA VI) از فوتیج رسمی نگاه تمدیدشده در مطلب نقد گیم‌پلی است. فهرست تصویری فعالیت‌های جانبی همان فوتیج صفحه جدا دارد.',
+  },
+  {
+    q: 'فعالیت‌های جانبی GTA 6 کدام‌اند؟',
+    a: 'تو نگاه تمدیدشده قایق هوایی، اسکوتر، بسکتبال، غواصی، باشگاه، چتر نجات، کلاب و میدان تیر دیده شد. فهرست کامل با عکس هر بخش در مطلب فعالیت‌های جانبی است.',
+  },
+  {
     q: 'Coremega اکانت GTA 6 می‌فروشد؟',
     a: 'خیر. Coremega مقایسه‌گر قیمت است؛ رتبهٔ قیمت دستکاری نمی‌شود و خرید در فروشگاه انجام می‌شود.',
   },
@@ -52,53 +60,96 @@ const FAQ = [
     q: 'قبل از خرید اکانت قانونی GTA 6 چه چیزی را چک کنم؟',
     a: 'نوع ظرفیت (۱/۲/۳ در پلی‌استیشن)، موجودی، اسم ادیشن (استاندارد یا آلتیمیت) و شرایط فروشگاه را قبل از پرداخت دوباره ببینید.',
   },
+  {
+    q: 'پیش‌لود رسمی GTA 6 کی شروع می‌شود؟',
+    a: 'طبق فروشگاه Rockstar، پیش‌لود از ۱۲ نوامبر ۲۰۲۶ شروع می‌شود. نسخه فیزیکی فقط کد دانلود داخل جعبه است، نه دیسک کامل بازی.',
+  },
+];
+
+const JUMPS = [
+  { href: '#gta6-details-heading', label: 'جزئیات بازی' },
+  { href: '#gta6-trailers-heading', label: 'تریلر' },
+  { href: '#gta6-shots-heading', label: 'اسکرین‌شات' },
+  { href: '#gta6-features-heading', label: 'سیستم‌ها' },
+  { href: '#gta6-editions-heading', label: 'ادیشن' },
+  { href: '#gta6-faq-heading', label: 'سوالات' },
+];
+
+const TRAILERS = [
+  {
+    title: 'Trailer 1',
+    body: 'اولین تریلر رسمی Rockstar؛ Vice City و لوسیا.',
+    href: 'https://www.rockstargames.com/VI',
+  },
+  {
+    title: 'Trailer 2',
+    body: 'تریلر دوم رسمی؛ همان صفحهٔ بازی راکستار.',
+    href: 'https://www.rockstargames.com/VI',
+  },
+  {
+    title: 'Extended Look',
+    body: 'نگاه تمدیدشده رسمی؛ نقد گیم‌پلی را همین‌جا بخوان.',
+    href: '/blog/khabar-gta-6-gameplay-netflix',
+    internal: true,
+  },
+];
+
+const SHOTS = [
+  {
+    src: '/blog-media/gta6-side-parachute.webp',
+    alt: 'اسکرین‌شات گیم‌پلی رسمی: Lucia با چتر نجات بالای Vice City',
+  },
+  {
+    src: '/blog-media/gta6-side-basketball.webp',
+    alt: 'اسکرین‌شات گیم‌پلی رسمی: Jason در حال پرتاب بسکتبال جلوی خانه ساحلی',
+  },
+  {
+    src: '/blog-media/gta6-side-gym.webp',
+    alt: 'اسکرین‌شات گیم‌پلی رسمی: Lucia در حال وزنه زدن در باشگاه',
+  },
+  {
+    src: '/blog-media/gta6-side-airboat.webp',
+    alt: 'اسکرین‌شات گیم‌پلی رسمی: قایق هوایی روی آب باتلاقی Leonida',
+  },
 ];
 
 const FEATURES = [
   {
-    tone: 'magenta',
     icon: 'invite',
     title: 'جفت لوسیا و جیسون',
     body: 'لوسیا و جیسون یک واحد کنترل‌پذیرند، نه دو کمپین جدا. وقتی با هم‌اند تعویض آنی است؛ یکی می‌راند و دیگری شلیک می‌کند.',
   },
   {
-    tone: 'lime',
     icon: 'navigate',
     title: 'تعامل با دنیا',
     body: 'نگه داشتن تریگر و پرامپت زمینه‌ای، همان لایهٔ Red Dead Redemption 2، این‌بار در Vice City متراکم. NPC اگر زیاد گوش بدهی متوجه می‌شود.',
   },
   {
-    tone: 'gold',
     icon: 'star',
     title: 'Wanted شش‌ستاره',
     body: 'شش ستاره برگشته. پلیس روی مینی‌مپ پین نیست. هویت زیر ستاره‌ها می‌ماند؛ فرار یعنی عوض کردن شکل، نه فقط گاز دادن تا لبهٔ نقشه.',
   },
   {
-    tone: 'cyan',
     icon: 'shop',
     title: 'دزدی ماشین با Waink',
     body: 'دکمهٔ جادویی برای هر ماشین نیست. اپ Waink قفل، آلارم، ترکر، ارزش فروش و نوع ابزار را می‌گوید. دزدی ماشین تصمیم با ابزار است.',
   },
   {
-    tone: 'magenta',
     icon: 'like',
     title: 'Combat و Focus',
     body: 'Focus زمان را کند می‌کند و نقاط ضعف را نشان می‌دهد. استقامت melee ته می‌کشد. دنیا فقط تو را مسلح نکرده.',
   },
   {
-    tone: 'lime',
     icon: 'user',
     title: 'Criminal Profile',
     body: 'جدا از سیستم رابطه است. مسیر اجباری خوب و بد ندارد؛ خشونتِ اضافه پروفایل را کج می‌کند و واکنش دنیا عوض می‌شود.',
   },
   {
-    tone: 'gold',
     icon: 'heart',
     title: 'فعالیت‌های فرعی',
     body: 'مینی‌گیم آمار کاراکتر را تغذیه می‌کند؛ وقت‌کشی خالی نیست. بسکتبال، قایق، باشگاه و بقیه به Focus و رابطه وصل می‌شوند.',
   },
   {
-    tone: 'violet',
     icon: 'widget',
     title: 'Vice City زنده',
     body: 'ترافیک و کلاب متراکم است. شبکه اجتماعی داخل بازی کار می‌کند؛ شهر پس‌زمینه نیست، لایهٔ اجتماعی دارد.',
@@ -107,10 +158,10 @@ const FEATURES = [
 
 const HOT_NEWS = [
   {
-    title: 'هشت سیستم GTA 6 از نگاه تمدیدشده',
-    body: 'ویدیوی رسمی نت‌فلیکس آمد. تعویض جفت، Wanted شش‌ستاره، Waink، Combat و Focus.',
+    title: 'نقد و بررسی جی‌تی‌ای ۶ (GTA 6)',
+    body: 'نقد و بررسی جی‌تی‌ای ۶ از فوتیج رسمی نت‌فلیکس: تعویض جفت، Wanted شش‌ستاره، Waink، Combat و Focus.',
     to: '/blog/khabar-gta-6-gameplay-netflix',
-    cta: 'خواندن گزارش',
+    cta: 'نقد و بررسی جی‌تی‌ای ۶',
     image: '/media/blog-media/gta6-netflix-cover.jpg',
     imageAlt: 'کاور نگاه تمدیدشده GTA 6 روی نت‌فلیکس',
     kicker: 'خبر داغ',
@@ -150,6 +201,15 @@ const HOT_NEWS = [
     cta: 'خبر تعویض',
     image: '/blog-media/gta-6-lucia-jason-bar.webp',
     imageAlt: 'کاور خبر تعویض Lucia و Jason در GTA 6',
+    kicker: 'گیم‌پلی',
+  },
+  {
+    title: 'فعالیت‌های جانبی GTA 6',
+    body: 'چتر، باشگاه، اسکوتر و بقیه از فوتیج رسمی؛ فکت را از حدس گیمزرادار جدا کردیم.',
+    to: '/blog/khabar-gta-6-faaliat-janebi',
+    cta: 'لیست فعالیت',
+    image: '/blog-media/gta6-side-parachute.webp',
+    imageAlt: 'Lucia با چتر نجات بالای Vice City در GTA 6',
     kicker: 'گیم‌پلی',
   },
 ];
@@ -254,8 +314,8 @@ export default function Gta6Landing() {
   return (
     <div className="page gta6-landing">
       <Seo
-        title="انتشار جی‌تی‌ای ۶ | پیش‌فروش، لوسیا و قیمت اکانت GTA 6"
-        description="انتشار جی‌تی‌ای ۶ (GTA 6) ۱۹ نوامبر ۲۰۲۶ است. پیش‌فروش و پاداش راکستار، لوسیا و جیسون، قیمت اکانت قانونی را اینجا جمع کردیم."
+        title="انتشار جی‌تی‌ای ۶ | نقد و بررسی، پیش‌فروش و قیمت GTA 6"
+        description="نقد و بررسی جی‌تی‌ای ۶ (GTA 6 / GTA VI) از نگاه تمدیدشده، انتشار ۱۹ نوامبر ۲۰۲۶، پیش‌فروش، لوسیا و قیمت اکانت قانونی را اینجا جمع کردیم."
         path={GTA6_LANDING_PATH}
         image="/banners/gta-6.webp"
       />
@@ -282,8 +342,16 @@ export default function Gta6Landing() {
       />
 
       <header className="gta6-hero">
+        <GuideArt
+          className="gta6-hero-art"
+          src="/banners/gta-6.webp"
+          alt="بنر جی‌تی‌ای ۶ — وایس سیتی و لوگو GTA VI"
+          eager
+        />
+        <div className="gta6-hero-shade" aria-hidden="true" />
         <div className="gta6-hero-copy">
-          <p className="gta6-kicker">انتشار · پیش‌فروش · لوسیا · اکانت قانونی</p>
+          <p className="gta6-kicker">Coming soon · به‌زودی</p>
+          <p className="gta6-hero-word">Grand Theft Auto VI</p>
           <h1>
             خوش آمدید به{' '}
             <span className="gta6-hero-name">جی‌تی‌ای ۶</span>
@@ -296,6 +364,10 @@ export default function Gta6Landing() {
             قیمت اکانت قانونی <strong>GTA 6</strong> را همین‌جا جمع کردیم. Coremega
             فروشنده نیست؛ مقایسه‌گر قیمت است.
           </p>
+          <p className="gta6-platforms" aria-label="پلتفرم لانچ">
+            <span>PlayStation 5</span>
+            <span>Xbox Series X|S</span>
+          </p>
           <div className="gta6-hero-actions">
             <Link to="/game/ps-gta6" className="gta6-btn gta6-btn-primary">
               مقایسه قیمت
@@ -303,22 +375,28 @@ export default function Gta6Landing() {
             <a href="#gta6-features-heading" className="gta6-btn gta6-btn-ghost">
               درباره بازی
             </a>
+            <a
+              href="https://store.rockstargames.com/game/buy-gta-vi"
+              className="gta6-btn gta6-btn-ghost"
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              فروشگاه رسمی Rockstar
+            </a>
           </div>
-        </div>
-        <div className="gta6-hero-brand">
-          <GuideArt
-            className="gta6-hero-art"
-            src="/banners/gta-6.webp"
-            alt="بنر جی‌تی‌ای ۶ — وایس سیتی و لوگو GTA VI"
-            caption="وایس سیتی · ۱۹ نوامبر ۲۰۲۶"
-            eager
-          />
-          <div className="gta6-vi-mark" aria-hidden="true">
-            <span className="gta6-vi-word">grand theft auto</span>
-            <span className="gta6-vi-num">VI</span>
-          </div>
+          <p className="gta6-hero-note">
+            تا ۲۰ نوامبر Vintage Vice City Pack · پیش‌لود ۱۲ نوامبر ۲۰۲۶
+          </p>
         </div>
       </header>
+
+      <nav className="gta6-jump" aria-label="پرش به بخش‌ها">
+        {JUMPS.map((item) => (
+          <a key={item.href} href={item.href}>
+            {item.label}
+          </a>
+        ))}
+      </nav>
 
       <div className="gta6-timer" data-testid="gta6-guide-countdown">
         <Gta6Countdown />
@@ -336,11 +414,70 @@ export default function Gta6Landing() {
           <em>Series X|S · PC بعداً</em>
         </li>
         <li>
-          <span>ادیشن رسمی</span>
-          <strong>۷۹.۹۹ و ۹۹.۹۹ دلار</strong>
-          <em>استاندارد و آلتیمیت</em>
+          <span>سازنده و ناشر</span>
+          <strong>Rockstar Games</strong>
+          <em>پیش‌لود ۱۲ نوامبر</em>
         </li>
       </ul>
+
+      <section className="gta6-section" aria-labelledby="gta6-details-heading">
+        <h2 id="gta6-details-heading">جزئیات بازی</h2>
+        <p>
+          جیسون و لوسیا همیشه می‌دانستند ورق به نفع‌شان نیست. یک کار به‌ظاهر آسان خراب
+          می‌شود و وسط توطئه‌ای جنایی در ایالت <strong>Leonida</strong> گیر می‌افتند —
+          مجبورند بیشتر از همیشه به هم تکیه کنند. این خلاصهٔ رسمی صفحهٔ{' '}
+          <a
+            href="https://store.rockstargames.com/game/buy-gta-vi"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            فروشگاه Rockstar
+          </a>
+          {' '}است، نه داستان ساختگی.
+        </p>
+      </section>
+
+      <section className="gta6-section" aria-labelledby="gta6-trailers-heading">
+        <h2 id="gta6-trailers-heading">تریلر</h2>
+        <p>
+          تریلر ۱ و ۲ روی سایت رسمی راکستار است. نگاه تمدیدشده را همین‌جا نقد کردیم.
+        </p>
+        <div className="gta6-trailer-grid">
+          {TRAILERS.map((item) =>
+            item.internal ? (
+              <Link key={item.title} to={item.href} className="gta6-trailer">
+                <p className="gta6-news-kicker">{item.title}</p>
+                <h3>{item.body}</h3>
+              </Link>
+            ) : (
+              <a
+                key={item.title}
+                href={item.href}
+                className="gta6-trailer"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <p className="gta6-news-kicker">{item.title}</p>
+                <h3>{item.body}</h3>
+              </a>
+            ),
+          )}
+        </div>
+      </section>
+
+      <section className="gta6-section" aria-labelledby="gta6-shots-heading">
+        <h2 id="gta6-shots-heading">اسکرین‌شات</h2>
+        <p>
+          فریم‌های رسمی نگاه تمدیدشده، از خود گیم‌پلی؛ نه پوستر نت‌فلیکس و نه کی‌آرت.
+        </p>
+        <div className="gta6-shots" data-testid="gta6-shots">
+          {SHOTS.map((item) => (
+            <figure key={item.src} className="gta6-shot">
+              <img src={item.src} alt={item.alt} width={720} height={405} loading="lazy" />
+            </figure>
+          ))}
+        </div>
+      </section>
 
       <section className="gta6-section" aria-labelledby="gta6-features-heading">
         <div className="gta6-features-head">
@@ -349,7 +486,7 @@ export default function Gta6Landing() {
         </div>
         <div className="gta6-feat-grid" data-testid="gta6-features">
           {FEATURES.map((item) => (
-            <article key={item.title} className="gta6-feat-card" data-tone={item.tone}>
+            <article key={item.title} className="gta6-feat-card">
               <span className="gta6-feat-tab" aria-hidden="true">
                 <SolarIconAll name={item.icon} size={18} />
               </span>
@@ -359,11 +496,15 @@ export default function Gta6Landing() {
           ))}
         </div>
         <p className="gta6-features-cta">
-          گزارش کامل را در{' '}
+          نقد و بررسی جی‌تی‌ای ۶ را در{' '}
           <Link to="/blog/khabar-gta-6-gameplay-netflix" className="link-accent">
-            هشت سیستم GTA 6 از نگاه تمدیدشده
+            نقد و بررسی جی‌تی‌ای ۶
           </Link>{' '}
-          بخوان.
+          بخوان. فهرست تصویری همان فوتیج:{' '}
+          <Link to="/blog/khabar-gta-6-faaliat-janebi" className="link-accent">
+            فعالیت‌های جانبی GTA 6
+          </Link>
+          .
         </p>
       </section>
 
@@ -443,11 +584,15 @@ export default function Gta6Landing() {
             <Link to="/blog/khabar-gta-6-taaviz-lucia-jason" className="link-accent">
               خبر تعویض شخصیت
             </Link>{' '}
-            ببین. هشت سیستم گیم‌پلی نگاه تمدیدشده در{' '}
+            ببین. نقد و بررسی جی‌تی‌ای ۶ در{' '}
             <Link to="/blog/khabar-gta-6-gameplay-netflix" className="link-accent">
-              گزارش گیم‌پلی
+              نقد و بررسی جی‌تی‌ای ۶
             </Link>{' '}
-            است.
+            است. فعالیت‌های جانبی همان فوتیج:{' '}
+            <Link to="/blog/khabar-gta-6-faaliat-janebi" className="link-accent">
+              چتر، باشگاه، اسکوتر
+            </Link>
+            .
           </p>
         </div>
         <GuideArt
@@ -491,7 +636,8 @@ export default function Gta6Landing() {
         <h2 id="gta6-editions-heading">نسخه استاندارد یا Ultimate؟</h2>
         <p>
           راکستار دو نسخه اعلام کرده. قیمت زیر <strong>دلار رسمی</strong> است، نه قیمت
-          تومان فروشگاه‌های ایران. اسم ادیشن را در{' '}
+          تومان فروشگاه‌های ایران. پیش‌لود از <strong>۱۲ نوامبر ۲۰۲۶</strong> شروع
+          می‌شود. نسخه فیزیکی فقط کد دانلود داخل جعبه است. اسم ادیشن را در{' '}
           <Link to="/game/ps-gta6" className="link-accent">
             جدول قیمت GTA 6
           </Link>{' '}
@@ -546,11 +692,15 @@ export default function Gta6Landing() {
         <h2 id="gta6-netflix-heading">تریلر و نگاه تمدیدشده نت‌فلیکس</h2>
         <p>
           رویداد رسمی <strong>Grand Theft Auto VI: An Extended Look</strong> روز{' '}
-          <strong>۲۷ آگوست ۲۰۲۶</strong> پخش شد. شکست هشت سیستم گیم‌پلی را در{' '}
+          <strong>۲۷ آگوست ۲۰۲۶</strong> پخش شد. نقد و بررسی جی‌تی‌ای ۶ را در{' '}
           <Link to="/blog/khabar-gta-6-gameplay-netflix" className="link-accent">
-            گزارش نگاه تمدیدشده
+            نقد و بررسی جی‌تی‌ای ۶
           </Link>{' '}
-          بخوان. جدول به وقت ایران، مطابق{' '}
+          بخوان. فعالیت‌های جانبی همان فوتیج:{' '}
+          <Link to="/blog/khabar-gta-6-faaliat-janebi" className="link-accent">
+            از چتر تا اسکوتر
+          </Link>
+          . جدول به وقت ایران، مطابق{' '}
           <Link to="/blog/khabar-gta-6-netflix-pasfarda" className="link-accent">
             خبر پس‌فردا نت‌فلیکس
           </Link>
@@ -642,8 +792,8 @@ export default function Gta6Landing() {
         </ul>
       </section>
 
-      <section className="gta6-section">
-        <h2>سوالات پرتکرار</h2>
+      <section className="gta6-section" aria-labelledby="gta6-faq-heading">
+        <h2 id="gta6-faq-heading">سوالات پرتکرار</h2>
         <dl className="gta6-faq">
           {FAQ.map((item) => (
             <div key={item.q} className="gta6-faq-item">

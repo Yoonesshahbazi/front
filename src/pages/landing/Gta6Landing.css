@@ -1,40 +1,23 @@
-/* GTA 6 landing — synthwave / Vice City, scoped. Coremega fonts + RTL. */
+/* GTA 6 landing — official-store rhythm, Coremega orange, RTL. */
 
 .gta6-landing {
-  --gta-magenta: #ff3d9a;
-  --gta-cyan: #3ee7ff;
-  --gta-lime: #c8ff3a;
-  --gta-gold: #ffd24a;
-  --gta-violet: #9b6dff;
-  --gta-ink: #08050e;
-  --gta-card: #0c0914;
-  --gta-text: #f6eef8;
-  --gta-muted: #c9bcd4;
+  --gta-magenta: var(--accent);
+  --gta-cyan: var(--accent);
+  --gta-lime: var(--accent);
+  --gta-gold: var(--accent);
+  --gta-violet: var(--accent);
+  --gta-ink: #050505;
+  --gta-card: #111111;
+  --gta-text: #f4f4f4;
+  --gta-muted: #b8b8b8;
   position: relative;
   max-width: 72rem;
   margin-inline: auto;
-  padding: 0.35rem 0.15rem 2.4rem;
+  padding: 0 0 2.4rem;
   color: var(--gta-text);
   overflow: hidden;
-  background:
-    radial-gradient(90% 55% at 88% -10%, rgba(255, 61, 154, 0.28), transparent 52%),
-    radial-gradient(70% 45% at 8% 108%, rgba(62, 231, 255, 0.14), transparent 50%),
-    linear-gradient(180deg, #160a1c 0%, #0a0612 38%, #11081a 100%);
-  border-radius: 22px;
-}
-
-.gta6-landing::before {
-  content: '';
-  pointer-events: none;
-  position: absolute;
-  inset: auto 0 0;
-  height: 9rem;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 160' preserveAspectRatio='none'><path fill='%23000000' fill-opacity='0.45' d='M0 160h800V88c-28-22-48-58-78-58-22 0-32 18-48 18s-22-22-42-22-28 16-46 16-24-20-50-20-30 24-52 24-26-18-48-18-28 20-50 20-22-16-44-16-30 22-54 22-26-14-48-14c-32 0-52 36-80 58v60z'/><path fill='%23000000' d='M40 160c18-46 32-92 28-128 22 20 30 52 26 92 38-40 48-88 36-128 24 28 34 70 30 116 20-24 48-40 74-24-18 22-28 48-22 72H40z'/></svg>");
-  background-repeat: no-repeat;
-  background-position: bottom;
-  background-size: 100% 9rem;
-  opacity: 0.55;
-  z-index: 0;
+  background: #050505;
+  border-radius: 18px;
 }
 
 .gta6-landing > * {
@@ -43,32 +26,72 @@
 }
 
 .gta6-kicker {
-  margin: 0 0 0.5rem;
-  font-size: 0.78rem;
-  font-weight: 650;
-  letter-spacing: 0.08em;
-  color: var(--gta-cyan);
+  margin: 0 0 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
 .gta6-hero {
+  position: relative;
+  min-height: 28rem;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 1.4rem 1.7rem;
-  align-items: center;
-  margin: 0 0 1.15rem;
-  padding: 0.6rem 0.2rem 0.4rem;
+  align-items: end;
+  margin: 0 0 0;
+  overflow: hidden;
+  border-radius: 18px 18px 0 0;
+}
+
+.gta6-hero-art {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  opacity: 1;
+}
+
+.gta6-hero-art img {
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+.gta6-hero-art figcaption {
+  display: none;
+}
+
+.gta6-hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 5, 5, 0.15) 0%, rgba(5, 5, 5, 0.82) 72%, #050505 100%);
+}
+
+.gta6-hero-copy {
+  position: relative;
+  z-index: 1;
+  padding: 3.2rem 1.4rem 1.6rem;
+  max-width: 42rem;
+}
+
+.gta6-hero-word {
+  margin: 0 0 0.35rem;
+  font-size: clamp(0.85rem, 1.8vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .gta6-hero-copy h1 {
   margin: 0 0 0.75rem;
-  font-size: clamp(1.65rem, 4vw, 2.45rem);
-  line-height: 1.3;
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  line-height: 1.25;
   font-weight: 700;
 }
 
 .gta6-hero-name {
-  color: var(--gta-magenta);
-  text-shadow: 0 0 18px rgba(255, 61, 154, 0.45);
+  color: var(--accent);
 }
 
 .gta6-hero-lead {
@@ -99,15 +122,14 @@
 }
 
 .gta6-btn-primary {
-  background: transparent;
-  color: #fff;
-  border: 1px solid var(--gta-magenta);
-  box-shadow: 0 0 0 1px rgba(255, 61, 154, 0.18), 0 0 16px rgba(255, 61, 154, 0.28);
+  background: var(--accent);
+  color: #1b1b1d;
+  border: 1px solid var(--accent);
 }
 
 .gta6-btn-primary:hover {
-  background: rgba(255, 61, 154, 0.12);
-  color: #fff;
+  background: color-mix(in srgb, var(--accent) 86%, #fff);
+  color: #1b1b1d;
 }
 
 .gta6-btn-ghost {
@@ -117,26 +139,8 @@
 }
 
 .gta6-btn-ghost:hover {
-  border-color: var(--gta-cyan);
-  color: var(--gta-cyan);
-}
-
-.gta6-hero-brand {
-  position: relative;
-  min-height: 16rem;
-  display: grid;
-  place-items: center;
-}
-
-.gta6-hero-art {
-  position: absolute;
-  inset: 8% 6% 18%;
-  margin: 0;
-  overflow: hidden;
-  border-radius: 18px;
-  border: 1px solid rgba(255, 61, 154, 0.28);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
-  opacity: 0.72;
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .gta6-hero-art img {
@@ -146,47 +150,49 @@
   object-fit: cover;
 }
 
-.gta6-hero-art figcaption {
-  position: absolute;
-  inset-inline-end: 0.7rem;
-  bottom: 0.5rem;
-  font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.78);
+.gta6-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 1.1rem;
 }
 
-.gta6-vi-mark {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-  line-height: 0.78;
+.gta6-platforms span {
+  padding: 0.28rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  font-size: 0.78rem;
 }
 
-.gta6-vi-word {
-  font-size: clamp(0.7rem, 1.6vw, 0.95rem);
-  font-style: italic;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: lowercase;
-  color: #fff;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
-  transform: translateY(1.15em);
+.gta6-hero-note {
+  margin: 0.9rem 0 0;
+  color: var(--gta-muted);
+  font-size: 0.82rem;
 }
 
-.gta6-vi-num {
-  font-size: clamp(6.2rem, 16vw, 9.5rem);
-  font-weight: 800;
-  letter-spacing: -0.06em;
-  background: linear-gradient(180deg, #ff9a3c 0%, #ff3d9a 42%, #7b4dff 78%, #3ee7ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 8px 24px rgba(255, 61, 154, 0.35));
+.gta6-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.15rem;
+  margin: 0 0 1.3rem;
+  padding: 0.85rem 1.2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.86rem;
+}
+
+.gta6-jump a {
+  color: var(--gta-muted);
+  text-decoration: none;
+}
+
+.gta6-jump a:hover,
+.gta6-jump a:focus-visible {
+  color: var(--accent);
 }
 
 .gta6-timer {
   margin: 0 0 1.15rem;
+  padding-inline: 1.2rem;
 }
 
 .gta6-timer .gta6-countdown {
@@ -196,17 +202,18 @@
 .gta6-stats {
   list-style: none;
   margin: 0 0 1.6rem;
-  padding: 0;
+  padding: 0 1.2rem;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.7rem;
 }
 
 .gta6-stats li {
-  padding: 0.85rem 0.95rem;
-  border-radius: 14px;
-  background: rgba(8, 5, 14, 0.72);
-  border: 1px solid rgba(255, 61, 154, 0.22);
+  padding: 0.85rem 0;
+  border-radius: 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .gta6-stats span {
@@ -231,7 +238,7 @@
 
 .gta6-section {
   margin: 0 0 1.7rem;
-  padding: 0 0.15rem;
+  padding: 0 1.2rem;
 }
 
 .gta6-section h2 {
@@ -274,30 +281,14 @@
 }
 
 .gta6-feat-card {
-  --feat: var(--gta-magenta);
+  --feat: var(--accent);
   position: relative;
   min-height: 11.5rem;
   padding: 0.95rem 0.95rem 1.05rem;
   border-radius: 18px;
   background: var(--gta-card);
-  border: 1px solid color-mix(in srgb, var(--feat) 72%, transparent);
-  box-shadow: 0 0 16px color-mix(in srgb, var(--feat) 18%, transparent);
-}
-
-.gta6-feat-card[data-tone='magenta'] {
-  --feat: var(--gta-magenta);
-}
-.gta6-feat-card[data-tone='lime'] {
-  --feat: var(--gta-lime);
-}
-.gta6-feat-card[data-tone='gold'] {
-  --feat: var(--gta-gold);
-}
-.gta6-feat-card[data-tone='cyan'] {
-  --feat: var(--gta-cyan);
-}
-.gta6-feat-card[data-tone='violet'] {
-  --feat: var(--gta-violet);
+  border: 1px solid color-mix(in srgb, var(--feat) 42%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--feat) 10%, transparent);
 }
 
 .gta6-feat-tab {
@@ -342,13 +333,61 @@
   margin: 0.95rem 0 0;
 }
 
+.gta6-trailer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.gta6-trailer {
+  padding: 1rem 1.05rem;
+  border-radius: 14px;
+  background: var(--gta-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-decoration: none;
+  color: inherit;
+}
+
+.gta6-trailer:hover h3 {
+  color: var(--accent);
+}
+
+.gta6-trailer h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.gta6-shots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+
+.gta6-shot {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.gta6-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
 .gta6-art {
   position: relative;
   margin: 0.4rem 0 0;
   overflow: hidden;
   border-radius: 16px;
-  border: 1px solid rgba(255, 61, 154, 0.22);
-  background: #120816;
+  border: 1px solid rgba(255, 145, 16, 0.18);
+  background: #111;
 }
 
 .gta6-art img {
@@ -396,8 +435,8 @@
   display: grid;
   place-items: center;
   border-radius: 8px;
-  background: var(--gta-magenta);
-  color: #fff;
+  background: var(--accent);
+  color: #1b1b1d;
   font-weight: 700;
 }
 
@@ -420,12 +459,12 @@
   border-radius: 16px;
   text-decoration: none;
   color: inherit;
-  background: rgba(8, 5, 14, 0.7);
-  border: 1px solid rgba(255, 61, 154, 0.28);
+  background: var(--gta-card);
+  border: 1px solid rgba(255, 145, 16, 0.22);
 }
 
 .gta6-news-feature:hover {
-  border-color: var(--gta-magenta);
+  border-color: var(--accent);
 }
 
 .gta6-news-kicker {
@@ -480,7 +519,7 @@
   padding: 1rem 1.05rem;
   border-radius: 16px;
   background: var(--gta-card);
-  border: 1px solid rgba(255, 210, 74, 0.35);
+  border: 1px solid rgba(255, 145, 16, 0.28);
 }
 
 .gta6-edition h3 {
@@ -532,7 +571,7 @@
   padding: 0.95rem;
   border-radius: 14px;
   background: var(--gta-card);
-  border: 1px solid rgba(62, 231, 255, 0.22);
+  border: 1px solid rgba(255, 145, 16, 0.16);
 }
 
 .gta6-buy-card h3 {
@@ -569,8 +608,8 @@
 .gta6-closing {
   padding: 1.15rem 1.05rem 1.25rem;
   border-radius: 16px;
-  background: rgba(255, 61, 154, 0.08);
-  border: 1px solid rgba(255, 61, 154, 0.28);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
 .gta6-closing h2 {
@@ -582,18 +621,21 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .gta6-hero,
   .gta6-split,
   .gta6-news-feature,
   .gta6-stats,
   .gta6-news-grid,
-  .gta6-buy-grid {
+  .gta6-buy-grid,
+  .gta6-trailer-grid {
     grid-template-columns: 1fr;
   }
 
-  .gta6-hero-brand {
-    min-height: 14rem;
-    order: -1;
+  .gta6-shots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gta6-hero {
+    min-height: 22rem;
   }
 }
 

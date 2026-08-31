@@ -20,7 +20,7 @@ describe('homeLcpBanner', () => {
     expect(slide.banner).toBe(HOME_NEWS_LCP_BANNER);
     expect(slide.id).toBe('campaign-gta6-netflix');
     expect(slide.linkUrl).toBe('/blog/khabar-gta-6-gameplay-netflix');
-    expect(slide.titleFa).toBe('هشت سیستم GTA 6 از نگاه تمدیدشده');
+    expect(slide.titleFa).toBe('نقد و بررسی جی‌تی‌ای ۶؛ گیم‌پلی رسمی GTA 6');
   });
 
   it('falls back to the Telegram campaign after the pin', () => {
