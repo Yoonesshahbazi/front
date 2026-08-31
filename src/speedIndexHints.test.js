@@ -20,7 +20,7 @@ describe('homepage Speed Index hints', () => {
   });
 
   it('lets the HTML CDN serve stale while browsers revalidate', () => {
-    const hasSMaxAge = /s-maxage=120/.test(vercel);
+    const hasSMaxAge = /s-maxage=300/.test(vercel);
     const noMustRevalidateIndex =
       !/"source": "\/index.html"[\s\S]*?must-revalidate/.test(vercel);
     expect(hasSMaxAge).toBe(true);
