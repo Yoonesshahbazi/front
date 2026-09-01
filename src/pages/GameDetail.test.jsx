@@ -304,6 +304,31 @@ describe('GameDetail layout', () => {
     api.getGame.mockImplementation(async () => game);
   });
 
+  it('shows story pillar link on the story tab when API provides slug', async () => {
+    const bf6 = {
+      ...game,
+      id: 'ps-battlefield-6',
+      title: 'Battlefield 6',
+      titleFa: 'بتلفیلد ۶',
+      description: 'Battlefield 6 سال ۲۰۲۷ را روایت می‌کند؛ Pax Armata.',
+      storyPillarSlug: 'gheymat-account-battlefield-6',
+    };
+    api.getGame.mockImplementation(async () => bf6);
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/game/ps-battlefield-6']}>
+        <Routes>
+          <Route path="/game/:id" element={<GameDetail />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    await screen.findByRole('tablist');
+    await user.click(screen.getByRole('tab', { name: /داستان/ }));
+    const pillar = await screen.findByRole('link', { name: /مقالهٔ بتلفیلد ۶/ });
+    expect(pillar).toHaveAttribute('href', '/blog/gheymat-account-battlefield-6');
+    api.getGame.mockImplementation(async () => game);
+  });
+
   it('uses قانونی in the document title for catalog games', async () => {
     renderDetail();
     await screen.findByRole('tablist');

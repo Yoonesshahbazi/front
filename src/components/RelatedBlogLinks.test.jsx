@@ -37,4 +37,23 @@ describe('RelatedBlogLinks', () => {
       screen.getByRole('link', { name: 'فعالیت‌های جانبی GTA 6' }),
     ).toHaveAttribute('href', '/blog/khabar-gta-6-faaliat-janebi');
   });
+
+  it('shows pillar guide link from API when provided', async () => {
+    render(
+      <MemoryRouter>
+        <RelatedBlogLinks
+          game={{
+            id: 'ps-battlefield-6',
+            title: 'Battlefield 6',
+            titleFa: 'بتلفیلد ۶',
+            storyPillarSlug: 'gheymat-account-battlefield-6',
+          }}
+        />
+      </MemoryRouter>,
+    );
+
+    expect(
+      await screen.findByRole('link', { name: 'راهنمای خرید و جزئیات بتلفیلد ۶' }),
+    ).toHaveAttribute('href', '/blog/gheymat-account-battlefield-6');
+  });
 });

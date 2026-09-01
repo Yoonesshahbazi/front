@@ -355,6 +355,14 @@ export default function GameDetail() {
                   description="به‌زودی خلاصه داستان این بازی اینجا می‌آید."
                 />
               )}
+              {game.storyPillarSlug ? (
+                <p className="detail-story-pillar muted">
+                  راهنمای خرید و جزئیات بیشتر:{' '}
+                  <Link to={`/blog/${game.storyPillarSlug}`}>
+                    مقالهٔ {game.titleFa || game.title}
+                  </Link>
+                </p>
+              ) : null}
             </div>
           )}
 

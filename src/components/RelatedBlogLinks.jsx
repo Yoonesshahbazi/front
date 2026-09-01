@@ -76,6 +76,7 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
   }, [posts, tokens, limit]);
 
   if (!related.length) {
+    const pillarSlug = game?.storyPillarSlug;
     return (
       <aside className="related-blog">
         <h2>از بلاگ Coremega</h2>
@@ -87,6 +88,13 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
           بخوانید؛ برای خرید اکانت قانونی به مقایسه قیمت برگردید.
         </p>
         <ul className="related-blog-list">
+          {pillarSlug ? (
+            <li>
+              <Link to={`/blog/${pillarSlug}`}>
+                راهنمای خرید و جزئیات {game?.titleFa || game?.title}
+              </Link>
+            </li>
+          ) : null}
           {GTA6_IDS.has(game?.id) ? (
             <>
               <li>
