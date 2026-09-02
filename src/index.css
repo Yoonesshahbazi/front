@@ -5070,6 +5070,12 @@ a.carousel-slide {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.auth-forgot-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
 .auth-row {
   display: grid;
   grid-template-columns: 1fr 1fr;

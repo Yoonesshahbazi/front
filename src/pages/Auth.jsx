@@ -23,7 +23,7 @@ import SegmentedTabs from '../components/SegmentedTabs';
 import Seo from '../components/Seo';
 
 export default function Auth() {
-  const { login, register, refresh, isAuthenticated, loading, flash } = useUserAuth();
+  const { login, register, isAuthenticated, loading, flash } = useUserAuth();
   const { add } = useCart();
   const navigate = useNavigate();
   const [params] = useSearchParams();
@@ -52,8 +52,9 @@ export default function Auth() {
   });
 
   const title = useMemo(() => {
-    if (tab === 'login' && showForgotPassword) return 'بازیابی رمز عبور';
-    return tab === 'login' ? 'ورود به حساب' : 'ثبت‌نام';
+    if (tab === 'register') return 'ثبت‌نام';
+    if (showForgotPassword) return 'بازیابی رمز عبور';
+    return 'ورود به حساب';
   }, [tab, showForgotPassword]);
 
   useEffect(() => {
@@ -122,16 +123,15 @@ export default function Auth() {
         newPassword: forgotForm.newPassword,
         newPasswordConfirm: forgotForm.newPasswordConfirm,
       });
-      flash(data.message || 'رمز جدید ذخیره شد.', 'success');
+      flash(data.message || 'رمز عبور با موفقیت تغییر کرد.', 'success');
       setLoginForm((f) => ({ ...f, password: forgotForm.newPassword }));
       setForgotForm({ phone: '', newPassword: '', newPasswordConfirm: '' });
       setShowForgotPassword(false);
-      await refresh();
-      await releasePendingOutbound();
     } catch (err) {
       const msg = err.message || 'بازیابی رمز ناموفق بود';
       setError(msg);
       flash(msg, 'error');
+    } finally {
       setBusy(false);
     }
   };
@@ -187,7 +187,7 @@ export default function Auth() {
         <h1>{title}</h1>
         <p className="muted">
           {showForgotPassword
-            ? 'نام کاربری و همان شماره‌ای که موقع ثبت‌نام دادی را وارد کن، بعد رمز جدید بساز.'
+            ? 'نام کاربری و همان شمارهٔ ثبت‌نام را وارد کن، بعد رمز جدید بگذار.'
             : hasPendingStore
               ? 'برای رفتن به فروشگاه و ثبت کلیک با شماره تلفن و نام کاربری، وارد شوید یا ثبت‌نام کنید.'
               : ENABLE_CART_AND_ORDERS
@@ -195,115 +195,116 @@ export default function Auth() {
                 : 'وارد شوید یا حساب بسازید تا بتوانید به فروشگاه‌ها بروید و قیمت‌ها را دنبال کنید.'}
         </p>
 
-        <SegmentedTabs
-          className="auth-tabs"
-          ariaLabel="ورود یا ثبت‌نام"
-          value={tab}
-          onChange={(nextTab) => {
-            setTab(nextTab);
-            setError('');
-            setShowForgotPassword(false);
-          }}
-          items={[
-            { id: 'login', label: 'ورود' },
-            { id: 'register', label: 'ثبت‌نام' },
-          ]}
-        />
+        {!showForgotPassword ? (
+          <SegmentedTabs
+            className="auth-tabs"
+            ariaLabel="ورود یا ثبت‌نام"
+            value={tab}
+            onChange={(nextTab) => {
+              setTab(nextTab);
+              setError('');
+            }}
+            items={[
+              { id: 'login', label: 'ورود' },
+              { id: 'register', label: 'ثبت‌نام' },
+            ]}
+          />
+        ) : null}
 
         {error && <div className="auth-alert">{error}</div>}
 
         {tab === 'login' ? (
-          showForgotPassword ? (
-            <form className="auth-form" onSubmit={onForgotPassword}>
-              <Field
-                label="نام کاربری"
-                value={loginForm.username}
-                onChange={(e) => setLoginForm((f) => ({ ...f, username: e.target.value }))}
-                validate={(v) => validateRequired(v, 'نام کاربری الزامی است.')}
-                required
-                autoComplete="username"
-              />
-              <Field
-                label="شماره تلفن همراه"
-                value={forgotForm.phone}
-                onChange={(e) => setForgotForm((f) => ({ ...f, phone: e.target.value }))}
-                validate={validatePhone}
-                required
-                inputMode="tel"
-                autoComplete="tel"
-              />
-              <Field
-                label="رمز جدید"
-                type="password"
-                value={forgotForm.newPassword}
-                onChange={(e) =>
-                  setForgotForm((f) => ({ ...f, newPassword: e.target.value }))
-                }
-                validate={(v) => validatePassword(v)}
-                required
-                autoComplete="new-password"
-                minLength={6}
-              />
-              <Field
-                label="تکرار رمز عبور"
-                type="password"
-                value={forgotForm.newPasswordConfirm}
-                onChange={(e) =>
-                  setForgotForm((f) => ({ ...f, newPasswordConfirm: e.target.value }))
-                }
-                validate={(v) => validatePasswordMatch(v, forgotForm.newPassword)}
-                required
-                autoComplete="new-password"
-                minLength={6}
-              />
-              <button type="submit" className="btn-accent auth-submit" disabled={busy}>
-                {busy ? '...' : 'تأیید رمز جدید'}
-              </button>
-              <button
-                type="button"
-                className="auth-link-btn"
-                onClick={() => {
-                  setShowForgotPassword(false);
-                  setError('');
-                }}
-              >
-                بازگشت به ورود
-              </button>
-            </form>
-          ) : (
-            <form className="auth-form" onSubmit={onLogin}>
-              <Field
-                label="نام کاربری"
-                value={loginForm.username}
-                onChange={(e) => setLoginForm((f) => ({ ...f, username: e.target.value }))}
-                validate={(v) => validateRequired(v, 'نام کاربری الزامی است.')}
-                required
-                autoComplete="username"
-              />
-              <Field
-                label="رمز عبور"
-                type="password"
-                value={loginForm.password}
-                onChange={(e) => setLoginForm((f) => ({ ...f, password: e.target.value }))}
-                validate={(v) => validatePassword(v)}
-                required
-                autoComplete="current-password"
-              />
-              <button
-                type="button"
-                className="auth-link-btn"
-                onClick={() => {
-                  setShowForgotPassword(true);
-                  setError('');
-                }}
-              >
-                فراموشی رمز عبور
-              </button>
+          <form className="auth-form" onSubmit={showForgotPassword ? onForgotPassword : onLogin}>
+            <Field
+              label="نام کاربری"
+              value={loginForm.username}
+              onChange={(e) => setLoginForm((f) => ({ ...f, username: e.target.value }))}
+              validate={(v) => validateRequired(v, 'نام کاربری الزامی است.')}
+              required
+              autoComplete="username"
+            />
+            {!showForgotPassword ? (
+              <>
+                <Field
+                  label="رمز عبور"
+                  type="password"
+                  value={loginForm.password}
+                  onChange={(e) => setLoginForm((f) => ({ ...f, password: e.target.value }))}
+                  validate={(v) => validatePassword(v)}
+                  required
+                  autoComplete="current-password"
+                />
+                <button
+                  type="button"
+                  className="auth-link-btn"
+                  onClick={() => {
+                    setShowForgotPassword(true);
+                    setError('');
+                  }}
+                >
+                  فراموشی رمز عبور
+                </button>
+              </>
+            ) : (
+              <div className="auth-change-password">
+                <Field
+                  label="شماره تلفن ثبت‌نام"
+                  value={forgotForm.phone}
+                  onChange={(e) => setForgotForm((f) => ({ ...f, phone: e.target.value }))}
+                  validate={validatePhone}
+                  required
+                  inputMode="tel"
+                  autoComplete="tel"
+                />
+                <Field
+                  label="رمز جدید"
+                  type="password"
+                  value={forgotForm.newPassword}
+                  onChange={(e) =>
+                    setForgotForm((f) => ({ ...f, newPassword: e.target.value }))
+                  }
+                  validate={(v) => validatePassword(v)}
+                  required
+                  autoComplete="new-password"
+                  minLength={6}
+                />
+                <Field
+                  label="تکرار رمز عبور"
+                  type="password"
+                  value={forgotForm.newPasswordConfirm}
+                  onChange={(e) =>
+                    setForgotForm((f) => ({ ...f, newPasswordConfirm: e.target.value }))
+                  }
+                  validate={(v) => validatePasswordMatch(v, forgotForm.newPassword)}
+                  required
+                  autoComplete="new-password"
+                  minLength={6}
+                />
+                <div className="auth-forgot-actions">
+                  <button type="submit" className="btn-accent auth-submit" disabled={busy}>
+                    {busy ? '...' : 'تأیید رمز جدید'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn-ghost"
+                    disabled={busy}
+                    onClick={() => {
+                      setShowForgotPassword(false);
+                      setError('');
+                      setForgotForm({ phone: '', newPassword: '', newPasswordConfirm: '' });
+                    }}
+                  >
+                    بازگشت به ورود
+                  </button>
+                </div>
+              </div>
+            )}
+            {!showForgotPassword ? (
               <button type="submit" className="btn-accent auth-submit" disabled={busy}>
                 {busy ? '...' : 'ورود'}
               </button>
-            </form>
-          )
+            ) : null}
+          </form>
         ) : (
           <form className="auth-form" onSubmit={onRegister}>
             <Field
