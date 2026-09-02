@@ -5,10 +5,11 @@ import Auth from './Auth';
 import { userApi } from '../services/userApi';
 
 const flash = vi.fn();
+const refresh = vi.fn();
 
 vi.mock('../services/userApi', () => ({
   userApi: {
-    changePassword: vi.fn(),
+    forgotPassword: vi.fn(),
   },
 }));
 
@@ -16,6 +17,7 @@ vi.mock('../context/UserAuthContext', () => ({
   useUserAuth: () => ({
     login: vi.fn(),
     register: vi.fn(),
+    refresh,
     isAuthenticated: false,
     loading: false,
     flash,
@@ -39,38 +41,39 @@ function renderAuth() {
   );
 }
 
-describe('Auth change password', () => {
+describe('Auth forgot password', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  it('shows new password fields after toggling change password', () => {
+  it('shows forgot password form with phone and new password fields', () => {
     renderAuth();
-    fireEvent.click(screen.getByRole('button', { name: 'تغییر گذرواژه' }));
+    fireEvent.click(screen.getByRole('button', { name: 'فراموشی رمز عبور' }));
+    expect(screen.getByText('بازیابی رمز عبور')).toBeInTheDocument();
+    expect(screen.getByText('شماره تلفن همراه')).toBeInTheDocument();
     expect(screen.getByText('رمز جدید')).toBeInTheDocument();
-    expect(screen.getByText('تکرار رمز عبور')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'تأیید رمز' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'تأیید رمز جدید' })).toBeInTheDocument();
   });
 
-  it('submits username, old password, and new password to API', async () => {
-    userApi.changePassword.mockResolvedValueOnce({ message: 'رمز عبور با موفقیت تغییر کرد.' });
+  it('submits username, phone, and new password to forgot-password API', async () => {
+    userApi.forgotPassword.mockResolvedValueOnce({ message: 'رمز عبور با موفقیت تغییر کرد.' });
     renderAuth();
+    fireEvent.click(screen.getByRole('button', { name: 'فراموشی رمز عبور' }));
     const inputs = document.querySelectorAll('input');
-    fireEvent.change(inputs[0], { target: { value: 'demo_user' } });
-    fireEvent.change(inputs[1], { target: { value: 'OldPass99!' } });
-    fireEvent.click(screen.getByRole('button', { name: 'تغییر گذرواژه' }));
-    const passwordInputs = document.querySelectorAll('input[type="password"]');
-    fireEvent.change(passwordInputs[1], { target: { value: 'NewPass99!' } });
-    fireEvent.change(passwordInputs[2], { target: { value: 'NewPass99!' } });
-    fireEvent.click(screen.getByRole('button', { name: 'تأیید رمز' }));
+    fireEvent.change(inputs[0], { target: { value: 'realyoones' } });
+    fireEvent.change(inputs[1], { target: { value: '09121234567' } });
+    fireEvent.change(inputs[2], { target: { value: 'Yoones8875' } });
+    fireEvent.change(inputs[3], { target: { value: 'Yoones8875' } });
+    fireEvent.click(screen.getByRole('button', { name: 'تأیید رمز جدید' }));
     await waitFor(() => {
-      expect(userApi.changePassword).toHaveBeenCalledWith({
-        username: 'demo_user',
-        oldPassword: 'OldPass99!',
-        newPassword: 'NewPass99!',
-        newPasswordConfirm: 'NewPass99!',
+      expect(userApi.forgotPassword).toHaveBeenCalledWith({
+        username: 'realyoones',
+        phone: '09121234567',
+        newPassword: 'Yoones8875',
+        newPasswordConfirm: 'Yoones8875',
       });
     });
+    expect(refresh).toHaveBeenCalled();
     expect(flash).toHaveBeenCalledWith('رمز عبور با موفقیت تغییر کرد.', 'success');
   });
 });

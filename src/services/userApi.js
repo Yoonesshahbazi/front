@@ -32,6 +32,13 @@ export const userApi = {
     });
   },
 
+  forgotPassword(payload) {
+    return post('/auth/forgot-password/', payload).then((data) => {
+      setToken(null);
+      return data;
+    });
+  },
+
   listOrders() {
     return get('/orders/');
   },
