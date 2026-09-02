@@ -5120,6 +5120,50 @@ a.carousel-slide {
   padding: 0.75rem 1.25rem;
 }
 
+.cm-field--password .cm-field__control-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.cm-field--password .cm-field__control {
+  padding-left: 2.85rem;
+}
+
+.cm-field__password-toggle {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted, rgba(255, 255, 255, 0.55));
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.cm-field__password-toggle:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.cm-field__password-toggle:focus-visible {
+  outline: 2px solid var(--accent, #f5a623);
+  outline-offset: 2px;
+}
+
+.cm-field__password-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  display: block;
+}
+
 .cm-field--textarea .cm-field__control {
   border-radius: 18px;
   min-height: 108px;

@@ -80,6 +80,9 @@ export default function Field({
   const id = idProp || autoId;
   const [focused, setFocused] = useState(false);
   const [touched, setTouched] = useState(false);
+  const [passwordVisible, setPasswordVisible] = useState(false);
+  const isPasswordField = as === 'input' && type === 'password';
+  const inputType = isPasswordField && passwordVisible ? 'text' : type;
 
   const validationError =
     touched && typeof validate === 'function' ? validate(value) || '' : '';
@@ -131,11 +134,56 @@ export default function Field({
     );
   } else if (as === 'textarea') {
     control = <textarea {...controlProps} />;
+  } else if (isPasswordField) {
+    control = (
+      <div className="cm-field__control-wrap">
+        <input type={inputType} {...controlProps} />
+        <button
+          type="button"
+          className="cm-field__password-toggle"
+          onClick={() => setPasswordVisible((v) => !v)}
+          aria-label={passwordVisible ? 'پنهان کردن رمز عبور' : 'نمایش رمز عبور'}
+          aria-pressed={passwordVisible}
+          tabIndex={-1}
+        >
+          {passwordVisible ? (
+            <svg className="cm-field__password-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3 3l18 18M10.58 10.58A2 2 0 0 0 12 15a2 2 0 0 0 1.42-.58M9.88 5.09A10.94 10.94 0 0 1 12 5c5 0 9.27 3.11 11 7.5a11.62 11.62 0 0 1-1.67 2.67M6.1 6.1A11.73 11.73 0 0 0 1 12.5C2.73 16.89 7 20 12 20a10.8 10.8 0 0 0 4.12-.8"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+              />
+            </svg>
+          ) : (
+            <svg className="cm-field__password-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M1 12.5C2.73 8.11 7 5 12 5s9.27 3.11 11 7.5c-.55 1.3-1.35 2.48-2.33 3.47M12 9a3.5 3.5 0 0 1 3.5 3.5c0 .55-.13 1.07-.35 1.53M5.5 5.5C7.55 4.07 9.68 3.25 12 3.25c5 0 9.27 3.11 11 7.5a11.4 11.4 0 0 1-2.1 3.2M8.5 8.5c-.9.9-1.5 2.13-1.5 3.5 0 2.76 2.24 5 5 5 1.37 0 2.6-.6 3.5-1.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.75"
+                strokeLinecap="round"
+              />
+              <circle cx="12" cy="12.5" r="3.5" fill="none" stroke="currentColor" strokeWidth="1.75" />
+            </svg>
+          )}
+        </button>
+      </div>
+    );
   } else {
     control = <input type={type} {...controlProps} />;
   }
 
-  const wrapClass = `cm-field cm-field--${status} cm-field--${as} ${className}`.trim();
+  const wrapClass = [
+    'cm-field',
+    `cm-field--${status}`,
+    `cm-field--${as}`,
+    isPasswordField ? 'cm-field--password' : '',
+    className,
+  ]
+    .filter(Boolean)
+    .join(' ');
   const body = (
     <>
       {label ? <span className="cm-field__label">{label}</span> : null}

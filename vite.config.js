@@ -78,13 +78,17 @@ export default defineConfig({
       '/api': {
         target:
           process.env.DEV_API_TARGET ||
-          'https://coremega-api-staging-4929ecf2dd-coremega-api.apps.ir-central1.arvancaas.ir',
+          (process.env.LOCAL_API === '0'
+            ? 'https://coremega-api-staging-4929ecf2dd-coremega-api.apps.ir-central1.arvancaas.ir'
+            : 'http://127.0.0.1:8000'),
         changeOrigin: true,
       },
       '/go': {
         target:
           process.env.DEV_API_TARGET ||
-          'https://coremega-api-staging-4929ecf2dd-coremega-api.apps.ir-central1.arvancaas.ir',
+          (process.env.LOCAL_API === '0'
+            ? 'https://coremega-api-staging-4929ecf2dd-coremega-api.apps.ir-central1.arvancaas.ir'
+            : 'http://127.0.0.1:8000'),
         changeOrigin: true,
       },
       '/media': {

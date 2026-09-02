@@ -52,10 +52,18 @@ async function parseResponse(res) {
       setToken(null);
     }
     let message = res.statusText || 'Request failed';
-    if (data && typeof data === 'object') {
-      if (data.detail) message = data.detail;
-      else if (data.message) message = data.message;
-      else {
+    if (res.status === 404) {
+      message = 'این سرویس روی API فعال نیست. چند دقیقه بعد دوباره امتحان کن.';
+    } else if (res.status === 503) {
+      message = 'سرور الان نمی‌تواند رمز را ذخیره کند (دیتابیس فقط‌خواندنی). کمی بعد دوباره امتحان کن.';
+    } else if (res.status >= 500) {
+      message = 'خطای سرور. چند دقیقه بعد دوباره امتحان کن.';
+    } else if (data && typeof data === 'object') {
+      if (data.detail) {
+        message = Array.isArray(data.detail) ? data.detail.join(' ') : data.detail;
+      } else if (data.message) {
+        message = Array.isArray(data.message) ? data.message.join(' ') : data.message;
+      } else {
         const first = Object.entries(data).find(([, v]) => v != null);
         if (first) {
           const [k, v] = first;
