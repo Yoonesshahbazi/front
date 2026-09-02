@@ -5049,6 +5049,27 @@ a.carousel-slide {
   gap: 0.85rem;
 }
 
+.auth-link-btn {
+  align-self: flex-start;
+  margin-top: -0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent, #f97316);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.auth-change-password {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0.85rem 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
 .auth-row {
   display: grid;
   grid-template-columns: 1fr 1fr;

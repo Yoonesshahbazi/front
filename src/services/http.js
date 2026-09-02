@@ -1,5 +1,6 @@
 export const API_BASE =
-  import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api/v1';
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.DEV ? '/api/v1' : 'http://127.0.0.1:8000/api/v1');
 const BASE_URL = API_BASE;
 
 /** @deprecated localStorage tokens removed — httpOnly cookie auth. */
@@ -70,6 +71,23 @@ async function parseResponse(res) {
   return data;
 }
 
+async function request(method, path, body) {
+  let res;
+  try {
+    res = await fetch(buildUrl(path), {
+      method,
+      headers: jsonHeaders(body != null ? { 'Content-Type': 'application/json' } : {}),
+      body: body != null ? JSON.stringify(body ?? {}) : undefined,
+      credentials: 'include',
+    });
+  } catch (err) {
+    const net = new Error('اتصال به سرور برقرار نشد. اینترنت یا API را چک کن و دوباره امتحان کن.');
+    net.cause = err;
+    throw net;
+  }
+  return parseResponse(res);
+}
+
 function jsonHeaders(extra = {}) {
   return { Accept: 'application/json', ...extra };
 }
@@ -97,13 +115,7 @@ export async function getPublic(path, params) {
 }
 
 export async function post(path, body) {
-  const res = await fetch(buildUrl(path), {
-    method: 'POST',
-    headers: jsonHeaders({ 'Content-Type': 'application/json' }),
-    body: JSON.stringify(body ?? {}),
-    credentials: 'include',
-  });
-  return parseResponse(res);
+  return request('POST', path, body);
 }
 
 /** POST without credentials — for public endpoints if a stale session 401s. */

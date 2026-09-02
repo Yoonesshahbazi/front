@@ -78,7 +78,7 @@ export default defineConfig({
       '/api': {
         target:
           process.env.DEV_API_TARGET ||
-          'https://api-production-1eef8.up.railway.app',
+          'https://coremega-api-staging-4929ecf2dd-coremega-api.apps.ir-central1.arvancaas.ir',
         changeOrigin: true,
       },
       '/go': {

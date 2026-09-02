@@ -18,6 +18,7 @@ import Field, {
   validateRequired,
 } from '../components/Field';
 import { clearStoredReferral, getStoredReferral } from '../utils/referral';
+import { userApi } from '../services/userApi';
 import SegmentedTabs from '../components/SegmentedTabs';
 import Seo from '../components/Seo';
 
@@ -35,6 +36,8 @@ export default function Auth() {
   const hasPendingStore = Boolean(peekPendingOutbound()?.url) || reason === 'store';
 
   const [loginForm, setLoginForm] = useState({ username: '', password: '' });
+  const [showChangePassword, setShowChangePassword] = useState(false);
+  const [changeForm, setChangeForm] = useState({ newPassword: '', newPasswordConfirm: '' });
   const [regForm, setRegForm] = useState({
     phone: '',
     firstName: '',
@@ -89,6 +92,42 @@ export default function Auth() {
       const msg = err.message || 'ورود ناموفق بود';
       setError(msg);
       flash(msg, 'error');
+      setBusy(false);
+    }
+  };
+
+  const onChangePassword = async (e) => {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+    const usernameErr = validateRequired(loginForm.username, 'نام کاربری الزامی است.');
+    const oldErr = validateRequired(loginForm.password, 'رمز فعلی الزامی است.');
+    const newErr = validatePassword(changeForm.newPassword);
+    const matchErr = validatePasswordMatch(changeForm.newPasswordConfirm, changeForm.newPassword);
+    if (usernameErr || oldErr || newErr || matchErr) {
+      const msg = usernameErr || oldErr || newErr || matchErr;
+      setError(msg);
+      flash(msg, 'error');
+      setBusy(false);
+      return;
+    }
+    flash('در حال به‌روزرسانی رمز…', 'pending');
+    try {
+      const data = await userApi.changePassword({
+        username: loginForm.username.trim(),
+        oldPassword: loginForm.password,
+        newPassword: changeForm.newPassword,
+        newPasswordConfirm: changeForm.newPasswordConfirm,
+      });
+      flash(data.message || 'رمز عبور تغییر کرد.', 'success');
+      setLoginForm((f) => ({ ...f, password: changeForm.newPassword }));
+      setChangeForm({ newPassword: '', newPasswordConfirm: '' });
+      setShowChangePassword(false);
+    } catch (err) {
+      const msg = err.message || 'تغییر رمز ناموفق بود';
+      setError(msg);
+      flash(msg, 'error');
+    } finally {
       setBusy(false);
     }
   };
@@ -158,6 +197,7 @@ export default function Auth() {
           onChange={(next) => {
             setTab(next);
             setError('');
+            setShowChangePassword(false);
           }}
           items={[
             { id: 'login', label: 'ورود' },
@@ -186,6 +226,52 @@ export default function Auth() {
               required
               autoComplete="current-password"
             />
+            <button
+              type="button"
+              className="auth-link-btn"
+              onClick={() => {
+                setShowChangePassword((open) => !open);
+                setError('');
+              }}
+            >
+              {showChangePassword ? 'بستن تغییر گذرواژه' : 'تغییر گذرواژه'}
+            </button>
+            {showChangePassword ? (
+              <div className="auth-change-password">
+                <Field
+                  label="رمز جدید"
+                  type="password"
+                  value={changeForm.newPassword}
+                  onChange={(e) =>
+                    setChangeForm((f) => ({ ...f, newPassword: e.target.value }))
+                  }
+                  validate={(v) => validatePassword(v)}
+                  required
+                  autoComplete="new-password"
+                  minLength={6}
+                />
+                <Field
+                  label="تکرار رمز عبور"
+                  type="password"
+                  value={changeForm.newPasswordConfirm}
+                  onChange={(e) =>
+                    setChangeForm((f) => ({ ...f, newPasswordConfirm: e.target.value }))
+                  }
+                  validate={(v) => validatePasswordMatch(v, changeForm.newPassword)}
+                  required
+                  autoComplete="new-password"
+                  minLength={6}
+                />
+                <button
+                  type="button"
+                  className="btn-ghost auth-submit"
+                  disabled={busy}
+                  onClick={onChangePassword}
+                >
+                  {busy ? '...' : 'تأیید رمز'}
+                </button>
+              </div>
+            ) : null}
             <button type="submit" className="btn-accent auth-submit" disabled={busy}>
               {busy ? '...' : 'ورود'}
             </button>

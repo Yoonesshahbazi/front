@@ -72,6 +72,23 @@ export function isGta6SearchQuery(raw) {
   return false;
 }
 
+/** FC 27 / FIFA 27 / فیفا ۲۷ buy intent. */
+export function isFc27SearchQuery(raw) {
+  const s = String(raw || '')
+    .replace(/[\u200c\u200d]/g, ' ')
+    .replace(/[۰-۹]/g, (ch) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(ch))
+    .replace(/[٠-٩]/g, (ch) => '٠١٢٣٤٥٦٧٨٩'.indexOf(ch))
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!s) return false;
+  return (
+    /(?:ea\s*sports\s*)?(?:fc|fifa|فیفا|اف\s*سی)\s*27/.test(s) ||
+    /\bfc27\b/.test(s) ||
+    /\bfifa27\b/.test(s)
+  );
+}
+
 export function gta6LegalPathSeoDesc() {
   return 'مقایسه قیمت اکانت قانونی جی‌تی‌ای ۶ (GTA 6 / GTA VI) — ظرفیت، ادیشن استاندارد/آلتیمیت و لینک خرید در Coremega.';
 }

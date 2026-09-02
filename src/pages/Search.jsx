@@ -12,6 +12,7 @@ import { parsePageParam, unwrapList } from '../utils/pagination';
 import { toPersianDigits } from '../utils/digits';
 import { isGta6SearchQuery } from '../utils/pageSeo';
 import { withGta6LegalTable } from '../utils/gta6Catalog';
+import { withFc27LegalTable } from '../utils/fc27Catalog';
 
 const PAGE_SIZE = 12;
 
@@ -62,7 +63,14 @@ export default function Search() {
           console: consoleFilter,
         });
         const { results: list, count: total } = unwrapList(data);
-        const pinned = await withGta6LegalTable(list, total, {
+        const pinnedGta = await withGta6LegalTable(list, total, {
+          page,
+          storeKind: kind,
+          consoleFilter,
+          query: q,
+          getGame: api.getGame,
+        });
+        const pinned = await withFc27LegalTable(pinnedGta.list, pinnedGta.count, {
           page,
           storeKind: kind,
           consoleFilter,

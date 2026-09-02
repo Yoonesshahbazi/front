@@ -7,6 +7,7 @@ import {
   gta6CanonicalGameId,
   gta6LegalPathSeoDesc,
   isGta6SearchQuery,
+  isFc27SearchQuery,
   shouldNoindexGamePage,
   storeHubSeoTitle,
 } from './pageSeo';
@@ -71,5 +72,15 @@ describe('pageSeo', () => {
     expect(fc27CanonicalGameId('ps-fc27-standard-edition')).toBe('ps-ea-fc-27');
     expect(canonicalGameId('ps-fc27-standard-edition')).toBe('ps-ea-fc-27');
     expect(canonicalGameId('ps-ea-fc-27')).toBe('ps-ea-fc-27');
+  });
+
+  it('detects FC 27 search intent', () => {
+    expect(isFc27SearchQuery('fc 27')).toBe(true);
+    expect(isFc27SearchQuery('fc27')).toBe(true);
+    expect(isFc27SearchQuery('فیفا 27')).toBe(true);
+    expect(isFc27SearchQuery('fifa 27')).toBe(true);
+    expect(isFc27SearchQuery('ea sports fc 27')).toBe(true);
+    expect(isFc27SearchQuery('control')).toBe(false);
+    expect(isFc27SearchQuery('ufc 5')).toBe(false);
   });
 });
