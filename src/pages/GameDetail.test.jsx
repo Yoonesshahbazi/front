@@ -396,4 +396,36 @@ describe('GameDetail layout', () => {
     );
     api.getGame.mockImplementation(async () => game);
   });
+
+  it('redirects FC27 standard edition slug onto the SEO hub', async () => {
+    const fc = {
+      ...game,
+      id: 'ps-ea-fc-27',
+      title: 'EA Sports FC 27',
+      titleFa: 'ای‌ای اسپورتس اف‌سی ۲۷',
+    };
+    api.getGame.mockImplementation(async (id) => {
+      expect(id).toBe('ps-ea-fc-27');
+      return fc;
+    });
+    render(
+      <MemoryRouter initialEntries={['/game/ps-fc27-standard-edition']}>
+        <Routes>
+          <Route path="/game/:id" element={<GameDetail />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(
+      await screen.findByRole('heading', {
+        level: 2,
+        name: 'خرید اکانت قانونی فیفا ۲۷ (FC 27 / FIFA 27) — مقایسه قیمت',
+      }),
+    ).toBeInTheDocument();
+    expect(api.getGame).toHaveBeenCalledWith(
+      'ps-ea-fc-27',
+      expect.anything(),
+      expect.objectContaining({ storeKind: 'online' }),
+    );
+    api.getGame.mockImplementation(async () => game);
+  });
 });

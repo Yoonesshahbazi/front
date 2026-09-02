@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  canonicalGameId,
+  fc27CanonicalGameId,
   gameDetailSeoTitle,
   gameHasIndexableOffers,
   gta6CanonicalGameId,
@@ -20,6 +22,9 @@ describe('pageSeo', () => {
     expect(gameDetailSeoTitle({ id: 'ps-ea-fc-27', seoTitle: 'FC' })).toBe(
       'قیمت اکانت قانونی فیفا ۲۷ (FC 27 / FIFA 27)',
     );
+    expect(
+      gameDetailSeoTitle({ id: 'ps-fc27-standard-edition', seoTitle: 'FC' }),
+    ).toBe('قیمت اکانت قانونی فیفا ۲۷ (FC 27 / FIFA 27)');
   });
 
   it('names store hubs as فروشگاه, not commercial price pages', () => {
@@ -60,5 +65,11 @@ describe('pageSeo', () => {
     expect(
       shouldNoindexGamePage({ id: 'ps-gta-vi', offers: [], bestOffer: null }),
     ).toBe(true);
+  });
+
+  it('folds FC27 edition aliases onto the SEO hub', () => {
+    expect(fc27CanonicalGameId('ps-fc27-standard-edition')).toBe('ps-ea-fc-27');
+    expect(canonicalGameId('ps-fc27-standard-edition')).toBe('ps-ea-fc-27');
+    expect(canonicalGameId('ps-ea-fc-27')).toBe('ps-ea-fc-27');
   });
 });

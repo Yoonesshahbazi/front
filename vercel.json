@@ -265,6 +265,46 @@
       "source": "/game/ps-gta-vi-ultimate-edition/",
       "destination": "/game/ps-gta6",
       "permanent": true
+    },
+    {
+      "source": "/game/ps-fc27-standard-edition",
+      "destination": "/game/ps-ea-fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-fc27-standard-edition/",
+      "destination": "/game/ps-ea-fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-fc27-ultimate-edition",
+      "destination": "/game/ps-ea-fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-fc27-ultimate-edition/",
+      "destination": "/game/ps-ea-fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-ea-fc-27-ultimate-edition",
+      "destination": "/game/ps-ea-fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-ea-fc-27-ultimate-edition/",
+      "destination": "/game/ps-ea-fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-ea-fc-27-standard-edition",
+      "destination": "/game/ps-ea-fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-ea-fc-27-standard-edition/",
+      "destination": "/game/ps-ea-fc-27",
+      "permanent": true
     }
   ],
   "rewrites": [

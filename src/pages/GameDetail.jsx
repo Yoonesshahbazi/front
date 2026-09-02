@@ -28,7 +28,10 @@ import {
   gameDetailSeoTitle,
   gta6LegalPathSeoDesc,
   isGta6GameId,
+  isFc27GameId,
   GTA6_CANONICAL_GAME_ID,
+  FC27_CANONICAL_GAME_ID,
+  canonicalGameId,
   shouldNoindexGamePage,
 } from '../utils/pageSeo';
 
@@ -44,7 +47,8 @@ export default function GameDetail() {
   const isPhysical = storeKind === 'physical';
   const listPath = isPhysical ? '/games/physical' : '/games';
   const aliasToCanonical =
-    isGta6GameId(id) && id !== GTA6_CANONICAL_GAME_ID;
+    (isGta6GameId(id) && id !== GTA6_CANONICAL_GAME_ID) ||
+    (isFc27GameId(id) && id !== FC27_CANONICAL_GAME_ID);
   const detailTabs = [
     { id: 'stores', label: 'مقایسه قیمت', icon: 'shop' },
     { id: 'story', label: 'داستان', icon: 'info' },
@@ -134,7 +138,7 @@ export default function GameDetail() {
   if (aliasToCanonical) {
     return (
       <Navigate
-        to={`/game/${GTA6_CANONICAL_GAME_ID}${isPhysical ? '?kind=physical' : ''}`}
+        to={`/game/${canonicalGameId(id)}${isPhysical ? '?kind=physical' : ''}`}
         replace
       />
     );

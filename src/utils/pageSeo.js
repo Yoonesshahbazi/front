@@ -5,6 +5,7 @@ export const ALWAYS_INDEX_GAME_IDS = new Set([
 ]);
 
 export const GTA6_CANONICAL_GAME_ID = 'ps-gta6';
+export const FC27_CANONICAL_GAME_ID = 'ps-ea-fc-27';
 
 export function isGta6GameId(id) {
   return (
@@ -15,8 +16,30 @@ export function isGta6GameId(id) {
   );
 }
 
+export function isFc27GameId(id) {
+  return (
+    id === 'ps-ea-fc-27' ||
+    id === 'ps-fc27-standard-edition' ||
+    id === 'ps-fc27-ultimate-edition' ||
+    id === 'ps-ea-fc-27-standard-edition' ||
+    id === 'ps-ea-fc-27-ultimate-edition' ||
+    id === 'ps-ea-fc-27-ultimate' ||
+    id === 'ps-fc-27'
+  );
+}
+
 export function gta6CanonicalGameId(id) {
   return isGta6GameId(id) ? GTA6_CANONICAL_GAME_ID : id;
+}
+
+export function fc27CanonicalGameId(id) {
+  return isFc27GameId(id) ? FC27_CANONICAL_GAME_ID : id;
+}
+
+export function canonicalGameId(id) {
+  if (isGta6GameId(id)) return GTA6_CANONICAL_GAME_ID;
+  if (isFc27GameId(id)) return FC27_CANONICAL_GAME_ID;
+  return id;
 }
 
 /** GTA 6 / VI buy intent — not a bare «gta» that should keep GTA V. */
@@ -57,7 +80,7 @@ export function gameDetailSeoTitle({ id, seoTitle }) {
   if (isGta6GameId(id)) {
     return 'قیمت اکانت قانونی جی‌تی‌ای ۶ (GTA 6 / GTA VI)';
   }
-  if (id === 'ps-ea-fc-27') {
+  if (isFc27GameId(id)) {
     return 'قیمت اکانت قانونی فیفا ۲۷ (FC 27 / FIFA 27)';
   }
   return `قیمت اکانت قانونی ${seoTitle}`;

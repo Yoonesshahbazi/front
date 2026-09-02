@@ -94,4 +94,20 @@ describe('Fc27Guide landing', () => {
       });
     }
   });
+
+  it('301s FC27 edition catalog slugs onto the SEO hub game', () => {
+    for (const source of [
+      '/game/ps-fc27-standard-edition',
+      '/game/ps-fc27-standard-edition/',
+      '/game/ps-fc27-ultimate-edition',
+      '/game/ps-ea-fc-27-ultimate-edition',
+      '/game/ps-ea-fc-27-standard-edition',
+    ]) {
+      const rule = vercel.redirects.find((r) => r.source === source);
+      expect(rule, source).toMatchObject({
+        destination: '/game/ps-ea-fc-27',
+        permanent: true,
+      });
+    }
+  });
 });
