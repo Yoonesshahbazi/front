@@ -113,7 +113,7 @@ export default function Home() {
   return (
     <div className="page home-page">
       <Seo
-        title="Coremega | مقایسه قیمت بازی"
+        title="4991375"
         description="مقایسه قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس بین فروشگاه‌های واقعی — قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید."
         path="/"
         preloadImage={lcpBanner || undefined}
