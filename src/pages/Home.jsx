@@ -79,14 +79,34 @@ export default function Home() {
       setLoading(true);
       setRevealRest(false);
       try {
-        const data = await api.getGames({
+        let data = await api.getGames({
           label: filter,
           storeKind: 'online',
           page: 1,
           pageSize:
             filter === 'popular' ? POPULAR_PAGE_SIZE : HOME_PAGE_SIZE,
         });
-        const { results } = unwrapList(data);
+        let { results } = unwrapList(data);
+        // Popular is in-stock-only + cached server-side. If the pool cache
+        // briefly blanks, fall back so the home grid is never an empty void.
+        if (filter === 'popular' && results.length === 0) {
+          data = await api.getGames({
+            label: 'newest',
+            storeKind: 'online',
+            page: 1,
+            pageSize: HOME_PAGE_SIZE,
+          });
+          ({ results } = unwrapList(data));
+          if (results.length === 0) {
+            data = await api.getGames({
+              label: 'all',
+              storeKind: 'online',
+              page: 1,
+              pageSize: HOME_PAGE_SIZE,
+            });
+            ({ results } = unwrapList(data));
+          }
+        }
         if (alive) setGames(results);
       } catch {
         if (alive) setGames([]);
@@ -113,7 +133,7 @@ export default function Home() {
   return (
     <div className="page home-page">
       <Seo
-        title="4991375"
+        title="Coremega | مقایسه قیمت بازی"
         description="مقایسه قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس بین فروشگاه‌های واقعی — قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید."
         path="/"
         preloadImage={lcpBanner || undefined}
@@ -147,7 +167,7 @@ export default function Home() {
             انتخاب کن و پیشنهاد هوشمند بگیر. برای{' '}
             <Link to="/guides/kharid-account-ps5">خرید اکانت PS5</Link> اول ظرفیت و
             قیمت را مقایسه کن. برای{' '}
-            <Link to="/guides/fc-27">فیفا ۲۷</Link> هم قیمت و ظرفیت را یک‌جا ببین.
+            <Link to="/game/ps-ea-fc-27">فیفا ۲۷</Link> هم قیمت و ظرفیت را یک‌جا ببین.
           </p>
           <div className="brand-strip-foot">
             <div className="brand-strip-actions">

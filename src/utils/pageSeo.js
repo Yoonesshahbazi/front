@@ -24,6 +24,8 @@ export function isFc27GameId(id) {
     id === 'ps-ea-fc-27-standard-edition' ||
     id === 'ps-ea-fc-27-ultimate-edition' ||
     id === 'ps-ea-fc-27-ultimate' ||
+    id === 'ps-ea-sports-fc-27-ultimate-edition' ||
+    id === 'ps-ea-sports-fc-27-ultimate-plus-edition' ||
     id === 'ps-fc-27'
   );
 }
@@ -93,12 +95,17 @@ export function gta6LegalPathSeoDesc() {
   return 'مقایسه قیمت اکانت قانونی جی‌تی‌ای ۶ (GTA 6 / GTA VI) — ظرفیت، ادیشن استاندارد/آلتیمیت و لینک خرید در Coremega.';
 }
 
+/** Buy-intent copy for the FC 27 legal price table (primary SERP URL). */
+export function fc27LegalPathSeoDesc() {
+  return 'خرید و مقایسه قیمت اکانت قانونی فیفا ۲۷ (FC 27 / FIFA 27) بین فروشگاه‌ها — ظرفیت، ادیشن Ultimate Team و لینک خرید در Coremega.';
+}
+
 export function gameDetailSeoTitle({ id, seoTitle }) {
   if (isGta6GameId(id)) {
     return 'قیمت اکانت قانونی جی‌تی‌ای ۶ (GTA 6 / GTA VI)';
   }
   if (isFc27GameId(id)) {
-    return 'قیمت اکانت قانونی فیفا ۲۷ (FC 27 / FIFA 27)';
+    return 'خرید فیفا ۲۷ | قیمت اکانت قانونی FC 27';
   }
   return `قیمت اکانت قانونی ${seoTitle}`;
 }

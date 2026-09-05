@@ -66,7 +66,7 @@ describe('Home brand strip', () => {
     );
     expect(screen.getByRole('link', { name: 'فیفا ۲۷' })).toHaveAttribute(
       'href',
-      '/guides/fc-27',
+      '/game/ps-ea-fc-27',
     );
     const strip = document.querySelector('.brand-strip');
     expect(strip).toBeTruthy();

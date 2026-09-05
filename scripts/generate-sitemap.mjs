@@ -7,14 +7,16 @@ import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  GTA6_CANONICAL_GAME_ID,
+  FC27_CANONICAL_GAME_ID,
+  isGta6GameId,
+  isFc27GameId,
+} from '../src/utils/pageSeo.js';
+import {
   shouldIncludeBlogInSitemap,
   SEO_BLOG_SLUGS,
   SEO_NEWS_ORIGINAL_SLUGS,
 } from '../src/utils/blogIndexability.js';
-import {
-  GTA6_CANONICAL_GAME_ID,
-  isGta6GameId,
-} from '../src/utils/pageSeo.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -40,9 +42,9 @@ const STATIC = [
   { path: '/guides/legal-ps-accounts', changefreq: 'monthly', priority: '0.85' },
   { path: '/guides/kharid-account-ps5', changefreq: 'weekly', priority: '0.96' },
   { path: '/landing/gta6', changefreq: 'daily', priority: '0.98' },
-  { path: '/guides/fc-27', changefreq: 'weekly', priority: '0.95' },
+  { path: '/guides/fc-27', changefreq: 'weekly', priority: '0.7' },
   { path: '/game/ps-gta6', changefreq: 'daily', priority: '0.95' },
-  { path: '/game/ps-ea-fc-27', changefreq: 'daily', priority: '0.95' },
+  { path: '/game/ps-ea-fc-27', changefreq: 'daily', priority: '0.98' },
   { path: '/privacy', changefreq: 'monthly', priority: '0.5' },
   { path: '/terms', changefreq: 'monthly', priority: '0.5' },
   { path: '/contact', changefreq: 'monthly', priority: '0.6' },
@@ -174,13 +176,22 @@ async function main() {
 
   try {
     const gameIds = await fetchAllGames();
+    const staticGameIds = new Set(
+      STATIC.filter((u) => u.path.startsWith('/game/')).map((u) =>
+        decodeURIComponent(u.path.replace(/^\/game\//, '')),
+      ),
+    );
     for (const id of gameIds) {
+      // Alias edition rows 301 to the hub — keep them out of the sitemap.
       if (isGta6GameId(id) && id !== GTA6_CANONICAL_GAME_ID) continue;
+      if (isFc27GameId(id) && id !== FC27_CANONICAL_GAME_ID) continue;
+      // Hub games already listed in STATIC with intentional priority.
+      if (staticGameIds.has(id)) continue;
       urls.push(
         urlEntry({
           path: `/game/${encodeURIComponent(id)}`,
           changefreq: 'daily',
-          priority: id === 'ps-gta6' || id === 'ps-ea-fc-27' ? '0.95' : '0.8',
+          priority: '0.8',
           lastmod: today,
         }),
       );

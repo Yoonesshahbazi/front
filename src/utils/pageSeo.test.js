@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   canonicalGameId,
   fc27CanonicalGameId,
+  fc27LegalPathSeoDesc,
   gameDetailSeoTitle,
   gameHasIndexableOffers,
   gta6CanonicalGameId,
@@ -21,11 +22,11 @@ describe('pageSeo', () => {
       'قیمت اکانت قانونی جی‌تی‌ای ۶ (GTA 6 / GTA VI)',
     );
     expect(gameDetailSeoTitle({ id: 'ps-ea-fc-27', seoTitle: 'FC' })).toBe(
-      'قیمت اکانت قانونی فیفا ۲۷ (FC 27 / FIFA 27)',
+      'خرید فیفا ۲۷ | قیمت اکانت قانونی FC 27',
     );
     expect(
       gameDetailSeoTitle({ id: 'ps-fc27-standard-edition', seoTitle: 'FC' }),
-    ).toBe('قیمت اکانت قانونی فیفا ۲۷ (FC 27 / FIFA 27)');
+    ).toBe('خرید فیفا ۲۷ | قیمت اکانت قانونی FC 27');
   });
 
   it('names store hubs as فروشگاه, not commercial price pages', () => {
@@ -70,8 +71,16 @@ describe('pageSeo', () => {
 
   it('folds FC27 edition aliases onto the SEO hub', () => {
     expect(fc27CanonicalGameId('ps-fc27-standard-edition')).toBe('ps-ea-fc-27');
+    expect(fc27CanonicalGameId('ps-ea-sports-fc-27-ultimate-edition')).toBe(
+      'ps-ea-fc-27',
+    );
     expect(canonicalGameId('ps-fc27-standard-edition')).toBe('ps-ea-fc-27');
     expect(canonicalGameId('ps-ea-fc-27')).toBe('ps-ea-fc-27');
+  });
+
+  it('uses buy-intent copy on the FC 27 price table', () => {
+    expect(fc27LegalPathSeoDesc()).toMatch(/خرید/);
+    expect(fc27LegalPathSeoDesc()).toMatch(/فیفا ۲۷/);
   });
 
   it('detects FC 27 search intent', () => {

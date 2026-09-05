@@ -20,6 +20,8 @@ export default function Seo({
   title,
   description = DEFAULT_DESC,
   path = '/',
+  /** When set, overrides path for <link rel="canonical"> / og:url (e.g. guide → game hub). */
+  canonicalPath,
   image = DEFAULT_IMAGE,
   noindex = false,
   ogType = 'website',
@@ -34,7 +36,8 @@ export default function Seo({
       ? title
       : `${title} | Coremega`
     : DEFAULT_TITLE;
-  const url = `${SITE_ORIGIN}${path.startsWith('/') ? path : `/${path}`}`;
+  const canon = canonicalPath || path;
+  const url = `${SITE_ORIGIN}${canon.startsWith('/') ? canon : `/${canon}`}`;
   const ogImage = absoluteAssetUrl(image);
   const robots = noindex ? 'noindex, nofollow' : 'index, follow';
   const preload = preloadImage

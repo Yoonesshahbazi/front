@@ -7,8 +7,13 @@ import { fileURLToPath } from 'node:url';
 import Fc27Guide from './Fc27Guide';
 
 vi.mock('../../components/Seo', () => ({
-  default: ({ title, description }) => (
-    <div data-testid="seo" data-title={title} data-description={description} />
+  default: ({ title, description, canonicalPath }) => (
+    <div
+      data-testid="seo"
+      data-title={title}
+      data-description={description}
+      data-canonical={canonicalPath || ''}
+    />
   ),
 }));
 vi.mock('../../components/JsonLd', () => ({ default: () => null }));
@@ -50,21 +55,16 @@ describe('Fc27Guide landing', () => {
     expect(screen.getAllByText(/FIFA 27/).length).toBeGreaterThan(0);
   });
 
-  it('uses purchase-intent title and description for CTR', () => {
+  it('defers buy-intent SERP to the game price table via canonical', () => {
     render(
       <MemoryRouter>
         <Fc27Guide />
       </MemoryRouter>,
     );
     const seo = screen.getByTestId('seo');
-    expect(seo).toHaveAttribute(
-      'data-title',
-      'خرید فیفا ۲۷ | قیمت اکانت قانونی FC 27',
-    );
-    expect(seo).toHaveAttribute(
-      'data-description',
-      'قیمت اکانت قانونی فیفا ۲۷ (FC 27) را بین فروشگاه‌های واقعی مقایسه کنید؛ ظرفیت و ادیشن را ببینید، بعد مستقیم به صفحهٔ خرید بروید.',
-    );
+    expect(seo).toHaveAttribute('data-title', 'راهنمای فیفا ۲۷ (FC 27 / FIFA 27)');
+    expect(seo).toHaveAttribute('data-canonical', '/game/ps-ea-fc-27');
+    expect(seo.getAttribute('data-description')).toMatch(/ظرفیت/);
   });
 
   it('301s stale FC 25 stand-in cover files to the FC 27 v2 asset', () => {
@@ -77,16 +77,18 @@ describe('Fc27Guide landing', () => {
     }
   });
 
-  it('301s FIFA aliases to the canonical FC 27 landing', () => {
-    const aliases = [
-      '/guides/fifa',
-      '/guides/fifa-27',
-      '/guides/fc27',
-      '/fifa',
-      '/fifa-27',
-      '/fc27',
-    ];
-    for (const source of aliases) {
+  it('301s short buy aliases to the FC 27 game hub', () => {
+    for (const source of ['/fifa', '/fifa-27', '/fc27']) {
+      const rule = vercel.redirects.find((r) => r.source === source);
+      expect(rule, source).toMatchObject({
+        destination: '/game/ps-ea-fc-27',
+        permanent: true,
+      });
+    }
+  });
+
+  it('301s /guides FIFA aliases to the guide page', () => {
+    for (const source of ['/guides/fifa', '/guides/fifa-27', '/guides/fc27']) {
       const rule = vercel.redirects.find((r) => r.source === source);
       expect(rule, source).toMatchObject({
         destination: '/guides/fc-27',
@@ -102,6 +104,10 @@ describe('Fc27Guide landing', () => {
       '/game/ps-fc27-ultimate-edition',
       '/game/ps-ea-fc-27-ultimate-edition',
       '/game/ps-ea-fc-27-standard-edition',
+      '/game/ps-ea-sports-fc-27-ultimate-edition',
+      '/game/ps-ea-sports-fc-27-ultimate-plus-edition',
+      '/game/ps-fc-27',
+      '/game/ps-ea-fc-27-ultimate',
     ]) {
       const rule = vercel.redirects.find((r) => r.source === source);
       expect(rule, source).toMatchObject({

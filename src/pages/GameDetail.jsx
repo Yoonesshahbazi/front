@@ -27,6 +27,7 @@ import {
 import {
   gameDetailSeoTitle,
   gta6LegalPathSeoDesc,
+  fc27LegalPathSeoDesc,
   isGta6GameId,
   isFc27GameId,
   GTA6_CANONICAL_GAME_ID,
@@ -214,7 +215,7 @@ export default function GameDetail() {
     isGta6
       ? gta6LegalPathSeoDesc()
       : isFc27
-        ? 'مقایسه قیمت اکانت قانونی فیفا ۲۷ (FC 27 / FIFA 27) بین فروشگاه‌ها — ظرفیت، ادیشن Ultimate Team و لینک خرید در Coremega.'
+        ? fc27LegalPathSeoDesc()
         : game.description ||
           `مقایسه قیمت اکانت قانونی ${seoTitle} بین فروشگاه‌ها در Coremega.`
   ).slice(0, 160);

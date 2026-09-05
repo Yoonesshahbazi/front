@@ -106,7 +106,7 @@ function PublicLayout() {
         </nav>
         <nav className="footer-legal" aria-label="قانونی">
           <Link to="/guides/kharid-account-ps5">خرید اکانت PS5</Link>
-          <Link to="/guides/fc-27">فیفا ۲۷</Link>
+          <Link to="/game/ps-ea-fc-27">فیفا ۲۷</Link>
           <Link to="/guides/ps-account-capacities">ظرفیت ۱٬ ۲٬ ۳</Link>
           <Link to="/guides/legal-ps-accounts">اکانت قانونی</Link>
           <Link to="/landing/gta6">جی‌تی‌ای ۶</Link>
@@ -178,9 +178,9 @@ export default function App() {
               <Route path="/guides/fifa" element={<Navigate to="/guides/fc-27" replace />} />
               <Route path="/guides/fifa-27" element={<Navigate to="/guides/fc-27" replace />} />
               <Route path="/guides/fc27" element={<Navigate to="/guides/fc-27" replace />} />
-              <Route path="/fifa" element={<Navigate to="/guides/fc-27" replace />} />
-              <Route path="/fifa-27" element={<Navigate to="/guides/fc-27" replace />} />
-              <Route path="/fc27" element={<Navigate to="/guides/fc-27" replace />} />
+              <Route path="/fifa" element={<Navigate to="/game/ps-ea-fc-27" replace />} />
+              <Route path="/fifa-27" element={<Navigate to="/game/ps-ea-fc-27" replace />} />
+              <Route path="/fc27" element={<Navigate to="/game/ps-ea-fc-27" replace />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/contact" element={<Contact />} />

@@ -108,32 +108,32 @@
     },
     {
       "source": "/fifa",
-      "destination": "/guides/fc-27",
+      "destination": "/game/ps-ea-fc-27",
       "permanent": true
     },
     {
       "source": "/fifa/",
-      "destination": "/guides/fc-27",
+      "destination": "/game/ps-ea-fc-27",
       "permanent": true
     },
     {
       "source": "/fifa-27",
-      "destination": "/guides/fc-27",
+      "destination": "/game/ps-ea-fc-27",
       "permanent": true
     },
     {
       "source": "/fifa-27/",
-      "destination": "/guides/fc-27",
+      "destination": "/game/ps-ea-fc-27",
       "permanent": true
     },
     {
       "source": "/fc27",
-      "destination": "/guides/fc-27",
+      "destination": "/game/ps-ea-fc-27",
       "permanent": true
     },
     {
       "source": "/fc27/",
-      "destination": "/guides/fc-27",
+      "destination": "/game/ps-ea-fc-27",
       "permanent": true
     },
     {
@@ -303,6 +303,46 @@
     },
     {
       "source": "/game/ps-ea-fc-27-standard-edition/",
+      "destination": "/game/ps-ea-fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-ea-sports-fc-27-ultimate-edition",
+      "destination": "/game/ps-ea-fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-ea-sports-fc-27-ultimate-edition/",
+      "destination": "/game/ps-ea-fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-ea-sports-fc-27-ultimate-plus-edition",
+      "destination": "/game/ps-ea-fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-ea-sports-fc-27-ultimate-plus-edition/",
+      "destination": "/game/ps-ea-fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-fc-27",
+      "destination": "/game/ps-ea-fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-fc-27/",
+      "destination": "/game/ps-ea-fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-ea-fc-27-ultimate",
+      "destination": "/game/ps-ea-fc-27",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-ea-fc-27-ultimate/",
       "destination": "/game/ps-ea-fc-27",
       "permanent": true
     }

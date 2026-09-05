@@ -4,6 +4,8 @@ import JsonLd from '../../components/JsonLd';
 import { breadcrumbJsonLd, faqJsonLd, organizationJsonLd } from '../../utils/jsonld';
 
 const PATH = '/guides/fc-27';
+/** Buy-intent SERP consolidates onto the legal price table. */
+const CANONICAL_PATH = '/game/ps-ea-fc-27';
 
 const FAQ = [
   {
@@ -57,9 +59,10 @@ export default function Fc27Guide() {
   return (
     <div className="page about-page guide-landing">
       <Seo
-        title="خرید فیفا ۲۷ | قیمت اکانت قانونی FC 27"
-        description="قیمت اکانت قانونی فیفا ۲۷ (FC 27) را بین فروشگاه‌های واقعی مقایسه کنید؛ ظرفیت و ادیشن را ببینید، بعد مستقیم به صفحهٔ خرید بروید."
+        title="راهنمای فیفا ۲۷ (FC 27 / FIFA 27)"
+        description="ظرفیت، ادیشن و اشتباهات رایج قبل از خرید اکانت قانونی فیفا ۲۷ — بعد قیمت را در جدول فروشگاه‌های Coremega مقایسه کنید."
         path={PATH}
+        canonicalPath={CANONICAL_PATH}
         image="/covers/ps-ea-fc-27-v2.webp"
       />
       <JsonLd
@@ -67,7 +70,7 @@ export default function Fc27Guide() {
           organizationJsonLd(),
           breadcrumbJsonLd([
             { name: 'خانه', url: '/' },
-            { name: 'فیفا ۲۷', url: PATH },
+            { name: 'فیفا ۲۷', url: CANONICAL_PATH },
           ]),
           faqJsonLd(FAQ),
         ]}
@@ -78,8 +81,9 @@ export default function Fc27Guide() {
         <h1>فیفا ۲۷ (FC 27 / FIFA 27)</h1>
         <p className="lead guide-hero-lead">
           اگر «<strong>فیفا</strong>»، «<strong>فیفا ۲۷</strong>»، «<strong>FC 27</strong>» یا{' '}
-          «<strong>FIFA 27</strong>» را سرچ کردید، اینجا نقطهٔ شروع Coremega است: همان بازی
-          فوتبال امسال، با مسیر مقایسه قیمت اکانت قانونی قبل از پرداخت.
+          «<strong>FIFA 27</strong>» را سرچ کردید، برای خرید و قیمت به{' '}
+          <Link to={CANONICAL_PATH}>صفحهٔ مقایسه قیمت FC 27</Link> بروید؛ این صفحه راهنمای
+          ظرفیت و ادیشن است.
         </p>
         <div className="guide-hero-actions">
           <Link to="/game/ps-ea-fc-27" className="btn-accent">

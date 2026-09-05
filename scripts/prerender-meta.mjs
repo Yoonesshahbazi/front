@@ -13,9 +13,12 @@ import {
 import {
   ALWAYS_INDEX_GAME_IDS,
   GTA6_CANONICAL_GAME_ID,
+  FC27_CANONICAL_GAME_ID,
   gameDetailSeoTitle,
   gta6LegalPathSeoDesc,
+  fc27LegalPathSeoDesc,
   isGta6GameId,
+  isFc27GameId,
   shouldNoindexGamePage,
 } from '../src/utils/pageSeo.js';
 import { gameProductJsonLd, howToJsonLd } from '../src/utils/jsonld.js';
@@ -390,13 +393,14 @@ const STATIC = [
   },
   {
     path: '/guides/fc-27',
-    title: 'خرید فیفا ۲۷ | قیمت اکانت قانونی FC 27',
+    title: 'راهنمای فیفا ۲۷ (FC 27 / FIFA 27) | Coremega',
     description:
-      'قیمت اکانت قانونی فیفا ۲۷ (FC 27) را بین فروشگاه‌های واقعی مقایسه کنید؛ ظرفیت و ادیشن را ببینید، بعد مستقیم به صفحهٔ خرید بروید.',
+      'ظرفیت، ادیشن و اشتباهات رایج قبل از خرید اکانت قانونی فیفا ۲۷ — بعد قیمت را در جدول فروشگاه‌های Coremega مقایسه کنید.',
     image: `${SITE}/covers/ps-ea-fc-27-v2.webp`,
+    canonicalPath: '/game/ps-ea-fc-27',
     h1: 'فیفا ۲۷ (FC 27 / FIFA 27)',
     paragraphs: [
-      'اگر فیفا، فیفا ۲۷، FC 27 یا FIFA 27 را سرچ کردید، اینجا نقطهٔ شروع Coremega است: همان بازی فوتبال امسال با مسیر مقایسه قیمت اکانت قانونی.',
+      'اگر فیفا، فیفا ۲۷، FC 27 یا FIFA 27 را سرچ کردید، برای خرید و قیمت به صفحه مقایسه قیمت EA Sports FC 27 بروید؛ این راهنما ظرفیت و ادیشن را روشن می‌کند.',
       'Coremega فروشنده نیست. در صفحهٔ قیمت EA Sports FC 27 ظرفیت را فیلتر کنید، جدول فروشگاه‌ها را ببینید و خرید را در سایت فروشگاه تمام کنید.',
       'فیفا ۲۵ و ۲۶ همان فیفا ۲۷ نیستند. اگر در عنوان آفر عدد ۲۵ یا ۲۶ دیدی، همان را نخر.',
       'برای Ultimate Team ظرفیت ۱ (فقط آفلاین) معمولاً مناسب نیست. ادیشن استاندارد و Ultimate را قاطی نکنید.',
@@ -770,7 +774,8 @@ function postBodyHtml(p) {
 }
 
 function inject(html, page, { bodyHtml, jsonLd } = {}) {
-  const url = `${SITE}${page.path === '/' ? '/' : page.path}`;
+  const canonPath = page.canonicalPath || page.path;
+  const url = `${SITE}${canonPath === '/' ? '/' : canonPath}`;
   const rawImg = page.image || `${SITE}/logo.png`;
   const img = /^https?:\/\//i.test(rawImg)
     ? rawImg
@@ -1024,6 +1029,7 @@ async function main() {
     for (const g of games) {
       if (!g?.id) continue;
       if (isGta6GameId(g.id) && g.id !== GTA6_CANONICAL_GAME_ID) continue;
+      if (isFc27GameId(g.id) && g.id !== FC27_CANONICAL_GAME_ID) continue;
       const name = catalogSeoName(g);
       const hide = shouldNoindexGamePage(g);
       const page = {
@@ -1032,8 +1038,8 @@ async function main() {
         description: (
           isGta6GameId(g.id)
             ? gta6LegalPathSeoDesc()
-            : g.id === 'ps-ea-fc-27'
-              ? 'مقایسه قیمت اکانت قانونی فیفا ۲۷ (FC 27 / FIFA 27) بین فروشگاه‌ها — ظرفیت، ادیشن و لینک خرید در Coremega.'
+            : isFc27GameId(g.id)
+              ? fc27LegalPathSeoDesc()
               : g.description ||
                 `خرید و مقایسه قیمت اکانت قانونی ${name} بین فروشگاه‌ها در Coremega.`
         ).slice(0, 160),
