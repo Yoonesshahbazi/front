@@ -40,7 +40,9 @@ vi.mock('../components/Seo', () => ({ default: () => null }));
 vi.mock('../components/JsonLd', () => ({ default: () => null }));
 vi.mock('../components/BannerCarousel', () => ({ default: () => null }));
 vi.mock('../components/ChannelTabs', () => ({ default: () => null }));
-vi.mock('../components/SolarIcon', () => ({ default: () => null }));
+vi.mock('../components/SolarIcon', () => ({
+  default: ({ className = '' }) => <span className={className} aria-hidden="true" />,
+}));
 vi.mock('../components/GameCard', () => ({
   default: ({ game }) => <article data-testid={`game-${game.id}`}>{game.title}</article>,
 }));
@@ -64,12 +66,14 @@ describe('Home brand strip', () => {
       'href',
       '/partners',
     );
-    expect(screen.getByRole('link', { name: 'فیفا ۲۷' })).toHaveAttribute(
-      'href',
-      '/game/ps-ea-fc-27',
-    );
+    expect(
+      screen.getByText(
+        'قیمت اکانت بازی‌ها را بین فروشگاه‌ها مقایسه کن؛ ظرفیت مناسب را انتخاب کن و هوشمندانه بخر.',
+      ),
+    ).toHaveClass('brand-strip-lead');
     const strip = document.querySelector('.brand-strip');
     expect(strip).toBeTruthy();
+    expect(within(strip).queryByRole('link', { name: 'فیفا ۲۷' })).toBeNull();
     expect(within(strip).queryByRole('link', { name: 'اکانت قانونی چیست؟' })).toBeNull();
     expect(within(strip).queryByRole('link', { name: /جی‌تی‌ای ۶/ })).toBeNull();
     expect(screen.queryByRole('link', { name: 'شروع مقایسه' })).toBeNull();
@@ -118,7 +122,7 @@ describe('Home brand strip', () => {
     expect(gta.compareDocumentPosition(blog) & Node.DOCUMENT_POSITION_FOLLOWING).toBe(0);
   });
 
-  it('shows view-all games links when the home grid has games', async () => {
+  it('shows a compact more button below the home games', async () => {
     render(
       <MemoryRouter>
         <Home />
@@ -126,12 +130,12 @@ describe('Home brand strip', () => {
     );
 
     await waitFor(() => {
-      const links = screen.getAllByRole('link', { name: 'مشاهده همه بازی‌ها' });
-      expect(links.length).toBeGreaterThanOrEqual(2);
-      for (const link of links) {
-        expect(link).toHaveAttribute('href', '/games');
-      }
+      expect(screen.getByRole('link', { name: 'بیشتر' })).toHaveAttribute(
+        'href',
+        '/games',
+      );
     });
+    expect(document.querySelector('.home-games-more-icon')).toBeTruthy();
   });
 
   it('links store chips to hub pages', async () => {
@@ -148,10 +152,30 @@ describe('Home brand strip', () => {
         <Home />
       </MemoryRouter>,
     );
+    expect(
+      screen.getByRole('heading', { level: 2, name: 'فروشگاه‌های آنلاین' }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('فروشگاه را انتخاب کن و موجودی بازی‌هایش را ببین.'),
+    ).toBeInTheDocument();
     await waitFor(() => {
       expect(
         screen.getByRole('link', { name: /حاجی گیم/ }),
       ).toHaveAttribute('href', '/store/hajigame');
     });
+  });
+
+  it('lays out home games as a reels feed, not a two-up grid', async () => {
+    render(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+    );
+    await waitFor(() => {
+      expect(screen.getByTestId('game-ps-control')).toBeInTheDocument();
+    });
+    expect(document.querySelector('#home-games .game-grid')).toHaveClass(
+      'game-grid--reels',
+    );
   });
 });

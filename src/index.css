@@ -22,8 +22,7 @@
   font-family: 'Vazirmatn';
   font-style: normal;
   font-weight: 600;
-  /* optional: skip late bold swap that reflows #home-games titles */
-  font-display: optional;
+  font-display: swap;
   src: url('/fonts/vazirmatn-arabic-600-normal.woff2') format('woff2');
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1,
     U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF;
@@ -32,7 +31,7 @@
   font-family: 'Vazirmatn';
   font-style: normal;
   font-weight: 600;
-  font-display: optional;
+  font-display: swap;
   src: url('/fonts/vazirmatn-latin-600-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
     U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
@@ -42,7 +41,7 @@
   font-family: 'Vazirmatn';
   font-style: normal;
   font-weight: 700;
-  font-display: optional;
+  font-display: swap;
   src: url('/fonts/vazirmatn-arabic-700-normal.woff2') format('woff2');
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1,
     U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF;
@@ -51,7 +50,7 @@
   font-family: 'Vazirmatn';
   font-style: normal;
   font-weight: 700;
-  font-display: optional;
+  font-display: swap;
   src: url('/fonts/vazirmatn-latin-700-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
     U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
@@ -222,9 +221,13 @@ img {
   box-sizing: border-box;
   min-height: var(--header-h);
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto 1fr;
   gap: 1rem;
   align-items: center;
+}
+
+.header-inner--search {
+  grid-template-columns: auto minmax(0, 1fr) auto;
 }
 
 .brand-logo {
@@ -246,8 +249,10 @@ img {
   margin: 0;
 }
 
-.header-search .cm-field__control {
+.header-search .cm-field__control,
+.header-search .cm-field__control-wrap {
   min-height: 44px;
+  border-radius: 999px;
 }
 
 /* Search submit — white icon on mustard with orange outline */
@@ -311,6 +316,7 @@ img {
   align-items: center;
   min-width: 0;
   flex-wrap: nowrap;
+  justify-self: end;
 }
 
 .header-nav a,
@@ -598,6 +604,18 @@ li .link-accent:hover,
   margin-top: 1.25rem;
 }
 
+.home-games-more .btn-plain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+  font-weight: 400;
+}
+
+.home-games-more-icon {
+  transform: rotate(-90deg);
+}
+
 /* Pill segmented tabs (channel switcher + page section nav) */
 .segmented-tabs,
 .channel-tabs {
@@ -815,6 +833,31 @@ li .link-accent:hover,
 @media (min-width: 960px) {
   .game-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Home phones: one tall Reels card instead of a 2-up grid */
+@media (max-width: 639px) {
+  .game-grid--reels {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
+  }
+
+  .game-grid--reels .game-card {
+    scroll-margin-top: calc(var(--header-h) + 0.4rem);
+  }
+
+  .game-grid--reels .cover-fallback {
+    aspect-ratio: 9 / 14;
+    min-height: min(68vh, 560px);
+  }
+
+  .game-grid--reels .game-card-glass h3 {
+    font-size: 1.08rem;
+  }
+
+  .game-grid--reels .game-card-glass .muted {
+    font-size: 0.88rem;
   }
 }
 
@@ -3644,24 +3687,29 @@ button.store-chip:hover {
 
 @media (max-width: 860px) {
   .header-inner {
+    padding-block: 0.75rem;
+  }
+
+  .header-inner--search {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       'brand nav'
       'search search';
-    padding-block: 0.75rem;
   }
 
   .brand {
-    grid-area: brand;
     min-width: 0;
   }
 
-  .header-nav {
-    grid-area: nav;
-    justify-self: end;
+  .header-inner--search .brand {
+    grid-area: brand;
   }
 
-  .header-search {
+  .header-inner--search .header-nav {
+    grid-area: nav;
+  }
+
+  .header-inner--search .header-search {
     grid-area: search;
     max-width: none;
     min-width: 0;
@@ -4013,11 +4061,13 @@ button.store-chip:hover {
 
 .brand-strip {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
+  align-items: center;
   gap: 1.25rem 1.75rem;
   margin-bottom: 2.25rem;
   padding: 1.35rem 0 1.5rem;
   border-bottom: 1px solid var(--border);
+  text-align: center;
   /* Avoid translateY entrance — it shifts #home-games and inflates CLS. */
 }
 
@@ -4041,6 +4091,8 @@ button.store-chip:hover {
 .brand-strip-identity {
   flex-shrink: 0;
   padding-top: 0.15rem;
+  display: flex;
+  justify-content: center;
 }
 
 .brand-strip-logo {
@@ -4053,6 +4105,7 @@ button.store-chip:hover {
   min-width: 0;
   flex: 1;
   display: grid;
+  justify-items: center;
   gap: 0.65rem;
   max-width: 40rem;
 }
@@ -4078,7 +4131,7 @@ button.store-chip:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 0.75rem 1.25rem;
   margin-top: 0.35rem;
   /* Reserve sync-meta row so late API meta doesn't shove #home-games. */
@@ -4089,6 +4142,7 @@ button.store-chip:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem 0.9rem;
 }
 
@@ -4713,15 +4767,16 @@ a.carousel-slide {
 
   .brand-strip {
     flex-direction: column;
-    align-items: stretch;
+    align-items: center;
     gap: 1rem;
     padding: 1rem 0 1.25rem;
-    text-align: start;
+    text-align: center;
   }
 
   .brand-strip-identity {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 0.75rem;
   }
 
@@ -4731,6 +4786,8 @@ a.carousel-slide {
 
   .brand-strip-body {
     max-width: none;
+    width: 100%;
+    justify-items: center;
   }
 
   .brand-strip-title {
@@ -4744,6 +4801,7 @@ a.carousel-slide {
   .brand-strip-foot {
     flex-direction: column;
     align-items: stretch;
+    width: 100%;
   }
 
   .brand-strip-actions {
@@ -4769,6 +4827,42 @@ a.carousel-slide {
   .brand-strip-sync {
     justify-content: center;
     text-align: center;
+  }
+
+  .home-games-head-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .stores-strip h2 {
+    margin-bottom: 0.35rem;
+    font-size: 1.05rem;
+  }
+
+  .stores-strip-hint {
+    margin: 0 0 0.7rem;
+    font-size: 0.82rem;
+  }
+
+  .stores-strip .store-chips {
+    flex-wrap: nowrap;
+    gap: 0.45rem;
+    width: 100%;
+    padding: 0 0 0.35rem;
+    overflow-x: auto;
+    scroll-snap-type: inline proximity;
+    scrollbar-width: none;
+  }
+
+  .stores-strip .store-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .stores-strip .store-chip {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.82rem;
   }
 }
 
@@ -5165,10 +5259,16 @@ a.carousel-slide {
   display: block;
 }
 
-/* Search: hide native cancel/token, show keyword chip + Solar close */
-.cm-field--search .cm-field__control {
+/* Search: never use type=search chrome; keep the pill and keyword chip. */
+.cm-field--search .cm-field__control,
+.cm-field--search .cm-field__control-wrap {
+  border-radius: 999px;
   -webkit-appearance: none;
   appearance: none;
+}
+
+.cm-field--search .cm-field__control-wrap {
+  overflow: hidden;
 }
 
 .cm-field--search .cm-field__control::-webkit-search-cancel-button,
@@ -5180,8 +5280,10 @@ a.carousel-slide {
   display: none;
 }
 
-.cm-field--search:has(.cm-field__search-clear--plain) .cm-field__control {
-  padding-left: 2.65rem;
+/* Safari draws outline as a sharp rectangle; keep the pill via inset ring. */
+.cm-field--search .cm-field__control:focus,
+.cm-field--search .cm-field__control:focus-visible {
+  outline: none;
 }
 
 .cm-field--chip .cm-field__control {
@@ -5234,16 +5336,6 @@ a.carousel-slide {
 }
 
 .cm-field__search-clear .solar-icon {
-  color: #ffffff;
-}
-
-.cm-field__search-clear--plain {
-  position: absolute;
-  left: 0.75rem;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 2rem;
-  height: 2rem;
   color: #ffffff;
 }
 

@@ -83,11 +83,12 @@ export default function Field({
   const [focused, setFocused] = useState(false);
   const [touched, setTouched] = useState(false);
   const [passwordVisible, setPasswordVisible] = useState(false);
+  const [editingSearch, setEditingSearch] = useState(false);
   const isPasswordField = as === 'input' && type === 'password';
   const isSearchField = as === 'input' && type === 'search';
-  const inputType = isPasswordField && passwordVisible ? 'text' : type;
+  const inputType = isPasswordField && passwordVisible ? 'text' : isSearchField ? 'text' : type;
   const hasValue = String(value ?? '').length > 0;
-  const showSearchChip = isSearchField && hasValue && !focused;
+  const showSearchChip = isSearchField && hasValue && !editingSearch;
 
   const clearSearch = (e) => {
     e.preventDefault();
@@ -102,16 +103,12 @@ export default function Field({
   const searchClearBtn = hasValue ? (
     <button
       type="button"
-      className={
-        showSearchChip
-          ? 'cm-field__search-clear'
-          : 'cm-field__search-clear cm-field__search-clear--plain'
-      }
+      className="cm-field__search-clear"
       onClick={clearSearch}
       aria-label="حذف کلیدواژه"
       tabIndex={-1}
     >
-      <SolarIcon name="close" size={showSearchChip ? 16 : 18} />
+      <SolarIcon name="close" size={16} />
     </button>
   ) : null;
 
@@ -130,7 +127,7 @@ export default function Field({
 
   const status = deriveFieldStatus({
     value,
-    focused,
+    focused: showSearchChip ? false : focused,
     error,
     success,
     status: statusProp,
@@ -140,19 +137,50 @@ export default function Field({
     id,
     className: 'cm-field__control',
     value,
-    onChange,
+    'aria-invalid': status === 'error' || undefined,
+    'aria-describedby': error ? `${id}-error` : hint ? `${id}-hint` : undefined,
+    ...rest,
+    ...(isSearchField
+      ? {
+          name: rest.name || 'q',
+          role: 'searchbox',
+          enterKeyHint: 'search',
+          spellCheck: false,
+          autoCorrect: 'off',
+          autoCapitalize: 'none',
+        }
+      : {}),
+    onChange: (e) => {
+      if (isSearchField) {
+        const next = e.target.value;
+        const prev = String(value ?? '');
+        const inputTypeName = e.nativeEvent?.inputType || '';
+        const jumped = Math.abs(String(next).length - prev.length) > 1;
+        if (!String(next) || inputTypeName === 'insertReplacementText' || jumped) {
+          setEditingSearch(false);
+        }
+      }
+      onChange?.(e);
+    },
+    onKeyDown: (e) => {
+      if (
+        isSearchField &&
+        (e.key.length === 1 || e.key === 'Backspace' || e.key === 'Delete')
+      ) {
+        setEditingSearch(true);
+      }
+      rest.onKeyDown?.(e);
+    },
     onFocus: (e) => {
       setFocused(true);
       onFocus?.(e);
     },
     onBlur: (e) => {
       setFocused(false);
+      setEditingSearch(false);
       setTouched(true);
       onBlur?.(e);
     },
-    'aria-invalid': status === 'error' || undefined,
-    'aria-describedby': error ? `${id}-error` : hint ? `${id}-hint` : undefined,
-    ...rest,
   };
 
   let control;
@@ -213,9 +241,7 @@ export default function Field({
             </span>
             {searchClearBtn}
           </span>
-        ) : (
-          searchClearBtn
-        )}
+        ) : null}
       </div>
     );
   } else {

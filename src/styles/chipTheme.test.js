@@ -37,6 +37,14 @@ describe('selected filter chip theme', () => {
     expect(body).toContain('border: 1px solid transparent');
   });
 
+  it('loads bold Vazirmatn weights and left-aligns mobile channel controls', () => {
+    expect(css.match(/font-weight: (600|700);[\s\S]{0,80}font-display: swap;/g)).toHaveLength(4);
+    const mobileActions = css.lastIndexOf('.home-games-head-actions {');
+    const body = css.slice(mobileActions, css.indexOf('}', mobileActions));
+    expect(body).toContain('width: 100%');
+    expect(body).toContain('justify-content: space-between');
+  });
+
   it('styles the search icon button with the same mustard chip tokens', () => {
     const body = ruleBody('.btn-search-icon');
     expect(body).toContain('background: var(--chip-active-bg)');
@@ -53,5 +61,16 @@ describe('selected filter chip theme', () => {
     // Inputs still get a keyboard ring
     const field = ruleBody('.cm-field__control:focus-visible');
     expect(field).toContain('outline: 2px solid var(--accent)');
+  });
+
+  it('keeps the search field a pill and kills Safari square outline', () => {
+    const search = ruleBody(
+      '.cm-field--search .cm-field__control,\n.cm-field--search .cm-field__control-wrap',
+    );
+    expect(search).toContain('border-radius: 999px');
+    const focus = ruleBody(
+      '.cm-field--search .cm-field__control:focus,\n.cm-field--search .cm-field__control:focus-visible',
+    );
+    expect(focus).toContain('outline: none');
   });
 });

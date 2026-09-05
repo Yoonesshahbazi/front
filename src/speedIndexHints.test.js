@@ -28,11 +28,11 @@ describe('homepage Speed Index hints', () => {
     expect(noMustRevalidateIndex).toBe(true);
   });
 
-  it('keeps the homepage game grid two columns on phones', () => {
-    const oneColAt520 = /@media \(max-width: 520px\) \{[\s\S]*?\.game-grid \{[\s\S]*?1fr/.test(
-      css,
+  it('uses a single-column reels feed for homepage games on phones', () => {
+    expect(css).toContain('.game-grid--reels');
+    expect(css).toMatch(
+      /@media \(max-width: 639px\) \{[\s\S]*?\.game-grid--reels \{[\s\S]*?minmax\(0, 1fr\)/,
     );
-    expect(oneColAt520).toBe(false);
     expect(css).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))');
   });
 

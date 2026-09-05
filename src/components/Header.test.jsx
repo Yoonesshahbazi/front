@@ -1,6 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import Header from './Header';
 
@@ -30,38 +29,26 @@ describe('Header', () => {
     );
   });
 
-  it('uses an icon-only search submit with aria-label', () => {
+  it('shows the header search on the home page', () => {
     render(
-      <MemoryRouter>
+      <MemoryRouter initialEntries={['/']}>
         <Header />
       </MemoryRouter>,
     );
-    const btn = screen.getByRole('button', { name: 'جستجو' });
-    expect(btn).toHaveClass('btn-search-icon');
-    expect(btn.textContent.trim()).toBe('');
+    expect(screen.getByRole('search')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'جستجو' })).toHaveClass(
+      'btn-search-icon',
+    );
   });
 
-  it('shows the previous keyword as a chip with a clear control', () => {
+  it('hides the header search while search results are showing', () => {
     render(
       <MemoryRouter initialEntries={['/search?q=fc 27']}>
         <Header />
       </MemoryRouter>,
     );
-    expect(document.querySelector('.cm-field__search-chip-text')).toHaveTextContent(
-      'fc 27',
-    );
-    expect(screen.getByRole('button', { name: 'حذف کلیدواژه' })).toBeInTheDocument();
-  });
-
-  it('clears the keyword chip from the header search field', async () => {
-    const user = userEvent.setup();
-    render(
-      <MemoryRouter initialEntries={['/search?q=fc 27']}>
-        <Header />
-      </MemoryRouter>,
-    );
-    await user.click(screen.getByRole('button', { name: 'حذف کلیدواژه' }));
-    expect(document.querySelector('.cm-field__search-chip')).toBeNull();
-    expect(screen.getByLabelText('جستجوی بازی')).toHaveValue('');
+    expect(screen.queryByRole('search')).toBeNull();
+    expect(screen.queryByRole('searchbox')).toBeNull();
+    expect(screen.queryByRole('button', { name: 'جستجو' })).toBeNull();
   });
 });

@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { useState } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Field from './Field';
@@ -43,7 +44,7 @@ describe('Field search chip', () => {
     expect(onClear).toHaveBeenCalledTimes(1);
   });
 
-  it('hides the chip while typing so the query stays editable', async () => {
+  it('keeps the keyword chip after focus instead of expanding into a square input', async () => {
     const user = userEvent.setup();
     render(
       <Field
@@ -54,10 +55,33 @@ describe('Field search chip', () => {
       />,
     );
 
-    await user.click(screen.getByLabelText('جستجوی بازی'));
+    const input = screen.getByLabelText('جستجوی بازی');
+    await user.click(input);
+    expect(document.querySelector('.cm-field__search-chip')).toBeTruthy();
+    expect(input).toHaveAttribute('type', 'text');
+    expect(input).toHaveAttribute('role', 'searchbox');
+    expect(input).toHaveAttribute('spellcheck', 'false');
+  });
+
+  it('lets the query become editable once the user types', async () => {
+    const user = userEvent.setup();
+    function Harness() {
+      const [q, setQ] = useState('fc 27');
+      return (
+        <Field
+          type="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          aria-label="جستجوی بازی"
+        />
+      );
+    }
+    render(<Harness />);
+    const input = screen.getByLabelText('جستجوی بازی');
+    await user.click(input);
+    expect(document.querySelector('.cm-field__search-chip')).toBeTruthy();
+    await user.type(input, 'x');
     expect(document.querySelector('.cm-field__search-chip')).toBeNull();
-    expect(screen.getByRole('button', { name: 'حذف کلیدواژه' })).toHaveClass(
-      'cm-field__search-clear--plain',
-    );
+    expect(input).toHaveValue('fc 27x');
   });
 });

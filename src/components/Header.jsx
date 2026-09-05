@@ -1,5 +1,5 @@
-import { Link, NavLink, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { useUserAuth } from '../context/UserAuthContext';
 import SolarIcon from './SolarIcon';
@@ -10,18 +10,10 @@ import { toPersianDigits } from '../utils/digits';
 export default function Header() {
   const { count } = useCart();
   const { isAuthenticated, loading } = useUserAuth();
-  const navigate = useNavigate();
   const location = useLocation();
-  const [params] = useSearchParams();
-  const [q, setQ] = useState(() =>
-    location.pathname === '/search' ? params.get('q') || '' : '',
-  );
-
-  useEffect(() => {
-    if (location.pathname === '/search') {
-      setQ(params.get('q') || '');
-    }
-  }, [location.pathname, params]);
+  const navigate = useNavigate();
+  const [q, setQ] = useState('');
+  const showHeaderSearch = location.pathname !== '/search';
 
   const onSubmit = (e) => {
     e.preventDefault();
@@ -32,7 +24,7 @@ export default function Header() {
 
   return (
     <header className="site-header">
-      <div className="header-inner">
+      <div className={showHeaderSearch ? 'header-inner header-inner--search' : 'header-inner'}>
         <Link to="/" className="brand" aria-label="Coremega">
           <picture>
             <source srcSet="/logo.webp" type="image/webp" />
@@ -48,27 +40,21 @@ export default function Header() {
           </picture>
         </Link>
 
-        <form className="header-search" onSubmit={onSubmit} role="search">
-          <Field
-            type="search"
-            placeholder="جستجوی بازی… GTA 6، فیفا ۲۷، اسپایدرمن"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            onClear={() => {
-              setQ('');
-              if (location.pathname === '/search' && params.get('q')) {
-                const next = new URLSearchParams(params);
-                next.delete('q');
-                const qs = next.toString();
-                navigate(qs ? `/search?${qs}` : '/search');
-              }
-            }}
-            aria-label="جستجوی بازی"
-          />
-          <button type="submit" className="btn-search-icon" aria-label="جستجو">
-            <SolarIcon name="search" size={20} />
-          </button>
-        </form>
+        {showHeaderSearch ? (
+          <form className="header-search" onSubmit={onSubmit} role="search">
+            <Field
+              type="search"
+              placeholder="جستجوی بازی… GTA 6، فیفا ۲۷، اسپایدرمن"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              onClear={() => setQ('')}
+              aria-label="جستجوی بازی"
+            />
+            <button type="submit" className="btn-search-icon" aria-label="جستجو">
+              <SolarIcon name="search" size={20} />
+            </button>
+          </form>
+        ) : null}
 
         <nav className="header-nav" aria-label="منوی اصلی">
           <NavLink to="/" end className="nav-item">

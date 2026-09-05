@@ -7,6 +7,7 @@ import BlogCover from '../components/BlogCover';
 import ChannelTabs from '../components/ChannelTabs';
 import StoreFavicon from '../components/StoreFavicon';
 import EmptyState from '../components/EmptyState';
+import SolarIcon from '../components/SolarIcon';
 import { useUserAuth } from '../context/UserAuthContext';
 import { unwrapList } from '../utils/pagination';
 import { shortBlogTitle } from '../utils/blogTitle';
@@ -163,11 +164,8 @@ export default function Home() {
             مقایسه قیمت اکانت قانونی
           </h1>
           <p className="brand-strip-lead">
-            پلی‌استیشن ۵ و ایکس‌باکس را بین فروشگاه‌های آنلاین ببین؛ چند بازی
-            انتخاب کن و پیشنهاد هوشمند بگیر. برای{' '}
-            <Link to="/guides/kharid-account-ps5">خرید اکانت PS5</Link> اول ظرفیت و
-            قیمت را مقایسه کن. برای{' '}
-            <Link to="/game/ps-ea-fc-27">فیفا ۲۷</Link> هم قیمت و ظرفیت را یک‌جا ببین.
+            قیمت اکانت بازی‌ها را بین فروشگاه‌ها مقایسه کن؛ ظرفیت مناسب را انتخاب
+            کن و هوشمندانه بخر.
           </p>
           <div className="brand-strip-foot">
             <div className="brand-strip-actions">
@@ -237,11 +235,11 @@ export default function Home() {
 
         {loading ? (
           <div
-            className="game-grid game-grid--skeleton"
+            className="game-grid game-grid--reels game-grid--skeleton"
             aria-busy="true"
             aria-label="در حال بارگذاری بازی‌ها"
           >
-            {Array.from({ length: 6 }, (_, i) => (
+            {Array.from({ length: 4 }, (_, i) => (
               <div key={i} className="game-card game-card--skeleton" aria-hidden="true">
                 <div className="game-card-media">
                   <div className="cover-fallback" />
@@ -264,7 +262,7 @@ export default function Home() {
           />
         ) : (
           <>
-            <div className="game-grid">
+            <div className="game-grid game-grid--reels">
               {visibleGames.map((game) => (
                 <GameCard
                   key={game.id}
@@ -275,7 +273,12 @@ export default function Home() {
             </div>
             <div className="home-games-more">
               <Link to="/games" className="btn-plain">
-                مشاهده همه بازی‌ها
+                بیشتر
+                <SolarIcon
+                  name="back"
+                  size={18}
+                  className="home-games-more-icon"
+                />
               </Link>
             </div>
           </>
@@ -283,10 +286,9 @@ export default function Home() {
       </section>
 
       <section className="section stores-strip">
-        <h2>فروشگاه‌های آنلاین تحت پوشش</h2>
+        <h2>فروشگاه‌های آنلاین</h2>
         <p className="muted stores-strip-hint">
-          صفحه هر فروشگاه را باز کن تا بازی‌ها و موجودی همان فروشگاه را ببینی.
-          بازی‌های فروشگاه‌های حضوری در بخش جدا هستند.
+          فروشگاه را انتخاب کن و موجودی بازی‌هایش را ببین.
         </p>
         <div className="store-chips" role="list">
           {stripStores.map((store) => (
