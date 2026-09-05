@@ -314,8 +314,8 @@ export default function Gta6Landing() {
   return (
     <div className="page gta6-landing">
       <Seo
-        title="انتشار جی‌تی‌ای ۶ | نقد و بررسی، پیش‌فروش و قیمت GTA 6"
-        description="نقد و بررسی جی‌تی‌ای ۶ (GTA 6 / GTA VI) از نگاه تمدیدشده، انتشار ۱۹ نوامبر ۲۰۲۶، پیش‌فروش، لوسیا و قیمت اکانت قانونی را اینجا جمع کردیم."
+        title="انتشار جی‌تی‌ای ۶ | نقد و بررسی و پیش‌فروش GTA 6"
+        description="انتشار ۱۹ نوامبر ۲۰۲۶، نقد نگاه تمدیدشده، لوسیا و پیش‌فروش GTA 6 / GTA VI — برای قیمت اکانت به جدول فروشگاه‌های Coremega بروید."
         path={GTA6_LANDING_PATH}
         image="/banners/gta-6.webp"
       />
@@ -324,18 +324,21 @@ export default function Gta6Landing() {
           organizationJsonLd(),
           breadcrumbJsonLd([
             { name: 'خانه', url: '/' },
-            { name: 'جی‌تی‌ای ۶', url: GTA6_LANDING_PATH },
+            { name: 'جی‌تی‌ای ۶', url: '/game/ps-gta6' },
+            { name: 'راهنما و انتشار', url: GTA6_LANDING_PATH },
           ]),
           faqJsonLd(FAQ),
           howToJsonLd({
             name: 'خرید اکانت قانونی GTA 6 در ایران',
             description:
               'ادیشن و ظرفیت را مشخص کنید، قیمت فروشگاه‌ها را در Coremega مقایسه کنید، خرید را در سایت فروشگاه تمام کنید.',
-            path: GTA6_LANDING_PATH,
+            path: '/game/ps-gta6',
             steps: BUY_PATH.map((step) => ({
               name: step.title,
               text: step.body,
-              url: step.to.startsWith('#') ? `${GTA6_LANDING_PATH}${step.to}` : step.to,
+              url: step.to.startsWith('#')
+                ? `${GTA6_LANDING_PATH}${step.to}`
+                : step.to,
             })),
           }),
         ]}

@@ -110,7 +110,7 @@ function PublicLayout() {
           <Link to="/game/ps-ea-fc-27">فیفا ۲۷</Link>
           <Link to="/guides/ps-account-capacities">ظرفیت ۱٬ ۲٬ ۳</Link>
           <Link to="/guides/legal-ps-accounts">اکانت قانونی</Link>
-          <Link to="/landing/gta6">جی‌تی‌ای ۶</Link>
+          <Link to="/game/ps-gta6">جی‌تی‌ای ۶</Link>
           <Link to="/contact">تماس</Link>
           <Link to="/privacy">حریم خصوصی</Link>
           <Link to="/terms">قوانین</Link>

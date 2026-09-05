@@ -20,7 +20,7 @@ describe('pageSeo', () => {
       gameDetailSeoTitle({ id: 'ps-painkiller', seoTitle: 'پین‌کیلر' }),
     ).toBe('قیمت اکانت قانونی پین‌کیلر');
     expect(gameDetailSeoTitle({ id: 'ps-gta6', seoTitle: 'GTA' })).toBe(
-      'قیمت اکانت قانونی جی‌تی‌ای ۶ (GTA 6 / GTA VI)',
+      'قیمت اکانت جی تی ای ۶ | خرید اکانت قانونی GTA 6',
     );
     expect(gameDetailSeoTitle({ id: 'ps-ea-fc-27', seoTitle: 'FC' })).toBe(
       'خرید فیفا ۲۷ | قیمت اکانت قانونی FC 27',
@@ -69,7 +69,8 @@ describe('pageSeo', () => {
     expect(isGta6SearchQuery('gta')).toBe(false);
     expect(isGta6SearchQuery('gta 5')).toBe(false);
     expect(isGta6SearchQuery('انتشار gta 5')).toBe(false);
-    expect(gta6LegalPathSeoDesc()).toMatch(/جی‌تی‌ای ۶/);
+    expect(gta6LegalPathSeoDesc()).toMatch(/قیمت اکانت جی تی ای ۶/);
+    expect(gta6LegalPathSeoDesc()).toMatch(/GTA 6/);
     expect(gta6CanonicalGameId('ps-gta-vi')).toBe('ps-gta6');
     expect(
       shouldNoindexGamePage({ id: 'ps-gta-vi', offers: [], bestOffer: null }),

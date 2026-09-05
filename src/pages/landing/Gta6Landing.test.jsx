@@ -101,11 +101,11 @@ describe('GTA 6 landing', () => {
     expect(screen.getByText('فعالیت‌های جانبی GTA 6 کدام‌اند؟')).toBeInTheDocument();
     expect(screen.getByTestId('seo')).toHaveAttribute(
       'data-title',
-      'انتشار جی‌تی‌ای ۶ | نقد و بررسی، پیش‌فروش و قیمت GTA 6',
+      'انتشار جی‌تی‌ای ۶ | نقد و بررسی و پیش‌فروش GTA 6',
     );
     expect(screen.getByTestId('seo')).toHaveAttribute('data-path', '/landing/gta6');
     expect(screen.getByTestId('seo').getAttribute('data-description')).toMatch(
-      /نقد و بررسی جی‌تی‌ای ۶.*پیش‌فروش.*لوسیا/,
+      /انتشار ۱۹ نوامبر ۲۰۲۶.*قیمت اکانت/,
     );
     expect(
       screen.getByRole('heading', { level: 2, name: 'انتشار جی‌تی‌ای ۶ کی است؟' }),

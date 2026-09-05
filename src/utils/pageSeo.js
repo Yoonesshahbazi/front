@@ -100,7 +100,7 @@ export function isFc27SearchQuery(raw) {
 }
 
 export function gta6LegalPathSeoDesc() {
-  return 'مقایسه قیمت اکانت قانونی جی‌تی‌ای ۶ (GTA 6 / GTA VI) — ظرفیت، ادیشن استاندارد/آلتیمیت و لینک خرید در Coremega.';
+  return 'قیمت اکانت جی تی ای ۶ (GTA 6 / GTA VI) را بین فروشگاه‌ها مقایسه کنید — ظرفیت، ادیشن استاندارد/آلتیمیت و لینک خرید در Coremega.';
 }
 
 /** Buy-intent copy for the FC 27 legal price table (primary SERP URL). */
@@ -110,7 +110,7 @@ export function fc27LegalPathSeoDesc() {
 
 export function gameDetailSeoTitle({ id, seoTitle }) {
   if (isGta6GameId(id)) {
-    return 'قیمت اکانت قانونی جی‌تی‌ای ۶ (GTA 6 / GTA VI)';
+    return 'قیمت اکانت جی تی ای ۶ | خرید اکانت قانونی GTA 6';
   }
   if (isFc27GameId(id)) {
     return 'خرید فیفا ۲۷ | قیمت اکانت قانونی FC 27';

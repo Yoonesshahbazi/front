@@ -5,13 +5,17 @@ import { join } from 'node:path';
 const root = process.cwd();
 
 describe('GTA 6 landing SEO crawl targets', () => {
-  it('puts /landing/gta6 in the sitemap as a high-priority daily URL', () => {
+  it('puts /game/ps-gta6 above /landing/gta6 for price-intent crawl priority', () => {
     const sitemapGen = readFileSync(join(root, 'scripts/generate-sitemap.mjs'), 'utf8');
     const sitemapXml = readFileSync(join(root, 'public/sitemap.xml'), 'utf8');
     expect(sitemapGen).toMatch(
-      /path: '\/landing\/gta6', changefreq: 'daily', priority: '0\.98'/,
+      /path: '\/game\/ps-gta6', changefreq: 'daily', priority: '0\.98'/,
+    );
+    expect(sitemapGen).toMatch(
+      /path: '\/landing\/gta6', changefreq: 'daily', priority: '0\.85'/,
     );
     expect(sitemapXml).toContain('https://coremega.ir/landing/gta6');
+    expect(sitemapXml).toContain('https://coremega.ir/game/ps-gta6');
     expect(sitemapXml).not.toContain('https://coremega.ir/guides/gta-6');
   });
 

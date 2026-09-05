@@ -155,6 +155,13 @@ describe('GameDetail layout', () => {
       await screen.findByRole('link', { name: 'مسیر خرید قانونی GTA 6' }),
     ).toHaveAttribute('href', '/landing/gta6');
     expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: 'قیمت اکانت جی تی ای ۶ — مقایسه فروشگاه‌ها',
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('قیمت اکانت جی تی ای ۶ را از کجا ببینم؟')).toBeInTheDocument();
+    expect(
       screen.getByRole('link', { name: 'راهنمای جی‌تی‌ای ۶' }),
     ).toHaveAttribute('href', '/landing/gta6');
     expect(screen.getByText('جی‌تی‌ای ۶ کی منتشر می‌شود؟')).toBeInTheDocument();

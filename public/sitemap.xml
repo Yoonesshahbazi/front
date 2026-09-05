@@ -82,7 +82,7 @@
     <loc>https://coremega.ir/landing/gta6</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.98</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://coremega.ir/guides/fc-27</loc>
@@ -94,7 +94,7 @@
     <loc>https://coremega.ir/game/ps-gta6</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.95</priority>
+    <priority>0.98</priority>
   </url>
   <url>
     <loc>https://coremega.ir/game/ps-ea-fc-27</loc>
@@ -349,37 +349,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://coremega.ir/game/ps-lego</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://coremega.ir/game/ps-mortal-kombat</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://coremega.ir/game/ps-mortal-kombat-11</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-call-of-duty-black-ops-cold-war-cross-gen-bundle</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-crash-team-racing</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-sniper-elite-4-digital-deluxe-edition</loc>
+    <loc>https://coremega.ir/game/ps-lego</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -403,6 +379,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://coremega.ir/game/ps-sniper-elite-4-digital-deluxe-edition</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://coremega.ir/game/ps-sniper-elite-5</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
@@ -410,6 +392,12 @@
   </url>
   <url>
     <loc>https://coremega.ir/game/ps-ghost-of-yotei</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-reanimal</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -439,12 +427,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://coremega.ir/game/ps-reanimal</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://coremega.ir/game/ps-marvels-spider-man-miles-morales</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
@@ -463,12 +445,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://coremega.ir/game/ps-ff16</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://coremega.ir/game/ps-gt7</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
@@ -476,12 +452,6 @@
   </url>
   <url>
     <loc>https://coremega.ir/game/ps-red-dead-redemption</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-shadow-of-the-colossus</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -529,12 +499,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://coremega.ir/game/ps-assassins-creed-valhalla</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://coremega.ir/game/ps-horizon</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
@@ -547,37 +511,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://coremega.ir/game/ps-need-for-speed-hot-pursuit-remastered</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-need-for-speed-payback</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-ratchet-and-clank-rift-apart</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-ratchet</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://coremega.ir/game/ps-resident-evil-village</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-rise-of-the-tomb-raider</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -601,19 +535,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://coremega.ir/game/ps-hogwarts-legacy</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://coremega.ir/game/ps-alan-wake-2</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-demon</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -643,6 +565,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://coremega.ir/game/ps-marvels-guardians-of-the-galaxy</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://coremega.ir/game/ps-assassins-creed-odyssey-gold-edition</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
@@ -650,6 +578,12 @@
   </url>
   <url>
     <loc>https://coremega.ir/game/ps-metro-saga-bundle</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-saints-row</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -673,7 +607,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://coremega.ir/game/ps-elden-ring-shadow-of-the-erdtree</loc>
+    <loc>https://coremega.ir/game/ps-the-quarry</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -745,6 +679,72 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://coremega.ir/game/ps-assassins-creed-valhalla</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-crash-team-racing</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-ff16</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-hogwarts-legacy</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-need-for-speed-hot-pursuit-remastered</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-need-for-speed-payback</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-ratchet-and-clank-rift-apart</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-ratchet</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-riders-republic</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-rise-of-the-tomb-raider</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-shadow-of-the-colossus</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://coremega.ir/game/ps-tekken-8</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
@@ -805,19 +805,25 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://coremega.ir/game/ps-ufc-6</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-call-of-duty-black-ops-cold-war-cross-gen-bundle</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-demon</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://coremega.ir/game/ps-mk1-definitive</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-out-of-words</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-undisputed</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -853,25 +859,25 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://coremega.ir/game/ps-elden-ring-shadow-of-the-erdtree</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://coremega.ir/game/ps-hitman-world-of-assassination</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://coremega.ir/game/ps-lies-of-p</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://coremega.ir/game/ps-battlefield-1</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/xb-it-takes-two</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-top-spin-2k25</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -889,55 +895,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://coremega.ir/game/ps-lies-of-p</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-the-elder-scrolls-iv-oblivion-remastered</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-horizon-zero-dawn-remastered</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://coremega.ir/game/ps-darksiders-3</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-final-fantasy-vii-rebirth</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-ghostrunner-2</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-ninja-gaiden-2-black</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-ninja-gaiden-4</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-snowrunner</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -967,19 +925,19 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://coremega.ir/game/ps-evil-inside</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://coremega.ir/game/ps-jurassic-world-evolution-2</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://coremega.ir/game/ps-like-a-dragon-pirate-yakuza-in-hawaii</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-serious-sam-4</loc>
+    <loc>https://coremega.ir/game/ps-life-is-strange-true-colors</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -991,13 +949,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://coremega.ir/game/ps-warhammer-40000-space-marine-2</loc>
+    <loc>https://coremega.ir/game/xb-watch-dogs-legion</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://coremega.ir/game/xb-watch-dogs-legion</loc>
+    <loc>https://coremega.ir/game/ps-wo-long-fallen-dynasty</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -1016,6 +974,12 @@
   </url>
   <url>
     <loc>https://coremega.ir/game/ps-little-nightmares-iii</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-snowrunner</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -1040,24 +1004,6 @@
   </url>
   <url>
     <loc>https://coremega.ir/game/ps-battlefield-4</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-hi-fi-rush</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-monster-hunter-wilds</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-red-dead-redemption-1</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -1093,6 +1039,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://coremega.ir/game/ps-undisputed</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://coremega.ir/game/ps-plus-extra</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
@@ -1105,12 +1057,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://coremega.ir/game/ps-red-dead-redemption-2-ultimate-edition</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://coremega.ir/game/ps-ea-family-bundle</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
@@ -1118,6 +1064,12 @@
   </url>
   <url>
     <loc>https://coremega.ir/game/ps-baldurs-gate-3</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-tom-clancys-rainbow-six</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -1177,13 +1129,31 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://coremega.ir/game/ps-nba2k27</loc>
+    <loc>https://coremega.ir/game/ps-like-a-dragon-pirate-yakuza-in-hawaii</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://coremega.ir/game/ps-sackboy-a-big-adventure-digital-deluxe-edition</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/xb-it-takes-two</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-nba2k27</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-monster-hunter-wilds</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -1220,6 +1190,12 @@
   </url>
   <url>
     <loc>https://coremega.ir/game/ps-police-simulator-patrol-officers</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-warhammer-40000-space-marine-2</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -1309,6 +1285,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://coremega.ir/game/ps-the-elder-scrolls-iv-oblivion-remastered</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://coremega.ir/game/ps-cyberpunk-2077</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
@@ -1333,6 +1315,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://coremega.ir/game/ps-red-dead-redemption-2-ultimate-edition</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://coremega.ir/game/ps-resonance-a-plague-tale-legacy</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
@@ -1340,12 +1328,6 @@
   </url>
   <url>
     <loc>https://coremega.ir/game/ps-yakuza-kiwami-3</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-ufc-6</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -1376,6 +1358,12 @@
   </url>
   <url>
     <loc>https://coremega.ir/game/ps-microsoft-flight-simulator-2024</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-ninja-gaiden-4</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -1507,6 +1495,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://coremega.ir/game/ps-final-fantasy-vii-rebirth</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://coremega.ir/game/xb-forza</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
@@ -1525,7 +1519,25 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://coremega.ir/game/ps-ghostrunner-2</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://coremega.ir/game/ps-grounded-2</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-hi-fi-rush</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-horizon-zero-dawn-remastered</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -1573,7 +1585,19 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://coremega.ir/game/ps-ninja-gaiden-2-black</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://coremega.ir/game/ps-one-piece-odyssey</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-out-of-words</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -1586,6 +1610,12 @@
   </url>
   <url>
     <loc>https://coremega.ir/game/ps-rayman-legends-retold</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-red-dead-redemption-1</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -1610,6 +1640,12 @@
   </url>
   <url>
     <loc>https://coremega.ir/game/ps-senuas-sega-hellblade-ii</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-serious-sam-4</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -1658,6 +1694,12 @@
   </url>
   <url>
     <loc>https://coremega.ir/game/ps-the-casting-of-frank-stone</loc>
+    <lastmod>2026-09-05</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://coremega.ir/game/ps-top-spin-2k25</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
@@ -1837,12 +1879,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://coremega.ir/game/ps-mortal-kombat-11-ultimate-full-dlc</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://coremega.ir/game/ps-crash-bandicoot-quadrilogy-bundle</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
@@ -1964,12 +2000,6 @@
   </url>
   <url>
     <loc>https://coremega.ir/game/ps-the-nioh-collection</loc>
-    <lastmod>2026-09-05</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://coremega.ir/game/ps-mortal-kombat-1-definitive-edition-upgrade-full-dlc</loc>
     <lastmod>2026-09-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
