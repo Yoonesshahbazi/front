@@ -345,6 +345,16 @@
       "source": "/game/ps-ea-fc-27-ultimate/",
       "destination": "/game/ps-ea-fc-27",
       "permanent": true
+    },
+    {
+      "source": "/game/ps-mortal-kombat-1-definitive-edition-upgrade-full-dlc",
+      "destination": "/game/ps-mk1-definitive",
+      "permanent": true
+    },
+    {
+      "source": "/game/ps-mortal-kombat-1-definitive-edition-upgrade-full-dlc/",
+      "destination": "/game/ps-mk1-definitive",
+      "permanent": true
     }
   ],
   "rewrites": [

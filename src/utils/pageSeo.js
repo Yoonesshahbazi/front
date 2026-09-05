@@ -6,6 +6,9 @@ export const ALWAYS_INDEX_GAME_IDS = new Set([
 
 export const GTA6_CANONICAL_GAME_ID = 'ps-gta6';
 export const FC27_CANONICAL_GAME_ID = 'ps-ea-fc-27';
+export const MK1_CANONICAL_GAME_ID = 'ps-mk1-definitive';
+export const MK1_UPGRADE_DLC_GAME_ID =
+  'ps-mortal-kombat-1-definitive-edition-upgrade-full-dlc';
 
 export function isGta6GameId(id) {
   return (
@@ -38,9 +41,14 @@ export function fc27CanonicalGameId(id) {
   return isFc27GameId(id) ? FC27_CANONICAL_GAME_ID : id;
 }
 
+export function isMk1UpgradeDlcGameId(id) {
+  return id === MK1_UPGRADE_DLC_GAME_ID;
+}
+
 export function canonicalGameId(id) {
   if (isGta6GameId(id)) return GTA6_CANONICAL_GAME_ID;
   if (isFc27GameId(id)) return FC27_CANONICAL_GAME_ID;
+  if (isMk1UpgradeDlcGameId(id)) return MK1_CANONICAL_GAME_ID;
   return id;
 }
 

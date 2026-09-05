@@ -1,3 +1,4 @@
+/** @vitest-environment node */
 import { describe, expect, it } from 'vitest';
 import {
   canonicalGameId,
@@ -82,6 +83,13 @@ describe('pageSeo', () => {
     );
     expect(canonicalGameId('ps-fc27-standard-edition')).toBe('ps-ea-fc-27');
     expect(canonicalGameId('ps-ea-fc-27')).toBe('ps-ea-fc-27');
+  });
+
+  it('redirects deleted MK1 upgrade DLC onto the Definitive hub', () => {
+    expect(
+      canonicalGameId('ps-mortal-kombat-1-definitive-edition-upgrade-full-dlc'),
+    ).toBe('ps-mk1-definitive');
+    expect(canonicalGameId('ps-mk1-definitive')).toBe('ps-mk1-definitive');
   });
 
   it('uses buy-intent copy on the FC 27 price table', () => {
