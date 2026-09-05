@@ -7,8 +7,8 @@ import {
   peekPendingOutbound,
 } from '../context/UserAuthContext';
 import { useCart } from '../context/CartContext';
-import { trackOutboundClick } from '../utils/trackOutbound';
-import { toSameOriginGoUrl } from '../utils/siteProxy';
+import { landOutboundClick } from '../utils/trackOutbound';
+import { openStoreTab } from '../utils/openStoreOutbound';
 import { ENABLE_CART_AND_ORDERS } from '../constants/features';
 import Field, {
   toAsciiDigits,
@@ -75,13 +75,12 @@ export default function Auth() {
   const releasePendingOutbound = async () => {
     const pendingClick = consumePendingOutbound();
     if (!pendingClick?.url || !pendingClick?.storeId) return;
-    const tracked = await trackOutboundClick(pendingClick);
-    const openUrl = toSameOriginGoUrl(tracked?.goUrl || pendingClick.url);
     try {
-      window.open(openUrl, '_blank', 'noopener,noreferrer');
+      openStoreTab(pendingClick.url);
     } catch {
       /* popup blocked */
     }
+    await landOutboundClick(pendingClick);
   };
 
   const onLogin = async (e) => {

@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Outlet, Navigate, Link } from 'react-router-dom';
 import Header from './components/Header';
 import { CartProvider } from './context/CartContext';
@@ -14,6 +14,7 @@ import BlurClickFocus from './components/BlurClickFocus';
 import ScrollToTop from './components/ScrollToTop';
 import { TELEGRAM_URL } from './constants/social';
 import { ENABLE_CART_AND_ORDERS } from './constants/features';
+import { flushFailedOutbound } from './utils/trackOutbound';
 
 const Search = lazy(() => import('./pages/Search'));
 const Games = lazy(() => import('./pages/Games'));
@@ -121,6 +122,9 @@ function PublicLayout() {
 }
 
 export default function App() {
+  useEffect(() => {
+    void flushFailedOutbound();
+  }, []);
   return (
     <UserAuthProvider>
       {/* CartProvider stays mounted so dormant cart code never crashes if touched. */}

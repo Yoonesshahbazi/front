@@ -1,18 +1,22 @@
 import { savePendingOutbound } from '../context/UserAuthContext';
 import { REQUIRE_LOGIN_FOR_STORE } from '../constants/features';
-import { trackOutboundClick } from './trackOutbound';
+import { landOutboundClick } from './trackOutbound';
 import { trackStoreOutbound } from './analytics';
-import { toSameOriginGoUrl } from './siteProxy';
 
 /**
- * Open an external store URL via /go/<token>/ when possible.
+ * Open the store URL immediately; count via background POST + GET /go/.
  *
- * When REQUIRE_LOGIN_FOR_STORE is on, guests go to /auth and the click is
- * deferred. When off (current default), guests open the store immediately
- * and the click is tracked as unattributed if the API allows it.
+ * The tab must not wait on Vercel→Arvan. If landing fails, landOutboundClick
+ * retries and queues the click for the next visit.
  *
  * @returns {Promise<boolean>} true if navigation to auth was scheduled
  */
+export function openStoreTab(url) {
+  if (typeof window !== 'undefined' && url) {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+}
+
 export async function openStoreOutbound({
   isAuthenticated,
   navigate,
@@ -42,12 +46,8 @@ export async function openStoreOutbound({
     return true;
   }
 
-  const tracked = await trackOutboundClick(payload);
-  const rawGo = tracked?.goUrl || url;
-  const openUrl = toSameOriginGoUrl(rawGo);
+  openStoreTab(url);
   trackStoreOutbound({ storeId, gameId, source });
-  if (typeof window !== 'undefined') {
-    window.open(openUrl, '_blank', 'noopener,noreferrer');
-  }
+  await landOutboundClick(payload);
   return false;
 }
