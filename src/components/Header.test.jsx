@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import Header from './Header';
 
@@ -38,5 +39,29 @@ describe('Header', () => {
     const btn = screen.getByRole('button', { name: 'جستجو' });
     expect(btn).toHaveClass('btn-search-icon');
     expect(btn.textContent.trim()).toBe('');
+  });
+
+  it('shows the previous keyword as a chip with a clear control', () => {
+    render(
+      <MemoryRouter initialEntries={['/search?q=fc 27']}>
+        <Header />
+      </MemoryRouter>,
+    );
+    expect(document.querySelector('.cm-field__search-chip-text')).toHaveTextContent(
+      'fc 27',
+    );
+    expect(screen.getByRole('button', { name: 'حذف کلیدواژه' })).toBeInTheDocument();
+  });
+
+  it('clears the keyword chip from the header search field', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/search?q=fc 27']}>
+        <Header />
+      </MemoryRouter>,
+    );
+    await user.click(screen.getByRole('button', { name: 'حذف کلیدواژه' }));
+    expect(document.querySelector('.cm-field__search-chip')).toBeNull();
+    expect(screen.getByLabelText('جستجوی بازی')).toHaveValue('');
   });
 });

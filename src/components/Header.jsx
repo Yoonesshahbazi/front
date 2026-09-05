@@ -54,6 +54,15 @@ export default function Header() {
             placeholder="جستجوی بازی… GTA 6، فیفا ۲۷، اسپایدرمن"
             value={q}
             onChange={(e) => setQ(e.target.value)}
+            onClear={() => {
+              setQ('');
+              if (location.pathname === '/search' && params.get('q')) {
+                const next = new URLSearchParams(params);
+                next.delete('q');
+                const qs = next.toString();
+                navigate(qs ? `/search?${qs}` : '/search');
+              }
+            }}
             aria-label="جستجوی بازی"
           />
           <button type="submit" className="btn-search-icon" aria-label="جستجو">

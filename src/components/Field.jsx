@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import Select from './Select';
+import SolarIcon from './SolarIcon';
 
 /** Normalize Persian/Arabic digits to ASCII. */
 export function toAsciiDigits(value = '') {
@@ -74,6 +75,7 @@ export default function Field({
   hint,
   children,
   id: idProp,
+  onClear,
   ...rest
 }) {
   const autoId = useId();
@@ -82,7 +84,36 @@ export default function Field({
   const [touched, setTouched] = useState(false);
   const [passwordVisible, setPasswordVisible] = useState(false);
   const isPasswordField = as === 'input' && type === 'password';
+  const isSearchField = as === 'input' && type === 'search';
   const inputType = isPasswordField && passwordVisible ? 'text' : type;
+  const hasValue = String(value ?? '').length > 0;
+  const showSearchChip = isSearchField && hasValue && !focused;
+
+  const clearSearch = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    onChange?.({
+      target: { value: '' },
+      currentTarget: { value: '' },
+    });
+    onClear?.();
+  };
+
+  const searchClearBtn = hasValue ? (
+    <button
+      type="button"
+      className={
+        showSearchChip
+          ? 'cm-field__search-clear'
+          : 'cm-field__search-clear cm-field__search-clear--plain'
+      }
+      onClick={clearSearch}
+      aria-label="حذف کلیدواژه"
+      tabIndex={-1}
+    >
+      <SolarIcon name="close" size={showSearchChip ? 16 : 18} />
+    </button>
+  ) : null;
 
   const validationError =
     touched && typeof validate === 'function' ? validate(value) || '' : '';
@@ -171,6 +202,22 @@ export default function Field({
         </button>
       </div>
     );
+  } else if (isSearchField) {
+    control = (
+      <div className="cm-field__control-wrap">
+        <input type={inputType} {...controlProps} />
+        {showSearchChip ? (
+          <span className="cm-field__search-chip">
+            <span className="cm-field__search-chip-text" aria-hidden="true">
+              {value}
+            </span>
+            {searchClearBtn}
+          </span>
+        ) : (
+          searchClearBtn
+        )}
+      </div>
+    );
   } else {
     control = <input type={type} {...controlProps} />;
   }
@@ -180,6 +227,8 @@ export default function Field({
     `cm-field--${status}`,
     `cm-field--${as}`,
     isPasswordField ? 'cm-field--password' : '',
+    isSearchField ? 'cm-field--search' : '',
+    showSearchChip ? 'cm-field--chip' : '',
     className,
   ]
     .filter(Boolean)

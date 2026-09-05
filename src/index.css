@@ -5120,7 +5120,8 @@ a.carousel-slide {
   padding: 0.75rem 1.25rem;
 }
 
-.cm-field--password .cm-field__control-wrap {
+.cm-field--password .cm-field__control-wrap,
+.cm-field--search .cm-field__control-wrap {
   position: relative;
   width: 100%;
 }
@@ -5162,6 +5163,97 @@ a.carousel-slide {
   width: 1.25rem;
   height: 1.25rem;
   display: block;
+}
+
+/* Search: hide native cancel/token, show keyword chip + Solar close */
+.cm-field--search .cm-field__control {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.cm-field--search .cm-field__control::-webkit-search-cancel-button,
+.cm-field--search .cm-field__control::-webkit-search-decoration,
+.cm-field--search .cm-field__control::-webkit-search-results-button,
+.cm-field--search .cm-field__control::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.cm-field--search:has(.cm-field__search-clear--plain) .cm-field__control {
+  padding-left: 2.65rem;
+}
+
+.cm-field--chip .cm-field__control {
+  color: transparent;
+  caret-color: transparent;
+}
+
+.cm-field__search-chip {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 0.55rem;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  max-width: calc(100% - 1.1rem);
+  min-height: 1.7rem;
+  padding-block: 0.12rem;
+  padding-inline-start: 0.28rem;
+  padding-inline-end: 0.12rem;
+  border-radius: 0.45rem;
+  background: #52525c;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.cm-field__search-chip-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.88rem;
+  line-height: 1.2;
+  padding-inline: 0.28rem 0.12rem;
+}
+
+.cm-field__search-clear {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.35rem;
+  height: 1.35rem;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.cm-field__search-clear .solar-icon {
+  color: #ffffff;
+}
+
+.cm-field__search-clear--plain {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2rem;
+  height: 2rem;
+  color: #ffffff;
+}
+
+.cm-field__search-clear:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cm-field__search-clear:focus-visible {
+  outline: 2px solid var(--accent, #f5a623);
+  outline-offset: 2px;
 }
 
 .cm-field--textarea .cm-field__control {

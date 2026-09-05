@@ -134,4 +134,18 @@ describe('Search page', () => {
     expect(await screen.findByTestId('game-ps-gta6')).toBeInTheDocument();
     expect(getGame).not.toHaveBeenCalled();
   });
+
+  it('clears the query chip and returns to empty guidance', async () => {
+    const user = userEvent.setup();
+    renderSearch();
+    await waitFor(() => {
+      expect(search).toHaveBeenCalled();
+    });
+    expect(document.querySelector('.cm-field__search-chip-text')).toHaveTextContent(
+      'FC 25',
+    );
+    await user.click(screen.getByRole('button', { name: 'حذف کلیدواژه' }));
+    expect(screen.getByText(/چی می‌خوای پیدا کنی/)).toBeInTheDocument();
+    expect(document.querySelector('.cm-field__search-chip')).toBeNull();
+  });
 });

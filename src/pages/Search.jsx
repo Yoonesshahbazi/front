@@ -149,6 +149,10 @@ export default function Search() {
           type="search"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
+          onClear={() => {
+            setDraft('');
+            if (q) patchParams({ q: null });
+          }}
           placeholder="مثلاً GTA 6، فیفا ۲۷، اسپایدرمن…"
           aria-label="جستجوی بازی"
         />
