@@ -110,7 +110,11 @@ export function gameDetailSeoTitle({ id, seoTitle }) {
   return `قیمت اکانت قانونی ${seoTitle}`;
 }
 
-export function storeHubSeoTitle(name) {
+export function storeHubSeoTitle(name, { storeId } = {}) {
+  const id = String(storeId || '').trim().toLowerCase();
+  if (id === 'yungcenter') {
+    return 'مقایسه اکانت‌های یانگ سنتر';
+  }
   const n = String(name || '').trim();
   return n ? `فروشگاه ${n} در کورمگا` : 'فروشگاه';
 }

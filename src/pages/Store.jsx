@@ -125,7 +125,7 @@ export default function Store() {
     page,
     consoleFilter,
   });
-  const seoTitle = storeHubSeoTitle(store ? name : '');
+  const seoTitle = storeHubSeoTitle(store ? name : '', { storeId: id });
   const seoDesc = store
     ? `لیست بازی و موجودی اکانت قانونی از ${name} در کورمگا — قبل از خرید، قیمت را با فروشگاه‌های دیگر مقایسه کنید.`
     : 'صفحه فروشگاه در کورمگا.';

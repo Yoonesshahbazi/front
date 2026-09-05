@@ -29,8 +29,14 @@ describe('pageSeo', () => {
     ).toBe('خرید فیفا ۲۷ | قیمت اکانت قانونی FC 27');
   });
 
-  it('names store hubs as فروشگاه, not commercial price pages', () => {
+  it('names store hubs as فروشگاه, with Yung Center buy-comparison title', () => {
     expect(storeHubSeoTitle('یانگ سنتر')).toBe('فروشگاه یانگ سنتر در کورمگا');
+    expect(storeHubSeoTitle('یانگ سنتر', { storeId: 'yungcenter' })).toBe(
+      'مقایسه اکانت‌های یانگ سنتر',
+    );
+    expect(storeHubSeoTitle('', { storeId: 'yungcenter' })).toBe(
+      'مقایسه اکانت‌های یانگ سنتر',
+    );
     expect(storeHubSeoTitle('')).toBe('فروشگاه');
   });
 
