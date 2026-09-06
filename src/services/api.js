@@ -100,7 +100,7 @@ export const api = {
   },
 
   getBlogPost(slug) {
-    return getPublic(`/blog/${slug}/`);
+    return getPublic(`/blog/${encodeURIComponent(slug)}/`);
   },
 
   optimizeCart(items) {

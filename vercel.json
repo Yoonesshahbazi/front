@@ -237,6 +237,16 @@
       "permanent": true
     },
     {
+      "source": "/blog/gta-6-7e8a7ed8",
+      "destination": "/blog/خبر-gta-6-جی-تی-ای-6-خواب-وزن",
+      "permanent": true
+    },
+    {
+      "source": "/blog/gta-6-7e8a7ed8/",
+      "destination": "/blog/خبر-gta-6-جی-تی-ای-6-خواب-وزن",
+      "permanent": true
+    },
+    {
       "source": "/blog/blood-of-dawnwalker-b22709b3",
       "destination": "/blog/khabar-dawnwalker-boss-dadgah",
       "permanent": true

@@ -420,7 +420,7 @@ describe('Cyberleek slug redirect', () => {
     }
   });
 
-  it('301s hashed Dawnwalker news onto stable slugs', () => {
+    it('301s hashed Dawnwalker news onto stable slugs', () => {
     for (const [source, dest] of [
       ['/blog/blood-of-dawnwalker-b22709b3', '/blog/khabar-dawnwalker-boss-dadgah'],
       ['/blog/post-54387ff1', '/blog/khabar-dawnwalker-infamy-ahkam'],
@@ -432,6 +432,16 @@ describe('Cyberleek slug redirect', () => {
       });
     }
   });
+
+    it('301s the hashed GTA 6 sleep crawl to the Persian news slug', () => {
+      for (const source of ['/blog/gta-6-7e8a7ed8', '/blog/gta-6-7e8a7ed8/']) {
+        const rule = vercel.redirects.find((r) => r.source === source);
+        expect(rule, source).toMatchObject({
+          destination: '/blog/خبر-gta-6-جی-تی-ای-6-خواب-وزن',
+          permanent: true,
+        });
+      }
+    });
 
   it('301s GTA 6 alias catalog URLs to the legal table', () => {
     for (const source of [

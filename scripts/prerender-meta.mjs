@@ -301,6 +301,7 @@ const STATIC = [
       { href: 'https://store.rockstargames.com/game/buy-gta-vi', label: 'فروشگاه رسمی Rockstar' },
       { href: '/blog/khabar-gta-6-taaviz-lucia-jason', label: 'تعویض Lucia و Jason در GTA 6' },
       { href: '/blog/khabar-gta-6-faaliat-janebi', label: 'فعالیت‌های جانبی GTA 6' },
+      { href: '/blog/خبر-gta-6-جی-تی-ای-6-خواب-وزن', label: 'خواب و وزن لوسیا و جیسون' },
       { href: '/blog/khabar-gta-6-gameplay-netflix', label: 'نقد و بررسی جی‌تی‌ای ۶' },
       { href: '/blog/khabar-gta-6-netflix-pasfarda', label: 'پس‌فردا GTA 6 روی نت‌فلیکس' },
       { href: '/blog/khabar-gta-6-netflix-saat-iran', label: 'یوتیوب GTA 6؛ ساعت ایران' },
@@ -391,6 +392,30 @@ const STATIC = [
       { href: '/landing/gta6', label: 'خوشه اصلی جی‌تی‌ای ۶' },
       { href: '/game/ps-gta6', label: 'جدول قیمت GTA 6' },
       { href: '/blog/khabar-gta-6-gameplay-netflix', label: 'نقد و بررسی جی‌تی‌ای ۶' },
+    ],
+  },
+  {
+    path: '/blog/خبر-gta-6-جی-تی-ای-6-خواب-وزن',
+    title: 'GTA 6 واقعی می‌شه؛ خواب و وزن لوسیا و جیسون | Coremega',
+    description:
+      'اپ سلامت GTA 6 خواب لوسیا و جیسون را می‌سنجه و روی ریکاوری اثر می‌ذاره. وزن و عضله مثل San Andreas است؛ فکت مصاحبه را از شایعه جدا می‌کنیم.',
+    h1: 'GTA 6 واقعی می‌شه؛ خواب و وزن لوسیا و جیسون',
+    image: `${SITE}/media/blog/cover-8dea976ab4-158b32c384.webp`,
+    paragraphs: [
+      'گیمزرادار از حرف Rob Nelson به TGG نوشته: تو GTA 6 اپ سلامت خواب Lucia و Jason را می‌سنجد و روی ریکاوری بعضی ویژگی‌ها اثر می‌گذارد.',
+      'زیاد خوردن ظاهر را عوض می‌کند؛ عضله اگر نگهش نداری می‌رود. پر کردن یخچال خانه را راکستار آزمایش کرد و برداشت.',
+      'این مصاحبه است نه لیک. عدد تومان نمی‌سازیم. مسیر خرید همان جدول قیمت اکانت قانونی است.',
+    ],
+    links: [
+      { href: '/landing/gta6', label: 'خوشه اصلی جی‌تی‌ای ۶' },
+      { href: '/game/ps-gta6', label: 'جدول قیمت GTA 6' },
+      { href: '/blog/khabar-gta-6-faaliat-janebi', label: 'فعالیت‌های جانبی GTA 6' },
+    ],
+    faq: [
+      {
+        q: 'بی‌خوابی تو GTA 6 تنبیه دارد؟',
+        a: 'Nelson گفته اپ سلامت می‌گوید خسته‌ای یا نه و روی ریکاوری بعضی ویژگی‌ها اثر می‌گذارد. درصد دقیق اعلام نشده.',
+      },
     ],
   },
   {

@@ -139,6 +139,11 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
                 </Link>
               </li>
               <li>
+                <Link to="/blog/خبر-gta-6-جی-تی-ای-6-خواب-وزن">
+                  خواب و وزن لوسیا و جیسون
+                </Link>
+              </li>
+              <li>
                 <Link to="/blog/gheymat-account-gta-6">
                   کمپین جی‌تی‌ای ۶ — اخبار و قیمت اکانت
                 </Link>

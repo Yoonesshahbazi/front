@@ -123,6 +123,25 @@ describe('blogIndexability', () => {
     ).toBe(true);
     expect(SEO_BLOG_SLUGS.has('khabar-gta-6-lucia-katesin')).toBe(true);
     expect(SEO_BUYING_GUIDE_SLUGS.has('khabar-gta-6-lucia-katesin')).toBe(false);
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has('خبر-gta-6-جی-تی-ای-6-خواب-وزن')).toBe(true);
+    expect(SEO_BLOG_SLUGS.has('خبر-gta-6-جی-تی-ای-6-خواب-وزن')).toBe(true);
+    expect(SEO_BUYING_GUIDE_SLUGS.has('خبر-gta-6-جی-تی-ای-6-خواب-وزن')).toBe(false);
+    expect(hasWeakBlogSlug('gta-6-7e8a7ed8')).toBe(true);
+    expect(hasWeakBlogSlug('خبر-gta-6-جی-تی-ای-6-خواب-وزن')).toBe(false);
+    expect(
+      isIndexableBlogPost({
+        slug: 'gta-6-7e8a7ed8',
+        isPublished: true,
+        isIndexable: true,
+      }),
+    ).toBe(false);
+    expect(
+      isIndexableBlogPost({
+        slug: 'خبر-gta-6-جی-تی-ای-6-خواب-وزن',
+        isPublished: true,
+      }),
+    ).toBe(true);
+    expect(isGta6OriginalNewsSlug('خبر-gta-6-جی-تی-ای-6-خواب-وزن')).toBe(true);
     expect(SEO_NEWS_ORIGINAL_SLUGS.has('barrasi-the-blood-of-dawnwalker')).toBe(true);
     expect(SEO_BLOG_SLUGS.has('barrasi-the-blood-of-dawnwalker')).toBe(true);
     expect(SEO_BUYING_GUIDE_SLUGS.has('barrasi-the-blood-of-dawnwalker')).toBe(false);

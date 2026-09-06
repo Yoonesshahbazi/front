@@ -82,6 +82,10 @@ describe('GTA 6 landing', () => {
       'href',
       '/blog/khabar-gta-6-faaliat-janebi',
     );
+    expect(screen.getByRole('link', { name: /خبر خواب و وزن/ })).toHaveAttribute(
+      'href',
+      '/blog/خبر-gta-6-جی-تی-ای-6-خواب-وزن',
+    );
     const switchLinks = screen.getAllByRole('link', { name: /خبر تعویض/ });
     expect(switchLinks.length).toBeGreaterThanOrEqual(2);
     for (const link of switchLinks) {

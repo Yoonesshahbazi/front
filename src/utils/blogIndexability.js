@@ -6,6 +6,8 @@ import { isOriginalBlogSource } from './blogGameLinks.js';
  * Keep in sync with backend apps.common.seo_blog_posts.
  */
 /** Original SEO news stories — indexable, sitemap, but not buying-guide belt tiles. */
+export const GTA6_SLEEP_WEIGHT_SLUG = 'خبر-gta-6-جی-تی-ای-6-خواب-وزن';
+
 export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
   'khabar-gta-6-gameplay-netflix',
   'khabar-gta-6-netflix-pasfarda',
@@ -15,6 +17,7 @@ export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
   'khabar-gta-6-lucia-katesin',
   'khabar-gta-6-taaviz-lucia-jason',
   'khabar-gta-6-faaliat-janebi',
+  GTA6_SLEEP_WEIGHT_SLUG,
   'barrasi-the-blood-of-dawnwalker',
   'khabar-dawnwalker-boss-dadgah',
   'khabar-dawnwalker-infamy-ahkam',
@@ -22,7 +25,7 @@ export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
 
 export function isGta6OriginalNewsSlug(slug) {
   const s = String(slug || '');
-  return SEO_NEWS_ORIGINAL_SLUGS.has(s) && s.includes('gta-6');
+  return SEO_NEWS_ORIGINAL_SLUGS.has(s) && /gta-6|gta-vi|جی-تی-ای/i.test(s);
 }
 
 export function isDawnwalkerOriginalNewsSlug(slug) {
@@ -44,6 +47,7 @@ export const SEO_BLOG_SLUGS = new Set([
   'khabar-gta-6-lucia-katesin',
   'khabar-gta-6-taaviz-lucia-jason',
   'khabar-gta-6-faaliat-janebi',
+  GTA6_SLEEP_WEIGHT_SLUG,
   'barrasi-the-blood-of-dawnwalker',
   'khabar-dawnwalker-boss-dadgah',
   'khabar-dawnwalker-infamy-ahkam',

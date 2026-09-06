@@ -212,6 +212,15 @@ const HOT_NEWS = [
     imageAlt: 'Lucia با چتر نجات بالای Vice City در GTA 6',
     kicker: 'گیم‌پلی',
   },
+  {
+    title: 'خواب و وزن لوسیا و جیسون',
+    body: 'اپ سلامت داخل GTA 6 خواب را می‌سنجه و وزن و عضله را مثل San Andreas جلو می‌برد. فکت مصاحبه را از شایعه جدا کردیم.',
+    to: '/blog/خبر-gta-6-جی-تی-ای-6-خواب-وزن',
+    cta: 'خبر خواب و وزن',
+    image: '/media/blog/cover-8dea976ab4-158b32c384.webp',
+    imageAlt: 'کاور خبر خواب و وزن Lucia و Jason در GTA 6',
+    kicker: 'گیم‌پلی',
+  },
 ];
 
 const BUY_PATH = [
@@ -702,6 +711,10 @@ export default function Gta6Landing() {
           بخوان. فعالیت‌های جانبی همان فوتیج:{' '}
           <Link to="/blog/khabar-gta-6-faaliat-janebi" className="link-accent">
             از چتر تا اسکوتر
+          </Link>
+          . خواب و وزن لوسیا و جیسون:{' '}
+          <Link to="/blog/خبر-gta-6-جی-تی-ای-6-خواب-وزن" className="link-accent">
+            اپ سلامت داخل بازی
           </Link>
           . جدول به وقت ایران، مطابق{' '}
           <Link to="/blog/khabar-gta-6-netflix-pasfarda" className="link-accent">

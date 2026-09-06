@@ -36,6 +36,9 @@ describe('RelatedBlogLinks', () => {
     expect(
       screen.getByRole('link', { name: 'فعالیت‌های جانبی GTA 6' }),
     ).toHaveAttribute('href', '/blog/khabar-gta-6-faaliat-janebi');
+    expect(
+      screen.getByRole('link', { name: 'خواب و وزن لوسیا و جیسون' }),
+    ).toHaveAttribute('href', '/blog/خبر-gta-6-جی-تی-ای-6-خواب-وزن');
   });
 
   it('falls back to Dawnwalker cluster with the price page as hub via blogs', async () => {
