@@ -1,4 +1,5 @@
 import { SEO_NEWS_ORIGINAL_SLUGS } from './blogIndexability.js';
+import { storeHubSeoDesc, storeHubSeoTitle } from './pageSeo.js';
 
 const SITE = 'https://coremega.ir';
 
@@ -154,8 +155,11 @@ export function storeHubJsonLd(store) {
   const data = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: `فروشگاه ${name} در کورمگا`,
-    description: `لیست بازی و موجودی اکانت قانونی از ${name} در کورمگا`,
+    name: storeHubSeoTitle(name, { storeId: store.id }),
+    description:
+      String(store.id).toLowerCase() === 'yungcenter'
+        ? storeHubSeoDesc(name, { storeId: store.id })
+        : `لیست بازی و موجودی اکانت قانونی از ${name} در کورمگا`,
     url: `${SITE}/store/${store.id}`,
     isPartOf: { '@type': 'WebSite', name: 'Coremega', url: SITE },
   };

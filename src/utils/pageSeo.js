@@ -133,10 +133,22 @@ export function gameDetailSeoTitle({ id, seoTitle }) {
 export function storeHubSeoTitle(name, { storeId } = {}) {
   const id = String(storeId || '').trim().toLowerCase();
   if (id === 'yungcenter') {
-    return 'مقایسه اکانت‌های یانگ سنتر';
+    return 'مقایسه قیمت اکانت یانگ سنتر کنار بقیه فروشگاه‌ها';
   }
   const n = String(name || '').trim();
   return n ? `فروشگاه ${n} در کورمگا` : 'فروشگاه';
+}
+
+/** Meta description for /store/:id — Yung Center explains why Coremega, not the shop. */
+export function storeHubSeoDesc(name, { storeId } = {}) {
+  const id = String(storeId || '').trim().toLowerCase();
+  if (id === 'yungcenter') {
+    return 'قیمت اکانت قانونی یانگ سنتر را کنار بقیه فروشگاه‌ها می‌بینی.';
+  }
+  const n = String(name || '').trim();
+  return n
+    ? `لیست بازی و موجودی اکانت قانونی از ${n} در کورمگا — قبل از خرید، قیمت را با فروشگاه‌های دیگر مقایسه کنید.`
+    : 'صفحه فروشگاه در کورمگا.';
 }
 
 export function gameHasIndexableOffers(game) {

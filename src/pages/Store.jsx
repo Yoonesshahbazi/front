@@ -10,7 +10,7 @@ import { catalogListPath, parsePageParam, unwrapList } from '../utils/pagination
 import { toPersianDigits } from '../utils/digits';
 import { getVisitorKey } from '../utils/visitorKey';
 import { breadcrumbJsonLd, storeHubJsonLd } from '../utils/jsonld';
-import { storeHubSeoTitle } from '../utils/pageSeo';
+import { storeHubSeoDesc, storeHubSeoTitle } from '../utils/pageSeo';
 import { FEATURED_ONLINE_STORES } from '../constants/stores';
 import Seo from '../components/Seo';
 import JsonLd from '../components/JsonLd';
@@ -126,14 +126,12 @@ export default function Store() {
     consoleFilter,
   });
   const seoTitle = storeHubSeoTitle(store ? name : '', { storeId: id });
-  const seoDesc = store
-    ? `لیست بازی و موجودی اکانت قانونی از ${name} در کورمگا — قبل از خرید، قیمت را با فروشگاه‌های دیگر مقایسه کنید.`
-    : 'صفحه فروشگاه در کورمگا.';
+  const seoDesc = storeHubSeoDesc(store ? name : '', { storeId: id });
 
   if (loadingStore) {
     return (
       <div className="page">
-        <Seo title="فروشگاه" description={seoDesc} path={`/store/${id}`} />
+        <Seo title={seoTitle} description={seoDesc} path={`/store/${id}`} />
         <div className="loading">در حال بارگذاری...</div>
       </div>
     );

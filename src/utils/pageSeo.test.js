@@ -1,4 +1,7 @@
 /** @vitest-environment node */
+import { readFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
   canonicalGameId,
@@ -11,8 +14,13 @@ import {
   isGta6SearchQuery,
   isFc27SearchQuery,
   shouldNoindexGamePage,
+  storeHubSeoDesc,
   storeHubSeoTitle,
 } from './pageSeo';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
+const YUNG_TITLE = 'مقایسه قیمت اکانت یانگ سنتر کنار بقیه فروشگاه‌ها';
+const YUNG_DESC = 'قیمت اکانت قانونی یانگ سنتر را کنار بقیه فروشگاه‌ها می‌بینی.';
 
 describe('pageSeo', () => {
   it('uses قانونی on every game title, with GTA/FC variants', () => {
@@ -39,12 +47,30 @@ describe('pageSeo', () => {
   it('names store hubs as فروشگاه, with Yung Center buy-comparison title', () => {
     expect(storeHubSeoTitle('یانگ سنتر')).toBe('فروشگاه یانگ سنتر در کورمگا');
     expect(storeHubSeoTitle('یانگ سنتر', { storeId: 'yungcenter' })).toBe(
-      'مقایسه اکانت‌های یانگ سنتر',
+      YUNG_TITLE,
     );
-    expect(storeHubSeoTitle('', { storeId: 'yungcenter' })).toBe(
-      'مقایسه اکانت‌های یانگ سنتر',
-    );
+    expect(storeHubSeoTitle('', { storeId: 'yungcenter' })).toBe(YUNG_TITLE);
     expect(storeHubSeoTitle('')).toBe('فروشگاه');
+    expect(YUNG_TITLE.length).toBeGreaterThanOrEqual(40);
+    expect(YUNG_TITLE.length).toBeLessThanOrEqual(60);
+  });
+
+  it('explains Yung Center comparison in the store-hub meta description', () => {
+    expect(storeHubSeoDesc('یانگ سنتر', { storeId: 'yungcenter' })).toBe(
+      YUNG_DESC,
+    );
+    expect(storeHubSeoDesc('', { storeId: 'yungcenter' })).toBe(YUNG_DESC);
+    expect(storeHubSeoDesc('حاجی گیم', { storeId: 'hajigame' })).toMatch(
+      /حاجی گیم/,
+    );
+    expect(storeHubSeoDesc('')).toBe('صفحه فروشگاه در کورمگا.');
+    const prerender = readFileSync(join(root, 'scripts/prerender-meta.mjs'), 'utf8');
+    const start = prerender.indexOf("path: '/store/yungcenter'");
+    const end = prerender.indexOf("path: '/blog'");
+    const block = prerender.slice(start, end);
+    expect(block).toContain(YUNG_TITLE);
+    expect(block).toContain(YUNG_DESC);
+    expect(block).not.toContain('مقایسه اکانت‌های یانگ سنتر');
   });
 
   it('noindexes catalog games without offers, keeps GTA 6 indexable', () => {

@@ -17,7 +17,11 @@ vi.mock('../services/api', () => ({
   },
 }));
 
-vi.mock('../components/Seo', () => ({ default: () => null }));
+vi.mock('../components/Seo', () => ({
+  default: ({ title, description }) => (
+    <div data-testid="seo" data-title={title} data-description={description} />
+  ),
+}));
 vi.mock('../components/JsonLd', () => ({ default: () => null }));
 vi.mock('../components/GameCard', () => ({
   default: ({ game }) => <div data-testid={`game-${game.id}`}>{game.title}</div>,
@@ -93,6 +97,27 @@ describe('Store hub page', () => {
     expect(screen.getByRole('link', { name: 'دراگون شاپ' })).toHaveAttribute(
       'href',
       '/store/dragonshop',
+    );
+  });
+
+  it('sets Yung Center comparison title and description', async () => {
+    getStore.mockResolvedValue({
+      id: 'yungcenter',
+      nameFa: 'یانگ سنتر',
+      storeKind: 'online',
+    });
+    renderStore('/store/yungcenter');
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { level: 1, name: 'یانگ سنتر' })).toBeInTheDocument();
+    });
+    const seo = screen.getByTestId('seo');
+    expect(seo).toHaveAttribute(
+      'data-title',
+      'مقایسه قیمت اکانت یانگ سنتر کنار بقیه فروشگاه‌ها',
+    );
+    expect(seo).toHaveAttribute(
+      'data-description',
+      'قیمت اکانت قانونی یانگ سنتر را کنار بقیه فروشگاه‌ها می‌بینی.',
     );
   });
 

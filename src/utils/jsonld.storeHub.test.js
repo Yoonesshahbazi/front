@@ -16,6 +16,19 @@ describe('storeHubJsonLd', () => {
     expect(data.image).toBe('https://coremega.ir/stores/dragonshop.png');
   });
 
+  it('uses Yung Center comparison title and description', () => {
+    const data = storeHubJsonLd({
+      id: 'yungcenter',
+      nameFa: 'یانگ سنتر',
+    });
+    expect(data).toMatchObject({
+      '@type': 'CollectionPage',
+      name: 'مقایسه قیمت اکانت یانگ سنتر کنار بقیه فروشگاه‌ها',
+      description: 'قیمت اکانت قانونی یانگ سنتر را کنار بقیه فروشگاه‌ها می‌بینی.',
+      url: 'https://coremega.ir/store/yungcenter',
+    });
+  });
+
   it('returns null without store id', () => {
     expect(storeHubJsonLd(null)).toBeNull();
     expect(storeHubJsonLd({})).toBeNull();
