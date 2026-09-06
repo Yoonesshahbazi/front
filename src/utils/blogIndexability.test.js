@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   hasWeakBlogSlug,
   isIndexableBlogPost,
+  isGta6OriginalNewsSlug,
+  isDawnwalkerOriginalNewsSlug,
   shouldIncludeBlogInSitemap,
   SEO_BLOG_SLUGS,
   SEO_BUYING_GUIDE_SLUGS,
@@ -121,6 +123,37 @@ describe('blogIndexability', () => {
     ).toBe(true);
     expect(SEO_BLOG_SLUGS.has('khabar-gta-6-lucia-katesin')).toBe(true);
     expect(SEO_BUYING_GUIDE_SLUGS.has('khabar-gta-6-lucia-katesin')).toBe(false);
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has('barrasi-the-blood-of-dawnwalker')).toBe(true);
+    expect(SEO_BLOG_SLUGS.has('barrasi-the-blood-of-dawnwalker')).toBe(true);
+    expect(SEO_BUYING_GUIDE_SLUGS.has('barrasi-the-blood-of-dawnwalker')).toBe(false);
+    expect(hasWeakBlogSlug('barrasi-the-blood-of-dawnwalker')).toBe(false);
+    expect(isDawnwalkerOriginalNewsSlug('barrasi-the-blood-of-dawnwalker')).toBe(
+      true,
+    );
+    expect(isDawnwalkerOriginalNewsSlug('khabar-dawnwalker-boss-dadgah')).toBe(
+      true,
+    );
+    expect(isDawnwalkerOriginalNewsSlug('khabar-gta-6-gameplay-netflix')).toBe(
+      false,
+    );
+    expect(
+      shouldIncludeBlogInSitemap({
+        slug: 'barrasi-the-blood-of-dawnwalker',
+        isPublished: true,
+      }),
+    ).toBe(true);
+    expect(hasWeakBlogSlug('blood-of-dawnwalker-b22709b3')).toBe(true);
+    expect(isGta6OriginalNewsSlug('khabar-gta-6-faaliat-janebi')).toBe(true);
+    expect(isGta6OriginalNewsSlug('barrasi-the-blood-of-dawnwalker')).toBe(false);
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has('khabar-dawnwalker-boss-dadgah')).toBe(true);
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has('khabar-dawnwalker-infamy-ahkam')).toBe(true);
+    expect(SEO_BLOG_SLUGS.has('khabar-dawnwalker-boss-dadgah')).toBe(true);
+    expect(SEO_BLOG_SLUGS.has('khabar-dawnwalker-infamy-ahkam')).toBe(true);
+    expect(SEO_BUYING_GUIDE_SLUGS.has('khabar-dawnwalker-boss-dadgah')).toBe(false);
+    expect(hasWeakBlogSlug('khabar-dawnwalker-boss-dadgah')).toBe(false);
+    expect(hasWeakBlogSlug('khabar-dawnwalker-infamy-ahkam')).toBe(false);
+    expect(hasWeakBlogSlug('blood-of-dawnwalker-b22709b3')).toBe(true);
+    expect(hasWeakBlogSlug('post-54387ff1')).toBe(true);
     expect(hasWeakBlogSlug('gta-6-60b32619')).toBe(true);
     expect(
       isIndexableBlogPost({

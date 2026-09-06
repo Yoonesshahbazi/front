@@ -45,6 +45,7 @@ const STATIC = [
   { path: '/guides/fc-27', changefreq: 'weekly', priority: '0.7' },
   { path: '/game/ps-gta6', changefreq: 'daily', priority: '0.98' },
   { path: '/game/ps-ea-fc-27', changefreq: 'daily', priority: '0.98' },
+  { path: '/game/ps-the-blood-of-dawnwalker', changefreq: 'daily', priority: '0.97' },
   { path: '/privacy', changefreq: 'monthly', priority: '0.5' },
   { path: '/terms', changefreq: 'monthly', priority: '0.5' },
   { path: '/contact', changefreq: 'monthly', priority: '0.6' },

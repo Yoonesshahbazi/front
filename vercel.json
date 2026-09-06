@@ -237,6 +237,26 @@
       "permanent": true
     },
     {
+      "source": "/blog/blood-of-dawnwalker-b22709b3",
+      "destination": "/blog/khabar-dawnwalker-boss-dadgah",
+      "permanent": true
+    },
+    {
+      "source": "/blog/blood-of-dawnwalker-b22709b3/",
+      "destination": "/blog/khabar-dawnwalker-boss-dadgah",
+      "permanent": true
+    },
+    {
+      "source": "/blog/post-54387ff1",
+      "destination": "/blog/khabar-dawnwalker-infamy-ahkam",
+      "permanent": true
+    },
+    {
+      "source": "/blog/post-54387ff1/",
+      "destination": "/blog/khabar-dawnwalker-infamy-ahkam",
+      "permanent": true
+    },
+    {
       "source": "/game/ps-gta-vi",
       "destination": "/game/ps-gta6",
       "permanent": true

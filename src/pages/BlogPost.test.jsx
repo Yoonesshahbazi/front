@@ -221,6 +221,39 @@ describe('BlogPost GTA 6 countdown', () => {
       ).toHaveAttribute('href', '/landing/gta6');
     });
 
+    it('labels the Dawnwalker review as news without the GTA hub link', async () => {
+      api.getBlogPost.mockResolvedValue({
+        slug: 'barrasi-the-blood-of-dawnwalker',
+        titleFa: 'The Blood of Dawnwalker؛ روز انسان، شب خون',
+        excerptFa: 'نقد گیمرانه',
+        bodyFa:
+          '<p class="blog-lead">Coen</p><p class="blog-cta"><a class="blog-cta-link" href="/game/ps-the-blood-of-dawnwalker">جدول</a></p>',
+        sourceUrl: 'https://coremega.ir/original/barrasi-the-blood-of-dawnwalker',
+        publishedAt: '2026-09-06T00:00:00Z',
+        isPublished: true,
+        isIndexable: true,
+      });
+      renderPost('barrasi-the-blood-of-dawnwalker');
+      await screen.findByRole('heading', {
+        name: 'The Blood of Dawnwalker؛ روز انسان، شب خون',
+      });
+      expect(screen.getByText('خبر Coremega')).toBeInTheDocument();
+      expect(
+        screen.getByRole('link', {
+          name: 'جدول قیمت The Blood of Dawnwalker',
+        }),
+      ).toHaveAttribute('href', '/game/ps-the-blood-of-dawnwalker');
+      expect(
+        screen.queryByRole('link', { name: 'خبر اصلی انتشار جی‌تی‌ای ۶' }),
+      ).toBeNull();
+      const gameLinks = screen.getAllByRole('link', { name: 'جدول' });
+      expect(gameLinks.length).toBeGreaterThan(0);
+      expect(gameLinks[0]).toHaveAttribute(
+        'href',
+        '/game/ps-the-blood-of-dawnwalker',
+      );
+    });
+
     it('does not show the republish catalog CTA on translated posts', async () => {
       api.getBlogPost.mockResolvedValue({
         slug: 'gta-6-leaks-c170f861',
@@ -382,6 +415,19 @@ describe('Cyberleek slug redirect', () => {
       const rule = vercel.redirects.find((r) => r.source === source);
       expect(rule, source).toMatchObject({
         destination: '/blog/khabar-gta-6-netflix-pasfarda',
+        permanent: true,
+      });
+    }
+  });
+
+  it('301s hashed Dawnwalker news onto stable slugs', () => {
+    for (const [source, dest] of [
+      ['/blog/blood-of-dawnwalker-b22709b3', '/blog/khabar-dawnwalker-boss-dadgah'],
+      ['/blog/post-54387ff1', '/blog/khabar-dawnwalker-infamy-ahkam'],
+    ]) {
+      const rule = vercel.redirects.find((r) => r.source === source);
+      expect(rule, source).toMatchObject({
+        destination: dest,
         permanent: true,
       });
     }

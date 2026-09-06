@@ -45,6 +45,32 @@ export const SEO_BLOG_FALLBACKS = {
 </section>
 `.trim(),
   },
+  'barrasi-the-blood-of-dawnwalker': {
+    slug: 'barrasi-the-blood-of-dawnwalker',
+    title: 'The Blood of Dawnwalker gamer review',
+    titleFa: 'The Blood of Dawnwalker؛ روز انسان، شب خون',
+    excerptFa:
+      'The Blood of Dawnwalker از نگاه گیمر ایرانی: روز انسان، شب خون‌آشام، سی روز برای خانواده. نقد و اسکرین از خود بازی — نه عدد ساختگی قیمت.',
+    coverImage: '/blog-media/dawnwalker-town.webp',
+    sourceUrl: 'https://coremega.ir/original/barrasi-the-blood-of-dawnwalker',
+    publishedAt: '2026-09-06T00:00:00+03:30',
+    isPublished: true,
+    isIndexable: true,
+    bodyFa: `
+<section class="blog-story" aria-label="نقد و بررسی The Blood of Dawnwalker">
+<p class="blog-story-kicker">نقد و بررسی · The Blood of Dawnwalker</p>
+<p class="blog-lead"><strong>The Blood of Dawnwalker</strong> از Rebel Wolves و Bandai Namco است. نقش <strong>Coen</strong> را می‌گیری: روز انسان، شب خون‌آشام. ساعت حدود سی روز جلو می‌رود.</p>
+<p class="blog-story-punch"><strong>اسکرین‌ها از خود بازی‌اند. عدد تومان ثابت نمی‌نویسیم. جدول قیمت را همان روز ببین.</strong></p>
+<figure class="blog-story-frame">
+<img src="/blog-media/dawnwalker-town.webp" alt="میدان شهر The Blood of Dawnwalker" width="960" height="540" loading="lazy" />
+<figcaption>اسکرین از خود بازی؛ نه تصویر ساخته‌شده.</figcaption>
+</figure>
+<h2>از نگاه گیمر</h2>
+<p>اگه برای استوری آمده‌ای، فشار زمان مهم‌تر از لوت است. نسخه PC لانچ ناهموارتری داشت.</p>
+<p class="blog-cta"><a class="blog-cta-link" href="/game/ps-the-blood-of-dawnwalker">جدول قیمت Dawnwalker را همین حالا ببین</a></p>
+</section>
+`.trim(),
+  },
 };
 
 export function getSeoBlogFallback(slug) {

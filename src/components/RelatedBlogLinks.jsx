@@ -12,6 +12,7 @@ const GTA6_IDS = new Set([
 ]);
 
 const FC27_IDS = new Set(['ps-ea-fc-27']);
+const DAWNWALKER_IDS = new Set(['ps-the-blood-of-dawnwalker']);
 
 function tokensFromGame(game) {
   const raw = [game?.title, game?.titleFa, game?.id]
@@ -155,6 +156,25 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
               <li>
                 <Link to="/blog/gheymat-account-fc-27">
                   راهنمای خرید اکانت FC 27
+                </Link>
+              </li>
+            </>
+          ) : null}
+          {DAWNWALKER_IDS.has(game?.id) ? (
+            <>
+              <li>
+                <Link to="/blog/barrasi-the-blood-of-dawnwalker">
+                  نقد گیمرانه Dawnwalker
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/khabar-dawnwalker-boss-dadgah">
+                  باس‌های دادگاه Dawnwalker
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/khabar-dawnwalker-infamy-ahkam">
+                  احکام Infamy دادگاه
                 </Link>
               </li>
             </>

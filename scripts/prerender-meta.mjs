@@ -17,8 +17,10 @@ import {
   gameDetailSeoTitle,
   gta6LegalPathSeoDesc,
   fc27LegalPathSeoDesc,
+  dawnwalkerLegalPathSeoDesc,
   isGta6GameId,
   isFc27GameId,
+  isDawnwalkerGameId,
   shouldNoindexGamePage,
 } from '../src/utils/pageSeo.js';
 import { gameProductJsonLd, howToJsonLd } from '../src/utils/jsonld.js';
@@ -389,6 +391,63 @@ const STATIC = [
       { href: '/landing/gta6', label: 'خوشه اصلی جی‌تی‌ای ۶' },
       { href: '/game/ps-gta6', label: 'جدول قیمت GTA 6' },
       { href: '/blog/khabar-gta-6-gameplay-netflix', label: 'نقد و بررسی جی‌تی‌ای ۶' },
+    ],
+  },
+  {
+    path: '/blog/barrasi-the-blood-of-dawnwalker',
+    title: 'The Blood of Dawnwalker؛ روز انسان، شب خون | Coremega',
+    description:
+      'نقد گیمرانه The Blood of Dawnwalker با اسکرین خود بازی: روز انسان، شب خون‌آشام، سی روز برای خانواده. قیمت ساختگی نمی‌نویسیم.',
+    h1: 'The Blood of Dawnwalker؛ روز انسان، شب خون',
+    image: `${SITE}/blog-media/dawnwalker-town.webp`,
+    paragraphs: [
+      'The Blood of Dawnwalker از Rebel Wolves و Bandai Namco است. نقش Coen را می‌گیری: روز انسان، شب خون‌آشام. ساعت حدود سی روز جلو می‌رود.',
+      'این مطلب ترجمهٔ نقد خارجی نیست. اسکرین‌ها از خود بازی‌اند. نمره OpenCritic اوایل سپتامبر حدود ۸۴ بود؛ نسخه PC لانچ ناهموارتری داشت.',
+      'Coremega فروشنده نیست. عدد تومان ثابت نمی‌نویسیم. قیمت اکانت قانونی را همان روز در جدول مقایسه کن.',
+    ],
+    links: [
+      { href: '/game/ps-the-blood-of-dawnwalker', label: 'جدول قیمت Dawnwalker' },
+      { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
+    ],
+    faq: [
+      {
+        q: 'قیمت اکانت قانونی Dawnwalker چقدر است؟',
+        a: 'یک عدد ثابت نمی‌نویسیم. همان روز جدول فروشگاه‌ها را در صفحه بازی مقایسه کن.',
+      },
+    ],
+  },
+  {
+    path: '/blog/khabar-dawnwalker-boss-dadgah',
+    title: 'باس‌های دادگاه در The Blood of Dawnwalker | Coremega',
+    description:
+      'آمبروس، باکیر و زانته در دادگاه Dawnwalker. ترتیب و ترفند بدون اسپویل. قیمت اکانت را از جدول مقایسه کن.',
+    h1: 'باس‌های دادگاه در The Blood of Dawnwalker',
+    image: `${SITE}/blog-media/dawnwalker-court.webp`,
+    paragraphs: [
+      'دادگاه خون‌آشام چهار رئیس دارد. سه‌تا را وسط کمپین با خراب‌کاری در قلمروشان به خشم می‌کشی؛ برنسیس دیرتر می‌آید.',
+      'کورمگا فروشنده نیست. هاب خرید جدول قیمت The Blood of Dawnwalker است.',
+    ],
+    links: [
+      { href: '/game/ps-the-blood-of-dawnwalker', label: 'جدول قیمت Dawnwalker' },
+      { href: '/blog/barrasi-the-blood-of-dawnwalker', label: 'نقد گیمرانه Dawnwalker' },
+      { href: '/blog/khabar-dawnwalker-infamy-ahkam', label: 'احکام Infamy' },
+    ],
+  },
+  {
+    path: '/blog/khabar-dawnwalker-infamy-ahkam',
+    title: 'احکام Infamy دادگاه در The Blood of Dawnwalker | Coremega',
+    description:
+      'Infamy یعنی چقدر عملیات دادگاه را به‌هم زدی. احکام می‌مانند. قیمت اکانت را از جدول Coremega ببین.',
+    h1: 'احکام Infamy دادگاه در The Blood of Dawnwalker',
+    image: `${SITE}/blog-media/dawnwalker-nightform.webp`,
+    paragraphs: [
+      'هر سطح Infamy یک حکم ماندگار می‌آورد — شبیه Wanted، فقط جریمه دائمی است.',
+      'کورمگا فروشنده نیست. هاب خرید جدول قیمت The Blood of Dawnwalker است.',
+    ],
+    links: [
+      { href: '/game/ps-the-blood-of-dawnwalker', label: 'جدول قیمت Dawnwalker' },
+      { href: '/blog/barrasi-the-blood-of-dawnwalker', label: 'نقد گیمرانه Dawnwalker' },
+      { href: '/blog/khabar-dawnwalker-boss-dadgah', label: 'باس‌های دادگاه' },
     ],
   },
   {
@@ -1040,8 +1099,10 @@ async function main() {
             ? gta6LegalPathSeoDesc()
             : isFc27GameId(g.id)
               ? fc27LegalPathSeoDesc()
-              : g.description ||
-                `خرید و مقایسه قیمت اکانت قانونی ${name} بین فروشگاه‌ها در Coremega.`
+              : isDawnwalkerGameId(g.id)
+                ? dawnwalkerLegalPathSeoDesc()
+                : g.description ||
+                  `خرید و مقایسه قیمت اکانت قانونی ${name} بین فروشگاه‌ها در Coremega.`
         ).slice(0, 160),
         noindex: hide,
         ...(g.id === 'ps-ea-fc-27'

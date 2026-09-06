@@ -26,6 +26,12 @@ describe('pageSeo', () => {
       'خرید فیفا ۲۷ | قیمت اکانت قانونی FC 27',
     );
     expect(
+      gameDetailSeoTitle({
+        id: 'ps-the-blood-of-dawnwalker',
+        seoTitle: 'x',
+      }),
+    ).toBe('قیمت اکانت Dawnwalker | خرید قانونی The Blood of Dawnwalker');
+    expect(
       gameDetailSeoTitle({ id: 'ps-fc27-standard-edition', seoTitle: 'FC' }),
     ).toBe('خرید فیفا ۲۷ | قیمت اکانت قانونی FC 27');
   });
@@ -53,6 +59,13 @@ describe('pageSeo', () => {
     ).toBe(false);
     expect(
       shouldNoindexGamePage({ id: 'ps-gta6', offers: [], bestOffer: null }),
+    ).toBe(false);
+    expect(
+      shouldNoindexGamePage({
+        id: 'ps-the-blood-of-dawnwalker',
+        offers: [],
+        bestOffer: null,
+      }),
     ).toBe(false);
     expect(shouldNoindexGamePage(null, { notFound: true })).toBe(true);
     expect(gameHasIndexableOffers({ id: 'ps-ea-fc-27', offers: [] })).toBe(true);

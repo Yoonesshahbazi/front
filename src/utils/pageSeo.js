@@ -2,6 +2,7 @@
 export const ALWAYS_INDEX_GAME_IDS = new Set([
   'ps-gta6',
   'ps-ea-fc-27',
+  'ps-the-blood-of-dawnwalker',
 ]);
 
 export const GTA6_CANONICAL_GAME_ID = 'ps-gta6';
@@ -108,12 +109,23 @@ export function fc27LegalPathSeoDesc() {
   return 'خرید و مقایسه قیمت اکانت قانونی فیفا ۲۷ (FC 27 / FIFA 27) بین فروشگاه‌ها — ظرفیت، ادیشن Ultimate Team و لینک خرید در Coremega.';
 }
 
+export function dawnwalkerLegalPathSeoDesc() {
+  return 'قیمت اکانت قانونی The Blood of Dawnwalker را بین فروشگاه‌ها مقایسه کنید — ادیشن، ظرفیت و لینک خرید در Coremega.';
+}
+
+export function isDawnwalkerGameId(id) {
+  return id === 'ps-the-blood-of-dawnwalker';
+}
+
 export function gameDetailSeoTitle({ id, seoTitle }) {
   if (isGta6GameId(id)) {
     return 'قیمت اکانت جی تی ای ۶ | خرید اکانت قانونی GTA 6';
   }
   if (isFc27GameId(id)) {
     return 'خرید فیفا ۲۷ | قیمت اکانت قانونی FC 27';
+  }
+  if (isDawnwalkerGameId(id)) {
+    return 'قیمت اکانت Dawnwalker | خرید قانونی The Blood of Dawnwalker';
   }
   return `قیمت اکانت قانونی ${seoTitle}`;
 }

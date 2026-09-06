@@ -12,7 +12,12 @@ import {
   extractGameLinksFromHtml,
   isOriginalBlogSource,
 } from '../utils/blogGameLinks';
-import { isIndexableBlogPost, SEO_NEWS_ORIGINAL_SLUGS } from '../utils/blogIndexability';
+import {
+  isIndexableBlogPost,
+  isGta6OriginalNewsSlug,
+  isDawnwalkerOriginalNewsSlug,
+  SEO_NEWS_ORIGINAL_SLUGS,
+} from '../utils/blogIndexability';
 import { extractBlogFaq } from '../utils/blogFaq';
 import { formatSyncDate } from '../utils/formatSync';
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '../utils/jsonld';
@@ -217,9 +222,16 @@ export default function BlogPost() {
           بعد از خواندن مطلب، قیمت اکانت را مقایسه کنید و در فروشگاه بخرید.
         </p>
         <ul className="related-blog-list">
-          {SEO_NEWS_ORIGINAL_SLUGS.has(post.slug) ? (
+          {isGta6OriginalNewsSlug(post.slug) ? (
             <li>
               <Link to="/landing/gta6">خبر اصلی انتشار جی‌تی‌ای ۶</Link>
+            </li>
+          ) : null}
+          {isDawnwalkerOriginalNewsSlug(post.slug) ? (
+            <li>
+              <Link to="/game/ps-the-blood-of-dawnwalker">
+                جدول قیمت The Blood of Dawnwalker
+              </Link>
             </li>
           ) : null}
           {gameLinks.map((g) => (

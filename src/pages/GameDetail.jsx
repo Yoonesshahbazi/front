@@ -28,8 +28,10 @@ import {
   gameDetailSeoTitle,
   gta6LegalPathSeoDesc,
   fc27LegalPathSeoDesc,
+  dawnwalkerLegalPathSeoDesc,
   isGta6GameId,
   isFc27GameId,
+  isDawnwalkerGameId,
   GTA6_CANONICAL_GAME_ID,
   FC27_CANONICAL_GAME_ID,
   canonicalGameId,
@@ -206,18 +208,23 @@ export default function GameDetail() {
 
   const isGta6 = isGta6GameId(game.id);
   const isFc27 = game.id === 'ps-ea-fc-27';
+  const isDawnwalker = isDawnwalkerGameId(game.id);
   const seoTitle = isGta6
     ? 'جی‌تی‌ای ۶ (GTA 6 / GTA VI)'
     : isFc27
       ? 'فیفا ۲۷ (FC 27 / FIFA 27)'
-      : game.titleFa || game.title || 'بازی';
+      : isDawnwalker
+        ? 'The Blood of Dawnwalker'
+        : game.titleFa || game.title || 'بازی';
   const seoDesc = (
     isGta6
       ? gta6LegalPathSeoDesc()
       : isFc27
         ? fc27LegalPathSeoDesc()
-        : game.description ||
-          `مقایسه قیمت اکانت قانونی ${seoTitle} بین فروشگاه‌ها در Coremega.`
+        : isDawnwalker
+          ? dawnwalkerLegalPathSeoDesc()
+          : game.description ||
+            `مقایسه قیمت اکانت قانونی ${seoTitle} بین فروشگاه‌ها در Coremega.`
   ).slice(0, 160);
   const seoImage = game.cover || game.banner
     ? absoluteAssetUrl(resolveMediaUrl(game.cover || game.banner))

@@ -38,6 +38,25 @@ describe('RelatedBlogLinks', () => {
     ).toHaveAttribute('href', '/blog/khabar-gta-6-faaliat-janebi');
   });
 
+  it('falls back to Dawnwalker cluster with the price page as hub via blogs', async () => {
+    render(
+      <MemoryRouter>
+        <RelatedBlogLinks
+          game={{ id: 'ps-the-blood-of-dawnwalker', title: 'Dawnwalker' }}
+        />
+      </MemoryRouter>,
+    );
+    expect(
+      await screen.findByRole('link', { name: 'نقد گیمرانه Dawnwalker' }),
+    ).toHaveAttribute('href', '/blog/barrasi-the-blood-of-dawnwalker');
+    expect(
+      screen.getByRole('link', { name: 'باس‌های دادگاه Dawnwalker' }),
+    ).toHaveAttribute('href', '/blog/khabar-dawnwalker-boss-dadgah');
+    expect(
+      screen.getByRole('link', { name: 'احکام Infamy دادگاه' }),
+    ).toHaveAttribute('href', '/blog/khabar-dawnwalker-infamy-ahkam');
+  });
+
   it('shows pillar guide link from API when provided', async () => {
     render(
       <MemoryRouter>

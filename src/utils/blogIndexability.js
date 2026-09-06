@@ -15,7 +15,24 @@ export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
   'khabar-gta-6-lucia-katesin',
   'khabar-gta-6-taaviz-lucia-jason',
   'khabar-gta-6-faaliat-janebi',
+  'barrasi-the-blood-of-dawnwalker',
+  'khabar-dawnwalker-boss-dadgah',
+  'khabar-dawnwalker-infamy-ahkam',
 ]);
+
+export function isGta6OriginalNewsSlug(slug) {
+  const s = String(slug || '');
+  return SEO_NEWS_ORIGINAL_SLUGS.has(s) && s.includes('gta-6');
+}
+
+export function isDawnwalkerOriginalNewsSlug(slug) {
+  const s = String(slug || '');
+  return (
+    s === 'barrasi-the-blood-of-dawnwalker' ||
+    s === 'khabar-dawnwalker-boss-dadgah' ||
+    s === 'khabar-dawnwalker-infamy-ahkam'
+  );
+}
 
 export const SEO_BLOG_SLUGS = new Set([
   'gheymat-account-gta-6',
@@ -27,6 +44,9 @@ export const SEO_BLOG_SLUGS = new Set([
   'khabar-gta-6-lucia-katesin',
   'khabar-gta-6-taaviz-lucia-jason',
   'khabar-gta-6-faaliat-janebi',
+  'barrasi-the-blood-of-dawnwalker',
+  'khabar-dawnwalker-boss-dadgah',
+  'khabar-dawnwalker-infamy-ahkam',
   'gheymat-account-fc-27',
   'gheymat-account-black-ops-7',
   'gheymat-account-battlefield-6',
