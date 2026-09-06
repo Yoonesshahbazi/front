@@ -419,6 +419,29 @@ const STATIC = [
     ],
   },
   {
+    path: '/blog/خبر-dune-awakening-تک-نفره',
+    title: 'Dune: Awakening تک‌نفره می‌شه؛ Last of Us نیست | Coremega',
+    description:
+      'گیمزرادار از حرف Joel Bylos در Gamescom نوشته: حالت تک‌نفره Dune: Awakening برای بقای تنها خوب است، نه جایگزینی The Last of Us.',
+    h1: 'Dune: Awakening تک‌نفره می‌شه؛ Last of Us نیست',
+    image: `${SITE}/media/blog/cover-2f68af42a8-6e2cedeb36.webp`,
+    paragraphs: [
+      'Funcom حالت تک‌نفره Dune: Awakening را کنار عرضه کنسول می‌آورد. Bylos گفته اگر دنبال بقای تنها باشی اوکی است.',
+      'اگر انتظار The Last of Us داشته باشی ژانر را قاطی کرده‌ای. ساخت تجربه لوکال از جهان سرورمحور سخت بوده.',
+      'این مصاحبه است نه لیک. عدد تومان نمی‌سازیم. قیمت اکانت را از جدول مقایسه ببین.',
+    ],
+    links: [
+      { href: '/game/ps-dune-awakening', label: 'جدول قیمت Dune: Awakening' },
+      { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },
+    ],
+    faq: [
+      {
+        q: 'حالت تک‌نفره مثل The Last of Us است؟',
+        a: 'نه. Bylos به روایت گیمزرادار گفته اگر دنبال بقای تنها باشی اوکی است؛ Last of Us نیست.',
+      },
+    ],
+  },
+  {
     path: '/blog/barrasi-the-blood-of-dawnwalker',
     title: 'The Blood of Dawnwalker؛ روز انسان، شب خون | Coremega',
     description:

@@ -247,6 +247,16 @@
       "permanent": true
     },
     {
+      "source": "/blog/dune-awakening-mmo-3e0ee18a",
+      "destination": "/blog/خبر-dune-awakening-تک-نفره",
+      "permanent": true
+    },
+    {
+      "source": "/blog/dune-awakening-mmo-3e0ee18a/",
+      "destination": "/blog/خبر-dune-awakening-تک-نفره",
+      "permanent": true
+    },
+    {
       "source": "/blog/blood-of-dawnwalker-b22709b3",
       "destination": "/blog/khabar-dawnwalker-boss-dadgah",
       "permanent": true

@@ -443,6 +443,19 @@ describe('Cyberleek slug redirect', () => {
       }
     });
 
+    it('301s the hashed Dune Awakening crawl to the Persian news slug', () => {
+      for (const source of [
+        '/blog/dune-awakening-mmo-3e0ee18a',
+        '/blog/dune-awakening-mmo-3e0ee18a/',
+      ]) {
+        const rule = vercel.redirects.find((r) => r.source === source);
+        expect(rule, source).toMatchObject({
+          destination: '/blog/خبر-dune-awakening-تک-نفره',
+          permanent: true,
+        });
+      }
+    });
+
   it('301s GTA 6 alias catalog URLs to the legal table', () => {
     for (const source of [
       '/game/ps-gta-vi',

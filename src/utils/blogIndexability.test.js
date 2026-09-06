@@ -142,6 +142,25 @@ describe('blogIndexability', () => {
       }),
     ).toBe(true);
     expect(isGta6OriginalNewsSlug('خبر-gta-6-جی-تی-ای-6-خواب-وزن')).toBe(true);
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has('خبر-dune-awakening-تک-نفره')).toBe(true);
+    expect(SEO_BLOG_SLUGS.has('خبر-dune-awakening-تک-نفره')).toBe(true);
+    expect(SEO_BUYING_GUIDE_SLUGS.has('خبر-dune-awakening-تک-نفره')).toBe(false);
+    expect(hasWeakBlogSlug('dune-awakening-mmo-3e0ee18a')).toBe(true);
+    expect(hasWeakBlogSlug('خبر-dune-awakening-تک-نفره')).toBe(false);
+    expect(
+      isIndexableBlogPost({
+        slug: 'dune-awakening-mmo-3e0ee18a',
+        isPublished: true,
+        isIndexable: true,
+      }),
+    ).toBe(false);
+    expect(
+      isIndexableBlogPost({
+        slug: 'خبر-dune-awakening-تک-نفره',
+        isPublished: true,
+      }),
+    ).toBe(true);
+    expect(isGta6OriginalNewsSlug('خبر-dune-awakening-تک-نفره')).toBe(false);
     expect(SEO_NEWS_ORIGINAL_SLUGS.has('barrasi-the-blood-of-dawnwalker')).toBe(true);
     expect(SEO_BLOG_SLUGS.has('barrasi-the-blood-of-dawnwalker')).toBe(true);
     expect(SEO_BUYING_GUIDE_SLUGS.has('barrasi-the-blood-of-dawnwalker')).toBe(false);
