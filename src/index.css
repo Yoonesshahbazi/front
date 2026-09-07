@@ -1286,13 +1286,19 @@ button.store-chip:hover {
 
 .store-hub-identity h1 {
   margin: 0;
-  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-size: clamp(1.2rem, 2.4vw, 1.65rem);
+  line-height: 1.35;
 }
 
 .store-hub-lead {
   margin: 0.4rem 0 0;
-  max-width: 40rem;
+  max-width: 44rem;
   line-height: 1.55;
+}
+
+.store-hub-lead a {
+  color: var(--accent);
+  text-underline-offset: 2px;
 }
 
 .store-hub-meta {
@@ -1302,6 +1308,15 @@ button.store-chip:hover {
 
 .store-hub-hero .home-store-filter-bar {
   margin: 0;
+}
+
+.store-hub-hot {
+  margin: 0 0 1.25rem;
+}
+
+.store-hub-hot h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
 }
 
 .store-hub-related {

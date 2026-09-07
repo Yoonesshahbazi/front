@@ -10,7 +10,13 @@ import { catalogListPath, parsePageParam, unwrapList } from '../utils/pagination
 import { toPersianDigits } from '../utils/digits';
 import { getVisitorKey } from '../utils/visitorKey';
 import { breadcrumbJsonLd, storeHubJsonLd } from '../utils/jsonld';
-import { storeHubSeoDesc, storeHubSeoTitle } from '../utils/pageSeo';
+import {
+  isYungCenterStore,
+  STORE_HUB_HOT_GAMES,
+  storeHubH1,
+  storeHubSeoDesc,
+  storeHubSeoTitle,
+} from '../utils/pageSeo';
 import { FEATURED_ONLINE_STORES } from '../constants/stores';
 import Seo from '../components/Seo';
 import JsonLd from '../components/JsonLd';
@@ -216,10 +222,18 @@ export default function Store() {
             <StoreFavicon src={store.logo} width={40} height={40} loading="eager" />
           ) : null}
           <div>
-            <h1>{name}</h1>
+            <h1>{storeHubH1(name, { storeId: id })}</h1>
             <p className="muted store-hub-lead">
-              بازی‌های موجود این فروشگاه در کورمگا. قیمت را با بقیه مقایسه کنید؛
-              خرید از سایت خود فروشگاه انجام می‌شود.
+              قیمت اکانت قانونی در {name} را برای{' '}
+              <Link to="/game/ps-gta6">GTA 6</Link>،{' '}
+              <Link to="/game/ps-ea-fc-27">فیفا ۲۷</Link>
+              {' '}و{' '}
+              <Link to="/game/ps-resident-evil-requiem">Requiem</Link>
+              {' '}کنار بقیه فروشگاه‌ها می‌بینی.
+              {isYungCenterStore(id)
+                ? ' سرچ «بانگ سنتر» هم همین یانگ سنتر است.'
+                : ''}{' '}
+              کورمگا فروشگاه نیست؛ خرید در سایت خود فروشگاه تمام می‌شود.
             </p>
             <p className="store-hub-meta muted">
               {kindLabel}
@@ -229,6 +243,18 @@ export default function Store() {
         </div>
         <StoreActiveBar store={store} onStorePatch={patchStore} />
       </header>
+
+      <section className="store-hub-hot" aria-label="بازی‌های داغ">
+        <h2>GTA 6، فیفا ۲۷ و Requiem</h2>
+        <div className="store-chips" role="list">
+          {STORE_HUB_HOT_GAMES.map((g) => (
+            <Link key={g.href} to={g.href} className="store-chip">
+              {g.label}
+              {g.labelFa ? ` (${g.labelFa})` : ''}
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <div className="filter-tabs" style={{ marginBottom: '1.25rem' }}>
         {[

@@ -10,9 +10,11 @@ describe('storeHubJsonLd', () => {
     });
     expect(data).toMatchObject({
       '@type': 'CollectionPage',
-    name: 'فروشگاه دراگون شاپ در کورمگا',
+      name: 'قیمت اکانت قانونی دراگون شاپ — GTA 6 و فیفا ۲۷',
       url: 'https://coremega.ir/store/dragonshop',
     });
+    expect(data.description).toMatch(/دراگون شاپ/);
+    expect(data.description).toMatch(/GTA 6/);
     expect(data.image).toBe('https://coremega.ir/stores/dragonshop.png');
   });
 
@@ -23,8 +25,9 @@ describe('storeHubJsonLd', () => {
     });
     expect(data).toMatchObject({
       '@type': 'CollectionPage',
-      name: 'مقایسه قیمت اکانت یانگ سنتر کنار بقیه فروشگاه‌ها',
-      description: 'قیمت اکانت قانونی یانگ سنتر را کنار بقیه فروشگاه‌ها می‌بینی.',
+      name: 'قیمت اکانت قانونی یانگ سنتر — GTA 6 و فیفا ۲۷',
+      description:
+        'قیمت اکانت قانونی GTA 6، فیفا ۲۷ و Requiem در یانگ سنتر را کنار بقیه فروشگاه‌ها ببین. بانگ سنتر همان یانگ سنتر است. کورمگا فروشگاه نیست.',
       url: 'https://coremega.ir/store/yungcenter',
     });
   });

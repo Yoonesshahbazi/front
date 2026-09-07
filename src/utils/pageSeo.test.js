@@ -14,13 +14,17 @@ import {
   isGta6SearchQuery,
   isFc27SearchQuery,
   shouldNoindexGamePage,
+  storeHubH1,
+  storeHubLead,
   storeHubSeoDesc,
   storeHubSeoTitle,
 } from './pageSeo';
+import { FEATURED_ONLINE_STORES } from '../constants/stores';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
-const YUNG_TITLE = 'مقایسه قیمت اکانت یانگ سنتر کنار بقیه فروشگاه‌ها';
-const YUNG_DESC = 'قیمت اکانت قانونی یانگ سنتر را کنار بقیه فروشگاه‌ها می‌بینی.';
+const YUNG_TITLE = 'قیمت اکانت قانونی یانگ سنتر — GTA 6 و فیفا ۲۷';
+const YUNG_DESC =
+  'قیمت اکانت قانونی GTA 6، فیفا ۲۷ و Requiem در یانگ سنتر را کنار بقیه فروشگاه‌ها ببین. بانگ سنتر همان یانگ سنتر است. کورمگا فروشگاه نیست.';
 
 describe('pageSeo', () => {
   it('uses قانونی on every game title, with GTA/FC variants', () => {
@@ -44,8 +48,8 @@ describe('pageSeo', () => {
     ).toBe('خرید فیفا ۲۷ | قیمت اکانت قانونی FC 27');
   });
 
-  it('names store hubs as فروشگاه, with Yung Center buy-comparison title', () => {
-    expect(storeHubSeoTitle('یانگ سنتر')).toBe('فروشگاه یانگ سنتر در کورمگا');
+  it('names every store hub as legal-account prices vs other shops', () => {
+    expect(storeHubSeoTitle('یانگ سنتر')).toBe(YUNG_TITLE);
     expect(storeHubSeoTitle('یانگ سنتر', { storeId: 'yungcenter' })).toBe(
       YUNG_TITLE,
     );
@@ -53,24 +57,42 @@ describe('pageSeo', () => {
     expect(storeHubSeoTitle('')).toBe('فروشگاه');
     expect(YUNG_TITLE.length).toBeGreaterThanOrEqual(40);
     expect(YUNG_TITLE.length).toBeLessThanOrEqual(60);
+    for (const store of FEATURED_ONLINE_STORES) {
+      const title = storeHubSeoTitle(store.nameFa, { storeId: store.id });
+      expect(title).toContain(store.nameFa);
+      expect(title).toMatch(/GTA 6/);
+      expect(title).toMatch(/فیفا ۲۷/);
+      expect(title.length).toBeGreaterThanOrEqual(40);
+      expect(title.length).toBeLessThanOrEqual(60);
+      expect(storeHubH1(store.nameFa, { storeId: store.id })).toMatch(
+        new RegExp(`در ${store.nameFa}`),
+      );
+      expect(storeHubH1(store.nameFa, { storeId: store.id })).toMatch(
+        /Requiem کنار بقیه فروشگاه‌ها/,
+      );
+    }
   });
 
-  it('explains Yung Center comparison in the store-hub meta description', () => {
+  it('explains store-hub comparison and spells بانگ سنتر on Yung Center', () => {
     expect(storeHubSeoDesc('یانگ سنتر', { storeId: 'yungcenter' })).toBe(
       YUNG_DESC,
     );
     expect(storeHubSeoDesc('', { storeId: 'yungcenter' })).toBe(YUNG_DESC);
+    expect(storeHubLead('یانگ سنتر', { storeId: 'yungcenter' })).toMatch(
+      /بانگ سنتر/,
+    );
     expect(storeHubSeoDesc('حاجی گیم', { storeId: 'hajigame' })).toMatch(
       /حاجی گیم/,
     );
+    expect(storeHubSeoDesc('حاجی گیم', { storeId: 'hajigame' })).not.toMatch(
+      /بانگ سنتر/,
+    );
     expect(storeHubSeoDesc('')).toBe('صفحه فروشگاه در کورمگا.');
     const prerender = readFileSync(join(root, 'scripts/prerender-meta.mjs'), 'utf8');
-    const start = prerender.indexOf("path: '/store/yungcenter'");
-    const end = prerender.indexOf("path: '/blog'");
-    const block = prerender.slice(start, end);
-    expect(block).toContain(YUNG_TITLE);
-    expect(block).toContain(YUNG_DESC);
-    expect(block).not.toContain('مقایسه اکانت‌های یانگ سنتر');
+    expect(prerender).toContain('STORE_HUB_STATIC');
+    expect(prerender).toContain('storeHubSeoTitle');
+    expect(prerender).toContain('STORE_HUB_HOT_GAMES');
+    expect(prerender).not.toContain('مقایسه اکانت‌های یانگ سنتر');
   });
 
   it('noindexes catalog games without offers, keeps GTA 6 indexable', () => {

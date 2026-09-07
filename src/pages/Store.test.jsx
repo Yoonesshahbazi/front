@@ -82,7 +82,9 @@ describe('Store hub page', () => {
   it('loads store hub and games filtered by store id', async () => {
     renderStore('/store/hajigame');
     await waitFor(() => {
-      expect(screen.getByRole('heading', { level: 1, name: 'حاجی گیم' })).toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', { level: 1, name: /حاجی گیم/ }),
+      ).toBeInTheDocument();
     });
     await waitFor(() => {
       expect(screen.getByTestId('game-ps-control')).toBeInTheDocument();
@@ -98,6 +100,23 @@ describe('Store hub page', () => {
       'href',
       '/store/dragonshop',
     );
+    expect(screen.getByRole('link', { name: 'GTA 6' })).toHaveAttribute(
+      'href',
+      '/game/ps-gta6',
+    );
+    expect(screen.getByRole('link', { name: 'فیفا ۲۷' })).toHaveAttribute(
+      'href',
+      '/game/ps-ea-fc-27',
+    );
+    expect(screen.getByRole('link', { name: 'Requiem' })).toHaveAttribute(
+      'href',
+      '/game/ps-resident-evil-requiem',
+    );
+    expect(
+      screen.getAllByRole('link').filter((a) => a.getAttribute('href') === '/game/ps-gta6')
+        .length,
+    ).toBeGreaterThanOrEqual(2);
+    expect(screen.queryByText(/بانگ سنتر/)).not.toBeInTheDocument();
   });
 
   it('sets Yung Center comparison title and description', async () => {
@@ -108,16 +127,22 @@ describe('Store hub page', () => {
     });
     renderStore('/store/yungcenter');
     await waitFor(() => {
-      expect(screen.getByRole('heading', { level: 1, name: 'یانگ سنتر' })).toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', { level: 1, name: /یانگ سنتر/ }),
+      ).toBeInTheDocument();
     });
     const seo = screen.getByTestId('seo');
     expect(seo).toHaveAttribute(
       'data-title',
-      'مقایسه قیمت اکانت یانگ سنتر کنار بقیه فروشگاه‌ها',
+      'قیمت اکانت قانونی یانگ سنتر — GTA 6 و فیفا ۲۷',
     );
     expect(seo).toHaveAttribute(
       'data-description',
-      'قیمت اکانت قانونی یانگ سنتر را کنار بقیه فروشگاه‌ها می‌بینی.',
+      'قیمت اکانت قانونی GTA 6، فیفا ۲۷ و Requiem در یانگ سنتر را کنار بقیه فروشگاه‌ها ببین. بانگ سنتر همان یانگ سنتر است. کورمگا فروشگاه نیست.',
+    );
+    expect(screen.getByText(/بانگ سنتر/)).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      'GTA 6',
     );
   });
 
@@ -141,7 +166,9 @@ describe('Store hub page', () => {
     ]);
     renderStore('/store/hajigame');
     await waitFor(() => {
-      expect(screen.getByRole('heading', { level: 1, name: 'حاجی گیم' })).toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', { level: 1, name: /حاجی گیم/ }),
+      ).toBeInTheDocument();
     });
     expect(getStores).toHaveBeenCalled();
   });

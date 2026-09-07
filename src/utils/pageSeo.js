@@ -1,3 +1,5 @@
+import { FEATURED_ONLINE_STORES } from '../constants/stores.js';
+
 /** Game IDs that stay indexable even before offers exist (launch hubs). */
 export const ALWAYS_INDEX_GAME_IDS = new Set([
   'ps-gta6',
@@ -130,25 +132,57 @@ export function gameDetailSeoTitle({ id, seoTitle }) {
   return `قیمت اکانت قانونی ${seoTitle}`;
 }
 
-export function storeHubSeoTitle(name, { storeId } = {}) {
-  const id = String(storeId || '').trim().toLowerCase();
-  if (id === 'yungcenter') {
-    return 'مقایسه قیمت اکانت یانگ سنتر کنار بقیه فروشگاه‌ها';
-  }
-  const n = String(name || '').trim();
-  return n ? `فروشگاه ${n} در کورمگا` : 'فروشگاه';
+/** Hot games linked from every featured store hub (/store/:id). */
+export const STORE_HUB_HOT_GAMES = [
+  { href: '/game/ps-gta6', label: 'GTA 6', labelFa: 'جی‌تی‌ای ۶' },
+  { href: '/game/ps-ea-fc-27', label: 'فیفا ۲۷', labelFa: 'FC 27' },
+  {
+    href: '/game/ps-resident-evil-requiem',
+    label: 'Requiem',
+    labelFa: 'Resident Evil Requiem',
+  },
+];
+
+export function isYungCenterStore(storeId) {
+  return String(storeId || '').trim().toLowerCase() === 'yungcenter';
 }
 
-/** Meta description for /store/:id — Yung Center explains why Coremega, not the shop. */
-export function storeHubSeoDesc(name, { storeId } = {}) {
-  const id = String(storeId || '').trim().toLowerCase();
-  if (id === 'yungcenter') {
-    return 'قیمت اکانت قانونی یانگ سنتر را کنار بقیه فروشگاه‌ها می‌بینی.';
-  }
+export function storeHubDisplayName(name, { storeId } = {}) {
   const n = String(name || '').trim();
+  if (n) return n;
+  const id = String(storeId || '').trim().toLowerCase();
+  return FEATURED_ONLINE_STORES.find((s) => s.id === id)?.nameFa || '';
+}
+
+export function storeHubSeoTitle(name, { storeId } = {}) {
+  const n = storeHubDisplayName(name, { storeId });
+  return n ? `قیمت اکانت قانونی ${n} — GTA 6 و فیفا ۲۷` : 'فروشگاه';
+}
+
+/** Visible H1 on /store/:id — indexable copy, not just the shop name. */
+export function storeHubH1(name, { storeId } = {}) {
+  const n = storeHubDisplayName(name, { storeId });
   return n
-    ? `لیست بازی و موجودی اکانت قانونی از ${n} در کورمگا — قبل از خرید، قیمت را با فروشگاه‌های دیگر مقایسه کنید.`
-    : 'صفحه فروشگاه در کورمگا.';
+    ? `قیمت اکانت قانونی در ${n} — GTA 6، فیفا ۲۷، Requiem کنار بقیه فروشگاه‌ها`
+    : 'فروشگاه';
+}
+
+/** Meta description for /store/:id. Yung Center also spells بانگ سنتر (GSC query). */
+export function storeHubSeoDesc(name, { storeId } = {}) {
+  const n = storeHubDisplayName(name, { storeId });
+  if (!n) return 'صفحه فروشگاه در کورمگا.';
+  const bang = isYungCenterStore(storeId)
+    ? ' بانگ سنتر همان یانگ سنتر است.'
+    : '';
+  return `قیمت اکانت قانونی GTA 6، فیفا ۲۷ و Requiem در ${n} را کنار بقیه فروشگاه‌ها ببین.${bang} کورمگا فروشگاه نیست.`;
+}
+
+export function storeHubLead(name, { storeId } = {}) {
+  const n = storeHubDisplayName(name, { storeId }) || 'این فروشگاه';
+  const bang = isYungCenterStore(storeId)
+    ? ' سرچ «بانگ سنتر» هم همین یانگ سنتر است.'
+    : '';
+  return `قیمت اکانت قانونی در ${n} را برای GTA 6، فیفا ۲۷ و Requiem کنار بقیه فروشگاه‌ها می‌بینی.${bang} کورمگا فروشگاه نیست؛ خرید در سایت خود فروشگاه تمام می‌شود.`;
 }
 
 export function gameHasIndexableOffers(game) {

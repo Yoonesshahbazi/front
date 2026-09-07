@@ -156,10 +156,7 @@ export function storeHubJsonLd(store) {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: storeHubSeoTitle(name, { storeId: store.id }),
-    description:
-      String(store.id).toLowerCase() === 'yungcenter'
-        ? storeHubSeoDesc(name, { storeId: store.id })
-        : `لیست بازی و موجودی اکانت قانونی از ${name} در کورمگا`,
+    description: storeHubSeoDesc(name, { storeId: store.id }),
     url: `${SITE}/store/${store.id}`,
     isPartOf: { '@type': 'WebSite', name: 'Coremega', url: SITE },
   };
