@@ -7,6 +7,8 @@ import { isOriginalBlogSource } from './blogGameLinks.js';
  */
 /** Original SEO news stories — indexable, sitemap, but not buying-guide belt tiles. */
 export const GTA6_SLEEP_WEIGHT_SLUG = 'خبر-gta-6-جی-تی-ای-6-خواب-وزن';
+export const GTA6_WEAPONS_NPC_SLUG = 'خبر-gta-6-اسلحه-npc';
+export const FC27_EARLY_ACCESS_SLUG = 'خبر-fc-27-ارلی-اکسس-امتیاز';
 export const DUNE_SOLO_SLUG = 'خبر-dune-awakening-تک-نفره';
 
 export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
@@ -19,6 +21,8 @@ export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
   'khabar-gta-6-taaviz-lucia-jason',
   'khabar-gta-6-faaliat-janebi',
   GTA6_SLEEP_WEIGHT_SLUG,
+  GTA6_WEAPONS_NPC_SLUG,
+  FC27_EARLY_ACCESS_SLUG,
   DUNE_SOLO_SLUG,
   'barrasi-the-blood-of-dawnwalker',
   'khabar-dawnwalker-boss-dadgah',
@@ -50,6 +54,8 @@ export const SEO_BLOG_SLUGS = new Set([
   'khabar-gta-6-taaviz-lucia-jason',
   'khabar-gta-6-faaliat-janebi',
   GTA6_SLEEP_WEIGHT_SLUG,
+  GTA6_WEAPONS_NPC_SLUG,
+  FC27_EARLY_ACCESS_SLUG,
   DUNE_SOLO_SLUG,
   'barrasi-the-blood-of-dawnwalker',
   'khabar-dawnwalker-boss-dadgah',

@@ -142,6 +142,28 @@ describe('blogIndexability', () => {
       }),
     ).toBe(true);
     expect(isGta6OriginalNewsSlug('خبر-gta-6-جی-تی-ای-6-خواب-وزن')).toBe(true);
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has('خبر-gta-6-اسلحه-npc')).toBe(true);
+    expect(SEO_BLOG_SLUGS.has('خبر-gta-6-اسلحه-npc')).toBe(true);
+    expect(SEO_BUYING_GUIDE_SLUGS.has('خبر-gta-6-اسلحه-npc')).toBe(false);
+    expect(hasWeakBlogSlug('خبر-gta-6-اسلحه-npc')).toBe(false);
+    expect(isGta6OriginalNewsSlug('خبر-gta-6-اسلحه-npc')).toBe(true);
+    expect(
+      isIndexableBlogPost({
+        slug: 'خبر-gta-6-اسلحه-npc',
+        isPublished: true,
+      }),
+    ).toBe(true);
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has('خبر-fc-27-ارلی-اکسس-امتیاز')).toBe(true);
+    expect(SEO_BLOG_SLUGS.has('خبر-fc-27-ارلی-اکسس-امتیاز')).toBe(true);
+    expect(SEO_BUYING_GUIDE_SLUGS.has('خبر-fc-27-ارلی-اکسس-امتیاز')).toBe(false);
+    expect(hasWeakBlogSlug('خبر-fc-27-ارلی-اکسس-امتیاز')).toBe(false);
+    expect(isGta6OriginalNewsSlug('خبر-fc-27-ارلی-اکسس-امتیاز')).toBe(false);
+    expect(
+      isIndexableBlogPost({
+        slug: 'خبر-fc-27-ارلی-اکسس-امتیاز',
+        isPublished: true,
+      }),
+    ).toBe(true);
     expect(SEO_NEWS_ORIGINAL_SLUGS.has('خبر-dune-awakening-تک-نفره')).toBe(true);
     expect(SEO_BLOG_SLUGS.has('خبر-dune-awakening-تک-نفره')).toBe(true);
     expect(SEO_BUYING_GUIDE_SLUGS.has('خبر-dune-awakening-تک-نفره')).toBe(false);

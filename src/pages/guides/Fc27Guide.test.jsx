@@ -52,6 +52,13 @@ describe('Fc27Guide landing', () => {
     ).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'فیفا ۲۷ کی می‌آید؟' })).toBeInTheDocument();
     expect(screen.getByText(/۲۵ سپتامبر ۲۰۲۶/)).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'خبر ارلی‌اکسس و امتیاز فیفا ۲۷' }),
+    ).toHaveAttribute('href', '/blog/خبر-fc-27-ارلی-اکسس-امتیاز');
+    expect(screen.getByRole('link', { name: 'خواندن خبر' })).toHaveAttribute(
+      'href',
+      '/blog/خبر-fc-27-ارلی-اکسس-امتیاز',
+    );
     expect(screen.getAllByText(/FIFA 27/).length).toBeGreaterThan(0);
   });
 

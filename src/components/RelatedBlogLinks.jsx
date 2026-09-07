@@ -144,6 +144,11 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
                 </Link>
               </li>
               <li>
+                <Link to="/blog/خبر-gta-6-اسلحه-npc">
+                  اسلحه GTA 6 و واکنش مردم
+                </Link>
+              </li>
+              <li>
                 <Link to="/blog/gheymat-account-gta-6">
                   کمپین جی‌تی‌ای ۶ — اخبار و قیمت اکانت
                 </Link>
@@ -157,6 +162,11 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
             <>
               <li>
                 <Link to="/guides/fc-27">فیفا ۲۷ / FC 27 / FIFA 27</Link>
+              </li>
+              <li>
+                <Link to="/blog/خبر-fc-27-ارلی-اکسس-امتیاز">
+                  ارلی‌اکسس فیفا ۲۷ و رای امتیاز
+                </Link>
               </li>
               <li>
                 <Link to="/blog/gheymat-account-fc-27">

@@ -248,6 +248,7 @@ const STATIC = [
       { href: '/blog/khabar-gta-6-taaviz-lucia-jason', label: 'تعویض Lucia و Jason در GTA 6' },
       { href: '/blog/khabar-gta-6-faaliat-janebi', label: 'فعالیت‌های جانبی GTA 6' },
       { href: '/blog/خبر-gta-6-جی-تی-ای-6-خواب-وزن', label: 'خواب و وزن لوسیا و جیسون' },
+      { href: '/blog/خبر-gta-6-اسلحه-npc', label: 'اسلحه و واکنش مردم در GTA 6' },
       { href: '/blog/khabar-gta-6-gameplay-netflix', label: 'نقد و بررسی جی‌تی‌ای ۶' },
       { href: '/blog/khabar-gta-6-netflix-pasfarda', label: 'پس‌فردا GTA 6 روی نت‌فلیکس' },
       { href: '/blog/khabar-gta-6-netflix-saat-iran', label: 'یوتیوب GTA 6؛ ساعت ایران' },
@@ -365,6 +366,30 @@ const STATIC = [
     ],
   },
   {
+    path: '/blog/خبر-gta-6-اسلحه-npc',
+    title: 'GTA 6 شاتگان از هوا درنمیاد؛ مردم فاصله می‌گیرن | Coremega',
+    description:
+      'گیمزرادار از حرف Rob Nelson به TGG نوشته: تو GTA 6 دو کلت مخفی همراهته؛ سلاح بلند دیده می‌شه و مردم واکنش می‌دن. فکت مصاحبه را از شایعه جدا می‌کنیم.',
+    h1: 'GTA 6 شاتگان از هوا درنمیاد؛ مردم فاصله می‌گیرن',
+    image: `${SITE}/blog-media/gta6-weapons-npc-cover.webp`,
+    paragraphs: [
+      'گیمزرادار از حرف Rob Nelson به TGG نوشته: تو GTA 6 شاتگان از هوا درنمی‌آید. آدم‌های شهر اسلحهٔ دیده را می‌بینند و واکنش می‌دهند.',
+      'دو کلت مخفی همیشه همراه است. دو سلاح بلند هم می‌شود برداشت؛ یکی روی کمر، دومی باید در دست باشد. روی کمر معمولاً اوکی است؛ تو دست مردم فاصله می‌گیرند.',
+      'این مصاحبه است نه لیک. عدد تومان نمی‌سازیم. مسیر خرید همان جدول قیمت اکانت قانونی است.',
+    ],
+    links: [
+      { href: '/landing/gta6', label: 'خوشه اصلی جی‌تی‌ای ۶' },
+      { href: '/game/ps-gta6', label: 'جدول قیمت GTA 6' },
+      { href: '/blog/خبر-gta-6-جی-تی-ای-6-خواب-وزن', label: 'خواب و وزن لوسیا و جیسون' },
+    ],
+    faq: [
+      {
+        q: 'تو GTA 6 چند تا اسلحه همراه داری؟',
+        a: 'Nelson گفته دو کلت مخفی همیشه همراه است. دو سلاح بلند هم می‌شود برداشت؛ یکی روی کمر، دومی باید در دست باشد.',
+      },
+    ],
+  },
+  {
     path: '/blog/خبر-dune-awakening-تک-نفره',
     title: 'Dune: Awakening تک‌نفره می‌شه؛ Last of Us نیست | Coremega',
     description:
@@ -384,6 +409,30 @@ const STATIC = [
       {
         q: 'حالت تک‌نفره مثل The Last of Us است؟',
         a: 'نه. Bylos به روایت گیمزرادار گفته اگر دنبال بقای تنها باشی اوکی است؛ Last of Us نیست.',
+      },
+    ],
+  },
+  {
+    path: '/blog/خبر-fc-27-ارلی-اکسس-امتیاز',
+    title: 'فیفا ۲۷ ارلی‌اکسس ۱۸ سپتامبر؛ رای امتیاز تا ۱۰ | Coremega',
+    description:
+      'EA تاریخ زده: ارلی‌اکسس Ultimate از ۱۸ سپتامبر، لانچ ۲۵ سپتامبر. رای Destined for Glory تا ۱۰ سپتامبر باز است. تاریخ وب‌اپ را حدس نمی‌زنیم.',
+    h1: 'فیفا ۲۷ ارلی‌اکسس ۱۸ سپتامبر؛ رای امتیاز تا ۱۰',
+    image: `${SITE}/blog-media/fc27-early-access-cover.webp`,
+    paragraphs: [
+      'صفحهٔ ادیشن EA نوشته ارلی‌اکسس Ultimate و Ultimate Plus از ۱۸ سپتامبر شروع می‌شود. لانچ جهانی ۲۵ سپتامبر ۲۰۲۶ است.',
+      'رای Destined for Glory تا ۱۰ سپتامبر ساعت ۸ صبح به وقت پسیفیک باز است. آپدیت نهایی امتیاز را EA برای سپتامبر گفته؛ روز دقیق نمی‌سازیم.',
+      'استاندارد ارلی‌اکسس ندارد. تاریخ وب‌اپ حدس است. عدد تومان نمی‌سازیم. مسیر خرید همان جدول قیمت اکانت قانونی است.',
+    ],
+    links: [
+      { href: '/game/ps-ea-fc-27', label: 'جدول قیمت اکانت FC 27' },
+      { href: '/guides/fc-27', label: 'راهنمای فیفا ۲۷' },
+      { href: '/blog/gheymat-account-fc-27', label: 'راهنمای خرید اکانت FC 27' },
+    ],
+    faq: [
+      {
+        q: 'ارلی‌اکسس فیفا ۲۷ کی است؟',
+        a: 'به گفته EA از ۱۸ سپتامبر برای Ultimate و Ultimate Plus، تا هفت روز. لانچ همه ادیشن‌ها ۲۵ سپتامبر است.',
       },
     ],
   },
@@ -460,6 +509,7 @@ const STATIC = [
     ],
     links: [
       { href: '/game/ps-ea-fc-27', label: 'قیمت اکانت فیفا ۲۷' },
+      { href: '/blog/خبر-fc-27-ارلی-اکسس-امتیاز', label: 'ارلی‌اکسس و رای امتیاز' },
       { href: '/blog/gheymat-account-fc-27', label: 'راهنمای خرید FC 27' },
       { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
       { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },

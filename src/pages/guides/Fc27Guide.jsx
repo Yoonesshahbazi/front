@@ -42,6 +42,12 @@ const KEYWORD_CARDS = [
     cta: 'مقایسه قیمت FC 27',
   },
   {
+    title: 'ارلی‌اکسس و رای امتیاز',
+    body: '۱۸ سپتامبر ارلی‌اکسس Ultimate، ۲۵ سپتامبر لانچ. رای Destined for Glory تا ۱۰ سپتامبر.',
+    to: '/blog/خبر-fc-27-ارلی-اکسس-امتیاز',
+    cta: 'خواندن خبر',
+  },
+  {
     title: 'راهنمای خرید FC 27',
     body: 'ادیشن، Ultimate Team، ظرفیت ۱/۲/۳ و اشتباهات رایج قبل از پرداخت.',
     to: '/blog/gheymat-account-fc-27',
@@ -172,8 +178,12 @@ export default function Fc27Guide() {
         <h2>فیفا ۲۷ کی می‌آید؟</h2>
         <p>
           عرضه جهانی <strong>۲۵ سپتامبر ۲۰۲۶</strong> است. Ultimate و Ultimate Plus از{' '}
-          <strong>۱۸ سپتامبر</strong> ارلی‌اکسس می‌دهند.           ریتینگ تاپ ۲۷ و کلاس ICON سال ۲۷ اعلام
-          شده؛ جزئیات ادیشن و ظرفیت در{' '}
+          <strong>۱۸ سپتامبر</strong> ارلی‌اکسس می‌دهند. رای Destined for Glory تا{' '}
+          <strong>۱۰ سپتامبر</strong> باز است. جزئیات تقویم در{' '}
+          <Link to="/blog/خبر-fc-27-ارلی-اکسس-امتیاز" className="link-accent">
+            خبر ارلی‌اکسس و امتیاز فیفا ۲۷
+          </Link>
+          ؛ ادیشن و ظرفیت در{' '}
           <Link to="/blog/gheymat-account-fc-27" className="link-accent">
             مقاله قیمت و ظرفیت FC 27
           </Link>
@@ -184,6 +194,11 @@ export default function Fc27Guide() {
       <section className="about-section">
         <h2>راهنمای کامل‌تر</h2>
         <ul className="about-list">
+          <li>
+            <Link to="/blog/خبر-fc-27-ارلی-اکسس-امتیاز" className="link-accent">
+              ارلی‌اکسس ۱۸ سپتامبر و رای امتیاز فیفا ۲۷
+            </Link>
+          </li>
           <li>
             <Link to="/blog/gheymat-account-fc-27" className="link-accent">
               قیمت اکانت قانونی FC 27 — ظرفیت، ادیشن و مقایسه فروشگاه

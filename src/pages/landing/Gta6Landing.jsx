@@ -158,6 +158,16 @@ const FEATURES = [
 
 const HOT_NEWS = [
   {
+    title: 'GTA 6 شاتگان از هوا درنمیاد',
+    body: 'Nelson به TGG گفته اسلحه دیگر از جیب نامرئی درنمی‌آید؛ مردم به سلاح دیده واکنش می‌دهند. فکت مصاحبه را از شایعه جدا کردیم.',
+    to: '/blog/خبر-gta-6-اسلحه-npc',
+    cta: 'خبر اسلحه و مردم',
+    image: '/blog-media/gta6-weapons-npc-cover.webp',
+    imageAlt: 'خیابان شبانه؛ سلاح بلند روی کمر بین عابرها',
+    kicker: 'خبر داغ',
+    featured: true,
+  },
+  {
     title: 'نقد و بررسی جی‌تی‌ای ۶ (GTA 6)',
     body: 'نقد و بررسی جی‌تی‌ای ۶ از فوتیج رسمی نت‌فلیکس: تعویض جفت، Wanted شش‌ستاره، Waink، Combat و Focus.',
     to: '/blog/khabar-gta-6-gameplay-netflix',
@@ -165,7 +175,6 @@ const HOT_NEWS = [
     image: '/media/blog-media/gta6-netflix-cover.jpg',
     imageAlt: 'کاور نگاه تمدیدشده GTA 6 روی نت‌فلیکس',
     kicker: 'خبر داغ',
-    featured: true,
   },
   {
     title: 'پس‌فردا GTA 6 روی نت‌فلیکس',
@@ -515,6 +524,10 @@ export default function Gta6Landing() {
           بخوان. فهرست تصویری همان فوتیج:{' '}
           <Link to="/blog/khabar-gta-6-faaliat-janebi" className="link-accent">
             فعالیت‌های جانبی GTA 6
+          </Link>
+          . اسلحه و واکنش مردم:{' '}
+          <Link to="/blog/خبر-gta-6-اسلحه-npc" className="link-accent">
+            شاتگان از هوا درنمیاد
           </Link>
           .
         </p>

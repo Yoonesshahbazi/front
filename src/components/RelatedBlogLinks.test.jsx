@@ -39,6 +39,27 @@ describe('RelatedBlogLinks', () => {
     expect(
       screen.getByRole('link', { name: 'خواب و وزن لوسیا و جیسون' }),
     ).toHaveAttribute('href', '/blog/خبر-gta-6-جی-تی-ای-6-خواب-وزن');
+    expect(
+      screen.getByRole('link', { name: 'اسلحه GTA 6 و واکنش مردم' }),
+    ).toHaveAttribute('href', '/blog/خبر-gta-6-اسلحه-npc');
+  });
+
+  it('falls back to FC 27 early-access news and buying guide', async () => {
+    render(
+      <MemoryRouter>
+        <RelatedBlogLinks game={{ id: 'ps-ea-fc-27', title: 'EA Sports FC 27' }} />
+      </MemoryRouter>,
+    );
+
+    expect(
+      await screen.findByRole('link', { name: 'فیفا ۲۷ / FC 27 / FIFA 27' }),
+    ).toHaveAttribute('href', '/guides/fc-27');
+    expect(
+      screen.getByRole('link', { name: 'ارلی‌اکسس فیفا ۲۷ و رای امتیاز' }),
+    ).toHaveAttribute('href', '/blog/خبر-fc-27-ارلی-اکسس-امتیاز');
+    expect(
+      screen.getByRole('link', { name: 'راهنمای خرید اکانت FC 27' }),
+    ).toHaveAttribute('href', '/blog/gheymat-account-fc-27');
   });
 
   it('falls back to Dawnwalker cluster with the price page as hub via blogs', async () => {
