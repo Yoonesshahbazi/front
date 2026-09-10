@@ -92,6 +92,25 @@ const TRAILERS = [
 
 const HOT_NEWS = [
   {
+    title: 'بعد از فرار تموم نمی‌شه؛ پلیس ولت نمی‌کنه',
+    body: 'Nelson به فامیتسو گفته تعقیب که قطع شد Heat می‌مونه. لباس عوض کنی یا اسلحه بیندازی، سوءظن پایین می‌آد.',
+    to: '/blog/خبر-gta-6-heat-پلیس',
+    cta: 'خبر Heat',
+    image: '/blog-media/gta6-heat-cover.webp',
+    imageAlt: 'لوسیا و جیسون با لباس مشکی وسط خزانه؛ پول در هوا',
+    kicker: 'خبر داغ',
+    featured: true,
+  },
+  {
+    title: 'ساعت لانچ GTA 6 دور دنیا یکی نیست',
+    body: 'Eurogamer از جدول استور نوشته PS5 چند ریجن جدا داره. ریجن اکانت مشخص می‌کنه کی باز می‌شه، نه جایی که نشستی.',
+    to: '/blog/خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست',
+    cta: 'خبر ساعت لانچ',
+    image: '/media/blog/cover-67903972b7-f50f6b7bb6.webp',
+    imageAlt: 'کاور خبر ساعت لانچ GTA 6',
+    kicker: 'خبر داغ',
+  },
+  {
     title: 'GTA 6 شاتگان از هوا درنمیاد',
     body: 'Nelson به TGG گفته اسلحه دیگه از جیب نامرئی درنمیاد؛ مردم به سلاح دیده واکنش می‌دن. این مصاحبه‌ست، نه شایعه.',
     to: '/blog/خبر-gta-6-اسلحه-npc',
@@ -99,7 +118,6 @@ const HOT_NEWS = [
     image: '/blog-media/gta6-weapons-npc-cover.webp',
     imageAlt: 'خیابان شبانه؛ سلاح بلند روی کمر بین عابرها',
     kicker: 'خبر داغ',
-    featured: true,
   },
   {
     title: 'نقد و بررسی جی‌تی‌ای ۶ (GTA 6)',

@@ -42,6 +42,15 @@ describe('RelatedBlogLinks', () => {
     expect(
       screen.getByRole('link', { name: 'اسلحه GTA 6 و واکنش مردم' }),
     ).toHaveAttribute('href', '/blog/خبر-gta-6-اسلحه-npc');
+    expect(
+      screen.getByRole('link', { name: 'ساعت لانچ GTA 6 دور دنیا یکی نیست' }),
+    ).toHaveAttribute(
+      'href',
+      '/blog/خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست',
+    );
+    expect(
+      screen.getByRole('link', { name: 'بعد از فرار؛ پلیس ولت نمی‌کنه' }),
+    ).toHaveAttribute('href', '/blog/خبر-gta-6-heat-پلیس');
   });
 
   it('falls back to FC 27 early-access news and buying guide', async () => {
@@ -79,6 +88,12 @@ describe('RelatedBlogLinks', () => {
     expect(
       screen.getByRole('link', { name: 'احکام Infamy دادگاه' }),
     ).toHaveAttribute('href', '/blog/khabar-dawnwalker-infamy-ahkam');
+    expect(
+      screen.getByRole('link', { name: 'Dawnwalker زد یک میلیون' }),
+    ).toHaveAttribute(
+      'href',
+      '/blog/خبر-the-blood-of-dawnwalker-dawnwalker-یک-میلیون-فروخت-استودیو-نویسنده-میخواد',
+    );
   });
 
   it('shows pillar guide link from API when provided', async () => {
@@ -97,6 +112,15 @@ describe('RelatedBlogLinks', () => {
 
     expect(
       await screen.findByRole('link', { name: 'راهنمای خرید و جزئیات بتلفیلد ۶' }),
+    ).toHaveAttribute('href', '/blog/gheymat-account-battlefield-6');
+    expect(
+      screen.getByRole('link', { name: 'مود سریع Redsec در Battlefield 6' }),
+    ).toHaveAttribute(
+      'href',
+      '/blog/خبر-مود-تازه-battlefield-6-شبیه-بتلرویال-سریع-وارزون-است',
+    );
+    expect(
+      screen.getByRole('link', { name: 'راهنمای خرید اکانت Battlefield 6' }),
     ).toHaveAttribute('href', '/blog/gheymat-account-battlefield-6');
   });
 });

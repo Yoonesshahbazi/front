@@ -245,6 +245,8 @@ const STATIC = [
       { href: '/blog/khabar-gta-6-taaviz-lucia-jason', label: 'تعویض Lucia و Jason در GTA 6' },
       { href: '/blog/khabar-gta-6-faaliat-janebi', label: 'فعالیت‌های جانبی GTA 6' },
       { href: '/blog/خبر-gta-6-اسلحه-npc', label: 'اسلحه و واکنش مردم در GTA 6' },
+      { href: '/blog/خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست', label: 'ساعت لانچ GTA 6 دور دنیا یکی نیست' },
+      { href: '/blog/خبر-gta-6-heat-پلیس', label: 'بعد از فرار تموم نمی‌شه؛ پلیس ولت نمی‌کنه' },
       { href: '/blog/khabar-gta-6-gameplay-netflix', label: 'نقد و بررسی جی‌تی‌ای ۶' },
       { href: '/blog/khabar-gta-6-cyberleek-lik-rockstar', label: 'خبر لیک سایبرلیک GTA 6' },
       { href: '/blog/khabar-gta-6-merkhasi-artesh-amerika', label: 'خبر مرخصی جی‌تی‌ای ۶ ارتش آمریکا' },
@@ -388,6 +390,58 @@ const STATIC = [
     ],
   },
   {
+    path: '/blog/خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست',
+    title: 'ساعت لانچ GTA 6 دور دنیا یکی نیست | Coremega',
+    description:
+      'GTA 6 می‌آد ۱۹ نوامبر؛ ولی PS5 و Xbox یه ساعت جهانی باز نمی‌شن. ریجن اکانت مشخص می‌کنه کی دستت می‌رسه.',
+    h1: 'ساعت لانچ GTA 6 دور دنیا یکی نیست',
+    image: `${SITE}/media/blog/cover-67903972b7-f50f6b7bb6.webp`,
+    paragraphs: [
+      'Eurogamer از جدول استور نوشته برای PlayStation حدود ۱۵ منطقه جدا هست. ساعت باز شدن مال ریجن اکانت است، نه جایی که نشستی.',
+      'طرفدارها فاصله حدود ۱۹ ساعته درآوردن. نیوزیلند معمولاً اوله؛ مکزیک و چند کشور آمریکای مرکزی آخر. روی Xbox می‌شه ریجن سیستم را عوض کرد.',
+      'شایعه ساعت جهانی واحد نیست. عدد تومان نمی‌سازیم. مسیر خرید همان جدول قیمت اکانت قانونی است.',
+    ],
+    links: [
+      { href: '/landing/gta6', label: 'خوشه اصلی جی‌تی‌ای ۶' },
+      { href: '/game/ps-gta6', label: 'جدول قیمت GTA 6' },
+      { href: '/blog/خبر-gta-6-اسلحه-npc', label: 'اسلحه و واکنش مردم در GTA 6' },
+    ],
+    faq: [
+      {
+        q: 'ساعت لانچ GTA 6 دنیا یکی‌ئه؟',
+        a: 'خیر؛ Eurogamer از جدول استور نوشته PS5 چند ریجن جدا داره. ریجن اکانت مشخص می‌کنه کی باز می‌شه.',
+      },
+    ],
+  },
+  {
+    path: '/blog/خبر-gta-6-heat-پلیس',
+    title: 'بعد از فرار تموم نمی‌شه؛ پلیس ولت نمی‌کنه | Coremega',
+    description:
+      'راب نلسون به Famitsu گفته تو GTA 6 تعقیب که قطع شد، Heat می‌مونه. لباس عوض کنی یا اسلحه بیندازی، سوءظن پایین می‌آد.',
+    h1: 'بعد از فرار تموم نمی‌شه؛ پلیس ولت نمی‌کنه',
+    image: `${SITE}/blog-media/gta6-heat-cover.webp`,
+    paragraphs: [
+      'تو GTA 5 معمولاً پلیس را که جا می‌ذاشتی کار تموم بود. تو GTA 6 راب نلسون به Famitsu گفته پرونده هنوز باز است. اسم این وضعیت Heat است.',
+      'اگه از ماشین پیاده شی آیکون ماشین می‌رود؛ ولی اگر گزارش گفته باشد اسلحه دستت بوده، هنوز مظنون حساب می‌شوی. لباس عوض کنی یا اسلحه بیندازی، سوءظن پایین می‌آید.',
+      'پلیس Heat Area را می‌گردد. تا داخلش باشی Heat پاک نمی‌شود. از در پشتی و ابزار قفل هم می‌شود فروشگاه را بی‌صدا زد.',
+    ],
+    links: [
+      { href: '/landing/gta6', label: 'خوشه اصلی جی‌تی‌ای ۶' },
+      { href: '/game/ps-gta6', label: 'جدول قیمت GTA 6' },
+      { href: '/blog/خبر-gta-6-اسلحه-npc', label: 'اسلحه و واکنش مردم در GTA 6' },
+    ],
+    faq: [
+      {
+        q: 'راب نلسون کیست؟',
+        a: 'Rob Nelson مسئول توسعه و هم‌رئیس استودیوی Rockstar North است؛ همان استودیوی ادینبورگ که GTA 6 را می‌سازد.',
+      },
+      {
+        q: 'بعد از فرار از پلیس، کار تمام است؟',
+        a: 'خیر؛ نلسون گفته تعقیب قطع می‌شود ولی Heat می‌ماند تا از منطقه بزنی بیرون، لباس عوض کنی، یا اسلحهٔ گزارش‌شده را بیندازی.',
+      },
+    ],
+  },
+  {
     path: '/blog/خبر-dune-awakening-تک-نفره',
     title: 'Dune: Awakening تک‌نفره می‌شه؛ Last of Us نیست | Coremega',
     description:
@@ -407,6 +461,52 @@ const STATIC = [
       {
         q: 'حالت تک‌نفره مثل The Last of Us است؟',
         a: 'نه. Bylos به روایت گیمزرادار گفته اگر دنبال بقای تنها باشی اوکی است؛ Last of Us نیست.',
+      },
+    ],
+  },
+  {
+    path: '/blog/خبر-the-blood-of-dawnwalker-dawnwalker-یک-میلیون-فروخت-استودیو-نویسنده-میخواد',
+    title: 'Dawnwalker زد یک میلیون؛ نویسنده برای بعدی | Coremega',
+    description:
+      'The Blood of Dawnwalker چند روز بعد از عرضه از یک میلیون نسخه رد شد. Rebel Wolves داره برای فصل بعد نویسنده ارشد می‌گیره؛ تاریخ سیکوئل نیومده.',
+    h1: 'Dawnwalker زد یک میلیون؛ نویسنده برای بعدی',
+    image: `${SITE}/media/blog/cover-8bac9efbd3-839259998f.webp`,
+    paragraphs: [
+      'تا ۵ سپتامبر Rebel Wolves گفت فروش از یک میلیون نسخه رد شده. GamesRadar نوشته همین استودیو دنبال نویسنده ارشد برای فصل بعد است.',
+      'این استخدامه، نه تریلر سیکوئل و نه تاریخ عرضه بازی دوم. آگهی شغل داستان قسمت بعد را لو نداده.',
+      'عدد تومان نمی‌سازیم. مسیر خرید همان جدول قیمت اکانت قانونی است.',
+    ],
+    links: [
+      { href: '/game/ps-the-blood-of-dawnwalker', label: 'جدول قیمت Dawnwalker' },
+      { href: '/blog/barrasi-the-blood-of-dawnwalker', label: 'نقد The Blood of Dawnwalker' },
+    ],
+    faq: [
+      {
+        q: 'سیکوئل تاریخ خورده؟',
+        a: 'خیر؛ فقط آگهی نویسنده ارشد برای فصل بعد است. سال و اسم بازی دوم اعلام نشده.',
+      },
+    ],
+  },
+  {
+    path: '/blog/خبر-مود-تازه-battlefield-6-شبیه-بتلرویال-سریع-وارزون-است',
+    title: 'Battlefield 6 مود سریع Redsec می‌آره | Coremega',
+    description:
+      'Battlefield 6 تو Redsec مود Rapid Royale می‌آره؛ استودیو گفته نسخه سریع و کوچک Resurgence وارزون است. تاریخ فصل پنج هنوز نیومده.',
+    h1: 'Battlefield 6 مود سریع Redsec می‌آره',
+    image: `${SITE}/media/blog/cover-e4893b442e-14d396a11d.webp`,
+    paragraphs: [
+      'Eurogamer نوشته Rapid Royale نسخه Redsec از ایده Resurgence وارزون است: نقشه کوچک‌تر، دایره سریع‌تر، مسابقه کوتاه‌تر.',
+      'تاریخ فصل پنج قطعی نیست؛ فقط زمستان ۲۰۲۶. ۱۵ سپتامبر مرحله آخر فصل چهار است، نه این مود.',
+      'عدد تومان نمی‌سازیم. مسیر خرید همان جدول قیمت اکانت قانونی است.',
+    ],
+    links: [
+      { href: '/game/ps-battlefield-6', label: 'جدول قیمت Battlefield 6' },
+      { href: '/blog/gheymat-account-battlefield-6', label: 'راهنمای قیمت Battlefield 6' },
+    ],
+    faq: [
+      {
+        q: 'تاریخ فصل پنج Battlefield 6 قطعیه؟',
+        a: 'خیر؛ Eurogamer نوشته فقط زمستان ۲۰۲۶ گفته‌ن. روز دقیق نیومده.',
       },
     ],
   },

@@ -153,6 +153,24 @@ describe('blogIndexability', () => {
         isPublished: true,
       }),
     ).toBe(true);
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has('خبر-gta-6-heat-پلیس')).toBe(true);
+    expect(SEO_BLOG_SLUGS.has('خبر-gta-6-heat-پلیس')).toBe(true);
+    expect(SEO_BUYING_GUIDE_SLUGS.has('خبر-gta-6-heat-پلیس')).toBe(false);
+    expect(hasWeakBlogSlug('خبر-gta-6-heat-پلیس')).toBe(false);
+    expect(isGta6OriginalNewsSlug('خبر-gta-6-heat-پلیس')).toBe(true);
+    expect(
+      isIndexableBlogPost({
+        slug: 'خبر-gta-6-heat-پلیس',
+        isPublished: true,
+        isIndexable: false,
+      }),
+    ).toBe(true);
+    expect(
+      shouldIncludeBlogInSitemap({
+        slug: 'خبر-gta-6-heat-پلیس',
+        isPublished: true,
+      }),
+    ).toBe(true);
     expect(SEO_NEWS_ORIGINAL_SLUGS.has('خبر-fc-27-ارلی-اکسس-امتیاز')).toBe(true);
     expect(SEO_BLOG_SLUGS.has('خبر-fc-27-ارلی-اکسس-امتیاز')).toBe(true);
     expect(SEO_BUYING_GUIDE_SLUGS.has('خبر-fc-27-ارلی-اکسس-امتیاز')).toBe(false);
@@ -183,6 +201,75 @@ describe('blogIndexability', () => {
       }),
     ).toBe(true);
     expect(isGta6OriginalNewsSlug('خبر-dune-awakening-تک-نفره')).toBe(false);
+    expect(
+      SEO_NEWS_ORIGINAL_SLUGS.has(
+        'خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست',
+      ),
+    ).toBe(true);
+    expect(
+      SEO_BLOG_SLUGS.has('خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست'),
+    ).toBe(true);
+    expect(
+      SEO_BUYING_GUIDE_SLUGS.has(
+        'خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست',
+      ),
+    ).toBe(false);
+    expect(
+      isGta6OriginalNewsSlug('خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست'),
+    ).toBe(true);
+    expect(
+      isIndexableBlogPost({
+        slug: 'خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست',
+        isPublished: true,
+        isIndexable: false,
+      }),
+    ).toBe(true);
+    expect(
+      shouldIncludeBlogInSitemap({
+        slug: 'خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست',
+        isPublished: true,
+      }),
+    ).toBe(true);
+    expect(
+      SEO_NEWS_ORIGINAL_SLUGS.has(
+        'خبر-the-blood-of-dawnwalker-dawnwalker-یک-میلیون-فروخت-استودیو-نویسنده-میخواد',
+      ),
+    ).toBe(true);
+    expect(
+      isDawnwalkerOriginalNewsSlug(
+        'خبر-the-blood-of-dawnwalker-dawnwalker-یک-میلیون-فروخت-استودیو-نویسنده-میخواد',
+      ),
+    ).toBe(true);
+    expect(
+      isIndexableBlogPost({
+        slug: 'خبر-the-blood-of-dawnwalker-dawnwalker-یک-میلیون-فروخت-استودیو-نویسنده-میخواد',
+        isPublished: true,
+        isIndexable: false,
+      }),
+    ).toBe(true);
+    expect(
+      SEO_NEWS_ORIGINAL_SLUGS.has(
+        'خبر-مود-تازه-battlefield-6-شبیه-بتلرویال-سریع-وارزون-است',
+      ),
+    ).toBe(true);
+    expect(
+      SEO_BLOG_SLUGS.has(
+        'خبر-مود-تازه-battlefield-6-شبیه-بتلرویال-سریع-وارزون-است',
+      ),
+    ).toBe(true);
+    expect(
+      isIndexableBlogPost({
+        slug: 'خبر-مود-تازه-battlefield-6-شبیه-بتلرویال-سریع-وارزون-است',
+        isPublished: true,
+        isIndexable: false,
+      }),
+    ).toBe(true);
+    expect(
+      shouldIncludeBlogInSitemap({
+        slug: 'خبر-مود-تازه-battlefield-6-شبیه-بتلرویال-سریع-وارزون-است',
+        isPublished: true,
+      }),
+    ).toBe(true);
     expect(SEO_NEWS_ORIGINAL_SLUGS.has('barrasi-the-blood-of-dawnwalker')).toBe(true);
     expect(SEO_BLOG_SLUGS.has('barrasi-the-blood-of-dawnwalker')).toBe(true);
     expect(SEO_BUYING_GUIDE_SLUGS.has('barrasi-the-blood-of-dawnwalker')).toBe(false);

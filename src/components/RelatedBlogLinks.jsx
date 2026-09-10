@@ -13,6 +13,7 @@ const GTA6_IDS = new Set([
 
 const FC27_IDS = new Set(['ps-ea-fc-27']);
 const DAWNWALKER_IDS = new Set(['ps-the-blood-of-dawnwalker']);
+const BF6_IDS = new Set(['ps-battlefield-6']);
 
 function tokensFromGame(game) {
   const raw = [game?.title, game?.titleFa, game?.id]
@@ -149,6 +150,16 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
                 </Link>
               </li>
               <li>
+                <Link to="/blog/خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست">
+                  ساعت لانچ GTA 6 دور دنیا یکی نیست
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/خبر-gta-6-heat-پلیس">
+                  بعد از فرار؛ پلیس ولت نمی‌کنه
+                </Link>
+              </li>
+              <li>
                 <Link to="/blog/gheymat-account-gta-6">
                   کمپین جی‌تی‌ای ۶ — اخبار و قیمت اکانت
                 </Link>
@@ -190,6 +201,25 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
               <li>
                 <Link to="/blog/khabar-dawnwalker-infamy-ahkam">
                   احکام Infamy دادگاه
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/خبر-the-blood-of-dawnwalker-dawnwalker-یک-میلیون-فروخت-استودیو-نویسنده-میخواد">
+                  Dawnwalker زد یک میلیون
+                </Link>
+              </li>
+            </>
+          ) : null}
+          {BF6_IDS.has(game?.id) ? (
+            <>
+              <li>
+                <Link to="/blog/خبر-مود-تازه-battlefield-6-شبیه-بتلرویال-سریع-وارزون-است">
+                  مود سریع Redsec در Battlefield 6
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/gheymat-account-battlefield-6">
+                  راهنمای خرید اکانت Battlefield 6
                 </Link>
               </li>
             </>

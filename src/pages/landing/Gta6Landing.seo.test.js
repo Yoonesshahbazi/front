@@ -44,6 +44,8 @@ describe('GTA 6 landing SEO crawl targets', () => {
     expect(block).toContain('/blog/khabar-gta-6-faaliat-janebi');
     expect(block).not.toContain('/blog/خبر-gta-6-جی-تی-ای-6-خواب-وزن');
     expect(block).toContain('/blog/خبر-gta-6-اسلحه-npc');
+    expect(block).toContain('/blog/خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست');
+    expect(block).toContain('/blog/خبر-gta-6-heat-پلیس');
     expect(block).toContain('/blog/khabar-gta-6-gameplay-netflix');
     expect(block).toContain('نقد و بررسی جی‌تی‌ای ۶');
     expect(block).not.toContain('/blog/khabar-gta-6-netflix-saat-iran');
@@ -61,12 +63,20 @@ describe('GTA 6 landing SEO crawl targets', () => {
     expect(prerender).toContain("path: '/blog/khabar-gta-6-faaliat-janebi'");
     expect(prerender).toContain("path: '/blog/خبر-gta-6-جی-تی-ای-6-خواب-وزن'");
     expect(prerender).toContain("path: '/blog/خبر-gta-6-اسلحه-npc'");
+    expect(prerender).toContain(
+      "path: '/blog/خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست'",
+    );
+    expect(prerender).toContain("path: '/blog/خبر-gta-6-heat-پلیس'");
     expect(sitemap).toContain('https://coremega.ir/blog/khabar-gta-6-gameplay-netflix');
     expect(sitemap).toContain('https://coremega.ir/blog/khabar-gta-6-faaliat-janebi');
     expect(sitemap).toContain(
       'https://coremega.ir/blog/خبر-gta-6-جی-تی-ای-6-خواب-وزن',
     );
     expect(sitemap).toContain('https://coremega.ir/blog/خبر-gta-6-اسلحه-npc');
+    expect(sitemap).toContain(
+      'https://coremega.ir/blog/خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست',
+    );
+    expect(sitemap).toContain('https://coremega.ir/blog/خبر-gta-6-heat-پلیس');
     expect(indexability).toContain("'khabar-gta-6-gameplay-netflix'");
     expect(indexability).toContain("'khabar-gta-6-faaliat-janebi'");
   });

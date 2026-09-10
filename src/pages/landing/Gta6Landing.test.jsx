@@ -107,6 +107,14 @@ describe('GTA 6 landing', () => {
       'href',
       '/blog/خبر-gta-6-اسلحه-npc',
     );
+    expect(screen.getByRole('link', { name: /خبر ساعت لانچ/ })).toHaveAttribute(
+      'href',
+      '/blog/خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست',
+    );
+    expect(screen.getByRole('link', { name: /خبر Heat/ })).toHaveAttribute(
+      'href',
+      '/blog/خبر-gta-6-heat-پلیس',
+    );
     const switchLinks = screen.getAllByRole('link', { name: /خبر تعویض/ });
     expect(switchLinks.length).toBeGreaterThanOrEqual(2);
     for (const link of switchLinks) {

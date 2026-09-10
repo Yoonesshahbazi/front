@@ -8,8 +8,15 @@ import { isOriginalBlogSource } from './blogGameLinks.js';
 /** Original SEO news stories — indexable, sitemap, but not buying-guide belt tiles. */
 export const GTA6_SLEEP_WEIGHT_SLUG = 'خبر-gta-6-جی-تی-ای-6-خواب-وزن';
 export const GTA6_WEAPONS_NPC_SLUG = 'خبر-gta-6-اسلحه-npc';
+export const GTA6_UNLOCK_TIMES_SLUG =
+  'خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست';
+export const GTA6_HEAT_SLUG = 'خبر-gta-6-heat-پلیس';
 export const FC27_EARLY_ACCESS_SLUG = 'خبر-fc-27-ارلی-اکسس-امتیاز';
 export const DUNE_SOLO_SLUG = 'خبر-dune-awakening-تک-نفره';
+export const DAWNWALKER_MILLION_SLUG =
+  'خبر-the-blood-of-dawnwalker-dawnwalker-یک-میلیون-فروخت-استودیو-نویسنده-میخواد';
+export const BF6_RAPID_ROYALE_SLUG =
+  'خبر-مود-تازه-battlefield-6-شبیه-بتلرویال-سریع-وارزون-است';
 
 export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
   'khabar-gta-6-gameplay-netflix',
@@ -22,11 +29,15 @@ export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
   'khabar-gta-6-faaliat-janebi',
   GTA6_SLEEP_WEIGHT_SLUG,
   GTA6_WEAPONS_NPC_SLUG,
+  GTA6_UNLOCK_TIMES_SLUG,
+  GTA6_HEAT_SLUG,
   FC27_EARLY_ACCESS_SLUG,
   DUNE_SOLO_SLUG,
   'barrasi-the-blood-of-dawnwalker',
   'khabar-dawnwalker-boss-dadgah',
   'khabar-dawnwalker-infamy-ahkam',
+  DAWNWALKER_MILLION_SLUG,
+  BF6_RAPID_ROYALE_SLUG,
 ]);
 
 export function isGta6OriginalNewsSlug(slug) {
@@ -39,7 +50,8 @@ export function isDawnwalkerOriginalNewsSlug(slug) {
   return (
     s === 'barrasi-the-blood-of-dawnwalker' ||
     s === 'khabar-dawnwalker-boss-dadgah' ||
-    s === 'khabar-dawnwalker-infamy-ahkam'
+    s === 'khabar-dawnwalker-infamy-ahkam' ||
+    s === DAWNWALKER_MILLION_SLUG
   );
 }
 
@@ -55,11 +67,15 @@ export const SEO_BLOG_SLUGS = new Set([
   'khabar-gta-6-faaliat-janebi',
   GTA6_SLEEP_WEIGHT_SLUG,
   GTA6_WEAPONS_NPC_SLUG,
+  GTA6_UNLOCK_TIMES_SLUG,
+  GTA6_HEAT_SLUG,
   FC27_EARLY_ACCESS_SLUG,
   DUNE_SOLO_SLUG,
   'barrasi-the-blood-of-dawnwalker',
   'khabar-dawnwalker-boss-dadgah',
   'khabar-dawnwalker-infamy-ahkam',
+  DAWNWALKER_MILLION_SLUG,
+  BF6_RAPID_ROYALE_SLUG,
   'gheymat-account-fc-27',
   'gheymat-account-black-ops-7',
   'gheymat-account-battlefield-6',
