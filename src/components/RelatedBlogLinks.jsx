@@ -180,6 +180,11 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
                 </Link>
               </li>
               <li>
+                <Link to="/blog/خبر-fc-27-lite-رایگان">
+                  فیفا ۲۷ Lite رایگان روز لانچ
+                </Link>
+              </li>
+              <li>
                 <Link to="/blog/gheymat-account-fc-27">
                   راهنمای خرید اکانت FC 27
                 </Link>

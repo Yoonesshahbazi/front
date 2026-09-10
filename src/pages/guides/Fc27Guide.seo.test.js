@@ -45,9 +45,13 @@ describe('FC 27 SEO hub = game price table', () => {
     const prerender = readFileSync(join(root, 'scripts/prerender-meta.mjs'), 'utf8');
     const sitemapXml = readFileSync(join(root, 'public/sitemap.xml'), 'utf8');
     expect(prerender).toContain("path: '/blog/خبر-fc-27-ارلی-اکسس-امتیاز'");
+    expect(prerender).toContain("path: '/blog/خبر-fc-27-lite-رایگان'");
     expect(prerender).toContain("path: '/guides/fc-27'");
     expect(sitemapXml).toContain(
       'https://coremega.ir/blog/خبر-fc-27-ارلی-اکسس-امتیاز',
+    );
+    expect(sitemapXml).toContain(
+      'https://coremega.ir/blog/خبر-fc-27-lite-رایگان',
     );
   });
 });

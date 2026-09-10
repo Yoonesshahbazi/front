@@ -535,6 +535,34 @@ const STATIC = [
     ],
   },
   {
+    path: '/blog/خبر-fc-27-lite-رایگان',
+    title: 'فیفا ۲۷ Lite رایگانه؛ Kick-Off است نه کل بازی | Coremega',
+    description:
+      'EA نسخهٔ رایگان FC 27 Lite را روز لانچ ۲۵ سپتامبر ساعت ۱۶ UTC می‌آورد. Kick-Off هست؛ بازی کامل نیست.',
+    h1: 'فیفا ۲۷ Lite رایگانه؛ Kick-Off است نه کل بازی',
+    image: `${SITE}/blog-media/fc27-lite-cover.webp`,
+    paragraphs: [
+      'صفحهٔ ادیشن EA نوشته FC 27 Lite دانلود رایگان روز لانچ است. چند مود انتخابی مثل Kick-Off را می‌شود زد و بعد ارتقا داد.',
+      '۲۵ سپتامبر ساعت ۱۶ UTC روی پلی‌استیشن، Xbox و فروشگاه‌های PC می‌آید. Switch تو لیست Lite نیست. ارلی‌اکسس ۱۸ سپتامبر مال Ultimate است، نه Lite.',
+      'Lite با تریال ۱۰ ساعته EA Play یکی نیست. Ultimate Team را EA برای Lite ننوشته.',
+    ],
+    links: [
+      { href: '/game/ps-ea-fc-27', label: 'جدول قیمت اکانت FC 27' },
+      { href: '/guides/fc-27', label: 'راهنمای فیفا ۲۷' },
+      { href: '/blog/خبر-fc-27-ارلی-اکسس-امتیاز', label: 'ارلی‌اکسس ۱۸ سپتامبر' },
+    ],
+    faq: [
+      {
+        q: 'فیفا ۲۷ رایگان می‌شود؟',
+        a: 'آره؛ Lite رایگان دانلود می‌شود. بازی کامل نیست.',
+      },
+      {
+        q: 'از ۱۸ سپتامبر Lite باز می‌شود؟',
+        a: 'خیر؛ EA نوشته ۲۵ سپتامبر ساعت ۱۶ UTC.',
+      },
+    ],
+  },
+  {
     path: '/blog/barrasi-the-blood-of-dawnwalker',
     title: 'The Blood of Dawnwalker؛ روز انسان، شب خون | Coremega',
     description:
@@ -608,6 +636,7 @@ const STATIC = [
     links: [
       { href: '/game/ps-ea-fc-27', label: 'قیمت اکانت فیفا ۲۷' },
       { href: '/blog/خبر-fc-27-ارلی-اکسس-امتیاز', label: 'ارلی‌اکسس و رای امتیاز' },
+      { href: '/blog/خبر-fc-27-lite-رایگان', label: 'فیفا ۲۷ Lite رایگان روز لانچ' },
       { href: '/blog/gheymat-account-fc-27', label: 'راهنمای خرید FC 27' },
       { href: '/guides/kharid-account-ps5', label: 'خرید اکانت PS5' },
       { href: '/guides/legal-ps-accounts', label: 'اکانت قانونی چیست؟' },

@@ -42,6 +42,12 @@ const KEYWORD_CARDS = [
     cta: 'مقایسه قیمت FC 27',
   },
   {
+    title: 'فیفا ۲۷ Lite رایگان',
+    body: 'روز لانچ ۲۵ سپتامبر دانلود رایگان Kick-Off؛ بازی کامل نیست. ارلی‌اکسس ندارد.',
+    to: '/blog/خبر-fc-27-lite-رایگان',
+    cta: 'خبر Lite',
+  },
+  {
     title: 'ارلی‌اکسس و رای امتیاز',
     body: '۱۸ سپتامبر ارلی‌اکسس Ultimate، ۲۵ سپتامبر لانچ. رای Destined for Glory تا ۱۰ سپتامبر.',
     to: '/blog/خبر-fc-27-ارلی-اکسس-امتیاز',
@@ -182,6 +188,10 @@ export default function Fc27Guide() {
           <strong>۱۰ سپتامبر</strong> باز است. جزئیات تقویم در{' '}
           <Link to="/blog/خبر-fc-27-ارلی-اکسس-امتیاز" className="link-accent">
             خبر ارلی‌اکسس و امتیاز فیفا ۲۷
+          </Link>
+          . نسخهٔ رایگان روز لانچ در{' '}
+          <Link to="/blog/خبر-fc-27-lite-رایگان" className="link-accent">
+            خبر FC 27 Lite
           </Link>
           ؛ ادیشن و ظرفیت در{' '}
           <Link to="/blog/gheymat-account-fc-27" className="link-accent">

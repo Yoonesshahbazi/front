@@ -59,6 +59,10 @@ describe('Fc27Guide landing', () => {
       'href',
       '/blog/خبر-fc-27-ارلی-اکسس-امتیاز',
     );
+    expect(screen.getByRole('link', { name: 'خبر Lite' })).toHaveAttribute(
+      'href',
+      '/blog/خبر-fc-27-lite-رایگان',
+    );
     expect(screen.getAllByText(/FIFA 27/).length).toBeGreaterThan(0);
   });
 

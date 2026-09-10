@@ -67,6 +67,9 @@ describe('RelatedBlogLinks', () => {
       screen.getByRole('link', { name: 'ارلی‌اکسس فیفا ۲۷ و رای امتیاز' }),
     ).toHaveAttribute('href', '/blog/خبر-fc-27-ارلی-اکسس-امتیاز');
     expect(
+      screen.getByRole('link', { name: 'فیفا ۲۷ Lite رایگان روز لانچ' }),
+    ).toHaveAttribute('href', '/blog/خبر-fc-27-lite-رایگان');
+    expect(
       screen.getByRole('link', { name: 'راهنمای خرید اکانت FC 27' }),
     ).toHaveAttribute('href', '/blog/gheymat-account-fc-27');
   });

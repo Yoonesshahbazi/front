@@ -12,6 +12,7 @@ export const GTA6_UNLOCK_TIMES_SLUG =
   'خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست';
 export const GTA6_HEAT_SLUG = 'خبر-gta-6-heat-پلیس';
 export const FC27_EARLY_ACCESS_SLUG = 'خبر-fc-27-ارلی-اکسس-امتیاز';
+export const FC27_LITE_SLUG = 'خبر-fc-27-lite-رایگان';
 export const DUNE_SOLO_SLUG = 'خبر-dune-awakening-تک-نفره';
 export const DAWNWALKER_MILLION_SLUG =
   'خبر-the-blood-of-dawnwalker-dawnwalker-یک-میلیون-فروخت-استودیو-نویسنده-میخواد';
@@ -32,6 +33,7 @@ export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
   GTA6_UNLOCK_TIMES_SLUG,
   GTA6_HEAT_SLUG,
   FC27_EARLY_ACCESS_SLUG,
+  FC27_LITE_SLUG,
   DUNE_SOLO_SLUG,
   'barrasi-the-blood-of-dawnwalker',
   'khabar-dawnwalker-boss-dadgah',
@@ -70,6 +72,7 @@ export const SEO_BLOG_SLUGS = new Set([
   GTA6_UNLOCK_TIMES_SLUG,
   GTA6_HEAT_SLUG,
   FC27_EARLY_ACCESS_SLUG,
+  FC27_LITE_SLUG,
   DUNE_SOLO_SLUG,
   'barrasi-the-blood-of-dawnwalker',
   'khabar-dawnwalker-boss-dadgah',

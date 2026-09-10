@@ -182,6 +182,18 @@ describe('blogIndexability', () => {
         isPublished: true,
       }),
     ).toBe(true);
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has('خبر-fc-27-lite-رایگان')).toBe(true);
+    expect(SEO_BLOG_SLUGS.has('خبر-fc-27-lite-رایگان')).toBe(true);
+    expect(SEO_BUYING_GUIDE_SLUGS.has('خبر-fc-27-lite-رایگان')).toBe(false);
+    expect(hasWeakBlogSlug('خبر-fc-27-lite-رایگان')).toBe(false);
+    expect(isGta6OriginalNewsSlug('خبر-fc-27-lite-رایگان')).toBe(false);
+    expect(
+      isIndexableBlogPost({
+        slug: 'خبر-fc-27-lite-رایگان',
+        isPublished: true,
+        isIndexable: false,
+      }),
+    ).toBe(true);
     expect(SEO_NEWS_ORIGINAL_SLUGS.has('خبر-dune-awakening-تک-نفره')).toBe(true);
     expect(SEO_BLOG_SLUGS.has('خبر-dune-awakening-تک-نفره')).toBe(true);
     expect(SEO_BUYING_GUIDE_SLUGS.has('خبر-dune-awakening-تک-نفره')).toBe(false);
