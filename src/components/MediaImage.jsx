@@ -19,6 +19,7 @@ export default function MediaImage({
   sizes,
   priority = false,
   onError,
+  onLoad,
 }) {
   const url = resolveMediaUrl(src);
   const jpg = jpegFallbackPath(url);
@@ -83,6 +84,7 @@ export default function MediaImage({
           fetchPriority={fetchPriority}
           referrerPolicy="no-referrer"
           onError={onError}
+          onLoad={onLoad}
         />
       </picture>
     );
@@ -102,6 +104,7 @@ export default function MediaImage({
       fetchPriority={fetchPriority}
       referrerPolicy="no-referrer"
       onError={handleWebpError}
+      onLoad={onLoad}
     />
   );
 }

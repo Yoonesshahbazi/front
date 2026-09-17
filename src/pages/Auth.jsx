@@ -21,6 +21,7 @@ import { clearStoredReferral, getStoredReferral } from '../utils/referral';
 import { userApi } from '../services/userApi';
 import SegmentedTabs from '../components/SegmentedTabs';
 import Seo from '../components/Seo';
+import { GenericPageSkeleton } from '../components/PageSkeletons';
 
 export default function Auth() {
   const { login, register, isAuthenticated, loading, flash } = useUserAuth();
@@ -174,7 +175,7 @@ export default function Auth() {
   if (loading || isAuthenticated) {
     return (
       <div className="page auth-page">
-        <p className="muted">در حال انتقال...</p>
+        <GenericPageSkeleton />
       </div>
     );
   }

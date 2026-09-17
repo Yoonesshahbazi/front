@@ -23,6 +23,7 @@ import { formatSyncDate } from '../utils/formatSync';
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '../utils/jsonld';
 import { GTA6_CAMPAIGN_SLUG, insertGta6InlineArt } from '../utils/gta6Article';
 import { getSeoBlogFallback } from '../constants/seoBlogFallback';
+import { BlogPostSkeleton } from '../components/PageSkeletons';
 
 function readingMinutes(htmlOrText) {
   const text = String(htmlOrText || '')
@@ -91,11 +92,7 @@ export default function BlogPost() {
   }, [slug]);
 
   if (loading) {
-    return (
-      <div className="page blog-detail-page">
-        <div className="loading">در حال بارگذاری...</div>
-      </div>
-    );
+    return <BlogPostSkeleton />;
   }
 
   if (error || !post) {

@@ -43,6 +43,15 @@ function renderPost(slug) {
   );
 }
 
+describe('BlogPost loading skeleton', () => {
+  it('shows an article skeleton while the post API is pending', () => {
+    api.getBlogPost.mockImplementation(() => new Promise(() => {}));
+    renderPost('gheymat-account-fc-27');
+    expect(screen.getByTestId('blog-post-skeleton')).toBeInTheDocument();
+    expect(screen.queryByText('در حال بارگذاری...')).toBeNull();
+  });
+});
+
 describe('BlogPost GTA 6 countdown', () => {
   it('shows the launch countdown on the GTA 6 campaign article', async () => {
     api.getBlogPost.mockResolvedValue({

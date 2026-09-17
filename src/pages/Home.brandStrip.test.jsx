@@ -111,7 +111,7 @@ describe('Home brand strip', () => {
     );
 
     const blog = await waitFor(() => {
-      const el = document.querySelector('.home-blog');
+      const el = document.querySelector('.home-blog:not(.home-blog--skeleton)');
       expect(el).toBeTruthy();
       return el;
     });

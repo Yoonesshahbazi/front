@@ -68,6 +68,18 @@ describe('homepage Speed Index hints', () => {
     expect(lazyBlog).toBe(false);
   });
 
+  it('uses page skeletons as the Suspense fallback instead of a loading sentence', () => {
+    const app = readFileSync(join(root, 'src/App.jsx'), 'utf8');
+    expect(app).toContain("import { RouteFallback } from './components/PageSkeletons'");
+    expect(app).not.toContain('در حال بارگذاری...');
+  });
+
+  it('paints an inline boot skeleton before the JS bundle', () => {
+    expect(html).toContain('data-boot-skel');
+    expect(html).toContain('cm-boot-banner');
+    expect(html).toContain('cm-boot-hero');
+  });
+
   it('gives carousel dots a 44px tap target while keeping an 8px visual', () => {
     const tap = /\.carousel-dots \.dot \{[\s\S]*?width:\s*44px/.test(css);
     const visual = /\.carousel-dots \.dot::after \{[\s\S]*?width:\s*8px/.test(css);

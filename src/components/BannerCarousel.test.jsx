@@ -96,6 +96,13 @@ describe('BannerCarousel', () => {
     expect(img).toHaveAttribute('fetchpriority', 'high');
   });
 
+  it('keeps a shimmer frame on the banner until the image decodes', () => {
+    const { container } = renderCarousel([netflixSlide]);
+    expect(container.querySelector('.banner-carousel')).toHaveClass(
+      'banner-carousel--skel',
+    );
+  });
+
   it('keeps carousel dots as 44px tap targets', () => {
     const { container } = renderCarousel([telegramSlide, blogSlide]);
     const dots = container.querySelectorAll('.carousel-dots .dot');

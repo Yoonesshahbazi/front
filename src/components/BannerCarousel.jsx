@@ -176,6 +176,12 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
   const indexRef = useRef(0);
   const viewportRef = useRef(null);
   const [autoplayReady, setAutoplayReady] = useState(false);
+  const [heroReady, setHeroReady] = useState(false);
+  const heroSrc = slides[0]?.banner;
+
+  useEffect(() => {
+    setHeroReady(false);
+  }, [heroSrc]);
 
   useEffect(() => {
     indexRef.current = index;
@@ -370,7 +376,7 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
   if (!count) {
     return (
       <section
-        className="banner-carousel banner-carousel--pending"
+        className="banner-carousel banner-carousel--pending banner-carousel--skel"
         aria-hidden="true"
       />
     );
@@ -408,7 +414,7 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
 
   return (
     <section
-      className={`banner-carousel${dragging ? ' is-dragging' : ''}${anim ? ' is-animating' : ''}`}
+      className={`banner-carousel${dragging ? ' is-dragging' : ''}${anim ? ' is-animating' : ''}${heroReady ? '' : ' banner-carousel--skel'}`}
       aria-roledescription="carousel"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -458,6 +464,9 @@ export default function BannerCarousel({ slides = [], intervalMs = 5000 }) {
                 height={630}
                 sizes="(max-width: 860px) 100vw, 1120px"
                 priority={i === 0 || i === index}
+                onLoad={() => {
+                  if (i === index) setHeroReady(true);
+                }}
               />
             </SlideLink>
           );

@@ -3,6 +3,7 @@ import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useUserAuth } from '../../context/UserAuthContext';
 import SolarIcon from '../../components/SolarIconAll';
 import ConfirmDialog from '../../components/ConfirmDialog';
+import { GenericPageSkeleton } from '../../components/PageSkeletons';
 /* RESTORE_CART_ORDERS:
 import { ENABLE_CART_AND_ORDERS } from '../../constants/features';
 */
@@ -26,7 +27,7 @@ export default function DashboardLayout() {
   if (loading) {
     return (
       <div className="page dashboard-page">
-        <p className="muted">در حال بارگذاری...</p>
+        <GenericPageSkeleton />
       </div>
     );
   }

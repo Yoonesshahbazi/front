@@ -34,12 +34,16 @@ describe('Blog page', () => {
     const mediaHidden = card
       ?.querySelector('.blog-guide-card-media')
       ?.getAttribute('aria-hidden');
-    const newsLoading = Boolean(container.querySelector('.blog-page-loading'));
+    const newsLoading = Boolean(
+      container.querySelector('[data-testid="blog-index-skeleton"]'),
+    );
     expect(card).toBeTruthy();
     expect(img).toHaveAttribute('loading', 'eager');
     expect(img.getAttribute('src')).toContain('ps-ea-fc-27-v2-400.webp');
     expect(mediaHidden).toBeNull();
     expect(newsLoading).toBe(true);
+    expect(container.querySelector('.blog-page-loading')).toBeNull();
+    expect(screen.queryByText('در حال بارگذاری...')).toBeNull();
   });
 
   it('requests a smaller first page and prioritizes the first guide cover', async () => {

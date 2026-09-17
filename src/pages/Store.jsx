@@ -20,6 +20,7 @@ import {
 import { FEATURED_ONLINE_STORES } from '../constants/stores';
 import Seo from '../components/Seo';
 import JsonLd from '../components/JsonLd';
+import { GameGridSkeleton, GenericPageSkeleton } from '../components/PageSkeletons';
 
 const PAGE_SIZE = 24;
 const CONSOLES = new Set(['all', 'playstation', 'xbox']);
@@ -138,7 +139,7 @@ export default function Store() {
     return (
       <div className="page">
         <Seo title={seoTitle} description={seoDesc} path={`/store/${id}`} />
-        <div className="loading">در حال بارگذاری...</div>
+        <GenericPageSkeleton />
       </div>
     );
   }
@@ -286,7 +287,7 @@ export default function Store() {
       </p>
 
       {loadingGames ? (
-        <div className="loading">در حال بارگذاری...</div>
+        <GameGridSkeleton count={8} reels={false} />
       ) : games.length === 0 ? (
         <EmptyState
           icon="games"

@@ -18,6 +18,7 @@ import Seo, { absoluteAssetUrl } from '../components/Seo';
 import JsonLd from '../components/JsonLd';
 import GameOffersTable from '../components/GameOffersTable';
 import RelatedBlogLinks from '../components/RelatedBlogLinks';
+import { GameDetailSkeleton } from '../components/PageSkeletons';
 import { guessGameCoverPath, resolveMediaUrl } from '../utils/media';
 import {
   breadcrumbJsonLd,
@@ -60,6 +61,11 @@ export default function GameDetail() {
   const [capacity, setCapacity] = useState(null);
   const [game, setGame] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [coverTick, setCoverTick] = useState(() => ({
+    id,
+    ready: !guessedCover,
+  }));
+  const coverReady = coverTick.id === id && coverTick.ready;
   const [expanded, setExpanded] = useState(false);
   const [activeTab, setActiveTab] = useState('stores');
 
@@ -147,9 +153,10 @@ export default function GameDetail() {
     );
   }
 
-  if (loading && !game) {
+  const waitingCover = Boolean(guessedCover) && !coverReady;
+  if ((loading && !game) || (game && waitingCover)) {
     return (
-      <div className="page detail-page detail-page--loading">
+      <>
         {guessedCover ? (
           <Seo
             title="در حال بارگذاری"
@@ -158,25 +165,11 @@ export default function GameDetail() {
             noindex
           />
         ) : null}
-        {/* Paint LCP cover before the API returns — matches /covers/{id}.webp convention */}
-        <header className="game-hero game-hero--skeleton" aria-hidden="true">
-          <div className="cover-fallback game-hero-cover">
-            {guessedCover ? (
-              <img
-                src={guessedCover}
-                alt=""
-                width={1200}
-                height={825}
-                sizes="(max-width: 560px) 100vw, 560px"
-                loading="eager"
-                decoding="sync"
-                fetchPriority="high"
-              />
-            ) : null}
-          </div>
-        </header>
-        <div className="loading">در حال بارگذاری...</div>
-      </div>
+        <GameDetailSkeleton
+          coverSrc={guessedCover}
+          onCoverReady={() => setCoverTick({ id, ready: true })}
+        />
+      </>
     );
   }
   if (!game) {

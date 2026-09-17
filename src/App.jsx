@@ -12,6 +12,7 @@ import AnalyticsRouteTracker from './components/AnalyticsRouteTracker';
 import SeoStaticCleanup from './components/SeoStaticCleanup';
 import BlurClickFocus from './components/BlurClickFocus';
 import ScrollToTop from './components/ScrollToTop';
+import { RouteFallback } from './components/PageSkeletons';
 import { TELEGRAM_URL } from './constants/social';
 import { ENABLE_CART_AND_ORDERS } from './constants/features';
 import { flushFailedOutbound } from './utils/trackOutbound';
@@ -37,10 +38,6 @@ const DashboardLayout = lazy(() => import('./pages/dashboard/DashboardLayout'));
 const DashboardHome = lazy(() => import('./pages/dashboard/DashboardHome'));
 const DashboardOrders = lazy(() => import('./pages/dashboard/DashboardOrders'));
 const DashboardPassword = lazy(() => import('./pages/dashboard/DashboardPassword'));
-
-function RouteFallback() {
-  return <div className="page loading">در حال بارگذاری...</div>;
-}
 
 function ToastHost() {
   const { notify, clearNotify } = useUserAuth();

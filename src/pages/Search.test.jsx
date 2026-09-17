@@ -43,6 +43,25 @@ describe('Search page', () => {
     });
   });
 
+  it('shows a game-grid shimmer while results load', async () => {
+    let resolveSearch;
+    search.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveSearch = resolve;
+        }),
+    );
+    renderSearch();
+    expect(screen.getByTestId('game-grid-skeleton')).toBeInTheDocument();
+    resolveSearch({
+      results: [{ id: 'ps-fc-25', title: 'EA Sports FC 25', titleFa: 'اف سی' }],
+      count: 1,
+    });
+    await waitFor(() => {
+      expect(screen.getByTestId('game-ps-fc-25')).toBeInTheDocument();
+    });
+  });
+
   it('loads results for q and shows count', async () => {
     renderSearch();
     await waitFor(() => {

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { userApi } from '../../services/userApi';
 import EmptyState from '../../components/EmptyState';
+import { GenericPageSkeleton } from '../../components/PageSkeletons';
 import { formatPrice } from '../../utils/format';
 
 export default function DashboardOrders() {
@@ -16,7 +17,7 @@ export default function DashboardOrders() {
       .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <p className="muted">در حال دریافت سفارش‌ها...</p>;
+  if (loading) return <GenericPageSkeleton />;
   if (error) return <div className="auth-alert">{error}</div>;
   if (!orders.length) {
     return (

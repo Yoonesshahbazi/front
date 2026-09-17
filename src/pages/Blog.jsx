@@ -15,6 +15,7 @@ import {
 } from '../utils/guideCardCopy';
 import Seo from '../components/Seo';
 import GuideQuickLinks from '../components/GuideQuickLinks';
+import { BlogCardsSkeleton, BlogIndexSkeleton } from '../components/PageSkeletons';
 import { BLOG_LCP_COVER, BLOG_TILE_SIZES } from '../utils/media';
 import { BLOG_LCP_GUIDE_POST } from '../constants/blogLcp';
 
@@ -214,7 +215,7 @@ export default function Blog() {
       ) : null}
 
       {loading ? (
-        <div className="loading blog-page-loading">در حال بارگذاری...</div>
+        <BlogIndexSkeleton />
       ) : posts.length === 0 ? (
         <EmptyState
           icon="blog"
@@ -253,6 +254,7 @@ export default function Blog() {
               <PostCard key={post.slug} post={post} />
             ))}
           </div>
+          {loadingMore ? <BlogCardsSkeleton count={4} /> : null}
         </>
       ) : null}
 

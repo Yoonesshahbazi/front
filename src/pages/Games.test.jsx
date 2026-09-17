@@ -62,6 +62,25 @@ describe('Games page', () => {
     });
   });
 
+  it('shows a game-grid shimmer while the catalog loads', async () => {
+    let resolveGames;
+    getGamesByConsole.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveGames = resolve;
+        }),
+    );
+    renderGames();
+    expect(screen.getByTestId('game-grid-skeleton')).toBeInTheDocument();
+    resolveGames({
+      results: [{ id: 'ps-control', title: 'Control' }],
+      count: 48,
+    });
+    await waitFor(() => {
+      expect(screen.getByTestId('game-ps-control')).toBeInTheDocument();
+    });
+  });
+
   it('requests 24 games per page and announces the result count', async () => {
     renderGames();
     await waitFor(() => {

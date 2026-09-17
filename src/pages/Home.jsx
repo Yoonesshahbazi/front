@@ -5,6 +5,7 @@ import GameCard from '../components/GameCard';
 import BannerCarousel from '../components/BannerCarousel';
 import BlogCover from '../components/BlogCover';
 import ChannelTabs from '../components/ChannelTabs';
+import { GameGridSkeleton, HomeBlogSkeleton } from '../components/PageSkeletons';
 import StoreFavicon from '../components/StoreFavicon';
 import EmptyState from '../components/EmptyState';
 import SolarIcon from '../components/SolarIcon';
@@ -44,6 +45,7 @@ export default function Home() {
   const [blogPosts, setBlogPosts] = useState([]);
   const [syncMeta, setSyncMeta] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [extrasLoading, setExtrasLoading] = useState(true);
   const [revealRest, setRevealRest] = useState(false);
   const gamesSectionRef = useRef(null);
   // Prefer live first slide when known; otherwise the static campaign LCP asset
@@ -55,19 +57,23 @@ export default function Home() {
   useEffect(() => {
     let alive = true;
     (async () => {
-      const [bannerList, storeList, blogList, sync] = await Promise.all([
-        api.getBanners().catch(() => []),
-        api
-          .getStores({ kind: 'online', visitorKey: getVisitorKey() })
-          .catch(() => []),
-        api.getBlogHome().catch(() => []),
-        api.getSyncMeta().catch(() => null),
-      ]);
-      if (!alive) return;
-      setBanners(mergeHomeBanners(bannerList));
-      setStores(Array.isArray(storeList) ? storeList : storeList?.results || []);
-      setBlogPosts(Array.isArray(blogList) ? blogList : []);
-      setSyncMeta(sync && typeof sync === 'object' ? sync : null);
+      try {
+        const [bannerList, storeList, blogList, sync] = await Promise.all([
+          api.getBanners().catch(() => []),
+          api
+            .getStores({ kind: 'online', visitorKey: getVisitorKey() })
+            .catch(() => []),
+          api.getBlogHome().catch(() => []),
+          api.getSyncMeta().catch(() => null),
+        ]);
+        if (!alive) return;
+        setBanners(mergeHomeBanners(bannerList));
+        setStores(Array.isArray(storeList) ? storeList : storeList?.results || []);
+        setBlogPosts(Array.isArray(blogList) ? blogList : []);
+        setSyncMeta(sync && typeof sync === 'object' ? sync : null);
+      } finally {
+        if (alive) setExtrasLoading(false);
+      }
     })();
     return () => {
       alive = false;
@@ -234,24 +240,7 @@ export default function Home() {
         </div>
 
         {loading ? (
-          <div
-            className="game-grid game-grid--reels game-grid--skeleton"
-            aria-busy="true"
-            aria-label="در حال بارگذاری بازی‌ها"
-          >
-            {Array.from({ length: 4 }, (_, i) => (
-              <div key={i} className="game-card game-card--skeleton" aria-hidden="true">
-                <div className="game-card-media">
-                  <div className="cover-fallback" />
-                  <div className="game-card-glass">
-                    <span className="skel-line skel-line--title" />
-                    <span className="skel-line skel-line--sub" />
-                    <span className="skel-line skel-line--price" />
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <GameGridSkeleton />
         ) : games.length === 0 ? (
           <EmptyState
             icon="games"
@@ -306,7 +295,8 @@ export default function Home() {
         </div>
       </section>
 
-      {blogPosts.length > 0 ? (
+      {extrasLoading ? <HomeBlogSkeleton /> : null}
+      {!extrasLoading && blogPosts.length > 0 ? (
         <section className="section home-blog">
           <div className="section-head">
             <h2>بلاگ</h2>

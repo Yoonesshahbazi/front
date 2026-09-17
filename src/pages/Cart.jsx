@@ -143,7 +143,11 @@ export default function Cart() {
           </ul>
 
           {loading ? (
-            <div className="loading">در حال محاسبه پیشنهاد فروشگاه...</div>
+            <div aria-busy="true" aria-label="در حال محاسبه پیشنهاد فروشگاه">
+              <span className="skel-line skel-line--title" />
+              <span className="skel-line" />
+              <span className="skel-line skel-line--sub" />
+            </div>
           ) : (
             <StoreSuggestion result={suggestion} />
           )}

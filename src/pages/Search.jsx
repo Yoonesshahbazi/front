@@ -4,6 +4,7 @@ import { api } from '../services/api';
 import GameCard from '../components/GameCard';
 import EmptyState from '../components/EmptyState';
 import Pagination from '../components/Pagination';
+import { GameGridSkeleton } from '../components/PageSkeletons';
 import SegmentedTabs from '../components/SegmentedTabs';
 import Field from '../components/Field';
 import SolarIcon from '../components/SolarIcon';
@@ -37,7 +38,7 @@ export default function Search() {
   const [draft, setDraft] = useState(q);
   const [results, setResults] = useState([]);
   const [count, setCount] = useState(0);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(() => Boolean(q));
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -51,6 +52,7 @@ export default function Search() {
         setResults([]);
         setCount(0);
         setError('');
+        setLoading(false);
         return;
       }
       setLoading(true);
@@ -190,7 +192,7 @@ export default function Search() {
         </aside>
       ) : null}
 
-      {loading && <div className="loading">در حال جستجو...</div>}
+      {loading && <GameGridSkeleton count={6} reels={false} />}
 
       {!loading && error && (
         <EmptyState

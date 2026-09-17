@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import GameDetail from './GameDetail';
@@ -56,14 +56,30 @@ vi.mock('../components/MediaImage', () => ({
 
 import { api } from '../services/api';
 
+function fireSkeletonCoverLoad(container) {
+  act(() => {
+    container.querySelectorAll('.game-hero--skeleton img').forEach((img) => {
+      img.dispatchEvent(new Event('load'));
+    });
+  });
+}
+
 function renderDetail() {
-  return render(
+  const view = render(
     <MemoryRouter initialEntries={['/game/ps-painkiller']}>
       <Routes>
         <Route path="/game/:id" element={<GameDetail />} />
       </Routes>
     </MemoryRouter>,
   );
+  fireSkeletonCoverLoad(view.container);
+  return view;
+}
+
+function renderGame(ui) {
+  const view = render(ui);
+  fireSkeletonCoverLoad(view.container);
+  return view;
 }
 
 describe('GameDetail layout', () => {
@@ -79,8 +95,45 @@ describe('GameDetail layout', () => {
     const skeleton = container.querySelector('.game-hero--skeleton img');
     expect(skeleton).toHaveAttribute('src', '/covers/ps-painkiller.webp');
     expect(skeleton).toHaveAttribute('fetchpriority', 'high');
+    expect(skeleton).toHaveClass('is-pending');
+    expect(container.querySelector('.game-hero-cover')).toHaveClass('skel-shimmer');
+    expect(screen.getByTestId('game-detail-skeleton')).toBeInTheDocument();
+    expect(container.querySelectorAll('.capacity-card--skeleton')).toHaveLength(3);
+    expect(screen.queryByText('در حال بارگذاری...')).toBeNull();
     resolveGame(game);
     await screen.findByRole('tablist');
+  });
+
+  it('keeps cover and info skeleton until the guessed cover decodes', async () => {
+    let resolveGame;
+    api.getGame.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveGame = resolve;
+        }),
+    );
+    const { container } = render(
+      <MemoryRouter initialEntries={['/game/ps-painkiller']}>
+        <Routes>
+          <Route path="/game/:id" element={<GameDetail />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.getByTestId('game-detail-skeleton')).toBeInTheDocument();
+    expect(container.querySelector('.game-hero--skeleton img')).toHaveClass(
+      'is-pending',
+    );
+
+    await act(async () => {
+      resolveGame(game);
+    });
+    expect(screen.getByTestId('game-detail-skeleton')).toBeInTheDocument();
+    expect(screen.queryByRole('tablist')).toBeNull();
+
+    fireSkeletonCoverLoad(container);
+    await screen.findByRole('tablist');
+    expect(screen.queryByTestId('game-detail-skeleton')).toBeNull();
+    api.getGame.mockImplementation(async () => game);
   });
 
   it('puts the tabs right after the price sync line', async () => {
@@ -144,7 +197,7 @@ describe('GameDetail layout', () => {
       titleFa: 'جی‌تی‌ای ۶',
     };
     api.getGame.mockImplementation(async () => gta);
-    render(
+    renderGame(
       <MemoryRouter initialEntries={['/game/ps-gta6']}>
         <Routes>
           <Route path="/game/:id" element={<GameDetail />} />
@@ -196,7 +249,7 @@ describe('GameDetail layout', () => {
       }
       return gtaEmpty;
     });
-    render(
+    renderGame(
       <MemoryRouter initialEntries={['/game/ps-gta6']}>
         <Routes>
           <Route path="/game/:id" element={<GameDetail />} />
@@ -266,7 +319,7 @@ describe('GameDetail layout', () => {
       ],
     };
     api.getGame.mockImplementation(async () => gtaLive);
-    render(
+    renderGame(
       <MemoryRouter initialEntries={['/game/ps-gta6']}>
         <Routes>
           <Route path="/game/:id" element={<GameDetail />} />
@@ -290,7 +343,7 @@ describe('GameDetail layout', () => {
       titleFa: 'ای‌ای اسپورتس اف‌سی ۲۷',
     };
     api.getGame.mockImplementation(async () => fc);
-    render(
+    renderGame(
       <MemoryRouter initialEntries={['/game/ps-ea-fc-27']}>
         <Routes>
           <Route path="/game/:id" element={<GameDetail />} />
@@ -322,7 +375,7 @@ describe('GameDetail layout', () => {
     };
     api.getGame.mockImplementation(async () => bf6);
     const user = userEvent.setup();
-    render(
+    renderGame(
       <MemoryRouter initialEntries={['/game/ps-battlefield-6']}>
         <Routes>
           <Route path="/game/:id" element={<GameDetail />} />
@@ -357,7 +410,7 @@ describe('GameDetail layout', () => {
       capacities: [],
     };
     api.getGame.mockImplementation(async () => empty);
-    render(
+    renderGame(
       <MemoryRouter initialEntries={['/game/ps-obscure']}>
         <Routes>
           <Route path="/game/:id" element={<GameDetail />} />
@@ -388,7 +441,7 @@ describe('GameDetail layout', () => {
       expect(id).toBe('ps-gta6');
       return gta;
     });
-    render(
+    renderGame(
       <MemoryRouter initialEntries={['/game/ps-gta-vi']}>
         <Routes>
           <Route path="/game/:id" element={<GameDetail />} />
@@ -415,7 +468,7 @@ describe('GameDetail layout', () => {
       expect(id).toBe('ps-ea-fc-27');
       return fc;
     });
-    render(
+    renderGame(
       <MemoryRouter initialEntries={['/game/ps-fc27-standard-edition']}>
         <Routes>
           <Route path="/game/:id" element={<GameDetail />} />

@@ -4,6 +4,7 @@ import { api } from '../services/api';
 import GameCard from '../components/GameCard';
 import ChannelTabs from '../components/ChannelTabs';
 import EmptyState from '../components/EmptyState';
+import { GameGridSkeleton } from '../components/PageSkeletons';
 import Pagination from '../components/Pagination';
 import { catalogListPath, parsePageParam, unwrapList } from '../utils/pagination';
 import Seo from '../components/Seo';
@@ -142,7 +143,7 @@ export default function Games({ storeKind = 'online' }) {
       </p>
 
       {loading ? (
-        <div className="loading">در حال بارگذاری...</div>
+        <GameGridSkeleton count={8} reels={false} />
       ) : games.length === 0 ? (
         <EmptyState
           icon={isPhysical ? 'shop' : 'games'}
