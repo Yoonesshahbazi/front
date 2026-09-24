@@ -248,7 +248,7 @@ const STATIC = [
       { href: '/blog/خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست', label: 'ساعت لانچ GTA 6 دور دنیا یکی نیست' },
       { href: '/blog/خبر-gta-6-heat-پلیس', label: 'بعد از فرار تموم نمی‌شه؛ پلیس ولت نمی‌کنه' },
       { href: '/blog/خبر-gta-6-تابلو-vice-city-میامی', label: 'تابلوی Vice City رفت روی سقف سالن Heat میامی' },
-      { href: '/blog/خبر-gta-6-آلبوم-the-album', label: 'هفتاد و هشت آهنگ شب Vice City برای GTA 6' },
+      { href: '/blog/خبر-gta-6-آلبوم-the-album', label: 'لیست آهنگ GTA 6؛ پخش آهنگ GTA 6 این‌جاست' },
       { href: '/blog/khabar-gta-6-gameplay-netflix', label: 'نقد و بررسی جی‌تی‌ای ۶' },
       { href: '/blog/khabar-gta-6-cyberleek-lik-rockstar', label: 'خبر لیک سایبرلیک GTA 6' },
       { href: '/blog/khabar-gta-6-merkhasi-artesh-amerika', label: 'خبر مرخصی جی‌تی‌ای ۶ ارتش آمریکا' },
@@ -473,14 +473,14 @@ const STATIC = [
   },
   {
     path: '/blog/خبر-gta-6-آلبوم-the-album',
-    title: 'هفتاد و هشت آهنگ شب Vice City برای GTA 6 | Coremega',
+    title: 'لیست آهنگ GTA 6؛ پخش آهنگ GTA 6 این‌جاست | Coremega',
     description:
-      'Hot Together و Love Is a Long Road را تریلر پخش کرده. بقیهٔ این ۷۸ تا لیست شنیدنی شب نئون است، نه فهرست رسمی رادیو.',
-    h1: 'هفتاد و هشت آهنگ شب Vice City برای GTA 6',
+      'لیست آهنگ GTA 6 و پخش آهنگ GTA 6 همین صفحه است. فایل دانلود آهنگ‌های GTA 6 این‌جا نیست؛ اسم‌ها و دکمهٔ پخش هست.',
+    h1: 'لیست آهنگ GTA 6؛ پخش آهنگ GTA 6 این‌جاست',
     image: `${SITE}/blog-media/gta6-the-album-cover.webp`,
     paragraphs: [
-      'دو تای اول را تریلر GTA 6 پخش کرده: Hot Together از The Pointer Sisters و Love Is a Long Road از Tom Petty. کاور مال آلبوم رسمی است؛ این اسم‌ها فهرست آن آلبوم نیستند.',
-      'هفتاد و هشت اسم به همین ترتیب آمده، از Dead to Me تا HUSTLER FREESTYLE 1. راکستار این لیست را به‌عنوان رادیو بازی نداده.',
+      'لیست آهنگ GTA 6 و پخش آهنگ GTA 6 همین صفحه است. فایل دانلود آهنگ‌های GTA 6 این‌جا نیست.',
+      'هفتاد و هشت اسم از Hot Together تا HUSTLER FREESTYLE 1 آمده. راکستار این لیست را به‌عنوان رادیو بازی نداده.',
     ],
     links: [
       { href: '/landing/gta6', label: 'خوشه اصلی جی‌تی‌ای ۶' },
@@ -489,8 +489,8 @@ const STATIC = [
     ],
     faq: [
       {
-        q: 'این فهرست رسمی رادیو GTA 6 است؟',
-        a: 'خیر؛ راکستار ایستگاه‌ها را هنوز اسم‌به‌اسم نداده. دو آهنگ اول را تریلر پخش کرده.',
+        q: 'دانلود آهنگ‌های GTA 6 اینجاست؟',
+        a: 'خیر؛ فایل دانلود این صفحه نیست. لیست آهنگ GTA 6 و پخش آهنگ GTA 6 همین‌جاست.',
       },
       {
         q: 'Hot Together تو تریلر بوده؟',

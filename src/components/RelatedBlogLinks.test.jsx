@@ -49,7 +49,7 @@ describe('RelatedBlogLinks', () => {
       '/blog/خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست',
     );
     expect(
-      screen.getByRole('link', { name: 'لیست آهنگ شب Vice City' }),
+      screen.getByRole('link', { name: 'لیست آهنگ GTA 6' }),
     ).toHaveAttribute('href', '/blog/خبر-gta-6-آلبوم-the-album');
     expect(
       screen.getByRole('link', { name: 'تابلوی Vice City روی سقف میامی' }),

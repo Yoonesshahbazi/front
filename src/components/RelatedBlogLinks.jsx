@@ -156,7 +156,7 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
               </li>
               <li>
                 <Link to="/blog/خبر-gta-6-آلبوم-the-album">
-                  لیست آهنگ شب Vice City
+                  لیست آهنگ GTA 6
                 </Link>
               </li>
               <li>

@@ -74,6 +74,18 @@ describe('sanitizeHtml', () => {
     expect(out).toContain('Pax Armata');
   });
 
+  it('keeps the flashing music play button', () => {
+    const out = sanitizeHtml(
+      '<p class="blog-cta"><a class="blog-cta-link blog-play-link" href="https://t.me/coremega_game/69" target="_blank" rel="noopener noreferrer"><img class="blog-play-note" src="/blog-media/music-note.svg" alt="" width="20" height="20" />پخش آهنگ</a></p>',
+    );
+    expect(out).toContain('blog-play-link');
+    expect(out).toContain('blog-play-note');
+    expect(out).toContain('https://t.me/coremega_game/69');
+    expect(out).toContain('target="_blank"');
+    expect(out).toContain('پخش آهنگ');
+    expect(out).toContain('/blog-media/music-note.svg');
+  });
+
   it('keeps the X post white-box wrapper', () => {
     const out = sanitizeHtml(
       '<p class="blog-x-post"><a href="https://twitter.com/StopKilingGames/status/2089892615923622375?s=20" target="_blank" rel="noopener noreferrer">پُست در ایکس</a></p>',

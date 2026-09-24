@@ -92,8 +92,8 @@ const TRAILERS = [
 
 const HOT_NEWS = [
   {
-    title: 'هفتاد و هشت آهنگ شب Vice City برای GTA 6',
-    body: 'Hot Together و Love Is a Long Road را تریلر پخش کرده. بقیهٔ این ۷۸ تا برای شب نئون است، نه فهرست رسمی رادیو.',
+    title: 'لیست آهنگ GTA 6؛ پخش آهنگ GTA 6 این‌جاست',
+    body: 'اسم‌ها همین‌جاست و پخش از تلگرام کورمگا است. فایل دانلود این صفحه نیست.',
     to: '/blog/خبر-gta-6-آلبوم-the-album',
     cta: 'لیست آهنگ‌ها',
     image: '/blog-media/gta6-the-album-cover.webp',

@@ -2578,6 +2578,35 @@ button.store-chip:hover {
   filter: brightness(1.05);
 }
 
+.zoomg-body .blog-play-link {
+  gap: 0.45rem;
+}
+
+.zoomg-body .blog-play-note {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+  animation: blog-play-flash 1s ease-in-out infinite;
+}
+
+@keyframes blog-play-flash {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.2;
+    transform: scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoomg-body .blog-play-note {
+    animation: none;
+  }
+}
+
 .zoomg-body .blog-story {
   margin: 0 0 0.5rem;
 }
