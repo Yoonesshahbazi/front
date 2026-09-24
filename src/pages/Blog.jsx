@@ -56,7 +56,10 @@ function PostCard({ post }) {
         <BlogCover src={post.coverImage} variant="card" />
       </div>
       <div className="blog-card-body">
-        <span className="blog-card-meta">{relativeHint(post.publishedAt)}</span>
+        <span className="blog-card-meta">
+          {relativeHint(post.publishedAt)}
+          {post.voiceUrl ? <span className="blog-voice-chip">وویس</span> : null}
+        </span>
         <strong>{shortBlogTitle(post.titleFa || post.title, 48)}</strong>
         <p>{post.excerptFa || post.excerpt}</p>
       </div>

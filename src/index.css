@@ -2382,6 +2382,37 @@ button.store-chip:hover {
   background: #222;
 }
 
+.blog-voice {
+  margin: 0 0 1.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+}
+
+.blog-voice-label {
+  margin: 0 0 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.blog-voice audio {
+  display: block;
+  width: 100%;
+}
+
+.blog-voice-chip {
+  display: inline-block;
+  margin-inline-start: 0.4rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
 .blog-detail-cover .blog-cover-img,
 .blog-detail-cover img,
 .blog-detail-cover .media-image {

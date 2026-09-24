@@ -188,6 +188,19 @@ export default function BlogPost() {
         <BlogCover src={post.coverImage} variant="detail" priority />
       </figure>
 
+      {post.voiceUrl ? (
+        <div className="blog-voice" data-testid="blog-voice">
+          <p className="blog-voice-label">وویس این مطلب</p>
+          <audio
+            controls
+            preload="metadata"
+            src={resolveMediaUrl(post.voiceUrl)}
+          >
+            مرورگر شما پخش صدا را پشتیبانی نمی‌کند.
+          </audio>
+        </div>
+      ) : null}
+
       <BlogBody html={bodyHtml} />
 
       <footer className="blog-source-box">

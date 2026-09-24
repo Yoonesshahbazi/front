@@ -479,3 +479,23 @@ describe('Cyberleek slug redirect', () => {
     }
   });
 });
+
+describe('BlogPost voice player', () => {
+  it('renders an audio player when the post has a voice file', async () => {
+    api.getBlogPost.mockResolvedValue({
+      slug: 'voice-fc-27',
+      titleFa: 'توضیح قیمت FC 27',
+      bodyFa: '<p>متن وویس</p>',
+      sourceUrl: 'https://coremega.ir/original/voice-fc-27',
+      publishedAt: '2026-09-24T00:00:00Z',
+      voiceUrl: '/media/voice/note.mp3',
+    });
+    renderPost('voice-fc-27');
+    await waitFor(() => {
+      expect(screen.getByTestId('blog-voice')).toBeInTheDocument();
+    });
+    const audio = screen.getByTestId('blog-voice').querySelector('audio');
+    expect(audio).toBeTruthy();
+    expect(audio.getAttribute('src')).toContain('/media/voice/note.mp3');
+  });
+});

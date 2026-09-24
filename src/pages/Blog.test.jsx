@@ -102,6 +102,7 @@ describe('Blog page', () => {
           excerptFa: 'تست نویسنده',
           sourceUrl: 'https://coremega.ir/original/god-of-war',
           coverImage: '',
+          voiceUrl: '/media/voice/note.mp3',
           publishedAt: '2026-08-05T06:34:54Z',
         },
         {
@@ -125,6 +126,7 @@ describe('Blog page', () => {
 
     await screen.findByRole('heading', { name: 'اخبار بازی' });
     expect(screen.getByText(/خالق GOD OF WAR/)).toBeTruthy();
+    expect(screen.getByText('وویس')).toBeTruthy();
     expect(container.querySelector('.blog-hero')).toBeTruthy();
     expect(
       container.querySelector('a.blog-guide-card[href="/blog/god-of-war"]'),
