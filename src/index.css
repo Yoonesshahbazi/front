@@ -2402,6 +2402,10 @@ button.store-chip:hover {
   width: 100%;
 }
 
+.blog-voice audio + audio {
+  margin-top: 0.55rem;
+}
+
 .blog-voice-chip {
   display: inline-block;
   margin-inline-start: 0.4rem;

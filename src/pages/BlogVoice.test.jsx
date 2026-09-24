@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { splitVoiceUrls } from '../utils/blogVoice';
 
 const postSrc = readFileSync(
   join(dirname(fileURLToPath(import.meta.url)), 'BlogPost.jsx'),
@@ -18,8 +19,16 @@ describe('blog voice surfaces', () => {
     expect(postSrc).toContain('post.voiceUrl');
     expect(postSrc).toContain('data-testid="blog-voice"');
     expect(postSrc).toContain('<audio');
-    expect(postSrc).toContain('resolveMediaUrl(post.voiceUrl)');
+    expect(postSrc).toContain('splitVoiceUrls');
+    expect(postSrc).toContain('resolveMediaUrl(src)');
     expect(listSrc).toContain('blog-voice-chip');
     expect(listSrc).toContain('وویس');
+  });
+
+  it('splits zip-extracted voice paths for multiple players', () => {
+    expect(splitVoiceUrls('/media/voice/a.mp3\n/media/voice/b.m4a')).toEqual([
+      '/media/voice/a.mp3',
+      '/media/voice/b.m4a',
+    ]);
   });
 });

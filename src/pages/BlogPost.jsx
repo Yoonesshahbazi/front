@@ -8,6 +8,7 @@ import { sanitizeHtml } from '../utils/sanitizeHtml';
 import Seo, { absoluteAssetUrl } from '../components/Seo';
 import JsonLd from '../components/JsonLd';
 import { resolveMediaUrl } from '../utils/media';
+import { splitVoiceUrls } from '../utils/blogVoice';
 import {
   extractGameLinksFromHtml,
   isOriginalBlogSource,
@@ -124,6 +125,7 @@ export default function BlogPost() {
   const indexable = isIndexableBlogPost(post);
   const sourceLabel =
     post.siteNameFa || post.siteName || (original ? 'کورمگا' : 'سایت معتبر');
+  const voiceSrcs = splitVoiceUrls(post.voiceUrl);
 
   return (
     <article className="page blog-detail-page zoomg-article">
@@ -188,16 +190,19 @@ export default function BlogPost() {
         <BlogCover src={post.coverImage} variant="detail" priority />
       </figure>
 
-      {post.voiceUrl ? (
+      {voiceSrcs.length ? (
         <div className="blog-voice" data-testid="blog-voice">
           <p className="blog-voice-label">وویس این مطلب</p>
-          <audio
-            controls
-            preload="metadata"
-            src={resolveMediaUrl(post.voiceUrl)}
-          >
-            مرورگر شما پخش صدا را پشتیبانی نمی‌کند.
-          </audio>
+          {voiceSrcs.map((src) => (
+            <audio
+              key={src}
+              controls
+              preload="metadata"
+              src={resolveMediaUrl(src)}
+            >
+              مرورگر شما پخش صدا را پشتیبانی نمی‌کند.
+            </audio>
+          ))}
         </div>
       ) : null}
 
