@@ -11,6 +11,8 @@ export const GTA6_WEAPONS_NPC_SLUG = 'خبر-gta-6-اسلحه-npc';
 export const GTA6_UNLOCK_TIMES_SLUG =
   'خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست';
 export const GTA6_HEAT_SLUG = 'خبر-gta-6-heat-پلیس';
+export const GTA6_MIAMI_SIGN_SLUG = 'خبر-gta-6-تابلو-vice-city-میامی';
+export const GTA6_ALBUM_SLUG = 'خبر-gta-6-آلبوم-the-album';
 export const FC27_EARLY_ACCESS_SLUG = 'خبر-fc-27-ارلی-اکسس-امتیاز';
 export const FC27_LITE_SLUG = 'خبر-fc-27-lite-رایگان';
 export const DUNE_SOLO_SLUG = 'خبر-dune-awakening-تک-نفره';
@@ -32,6 +34,8 @@ export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
   GTA6_WEAPONS_NPC_SLUG,
   GTA6_UNLOCK_TIMES_SLUG,
   GTA6_HEAT_SLUG,
+  GTA6_MIAMI_SIGN_SLUG,
+  GTA6_ALBUM_SLUG,
   FC27_EARLY_ACCESS_SLUG,
   FC27_LITE_SLUG,
   DUNE_SOLO_SLUG,
@@ -71,6 +75,8 @@ export const SEO_BLOG_SLUGS = new Set([
   GTA6_WEAPONS_NPC_SLUG,
   GTA6_UNLOCK_TIMES_SLUG,
   GTA6_HEAT_SLUG,
+  GTA6_MIAMI_SIGN_SLUG,
+  GTA6_ALBUM_SLUG,
   FC27_EARLY_ACCESS_SLUG,
   FC27_LITE_SLUG,
   DUNE_SOLO_SLUG,

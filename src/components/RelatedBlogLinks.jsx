@@ -155,6 +155,16 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
                 </Link>
               </li>
               <li>
+                <Link to="/blog/خبر-gta-6-آلبوم-the-album">
+                  لیست آهنگ شب Vice City
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/خبر-gta-6-تابلو-vice-city-میامی">
+                  تابلوی Vice City روی سقف میامی
+                </Link>
+              </li>
+              <li>
                 <Link to="/blog/خبر-gta-6-heat-پلیس">
                   بعد از فرار؛ پلیس ولت نمی‌کنه
                 </Link>

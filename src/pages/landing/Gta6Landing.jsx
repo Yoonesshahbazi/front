@@ -92,6 +92,25 @@ const TRAILERS = [
 
 const HOT_NEWS = [
   {
+    title: 'هفتاد و هشت آهنگ شب Vice City برای GTA 6',
+    body: 'Hot Together و Love Is a Long Road را تریلر پخش کرده. بقیهٔ این ۷۸ تا برای شب نئون است، نه فهرست رسمی رادیو.',
+    to: '/blog/خبر-gta-6-آلبوم-the-album',
+    cta: 'لیست آهنگ‌ها',
+    image: '/blog-media/gta6-the-album-cover.webp',
+    imageAlt: 'کاور Grand Theft Auto VI: The Album؛ لوسیا و جیسون، فلامینگو و صفحهٔ صورتی',
+    kicker: 'خبر داغ',
+    featured: true,
+  },
+  {
+    title: 'تابلوی Vice City رفت روی سقف سالن Heat میامی',
+    body: 'میامی-دید با راکستار قرارداد ۹۷۵ هزار دلاری بسته. ۲۲ سپتامبر هلیکوپتر حروف Welcome to Vice City را روی Kaseya Center گذاشت.',
+    to: '/blog/خبر-gta-6-تابلو-vice-city-میامی',
+    cta: 'خبر تابلوی میامی',
+    image: '/blog-media/gta6-miami-vice-city-sign.webp',
+    imageAlt: 'هلیکوپتر حروف Welcome to Vice City را روی سقف Kaseya Center می‌گذارد',
+    kicker: 'خبر داغ',
+  },
+  {
     title: 'بعد از فرار تموم نمی‌شه؛ پلیس ولت نمی‌کنه',
     body: 'Nelson به فامیتسو گفته تعقیب که قطع شد Heat می‌مونه. لباس عوض کنی یا اسلحه بیندازی، سوءظن پایین می‌آد.',
     to: '/blog/خبر-gta-6-heat-پلیس',
@@ -99,7 +118,6 @@ const HOT_NEWS = [
     image: '/blog-media/gta6-heat-cover.webp',
     imageAlt: 'لوسیا و جیسون با لباس مشکی وسط خزانه؛ پول در هوا',
     kicker: 'خبر داغ',
-    featured: true,
   },
   {
     title: 'ساعت لانچ GTA 6 دور دنیا یکی نیست',
@@ -526,7 +544,7 @@ export default function Gta6Landing() {
             <GuideArt
               src={featured.image}
               alt={featured.imageAlt}
-              caption="اسلحه و واکنش مردم — تصویر جلد خبر"
+              caption={featured.imageAlt}
             />
             <div>
               <p className="gta6-news-kicker">{featured.kicker}</p>

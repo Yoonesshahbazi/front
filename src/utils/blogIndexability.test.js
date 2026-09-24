@@ -171,6 +171,20 @@ describe('blogIndexability', () => {
         isPublished: true,
       }),
     ).toBe(true);
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has('خبر-gta-6-تابلو-vice-city-میامی')).toBe(
+      true,
+    );
+    expect(SEO_BLOG_SLUGS.has('خبر-gta-6-تابلو-vice-city-میامی')).toBe(true);
+    expect(SEO_BUYING_GUIDE_SLUGS.has('خبر-gta-6-تابلو-vice-city-میامی')).toBe(
+      false,
+    );
+    expect(hasWeakBlogSlug('خبر-gta-6-تابلو-vice-city-میامی')).toBe(false);
+    expect(isGta6OriginalNewsSlug('خبر-gta-6-تابلو-vice-city-میامی')).toBe(true);
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has('خبر-gta-6-آلبوم-the-album')).toBe(true);
+    expect(SEO_BLOG_SLUGS.has('خبر-gta-6-آلبوم-the-album')).toBe(true);
+    expect(SEO_BUYING_GUIDE_SLUGS.has('خبر-gta-6-آلبوم-the-album')).toBe(false);
+    expect(hasWeakBlogSlug('خبر-gta-6-آلبوم-the-album')).toBe(false);
+    expect(isGta6OriginalNewsSlug('خبر-gta-6-آلبوم-the-album')).toBe(true);
     expect(SEO_NEWS_ORIGINAL_SLUGS.has('خبر-fc-27-ارلی-اکسس-امتیاز')).toBe(true);
     expect(SEO_BLOG_SLUGS.has('خبر-fc-27-ارلی-اکسس-امتیاز')).toBe(true);
     expect(SEO_BUYING_GUIDE_SLUGS.has('خبر-fc-27-ارلی-اکسس-امتیاز')).toBe(false);

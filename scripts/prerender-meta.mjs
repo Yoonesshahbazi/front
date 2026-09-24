@@ -247,6 +247,8 @@ const STATIC = [
       { href: '/blog/خبر-gta-6-اسلحه-npc', label: 'اسلحه و واکنش مردم در GTA 6' },
       { href: '/blog/خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست', label: 'ساعت لانچ GTA 6 دور دنیا یکی نیست' },
       { href: '/blog/خبر-gta-6-heat-پلیس', label: 'بعد از فرار تموم نمی‌شه؛ پلیس ولت نمی‌کنه' },
+      { href: '/blog/خبر-gta-6-تابلو-vice-city-میامی', label: 'تابلوی Vice City رفت روی سقف سالن Heat میامی' },
+      { href: '/blog/خبر-gta-6-آلبوم-the-album', label: 'هفتاد و هشت آهنگ شب Vice City برای GTA 6' },
       { href: '/blog/khabar-gta-6-gameplay-netflix', label: 'نقد و بررسی جی‌تی‌ای ۶' },
       { href: '/blog/khabar-gta-6-cyberleek-lik-rockstar', label: 'خبر لیک سایبرلیک GTA 6' },
       { href: '/blog/khabar-gta-6-merkhasi-artesh-amerika', label: 'خبر مرخصی جی‌تی‌ای ۶ ارتش آمریکا' },
@@ -438,6 +440,61 @@ const STATIC = [
       {
         q: 'بعد از فرار از پلیس، کار تمام است؟',
         a: 'خیر؛ نلسون گفته تعقیب قطع می‌شود ولی Heat می‌ماند تا از منطقه بزنی بیرون، لباس عوض کنی، یا اسلحهٔ گزارش‌شده را بیندازی.',
+      },
+    ],
+  },
+  {
+    path: '/blog/خبر-gta-6-تابلو-vice-city-میامی',
+    title: 'تابلوی Vice City رفت روی سقف سالن Heat میامی | Coremega',
+    description:
+      'میامی-دید با راکستار قرارداد ۹۷۵ هزار دلاری بسته و ۲۲ سپتامبر تابلوی Welcome to Vice City را با هلیکوپتر روی Kaseya Center گذاشته.',
+    h1: 'تابلوی Vice City رفت روی سقف سالن Heat میامی',
+    image: `${SITE}/blog-media/gta6-miami-vice-city-sign.webp`,
+    paragraphs: [
+      'میامی هرالد نوشته شهرستان Miami-Dade با راکستار قرارداد ۹۷۵ هزار دلاری بسته و ۲۲ سپتامبر هلیکوپتر حروف Welcome to Vice City را روی سقف Kaseya Center گذاشته.',
+      'شهردار قرارداد را ۱۰ سپتامبر امضا کرده. کمیسر و کلانتر گفته‌اند شهرستان نباید از بازی‌ای که خشونت به پلیس را نشان می‌دهد پول دربیاورد.',
+      'گیت فرودگاه و دریچهٔ خیابان فقط پیشنهاد ارائه بوده. فوربس نوشته فرودگاه رد شده؛ هرالد این رد را در گزارش قرارداد نیاورده.',
+    ],
+    links: [
+      { href: '/landing/gta6', label: 'خوشه اصلی جی‌تی‌ای ۶' },
+      { href: '/game/ps-gta6', label: 'جدول قیمت GTA 6' },
+      { href: '/blog/خبر-gta-6-heat-پلیس', label: 'بعد از فرار تموم نمی‌شه؛ پلیس ولت نمی‌کنه' },
+    ],
+    faq: [
+      {
+        q: 'تابلوی Welcome to Vice City واقعاً نصب شده؟',
+        a: 'آره؛ میامی هرالد نوشته ۲۲ سپتامبر ۲۰۲۶ هلیکوپتر حروف را روی سقف Kaseya Center گذاشته.',
+      },
+      {
+        q: 'فرودگاه میامی هم تابلو خورده؟',
+        a: 'خیر؛ گیت فرودگاه و دریچهٔ خیابان فقط تو ارائهٔ دفتر شهردار بوده.',
+      },
+    ],
+  },
+  {
+    path: '/blog/خبر-gta-6-آلبوم-the-album',
+    title: 'هفتاد و هشت آهنگ شب Vice City برای GTA 6 | Coremega',
+    description:
+      'Hot Together و Love Is a Long Road را تریلر پخش کرده. بقیهٔ این ۷۸ تا لیست شنیدنی شب نئون است، نه فهرست رسمی رادیو.',
+    h1: 'هفتاد و هشت آهنگ شب Vice City برای GTA 6',
+    image: `${SITE}/blog-media/gta6-the-album-cover.webp`,
+    paragraphs: [
+      'دو تای اول را تریلر GTA 6 پخش کرده: Hot Together از The Pointer Sisters و Love Is a Long Road از Tom Petty. کاور مال آلبوم رسمی است؛ این اسم‌ها فهرست آن آلبوم نیستند.',
+      'هفتاد و هشت اسم به همین ترتیب آمده، از Dead to Me تا HUSTLER FREESTYLE 1. راکستار این لیست را به‌عنوان رادیو بازی نداده.',
+    ],
+    links: [
+      { href: '/landing/gta6', label: 'خوشه اصلی جی‌تی‌ای ۶' },
+      { href: '/game/ps-gta6', label: 'جدول قیمت GTA 6' },
+      { href: '/blog/خبر-gta-6-تابلو-vice-city-میامی', label: 'تابلوی Vice City روی سقف میامی' },
+    ],
+    faq: [
+      {
+        q: 'این فهرست رسمی رادیو GTA 6 است؟',
+        a: 'خیر؛ راکستار ایستگاه‌ها را هنوز اسم‌به‌اسم نداده. دو آهنگ اول را تریلر پخش کرده.',
+      },
+      {
+        q: 'Hot Together تو تریلر بوده؟',
+        a: 'آره؛ تریلر دوم GTA 6 با The Pointer Sisters همین آهنگ را پخش کرده.',
       },
     ],
   },

@@ -111,6 +111,14 @@ describe('GTA 6 landing', () => {
       'href',
       '/blog/خبر-gta6-ساعت-باز-شدن-gta-6-دور-دنیا-یکی-نیست',
     );
+    expect(screen.getByRole('link', { name: /لیست آهنگ‌ها/ })).toHaveAttribute(
+      'href',
+      '/blog/خبر-gta-6-آلبوم-the-album',
+    );
+    expect(screen.getByRole('link', { name: /خبر تابلوی میامی/ })).toHaveAttribute(
+      'href',
+      '/blog/خبر-gta-6-تابلو-vice-city-میامی',
+    );
     expect(screen.getByRole('link', { name: /خبر Heat/ })).toHaveAttribute(
       'href',
       '/blog/خبر-gta-6-heat-پلیس',
