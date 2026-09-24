@@ -102,6 +102,15 @@ const HOT_NEWS = [
     featured: true,
   },
   {
+    title: 'پوستر GTA 6 رفت روی دیوار فروشگاه بریتانیا',
+    body: 'RockstarINTEL نوشته ۲۳ سپتامبر پوستر A1 در فروشگاه‌هایی مثل Smyths دیده شده. ۶۷٫۹۹ پوند مال همان قفسه است.',
+    to: '/blog/خبر-gta-6-پوستر-فروشگاه',
+    cta: 'خبر پوستر فروشگاه',
+    image: '/blog-media/gta6-retail-case.webp',
+    imageAlt: 'جعبهٔ فیزیکی PS5 از جلو و پشت؛ ۱۹ نوامبر ۲۰۲۶ و PEGI 18 موقت',
+    kicker: 'خبر داغ',
+  },
+  {
     title: 'تابلوی Vice City رفت روی سقف سالن Heat میامی',
     body: 'میامی-دید با راکستار قرارداد ۹۷۵ هزار دلاری بسته. ۲۲ سپتامبر هلیکوپتر حروف Welcome to Vice City را روی Kaseya Center گذاشت.',
     to: '/blog/خبر-gta-6-تابلو-vice-city-میامی',

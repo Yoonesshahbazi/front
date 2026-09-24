@@ -52,6 +52,9 @@ describe('RelatedBlogLinks', () => {
       screen.getByRole('link', { name: 'لیست آهنگ GTA 6' }),
     ).toHaveAttribute('href', '/blog/خبر-gta-6-آلبوم-the-album');
     expect(
+      screen.getByRole('link', { name: 'پوستر GTA 6 روی دیوار فروشگاه' }),
+    ).toHaveAttribute('href', '/blog/خبر-gta-6-پوستر-فروشگاه');
+    expect(
       screen.getByRole('link', { name: 'تابلوی Vice City روی سقف میامی' }),
     ).toHaveAttribute('href', '/blog/خبر-gta-6-تابلو-vice-city-میامی');
     expect(

@@ -160,6 +160,11 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
                 </Link>
               </li>
               <li>
+                <Link to="/blog/خبر-gta-6-پوستر-فروشگاه">
+                  پوستر GTA 6 روی دیوار فروشگاه
+                </Link>
+              </li>
+              <li>
                 <Link to="/blog/خبر-gta-6-تابلو-vice-city-میامی">
                   تابلوی Vice City روی سقف میامی
                 </Link>
