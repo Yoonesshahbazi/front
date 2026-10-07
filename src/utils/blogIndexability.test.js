@@ -425,4 +425,16 @@ describe('blogIndexability', () => {
     for (const slug of gta6) expect(isGta6OriginalNewsSlug(slug)).toBe(true);
     for (const slug of fc27) expect(isGta6OriginalNewsSlug(slug)).toBe(false);
   });
+
+  it('indexes the Aion 2 launch story without treating it as a buying guide', () => {
+    const slug = 'خبر-aion-2-رایگان-استیم';
+    expect(SEO_NEWS_ORIGINAL_SLUGS.has(slug)).toBe(true);
+    expect(SEO_BLOG_SLUGS.has(slug)).toBe(true);
+    expect(SEO_BUYING_GUIDE_SLUGS.has(slug)).toBe(false);
+    expect(isGta6OriginalNewsSlug(slug)).toBe(false);
+    expect(isIndexableBlogPost({ slug, isPublished: true, isIndexable: false })).toBe(
+      true,
+    );
+    expect(shouldIncludeBlogInSitemap({ slug, isPublished: true })).toBe(true);
+  });
 });

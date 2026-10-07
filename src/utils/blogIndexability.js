@@ -26,6 +26,7 @@ export const DAWNWALKER_MILLION_SLUG =
   'خبر-the-blood-of-dawnwalker-dawnwalker-یک-میلیون-فروخت-استودیو-نویسنده-میخواد';
 export const BF6_RAPID_ROYALE_SLUG =
   'خبر-مود-تازه-battlefield-6-شبیه-بتلرویال-سریع-وارزون-است';
+export const AION2_LAUNCH_SLUG = 'خبر-aion-2-رایگان-استیم';
 
 export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
   'khabar-gta-6-gameplay-netflix',
@@ -56,6 +57,7 @@ export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
   'khabar-dawnwalker-infamy-ahkam',
   DAWNWALKER_MILLION_SLUG,
   BF6_RAPID_ROYALE_SLUG,
+  AION2_LAUNCH_SLUG,
 ]);
 
 export function isGta6OriginalNewsSlug(slug) {
@@ -103,6 +105,7 @@ export const SEO_BLOG_SLUGS = new Set([
   'khabar-dawnwalker-infamy-ahkam',
   DAWNWALKER_MILLION_SLUG,
   BF6_RAPID_ROYALE_SLUG,
+  AION2_LAUNCH_SLUG,
   'gheymat-account-fc-27',
   'gheymat-account-black-ops-7',
   'gheymat-account-battlefield-6',
