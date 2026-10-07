@@ -48,6 +48,18 @@ const KEYWORD_CARDS = [
     cta: 'خبر Lite',
   },
   {
+    title: 'امتیاز متاکریتیک و نقد کاربرها',
+    body: 'متاکریتیک ۷۵ داده؛ نمرهٔ کاربر ۲٫۳. The Grounds و مونتایزیشن بحث اصلی نقدهاست.',
+    to: '/blog/خبر-fc-27-امتیاز-متاکریتیک-نقد',
+    cta: 'خبر امتیاز',
+  },
+  {
+    title: 'آپدیت v1.0.4 و فصل دوم',
+    body: '۷ اکتبر بدون تغییر بالانس اومد. فصل اول ۲۲ اکتبر تموم می‌شه و فصل دوم تا ۳ دسامبر می‌آد.',
+    to: '/blog/خبر-fc-27-آپدیت-v1-0-4-فصل-دوم',
+    cta: 'خبر آپدیت',
+  },
+  {
     title: 'ارلی‌اکسس و رای امتیاز',
     body: '۱۸ سپتامبر ارلی‌اکسس Ultimate، ۲۵ سپتامبر لانچ. رای Destined for Glory تا ۱۰ سپتامبر.',
     to: '/blog/خبر-fc-27-ارلی-اکسس-امتیاز',
@@ -193,6 +205,14 @@ export default function Fc27Guide() {
           <Link to="/blog/خبر-fc-27-lite-رایگان" className="link-accent">
             خبر FC 27 Lite
           </Link>
+          ؛ امتیاز و نقدها در{' '}
+          <Link to="/blog/خبر-fc-27-امتیاز-متاکریتیک-نقد" className="link-accent">
+            خبر متاکریتیک FC 27
+          </Link>
+          ؛ آپدیت و فصل دوم در{' '}
+          <Link to="/blog/خبر-fc-27-آپدیت-v1-0-4-فصل-دوم" className="link-accent">
+            خبر آپدیت v1.0.4
+          </Link>
           ؛ ادیشن و ظرفیت در{' '}
           <Link to="/blog/gheymat-account-fc-27" className="link-accent">
             مقاله قیمت و ظرفیت FC 27
@@ -207,6 +227,16 @@ export default function Fc27Guide() {
           <li>
             <Link to="/blog/خبر-fc-27-ارلی-اکسس-امتیاز" className="link-accent">
               ارلی‌اکسس ۱۸ سپتامبر و رای امتیاز فیفا ۲۷
+            </Link>
+          </li>
+          <li>
+            <Link to="/blog/خبر-fc-27-امتیاز-متاکریتیک-نقد" className="link-accent">
+              نمرهٔ متاکریتیک و نقد کاربرها
+            </Link>
+          </li>
+          <li>
+            <Link to="/blog/خبر-fc-27-آپدیت-v1-0-4-فصل-دوم" className="link-accent">
+              آپدیت v1.0.4 و شروع فصل دوم
             </Link>
           </li>
           <li>

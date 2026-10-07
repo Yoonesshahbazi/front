@@ -41,17 +41,40 @@ describe('FC 27 SEO hub = game price table', () => {
     );
   });
 
+  it('surfaces the October FC 27 news on the guide and related links', () => {
+    const guide = readFileSync(join(root, 'src/pages/guides/Fc27Guide.jsx'), 'utf8');
+    const related = readFileSync(
+      join(root, 'src/components/RelatedBlogLinks.jsx'),
+      'utf8',
+    );
+    for (const slug of [
+      'خبر-fc-27-امتیاز-متاکریتیک-نقد',
+      'خبر-fc-27-آپدیت-v1-0-4-فصل-دوم',
+    ]) {
+      expect(guide).toContain(`/blog/${slug}`);
+      expect(related).toContain(`/blog/${slug}`);
+    }
+  });
+
   it('keeps FC 27 early-access news in prerender and sitemap', () => {
     const prerender = readFileSync(join(root, 'scripts/prerender-meta.mjs'), 'utf8');
     const sitemapXml = readFileSync(join(root, 'public/sitemap.xml'), 'utf8');
     expect(prerender).toContain("path: '/blog/خبر-fc-27-ارلی-اکسس-امتیاز'");
     expect(prerender).toContain("path: '/blog/خبر-fc-27-lite-رایگان'");
+    expect(prerender).toContain("path: '/blog/خبر-fc-27-امتیاز-متاکریتیک-نقد'");
+    expect(prerender).toContain("path: '/blog/خبر-fc-27-آپدیت-v1-0-4-فصل-دوم'");
     expect(prerender).toContain("path: '/guides/fc-27'");
     expect(sitemapXml).toContain(
       'https://coremega.ir/blog/خبر-fc-27-ارلی-اکسس-امتیاز',
     );
     expect(sitemapXml).toContain(
       'https://coremega.ir/blog/خبر-fc-27-lite-رایگان',
+    );
+    expect(sitemapXml).toContain(
+      'https://coremega.ir/blog/خبر-fc-27-امتیاز-متاکریتیک-نقد',
+    );
+    expect(sitemapXml).toContain(
+      'https://coremega.ir/blog/خبر-fc-27-آپدیت-v1-0-4-فصل-دوم',
     );
   });
 });

@@ -401,4 +401,28 @@ describe('blogIndexability', () => {
       }),
     ).toBe(false);
   });
+
+  it('indexes the October GTA 6 and FC 27 original news', () => {
+    const gta6 = [
+      'خبر-gta-6-پیش-لود-قیمت-کد-داخل-جعبه',
+      'خبر-gta-6-pc-استریم-انحصاری-نیست',
+      'خبر-gta-6-مصاحبه-love-جیسون-لوسیا',
+    ];
+    const fc27 = [
+      'خبر-fc-27-امتیاز-متاکریتیک-نقد',
+      'خبر-fc-27-آپدیت-v1-0-4-فصل-دوم',
+    ];
+    for (const slug of [...gta6, ...fc27]) {
+      expect(SEO_NEWS_ORIGINAL_SLUGS.has(slug)).toBe(true);
+      expect(SEO_BLOG_SLUGS.has(slug)).toBe(true);
+      expect(SEO_BUYING_GUIDE_SLUGS.has(slug)).toBe(false);
+      expect(hasWeakBlogSlug(slug)).toBe(false);
+      expect(
+        isIndexableBlogPost({ slug, isPublished: true, isIndexable: false }),
+      ).toBe(true);
+      expect(shouldIncludeBlogInSitemap({ slug, isPublished: true })).toBe(true);
+    }
+    for (const slug of gta6) expect(isGta6OriginalNewsSlug(slug)).toBe(true);
+    for (const slug of fc27) expect(isGta6OriginalNewsSlug(slug)).toBe(false);
+  });
 });

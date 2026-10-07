@@ -49,6 +49,9 @@ describe('GTA 6 landing SEO crawl targets', () => {
     expect(block).toContain('/blog/خبر-gta-6-تابلو-vice-city-میامی');
     expect(block).toContain('/blog/خبر-gta-6-آلبوم-the-album');
     expect(block).toContain('/blog/خبر-gta-6-پوستر-فروشگاه');
+    expect(block).toContain('/blog/خبر-gta-6-پیش-لود-قیمت-کد-داخل-جعبه');
+    expect(block).toContain('/blog/خبر-gta-6-pc-استریم-انحصاری-نیست');
+    expect(block).toContain('/blog/خبر-gta-6-مصاحبه-love-جیسون-لوسیا');
     expect(block).toContain('/blog/khabar-gta-6-gameplay-netflix');
     expect(block).toContain('نقد و بررسی جی‌تی‌ای ۶');
     expect(block).not.toContain('/blog/khabar-gta-6-netflix-saat-iran');
@@ -73,6 +76,9 @@ describe('GTA 6 landing SEO crawl targets', () => {
     expect(prerender).toContain("path: '/blog/خبر-gta-6-تابلو-vice-city-میامی'");
     expect(prerender).toContain("path: '/blog/خبر-gta-6-آلبوم-the-album'");
     expect(prerender).toContain("path: '/blog/خبر-gta-6-پوستر-فروشگاه'");
+    expect(prerender).toContain("path: '/blog/خبر-gta-6-پیش-لود-قیمت-کد-داخل-جعبه'");
+    expect(prerender).toContain("path: '/blog/خبر-gta-6-pc-استریم-انحصاری-نیست'");
+    expect(prerender).toContain("path: '/blog/خبر-gta-6-مصاحبه-love-جیسون-لوسیا'");
     expect(sitemap).toContain('https://coremega.ir/blog/khabar-gta-6-gameplay-netflix');
     expect(sitemap).toContain('https://coremega.ir/blog/khabar-gta-6-faaliat-janebi');
     expect(sitemap).toContain(
@@ -92,8 +98,33 @@ describe('GTA 6 landing SEO crawl targets', () => {
     expect(sitemap).toContain(
       'https://coremega.ir/blog/خبر-gta-6-پوستر-فروشگاه',
     );
+    expect(sitemap).toContain(
+      'https://coremega.ir/blog/خبر-gta-6-پیش-لود-قیمت-کد-داخل-جعبه',
+    );
+    expect(sitemap).toContain(
+      'https://coremega.ir/blog/خبر-gta-6-pc-استریم-انحصاری-نیست',
+    );
+    expect(sitemap).toContain(
+      'https://coremega.ir/blog/خبر-gta-6-مصاحبه-love-جیسون-لوسیا',
+    );
     expect(indexability).toContain("'khabar-gta-6-gameplay-netflix'");
     expect(indexability).toContain("'khabar-gta-6-faaliat-janebi'");
+  });
+
+  it('surfaces the October GTA 6 news on the landing and related links', () => {
+    const landing = readFileSync(join(root, 'src/pages/landing/Gta6Landing.jsx'), 'utf8');
+    const related = readFileSync(
+      join(root, 'src/components/RelatedBlogLinks.jsx'),
+      'utf8',
+    );
+    for (const slug of [
+      'خبر-gta-6-پیش-لود-قیمت-کد-داخل-جعبه',
+      'خبر-gta-6-pc-استریم-انحصاری-نیست',
+      'خبر-gta-6-مصاحبه-love-جیسون-لوسیا',
+    ]) {
+      expect(landing).toContain(`/blog/${slug}`);
+      expect(related).toContain(`/blog/${slug}`);
+    }
   });
 
   it('301s /guides/gta-6 aliases to /landing/gta6', () => {

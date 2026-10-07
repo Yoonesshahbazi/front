@@ -92,6 +92,34 @@ const TRAILERS = [
 
 const HOT_NEWS = [
   {
+    title: 'راکستار از Jason و Lucia گفت؛ رؤیای آمریکایی‌شون کوچیکه',
+    body: 'مصاحبهٔ LOVE Magazine با نویسنده‌های راکستار: Lucia موتور رابطه است، Jason ترمز، و Raul مربی‌شونه.',
+    to: '/blog/خبر-gta-6-مصاحبه-love-جیسون-لوسیا',
+    cta: 'خبر LOVE Magazine',
+    image: '/blog-media/gta6-jason-lucia-sunset.webp',
+    imageAlt: 'Jason و Lucia در غروب؛ اسکرین‌شات رسمی GTA 6',
+    kicker: 'خبر داغ',
+    featured: true,
+  },
+  {
+    title: 'GTA 6 روی PC نمیاد؛ استریم Xbox هم انحصاری نیست',
+    body: 'Matthew Ball از Xbox گفته بازی استریم انحصاری نمی‌گیره و روی PC هم استریم نمی‌شه. راکستار برای PC تاریخی نداده.',
+    to: '/blog/خبر-gta-6-pc-استریم-انحصاری-نیست',
+    cta: 'خبر PC و استریم',
+    image: '/blog-media/gta6-jason-lucia-chase.webp',
+    imageAlt: 'Jason و Lucia وسط تعقیب پلیس در GTA 6',
+    kicker: 'خبر داغ',
+  },
+  {
+    title: 'GTA 6: پیش‌لود ۱۲ نوامبر، قیمت ۷۹٫۹۹ دلار، کد داخل جعبه',
+    body: 'عرضه ۱۹ نوامبر، پیش‌لود از ۱۲ نوامبر. Standard ۷۹٫۹۹ و Ultimate ۹۹٫۹۹ دلار. جعبهٔ فیزیکی فقط کد دانلوده.',
+    to: '/blog/خبر-gta-6-پیش-لود-قیمت-کد-داخل-جعبه',
+    cta: 'خبر پیش‌لود و قیمت',
+    image: '/blog-media/gta6-official-cover.webp',
+    imageAlt: 'کاور رسمی هنری GTA 6 با Jason و Lucia',
+    kicker: 'خبر داغ',
+  },
+  {
     title: 'لیست آهنگ GTA 6؛ پخش آهنگ GTA 6 این‌جاست',
     body: 'اسم‌ها همین‌جاست و پخش از تلگرام کورمگا است. فایل دانلود این صفحه نیست.',
     to: '/blog/خبر-gta-6-آلبوم-the-album',
@@ -99,7 +127,6 @@ const HOT_NEWS = [
     image: '/blog-media/gta6-the-album-cover.webp',
     imageAlt: 'کاور Grand Theft Auto VI: The Album؛ لوسیا و جیسون، فلامینگو و صفحهٔ صورتی',
     kicker: 'خبر داغ',
-    featured: true,
   },
   {
     title: 'پوستر GTA 6 رفت روی دیوار فروشگاه بریتانیا',

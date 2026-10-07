@@ -14,8 +14,13 @@ export const GTA6_HEAT_SLUG = 'خبر-gta-6-heat-پلیس';
 export const GTA6_MIAMI_SIGN_SLUG = 'خبر-gta-6-تابلو-vice-city-میامی';
 export const GTA6_ALBUM_SLUG = 'خبر-gta-6-آلبوم-the-album';
 export const GTA6_POSTER_SLUG = 'خبر-gta-6-پوستر-فروشگاه';
+export const GTA6_PRELOAD_PRICE_SLUG = 'خبر-gta-6-پیش-لود-قیمت-کد-داخل-جعبه';
+export const GTA6_PC_STREAM_SLUG = 'خبر-gta-6-pc-استریم-انحصاری-نیست';
+export const GTA6_LOVE_MAGAZINE_SLUG = 'خبر-gta-6-مصاحبه-love-جیسون-لوسیا';
 export const FC27_EARLY_ACCESS_SLUG = 'خبر-fc-27-ارلی-اکسس-امتیاز';
 export const FC27_LITE_SLUG = 'خبر-fc-27-lite-رایگان';
+export const FC27_REVIEWS_SLUG = 'خبر-fc-27-امتیاز-متاکریتیک-نقد';
+export const FC27_UPDATE_SLUG = 'خبر-fc-27-آپدیت-v1-0-4-فصل-دوم';
 export const DUNE_SOLO_SLUG = 'خبر-dune-awakening-تک-نفره';
 export const DAWNWALKER_MILLION_SLUG =
   'خبر-the-blood-of-dawnwalker-dawnwalker-یک-میلیون-فروخت-استودیو-نویسنده-میخواد';
@@ -38,8 +43,13 @@ export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
   GTA6_MIAMI_SIGN_SLUG,
   GTA6_ALBUM_SLUG,
   GTA6_POSTER_SLUG,
+  GTA6_PRELOAD_PRICE_SLUG,
+  GTA6_PC_STREAM_SLUG,
+  GTA6_LOVE_MAGAZINE_SLUG,
   FC27_EARLY_ACCESS_SLUG,
   FC27_LITE_SLUG,
+  FC27_REVIEWS_SLUG,
+  FC27_UPDATE_SLUG,
   DUNE_SOLO_SLUG,
   'barrasi-the-blood-of-dawnwalker',
   'khabar-dawnwalker-boss-dadgah',
@@ -80,8 +90,13 @@ export const SEO_BLOG_SLUGS = new Set([
   GTA6_MIAMI_SIGN_SLUG,
   GTA6_ALBUM_SLUG,
   GTA6_POSTER_SLUG,
+  GTA6_PRELOAD_PRICE_SLUG,
+  GTA6_PC_STREAM_SLUG,
+  GTA6_LOVE_MAGAZINE_SLUG,
   FC27_EARLY_ACCESS_SLUG,
   FC27_LITE_SLUG,
+  FC27_REVIEWS_SLUG,
+  FC27_UPDATE_SLUG,
   DUNE_SOLO_SLUG,
   'barrasi-the-blood-of-dawnwalker',
   'khabar-dawnwalker-boss-dadgah',

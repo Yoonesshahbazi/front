@@ -63,6 +63,14 @@ describe('Fc27Guide landing', () => {
       'href',
       '/blog/خبر-fc-27-lite-رایگان',
     );
+    expect(screen.getByRole('link', { name: 'خبر امتیاز' })).toHaveAttribute(
+      'href',
+      '/blog/خبر-fc-27-امتیاز-متاکریتیک-نقد',
+    );
+    expect(screen.getByRole('link', { name: 'خبر آپدیت' })).toHaveAttribute(
+      'href',
+      '/blog/خبر-fc-27-آپدیت-v1-0-4-فصل-دوم',
+    );
     expect(screen.getAllByText(/FIFA 27/).length).toBeGreaterThan(0);
   });
 

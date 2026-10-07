@@ -55,6 +55,19 @@ describe('RelatedBlogLinks', () => {
       screen.getByRole('link', { name: 'پوستر GTA 6 روی دیوار فروشگاه' }),
     ).toHaveAttribute('href', '/blog/خبر-gta-6-پوستر-فروشگاه');
     expect(
+      screen.getByRole('link', { name: 'پیش‌لود ۱۲ نوامبر، قیمت و کد داخل جعبه' }),
+    ).toHaveAttribute('href', '/blog/خبر-gta-6-پیش-لود-قیمت-کد-داخل-جعبه');
+    expect(
+      screen.getByRole('link', {
+        name: 'GTA 6 روی PC نمیاد؛ استریم Xbox انحصاری نیست',
+      }),
+    ).toHaveAttribute('href', '/blog/خبر-gta-6-pc-استریم-انحصاری-نیست');
+    expect(
+      screen.getByRole('link', {
+        name: 'راکستار از Jason و Lucia گفت؛ LOVE Magazine',
+      }),
+    ).toHaveAttribute('href', '/blog/خبر-gta-6-مصاحبه-love-جیسون-لوسیا');
+    expect(
       screen.getByRole('link', { name: 'تابلوی Vice City روی سقف میامی' }),
     ).toHaveAttribute('href', '/blog/خبر-gta-6-تابلو-vice-city-میامی');
     expect(
@@ -78,6 +91,14 @@ describe('RelatedBlogLinks', () => {
     expect(
       screen.getByRole('link', { name: 'فیفا ۲۷ Lite رایگان روز لانچ' }),
     ).toHaveAttribute('href', '/blog/خبر-fc-27-lite-رایگان');
+    expect(
+      screen.getByRole('link', {
+        name: 'FC 27 نمرهٔ ۷۵؛ منتقدها راضی، کاربرها نه',
+      }),
+    ).toHaveAttribute('href', '/blog/خبر-fc-27-امتیاز-متاکریتیک-نقد');
+    expect(
+      screen.getByRole('link', { name: 'آپدیت v1.0.4 و فصل دوم ۲۲ اکتبر' }),
+    ).toHaveAttribute('href', '/blog/خبر-fc-27-آپدیت-v1-0-4-فصل-دوم');
     expect(
       screen.getByRole('link', { name: 'راهنمای خرید اکانت FC 27' }),
     ).toHaveAttribute('href', '/blog/gheymat-account-fc-27');

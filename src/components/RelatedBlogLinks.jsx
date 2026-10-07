@@ -165,6 +165,21 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
                 </Link>
               </li>
               <li>
+                <Link to="/blog/خبر-gta-6-پیش-لود-قیمت-کد-داخل-جعبه">
+                  پیش‌لود ۱۲ نوامبر، قیمت و کد داخل جعبه
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/خبر-gta-6-pc-استریم-انحصاری-نیست">
+                  GTA 6 روی PC نمیاد؛ استریم Xbox انحصاری نیست
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/خبر-gta-6-مصاحبه-love-جیسون-لوسیا">
+                  راکستار از Jason و Lucia گفت؛ LOVE Magazine
+                </Link>
+              </li>
+              <li>
                 <Link to="/blog/خبر-gta-6-تابلو-vice-city-میامی">
                   تابلوی Vice City روی سقف میامی
                 </Link>
@@ -197,6 +212,16 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
               <li>
                 <Link to="/blog/خبر-fc-27-lite-رایگان">
                   فیفا ۲۷ Lite رایگان روز لانچ
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/خبر-fc-27-امتیاز-متاکریتیک-نقد">
+                  FC 27 نمرهٔ ۷۵؛ منتقدها راضی، کاربرها نه
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/خبر-fc-27-آپدیت-v1-0-4-فصل-دوم">
+                  آپدیت v1.0.4 و فصل دوم ۲۲ اکتبر
                 </Link>
               </li>
               <li>
