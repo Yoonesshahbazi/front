@@ -584,6 +584,33 @@ const STATIC = [
     ],
   },
   {
+    path: '/blog/خبر-gta-6-تریلر-لانچ',
+    title: 'تریلر لانچ GTA 6 اومد؛ مو بلند Jason و پابند Lucia | Coremega',
+    description:
+      'راکستار ۱۵ اکتبر تریلر لانچ GTA 6 را داد. آهنگ Flower in a Hurricane روی آلبوم رسمی می‌آید و بازی همان ۱۹ نوامبر است.',
+    h1: 'تریلر لانچ GTA 6 اومد؛ مو بلند Jason و پابند Lucia',
+    image: `${SITE}/blog-media/gta6-launch-keyart.webp`,
+    paragraphs: [
+      'راکستار ۱۵ اکتبر ۲۰۲۶ تریلر لانچ GTA 6 را داد. GamesRadar نوشته آهنگ تازه Flower in a Hurricane است و روی آلبوم رسمی می‌آید.',
+      'Jason مو بلند دارد و از خروج از ارتش حرف می‌زند. Lucia پابند الکترونیکی دارد. تریلر روی PS5 ضبط شده و بازی ۱۹ نوامبر روی PS5 و Xbox Series X|S است.',
+    ],
+    links: [
+      { href: '/landing/gta6', label: 'خوشه اصلی جی‌تی‌ای ۶' },
+      { href: '/game/ps-gta6', label: 'جدول قیمت GTA 6' },
+      { href: '/blog/خبر-gta-6-مصاحبه-love-جیسون-لوسیا', label: 'مصاحبهٔ LOVE' },
+    ],
+    faq: [
+      {
+        q: 'تریلر لانچ GTA 6 اومده؟',
+        a: 'آره؛ راکستار ۱۵ اکتبر ۲۰۲۶، ۲۳ مهر، داده.',
+      },
+      {
+        q: 'تاریخ انتشار عوض شد؟',
+        a: 'خیر؛ همان ۱۹ نوامبر ۲۰۲۶ روی PS5 و Xbox Series X|S است.',
+      },
+    ],
+  },
+  {
     path: '/blog/خبر-aion-2-رایگان-استیم',
     title: 'Aion 2 رایگان اومد؛ روز اول بالای ۴۰۰ هزار نفر | Coremega',
     description:

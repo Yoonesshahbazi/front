@@ -17,6 +17,7 @@ export const GTA6_POSTER_SLUG = 'خبر-gta-6-پوستر-فروشگاه';
 export const GTA6_PRELOAD_PRICE_SLUG = 'خبر-gta-6-پیش-لود-قیمت-کد-داخل-جعبه';
 export const GTA6_PC_STREAM_SLUG = 'خبر-gta-6-pc-استریم-انحصاری-نیست';
 export const GTA6_LOVE_MAGAZINE_SLUG = 'خبر-gta-6-مصاحبه-love-جیسون-لوسیا';
+export const GTA6_LAUNCH_TRAILER_SLUG = 'خبر-gta-6-تریلر-لانچ';
 export const FC27_EARLY_ACCESS_SLUG = 'خبر-fc-27-ارلی-اکسس-امتیاز';
 export const FC27_LITE_SLUG = 'خبر-fc-27-lite-رایگان';
 export const FC27_REVIEWS_SLUG = 'خبر-fc-27-امتیاز-متاکریتیک-نقد';
@@ -47,6 +48,7 @@ export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
   GTA6_PRELOAD_PRICE_SLUG,
   GTA6_PC_STREAM_SLUG,
   GTA6_LOVE_MAGAZINE_SLUG,
+  GTA6_LAUNCH_TRAILER_SLUG,
   FC27_EARLY_ACCESS_SLUG,
   FC27_LITE_SLUG,
   FC27_REVIEWS_SLUG,
@@ -95,6 +97,7 @@ export const SEO_BLOG_SLUGS = new Set([
   GTA6_PRELOAD_PRICE_SLUG,
   GTA6_PC_STREAM_SLUG,
   GTA6_LOVE_MAGAZINE_SLUG,
+  GTA6_LAUNCH_TRAILER_SLUG,
   FC27_EARLY_ACCESS_SLUG,
   FC27_LITE_SLUG,
   FC27_REVIEWS_SLUG,
