@@ -7,12 +7,14 @@ import App from './App.jsx';
 import { installPersianNumberDisplay } from './utils/digits';
 import { initSentry } from './utils/sentry';
 import { initAnalytics } from './utils/analytics';
+import { initClarity } from './utils/clarity';
 import { deferUntilIdle } from './utils/deferUntilIdle';
 
-// After first paint: Sentry/gtag parse is the main TBT hit on mobile Lighthouse.
+// After first paint: Sentry/gtag/Clarity parse is the main TBT hit on mobile Lighthouse.
 deferUntilIdle(() => {
   void initSentry('coremega-front');
   initAnalytics();
+  void initClarity();
 });
 
 // Patch Number/Date immediately; DOM walker waits for idle to cut main-thread work.
