@@ -611,6 +611,84 @@ const STATIC = [
     ],
   },
   {
+    path: '/blog/خبر-gta-6-تبلیغ-تلویزیون',
+    title: 'تبلیغ تلویزیونی GTA 6 آمد؛ همان تریلر با فریم اضافه | Coremega',
+    description:
+      'از ۲۰ اکتبر تبلیغ تلویزیونی GTA 6 وسط بازی‌های NBA پخش شد. دو کات از تریلر لانچ است و تاریخ ۱۹ نوامبر سر جاست.',
+    h1: 'تبلیغ تلویزیونی GTA 6 آمد؛ همان تریلر با فریم اضافه',
+    image: `${SITE}/blog-media/gta6-tv-billboard.webp`,
+    paragraphs: [
+      'از ۲۰ اکتبر تبلیغ تلویزیونی GTA 6 وسط بازی‌های NBA پخش شد. Polygon نوشته این همان تریلر لانچ است، در دو کات.',
+      'کات کوتاه صحنه‌های دوش را بریده. کات بلندتر آن‌ها را نگه داشته و لوگوی Xbox ندارد. بازی همان ۱۹ نوامبر است.',
+    ],
+    links: [
+      { href: '/landing/gta6', label: 'خوشه اصلی جی‌تی‌ای ۶' },
+      { href: '/game/ps-gta6', label: 'جدول قیمت GTA 6' },
+      { href: '/blog/خبر-gta-6-تریلر-لانچ', label: 'تریلر لانچ ۱۵ اکتبر' },
+    ],
+    faq: [
+      {
+        q: 'تبلیغ تلویزیونی همان تریلر لانچ است؟',
+        a: 'آره؛ دو کات از تریلر ۱۵ اکتبر است، نه یک ویدیوی تازه.',
+      },
+      {
+        q: 'تاریخ ۱۹ نوامبر عوض شد؟',
+        a: 'خیر؛ همان ۱۹ نوامبر ۲۰۲۶ روی PS5 و Xbox Series X|S است.',
+      },
+    ],
+  },
+  {
+    path: '/blog/خبر-fc-27-ریست-امتیاز-grounds',
+    title: 'امتیاز The Grounds فیفا ۲۷ ریست شد؛ سطح سر جاست | Coremega',
+    description:
+      'EA ۱۹ اکتبر گفت هزینهٔ بعضی امتیازهای The Grounds غلط بوده. امتیاز خرج‌شده تا ظهر ۳۰ مهر ریست می‌شود و سطح می‌ماند.',
+    h1: 'امتیاز The Grounds فیفا ۲۷ ریست شد؛ سطح سر جاست',
+    image: `${SITE}/blog-media/fc27-grounds-archetypes.webp`,
+    paragraphs: [
+      'EA ۱۹ اکتبر گفته هزینهٔ بعضی امتیازهای The Grounds غلط بوده. ریست تا ۳۰ مهر، حدود ۱۲:۳۰ ظهر به وقت تهران است.',
+      'سطح و کل امتیاز هر آرکیتایپ می‌ماند. اگر قبلاً Pro ساخته باشی، ۵٬۰۰۰ Club Coin و یک ضریب ۱٫۷۵ برای ۶ بازی می‌گیری.',
+    ],
+    links: [
+      { href: '/game/ps-ea-fc-27', label: 'جدول قیمت اکانت FC 27' },
+      { href: '/guides/fc-27', label: 'راهنمای فیفا ۲۷' },
+    ],
+    faq: [
+      {
+        q: 'امتیازهای خرج‌شده پاک می‌شود؟',
+        a: 'آره؛ باید دوباره پخش‌شان کنی. سطح و کل امتیاز هر آرکیتایپ می‌ماند.',
+      },
+      {
+        q: 'باید Pro را از اول بسازم؟',
+        a: 'خیر؛ همان Pro می‌ماند و فقط چینش امتیاز عوض می‌شود.',
+      },
+    ],
+  },
+  {
+    path: '/blog/خبر-modern-warfare-4-لانچ',
+    title: 'Modern Warfare 4 آمد؛ کمپین و DMZ از ۲۳ اکتبر | Coremega',
+    description:
+      'Activision ۲۳ اکتبر Modern Warfare 4 را منتشر کرد. روی PS5 و Xbox Series و PC و Switch 2 است و روز اول Game Pass نیست.',
+    h1: 'Modern Warfare 4 آمد؛ کمپین و DMZ از ۲۳ اکتبر',
+    image: `${SITE}/blog-media/mw4-launch-tout.webp`,
+    paragraphs: [
+      'Activision ۲۳ اکتبر گفته Modern Warfare 4 منتشر شده. کمپین، ۲۰ نقشهٔ مولتی‌پلیر و حالت DMZ در Hajin همان روز باز است.',
+      'پلتفرم‌ها PS5، Xbox Series X|S، PC و Switch 2 است. تا تعطیلات ۲۰۲۷ روی Game Pass نمی‌آید.',
+    ],
+    links: [
+      { href: '/game/ps-call-of-duty-modern-warfare-4-2026', label: 'جدول قیمت Modern Warfare 4' },
+    ],
+    faq: [
+      {
+        q: 'Modern Warfare 4 آمده؟',
+        a: 'آره؛ Activision ۲۳ اکتبر ۲۰۲۶، ۱ آبان، گفته بازی منتشر شده.',
+      },
+      {
+        q: 'روز اول روی Game Pass است؟',
+        a: 'خیر؛ تا تعطیلات ۲۰۲۷ روی Game Pass نمی‌آید.',
+      },
+    ],
+  },
+  {
     path: '/blog/خبر-aion-2-رایگان-استیم',
     title: 'Aion 2 رایگان اومد؛ روز اول بالای ۴۰۰ هزار نفر | Coremega',
     description:

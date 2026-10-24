@@ -408,12 +408,15 @@ describe('blogIndexability', () => {
       'خبر-gta-6-pc-استریم-انحصاری-نیست',
       'خبر-gta-6-مصاحبه-love-جیسون-لوسیا',
       'خبر-gta-6-تریلر-لانچ',
+      'خبر-gta-6-تبلیغ-تلویزیون',
     ];
     const fc27 = [
       'خبر-fc-27-امتیاز-متاکریتیک-نقد',
       'خبر-fc-27-آپدیت-v1-0-4-فصل-دوم',
+      'خبر-fc-27-ریست-امتیاز-grounds',
     ];
-    for (const slug of [...gta6, ...fc27]) {
+    const mw4 = ['خبر-modern-warfare-4-لانچ'];
+    for (const slug of [...gta6, ...fc27, ...mw4]) {
       expect(SEO_NEWS_ORIGINAL_SLUGS.has(slug)).toBe(true);
       expect(SEO_BLOG_SLUGS.has(slug)).toBe(true);
       expect(SEO_BUYING_GUIDE_SLUGS.has(slug)).toBe(false);
@@ -424,7 +427,7 @@ describe('blogIndexability', () => {
       expect(shouldIncludeBlogInSitemap({ slug, isPublished: true })).toBe(true);
     }
     for (const slug of gta6) expect(isGta6OriginalNewsSlug(slug)).toBe(true);
-    for (const slug of fc27) expect(isGta6OriginalNewsSlug(slug)).toBe(false);
+    for (const slug of [...fc27, ...mw4]) expect(isGta6OriginalNewsSlug(slug)).toBe(false);
   });
 
   it('indexes the Aion 2 launch story without treating it as a buying guide', () => {
