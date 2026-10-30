@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import GameCard from '../components/GameCard';
-import BannerCarousel from '../components/BannerCarousel';
 import HomeFold, { HOME_FOLD_POSTER } from '../components/HomeFold';
 import BlogCover from '../components/BlogCover';
 import ChannelTabs from '../components/ChannelTabs';
@@ -18,7 +17,6 @@ import Seo from '../components/Seo';
 import JsonLd from '../components/JsonLd';
 import { organizationJsonLd, websiteJsonLd } from '../utils/jsonld';
 import { formatSyncDateTime } from '../utils/formatSync';
-import { homeLcpSlide, mergeHomeBanners } from '../constants/homeLcp';
 import { FEATURED_ONLINE_STORES } from '../constants/stores';
 import { deferUntilIdle } from '../utils/deferUntilIdle';
 import { homeVisibleGameCount } from '../utils/homePaint';
@@ -40,7 +38,6 @@ export default function Home() {
   const { isAuthenticated, loading: authLoading } = useUserAuth();
   const [filter, setFilter] = useState(DEFAULT_HOME_FILTER);
   const [games, setGames] = useState([]);
-  const [banners, setBanners] = useState(() => [homeLcpSlide()]);
   const [stores, setStores] = useState([]);
   const [blogPosts, setBlogPosts] = useState([]);
   const [syncMeta, setSyncMeta] = useState(null);
@@ -53,8 +50,7 @@ export default function Home() {
     let alive = true;
     (async () => {
       try {
-        const [bannerList, storeList, blogList, sync] = await Promise.all([
-          api.getBanners().catch(() => []),
+        const [storeList, blogList, sync] = await Promise.all([
           api
             .getStores({ kind: 'online', visitorKey: getVisitorKey() })
             .catch(() => []),
@@ -62,7 +58,6 @@ export default function Home() {
           api.getSyncMeta().catch(() => null),
         ]);
         if (!alive) return;
-        setBanners(mergeHomeBanners(bannerList));
         setStores(Array.isArray(storeList) ? storeList : storeList?.results || []);
         setBlogPosts(Array.isArray(blogList) ? blogList : []);
         setSyncMeta(sync && typeof sync === 'object' ? sync : null);
@@ -142,52 +137,50 @@ export default function Home() {
       />
       <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       <HomeFold>
-        <section className="brand-strip" aria-labelledby="brand-strip-title">
+        <div className="brand-strip">
+        <div className="brand-strip-identity">
+          <picture>
+            <source srcSet="/logo.webp?v=4" type="image/webp" />
+            <img
+              src="/logo.png?v=4"
+              alt="Coremega"
+              className="brand-strip-logo"
+              width={132}
+              height={104}
+              decoding="async"
+            />
+          </picture>
+        </div>
         <div className="brand-strip-body">
           <h1 id="brand-strip-title" className="brand-strip-title">
             مقایسه قیمت اکانت قانونی
           </h1>
-          <p className="brand-strip-lead">
-            قیمت اکانت بازی‌ها را بین فروشگاه‌ها مقایسه کن؛ ظرفیت مناسب را انتخاب
-            کن و هوشمندانه بخر.
-          </p>
+          {syncMeta?.syncedAt ? (
+            <p className="brand-strip-sync">
+              <span className="brand-strip-sync-dot" aria-hidden="true" />
+              <span>
+                به‌روزرسانی قیمت‌ها{' '}
+                <time dateTime={syncMeta.syncedAt}>
+                  {formatSyncDateTime(syncMeta.syncedAt)}
+                </time>
+              </span>
+            </p>
+          ) : null}
           <div className="brand-strip-foot">
             <div className="brand-strip-actions">
-              <Link to="/partners" className="btn-accent">
+              <Link to="/partners" className="home-fold-btn home-fold-btn--fill">
                 همکاری با ما
               </Link>
-              <Link to="/guides/ps-account-capacities" className="btn-plain">
-                راهنمای ظرفیت‌ها
-              </Link>
               {!authLoading && !isAuthenticated ? (
-                <Link to="/auth" className="btn-plain">
+                <Link to="/auth" className="home-fold-btn home-fold-btn--glass">
                   ورود / ثبت‌نام
                 </Link>
               ) : null}
             </div>
-            {syncMeta?.syncedAt ? (
-              <p className="brand-strip-sync muted">
-                <span className="brand-strip-sync-dot" aria-hidden="true" />
-                <span>
-                  به‌روز{' '}
-                  <time dateTime={syncMeta.syncedAt}>
-                    {formatSyncDateTime(syncMeta.syncedAt)}
-                  </time>
-                  {syncMeta.offerCount ? (
-                    <>
-                      {' '}
-                      · {Number(syncMeta.offerCount).toLocaleString('fa-IR')}{' '}
-                      آفر
-                    </>
-                  ) : null}
-                </span>
-              </p>
-            ) : null}
           </div>
         </div>
-      </section>
+        </div>
       </HomeFold>
-      <BannerCarousel slides={banners} />
 
       <section className="section" ref={gamesSectionRef} id="home-games">
         <div className="section-head home-games-head">

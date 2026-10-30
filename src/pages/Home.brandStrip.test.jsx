@@ -62,15 +62,23 @@ describe('Home brand strip', () => {
     expect(
       screen.getByRole('heading', { level: 1, name: 'مقایسه قیمت اکانت قانونی' }),
     ).toBeInTheDocument();
+    expect(document.querySelector('.home-fold .brand-strip-logo')).toHaveAttribute(
+      'alt',
+      'Coremega',
+    );
+    expect(document.querySelector('.banner-carousel')).toBeNull();
     expect(screen.getByRole('link', { name: 'همکاری با ما' })).toHaveAttribute(
       'href',
       '/partners',
     );
-    expect(
-      screen.getByText(
-        'قیمت اکانت بازی‌ها را بین فروشگاه‌ها مقایسه کن؛ ظرفیت مناسب را انتخاب کن و هوشمندانه بخر.',
-      ),
-    ).toHaveClass('brand-strip-lead');
+    expect(screen.queryByText(/هوشمندانه بخر/)).toBeNull();
+    expect(screen.getByRole('link', { name: 'همکاری با ما' })).toHaveClass(
+      'home-fold-btn--fill',
+    );
+    expect(screen.queryByRole('link', { name: 'راهنمای ظرفیت‌ها' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'ورود / ثبت‌نام' })).toHaveClass(
+      'home-fold-btn--glass',
+    );
     const strip = document.querySelector('.brand-strip');
     expect(strip).toBeTruthy();
     expect(within(strip).queryByRole('link', { name: 'فیفا ۲۷' })).toBeNull();
@@ -87,8 +95,7 @@ describe('Home brand strip', () => {
     ).toHaveAttribute('href', '/game/ps-gta6');
 
     await waitFor(() => {
-      expect(screen.getByText(/به‌روز/)).toBeInTheDocument();
-      expect(screen.getByText(/آفر/)).toBeInTheDocument();
+      expect(screen.getByText(/به‌روزرسانی قیمت‌ها/)).toBeInTheDocument();
     });
   });
 
