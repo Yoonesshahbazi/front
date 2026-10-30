@@ -16,6 +16,7 @@ import {
   shortCapacityLabel,
 } from '../utils/affiliateDisplay';
 import { openStoreOutbound } from '../utils/openStoreOutbound';
+import { parkTabBarUnderHeader } from '../utils/detailTabStick';
 import { useUserAuth } from '../context/UserAuthContext';
 import GameHero from '../components/GameHero';
 import StoreFavicon from '../components/StoreFavicon';
@@ -73,6 +74,36 @@ export default function GameDetail() {
   const coverReady = coverTick.id === id && coverTick.ready;
   const [expanded, setExpanded] = useState(false);
   const [activeTab, setActiveTab] = useState('stores');
+
+  useEffect(() => {
+    document.documentElement.classList.add('game-page');
+    document.body.classList.add('game-page');
+    const header = document.querySelector('.site-header');
+    const syncHeaderHeight = () => {
+      const height = header?.getBoundingClientRect().height;
+      if (!height) return;
+      document.documentElement.style.setProperty('--site-header-h', `${Math.round(height)}px`);
+    };
+    syncHeaderHeight();
+    const observer = header && typeof ResizeObserver !== 'undefined'
+      ? new ResizeObserver(syncHeaderHeight)
+      : null;
+    if (header && observer) observer.observe(header);
+    return () => {
+      observer?.disconnect();
+      document.documentElement.classList.remove('game-page');
+      document.body.classList.remove('game-page');
+      document.documentElement.style.removeProperty('--site-header-h');
+    };
+  }, []);
+
+  useEffect(() => {
+    parkTabBarUnderHeader(
+      document.querySelector('.detail-underline-tabs'),
+      document.querySelector('.detail-tab-panel'),
+      document.querySelector('.site-header'),
+    );
+  }, [activeTab]);
 
   useEffect(() => {
     setCapacity(null);
@@ -340,15 +371,6 @@ export default function GameDetail() {
       ) : null}
 
       <div className="detail-info">
-        {game.syncedAt ? (
-          <p className="sync-meta detail-sync-top muted">
-            آخرین به‌روزرسانی قیمت:{' '}
-            <time dateTime={game.syncedAt}>
-              {new Date(game.syncedAt).toLocaleString('fa-IR')}
-            </time>
-          </p>
-        ) : null}
-
         <SegmentedTabs
           className="detail-underline-tabs"
           ariaLabel="بخش‌های صفحه بازی"
@@ -396,34 +418,48 @@ export default function GameDetail() {
             <div className="detail-stores-panel">
               <section className="capacity-section capacity-section--rail">
                 <h2 className="detail-section-title">ظرفیت</h2>
-                <div className="capacity-rail" role="list">
-                  {(game.capacities || []).map((cap) => (
-                    <button
-                      key={cap.id}
-                      type="button"
-                      role="listitem"
-                      disabled={!cap.available}
-                      className={
-                        selected === cap.id
-                          ? 'capacity-rail-chip active'
-                          : cap.available
-                            ? 'capacity-rail-chip'
-                            : 'capacity-rail-chip disabled'
-                      }
-                      onClick={() => cap.available && setCapacity(cap.id)}
-                    >
-                      <span className="capacity-rail-chip__label">
-                        {cap.label}
-                      </span>
-                      <span className="capacity-rail-chip__price">
-                        {cap.available
-                          ? cap.bestPrice
-                            ? formatPrice(cap.bestPrice)
-                            : cap.short
-                          : 'ناموجود'}
-                      </span>
-                    </button>
-                  ))}
+                <div
+                  className="capacity-rail"
+                  role="radiogroup"
+                  aria-label="ظرفیت"
+                >
+                  {(game.capacities || []).map((cap) => {
+                    const isSelected = selected === cap.id;
+                    return (
+                      <button
+                        key={cap.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={isSelected}
+                        disabled={!cap.available}
+                        className={
+                          isSelected
+                            ? 'capacity-rail-chip active'
+                            : cap.available
+                              ? 'capacity-rail-chip'
+                              : 'capacity-rail-chip disabled'
+                        }
+                        onClick={() => cap.available && setCapacity(cap.id)}
+                      >
+                        <span
+                          className="capacity-rail-chip__radio"
+                          aria-hidden="true"
+                        />
+                        <span className="capacity-rail-chip__copy">
+                          <span className="capacity-rail-chip__label">
+                            {cap.label}
+                          </span>
+                          <span className="capacity-rail-chip__price">
+                            {cap.available
+                              ? cap.bestPrice
+                                ? formatPrice(cap.bestPrice)
+                                : cap.short
+                              : 'ناموجود'}
+                          </span>
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </section>
 
@@ -466,7 +502,6 @@ export default function GameDetail() {
             />
           )}
         </div>
-      </div>
 
       <GameOffersTable
         offers={game.offers || []}
@@ -594,6 +629,7 @@ export default function GameDetail() {
       </section>
 
       <RelatedBlogLinks game={game} />
+      </div>
 
       {game.bestOffer && bestOutbound ? (
         <div className="detail-sticky-cta" role="region" aria-label="بهترین قیمت">

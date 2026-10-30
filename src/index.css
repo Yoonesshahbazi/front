@@ -210,6 +210,12 @@ img {
     var(--bg);
 }
 
+html.game-page,
+body.game-page,
+body.game-page .app-shell {
+  background: #000;
+}
+
 .app-main {
   flex: 1;
   width: 100%;
@@ -2332,7 +2338,7 @@ button.store-chip:hover {
   display: none;
 }
 
-/* Underline tabs — étude A */
+/* Underline tabs — stick flush under the header once the page scrolls to them. */
 .detail-underline-tabs.segmented-tabs,
 .detail-underline-tabs {
   display: flex;
@@ -2345,10 +2351,13 @@ button.store-chip:hover {
   border: 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 0;
-  background: transparent;
+  background: #000;
   box-shadow: none;
   overflow-x: auto;
   scrollbar-width: none;
+  position: sticky;
+  top: var(--site-header-h, var(--header-h));
+  z-index: 30;
 }
 
 .detail-underline-tabs::-webkit-scrollbar {
@@ -2403,14 +2412,34 @@ button.store-chip:hover {
 }
 
 .store-price-list--flat {
+  position: relative;
+  isolation: isolate;
   gap: 0;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 16px;
   overflow: hidden;
-  background: #131718;
+  background: #0a0a0c;
+}
+
+.store-price-list--flat::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #0a0a0c;
+  background-image:
+    linear-gradient(180deg, rgba(10, 10, 12, 0.35) 0%, rgba(10, 10, 12, 0.72) 100%),
+    url('/patterns/mosaic-bw.png');
+  background-size: auto, 180px 180px;
+  background-repeat: no-repeat, repeat;
+  opacity: 0.22;
+  filter: grayscale(1) contrast(1.2) brightness(0.55);
 }
 
 .store-offer-row {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: flex-start;
   gap: 0.7rem;
@@ -2447,6 +2476,7 @@ button.store-chip:hover {
   height: 22px;
   object-fit: contain;
   border-radius: 4px;
+  filter: grayscale(1);
 }
 
 .store-offer-row__copy {
@@ -2482,10 +2512,30 @@ button.store-chip:hover {
   color: var(--muted);
 }
 
-.store-price-list--flat .store-price,
-.store-offer-row__go {
-  align-self: flex-start;
-  margin-top: 0.35rem;
+.store-offer-row__aside {
+  margin-inline-start: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+.store-offer-row__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.store-offer-row__aside .store-price {
+  margin: 0;
+}
+
+.store-offer-row__aside .affiliate-code-chip--box {
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: space-between;
 }
 
 .store-offer-row__go {
@@ -2493,20 +2543,20 @@ button.store-chip:hover {
   align-items: center;
   justify-content: center;
   flex: 0 0 auto;
-  border: 0;
+  border: 1.5px solid #ffffff;
   border-radius: 999px;
-  background: var(--accent);
-  color: #131718;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
   font: inherit;
   font-size: 0.8rem;
   font-weight: 700;
   line-height: 1;
-  padding: 0.48rem 0.85rem;
+  padding: 0.45rem 0.85rem;
   cursor: pointer;
 }
 
 .store-offer-row__go:hover {
-  filter: brightness(1.08);
+  background: rgba(255, 255, 255, 0.16);
 }
 
 .store-offer-card {
@@ -6408,6 +6458,18 @@ a.carousel-slide {
 
 .cm-field--search .cm-field__control {
   font-weight: 200;
+  background: #12181f;
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px #23282f;
+}
+
+.cm-field--search.cm-field--filling .cm-field__control,
+.cm-field--search .cm-field__control:focus,
+.cm-field--search .cm-field__control:focus-visible {
+  background: #131a21;
+  color: var(--text);
+  caret-color: var(--accent);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
 }
 
 .cm-field--search .cm-field__control-wrap {

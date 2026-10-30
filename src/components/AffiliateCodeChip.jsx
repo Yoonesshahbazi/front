@@ -9,6 +9,7 @@ export default function AffiliateCodeChip({
   store,
   compact = false,
   hideCode = false,
+  plain = false,
 }) {
   const { flash } = useUserAuth();
   if (!affiliateCodeVisible(store)) return null;
@@ -27,7 +28,9 @@ export default function AffiliateCodeChip({
   if (hideCode) {
     return (
       <div
-        className="affiliate-code-chip affiliate-code-chip--box"
+        className={`affiliate-code-chip affiliate-code-chip--box${
+          plain ? ' affiliate-code-chip--static' : ''
+        }`}
         data-testid="affiliate-code-chip"
       >
         <span className="affiliate-code-chip__label">{discountTitle}</span>

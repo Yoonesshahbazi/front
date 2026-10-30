@@ -142,14 +142,21 @@ describe('GameDetail layout', () => {
     api.getGame.mockImplementation(async () => game);
   });
 
-  it('puts the tabs right after the price sync line', async () => {
+  it('opens the info block with the section tabs', async () => {
     const { container } = renderDetail();
     await screen.findByRole('tablist');
 
     const info = container.querySelector('.detail-info');
     const children = [...info.children];
-    expect(children[0]).toHaveClass('detail-sync-top');
-    expect(children[1]).toHaveClass('detail-underline-tabs');
+    expect(children[0]).toHaveClass('detail-underline-tabs');
+    expect(screen.queryByText(/آخرین به‌روزرسانی قیمت:/)).toBeNull();
+  });
+
+  it('uses a black canvas on the game page', async () => {
+    renderDetail();
+    await screen.findByRole('tablist');
+    expect(document.body).toHaveClass('game-page');
+    expect(document.documentElement).toHaveClass('game-page');
   });
 
   it('keeps capacity in the price tab and deal info in the sticky float', async () => {
@@ -184,7 +191,7 @@ describe('GameDetail layout', () => {
   });
 
   it('hides star and discount chip when the store has no on-site code', async () => {
-    api.getGame.mockResolvedValueOnce({
+    api.getGame.mockImplementation(async () => ({
       ...game,
       id: 'ps-ac-shadows',
       title: 'Assassin\'s Creed Shadows',
@@ -215,7 +222,7 @@ describe('GameDetail layout', () => {
           productUrl: 'https://example.com/p',
         },
       ],
-    });
+    }));
     const { container } = render(
       <MemoryRouter initialEntries={['/game/ps-ac-shadows']}>
         <Routes>
@@ -232,6 +239,7 @@ describe('GameDetail layout', () => {
     expect(
       container.querySelector('.detail-sticky-cta__btn--orbit'),
     ).toBeTruthy();
+    api.getGame.mockImplementation(async () => game);
   });
 
   it('hides the price panel when another tab is open', async () => {
@@ -555,6 +563,72 @@ describe('GameDetail layout', () => {
       'ps-ea-fc-27',
       expect.anything(),
       expect.objectContaining({ storeKind: 'online' }),
+    );
+    api.getGame.mockImplementation(async () => game);
+  });
+
+  it('stacks capacities as radios and checks the selected one', async () => {
+    const caps = {
+      ...game,
+      selectedCapacity: 3,
+      capacities: [
+        {
+          id: 1,
+          label: 'ظرفیت ۱ · فقط آفلاین',
+          short: 'آفلاین',
+          available: false,
+          bestPrice: null,
+        },
+        {
+          id: 2,
+          label: 'ظرفیت ۲ · آنلاین و آفلاین',
+          short: 'آنلاین و آفلاین',
+          available: true,
+          bestPrice: 1500000,
+        },
+        {
+          id: 3,
+          label: 'ظرفیت ۳ · فقط آنلاین',
+          short: 'آنلاین',
+          available: true,
+          bestPrice: 1290000,
+        },
+      ],
+    };
+    api.getGame.mockImplementation(async (_id, cap) => ({
+      ...caps,
+      selectedCapacity: cap || 3,
+    }));
+    const user = userEvent.setup();
+    renderGame(
+      <MemoryRouter initialEntries={['/game/ps-painkiller']}>
+        <Routes>
+          <Route path="/game/:id" element={<GameDetail />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    const group = await screen.findByRole('radiogroup', { name: 'ظرفیت' });
+    expect(group).toHaveClass('capacity-rail');
+    const offline = screen.getByRole('radio', { name: /ظرفیت ۱/ });
+    const both = screen.getByRole('radio', { name: /ظرفیت ۲/ });
+    const online = screen.getByRole('radio', { name: /ظرفیت ۳/ });
+    expect(offline).toBeDisabled();
+    expect(offline).toHaveAttribute('aria-checked', 'false');
+    expect(online).toHaveAttribute('aria-checked', 'true');
+    expect(online).toHaveClass('active');
+    expect(online.querySelector('.capacity-rail-chip__radio')).toBeTruthy();
+
+    await user.click(both);
+    await waitFor(() => {
+      expect(screen.getByRole('radio', { name: /ظرفیت ۲/ })).toHaveAttribute(
+        'aria-checked',
+        'true',
+      );
+    });
+    expect(screen.getByRole('radio', { name: /ظرفیت ۳/ })).toHaveAttribute(
+      'aria-checked',
+      'false',
     );
     api.getGame.mockImplementation(async () => game);
   });
