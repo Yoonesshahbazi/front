@@ -52,6 +52,7 @@ describe('GTA 6 landing SEO crawl targets', () => {
     expect(block).toContain('/blog/خبر-gta-6-پیش-لود-قیمت-کد-داخل-جعبه');
     expect(block).toContain('/blog/خبر-gta-6-pc-استریم-انحصاری-نیست');
     expect(block).toContain('/blog/خبر-gta-6-مصاحبه-love-جیسون-لوسیا');
+    expect(block).toContain('/blog/خبر-gta-6-جزئیات-edge-بنزین-پلیس');
     expect(block).toContain('/blog/khabar-gta-6-gameplay-netflix');
     expect(block).toContain('نقد و بررسی جی‌تی‌ای ۶');
     expect(block).not.toContain('/blog/khabar-gta-6-netflix-saat-iran');
@@ -63,7 +64,9 @@ describe('GTA 6 landing SEO crawl targets', () => {
 
   it('keeps the gameplay news slug in prerender and sitemap even if API is stale', () => {
     const prerender = readFileSync(join(root, 'scripts/prerender-meta.mjs'), 'utf8');
-    const sitemap = readFileSync(join(root, 'public/sitemap.xml'), 'utf8');
+    const sitemap = decodeURIComponent(
+      readFileSync(join(root, 'public/sitemap.xml'), 'utf8'),
+    );
     const indexability = readFileSync(join(root, 'src/utils/blogIndexability.js'), 'utf8');
     expect(prerender).toContain("path: '/blog/khabar-gta-6-gameplay-netflix'");
     expect(prerender).toContain("path: '/blog/khabar-gta-6-faaliat-janebi'");
@@ -79,6 +82,9 @@ describe('GTA 6 landing SEO crawl targets', () => {
     expect(prerender).toContain("path: '/blog/خبر-gta-6-پیش-لود-قیمت-کد-داخل-جعبه'");
     expect(prerender).toContain("path: '/blog/خبر-gta-6-pc-استریم-انحصاری-نیست'");
     expect(prerender).toContain("path: '/blog/خبر-gta-6-مصاحبه-love-جیسون-لوسیا'");
+    expect(prerender).toContain(
+      "path: '/blog/خبر-gta-6-جزئیات-edge-بنزین-پلیس'",
+    );
     expect(sitemap).toContain('https://coremega.ir/blog/khabar-gta-6-gameplay-netflix');
     expect(sitemap).toContain('https://coremega.ir/blog/khabar-gta-6-faaliat-janebi');
     expect(sitemap).toContain(
@@ -107,6 +113,9 @@ describe('GTA 6 landing SEO crawl targets', () => {
     expect(sitemap).toContain(
       'https://coremega.ir/blog/خبر-gta-6-مصاحبه-love-جیسون-لوسیا',
     );
+    expect(sitemap).toContain(
+      'https://coremega.ir/blog/خبر-gta-6-جزئیات-edge-بنزین-پلیس',
+    );
     expect(indexability).toContain("'khabar-gta-6-gameplay-netflix'");
     expect(indexability).toContain("'khabar-gta-6-faaliat-janebi'");
   });
@@ -121,6 +130,7 @@ describe('GTA 6 landing SEO crawl targets', () => {
       'خبر-gta-6-پیش-لود-قیمت-کد-داخل-جعبه',
       'خبر-gta-6-pc-استریم-انحصاری-نیست',
       'خبر-gta-6-مصاحبه-love-جیسون-لوسیا',
+      'خبر-gta-6-جزئیات-edge-بنزین-پلیس',
     ]) {
       expect(landing).toContain(`/blog/${slug}`);
       expect(related).toContain(`/blog/${slug}`);

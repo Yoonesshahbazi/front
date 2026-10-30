@@ -92,6 +92,16 @@ const TRAILERS = [
 
 const HOT_NEWS = [
   {
+    title: 'جزئیات تازه GTA 6؛ بنزین، قطار و پلیس دقیق‌تر',
+    body: 'نمایش ۹۰ دقیقه‌ای Edge از بنزین خودرو، قطار و اتوبوس، سرنخ‌های پلیس و رابطهٔ چهارمرحله‌ای Jason و Lucia پرده برداشت.',
+    to: '/blog/خبر-gta-6-جزئیات-edge-بنزین-پلیس',
+    cta: 'جزئیات نمایش Edge',
+    image: '/blog-media/gta6-edge-robbery.webp',
+    imageAlt: 'Jason کنار خودروی فرار و Lucia بیرون فروشگاه در GTA 6',
+    kicker: 'خبر داغ',
+    featured: true,
+  },
+  {
     title: 'راکستار از Jason و Lucia گفت؛ رؤیای آمریکایی‌شون کوچیکه',
     body: 'مصاحبهٔ LOVE Magazine با نویسنده‌های راکستار: Lucia موتور رابطه است، Jason ترمز، و Raul مربی‌شونه.',
     to: '/blog/خبر-gta-6-مصاحبه-love-جیسون-لوسیا',
@@ -99,7 +109,6 @@ const HOT_NEWS = [
     image: '/blog-media/gta6-jason-lucia-sunset.webp',
     imageAlt: 'Jason و Lucia در غروب؛ اسکرین‌شات رسمی GTA 6',
     kicker: 'خبر داغ',
-    featured: true,
   },
   {
     title: 'GTA 6 روی PC نمیاد؛ استریم Xbox هم انحصاری نیست',

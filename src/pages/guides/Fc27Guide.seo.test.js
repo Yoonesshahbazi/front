@@ -8,7 +8,9 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '../../..');
 describe('FC 27 SEO hub = game price table', () => {
   it('keeps only the canonical FC 27 game URL in sitemap (no edition aliases)', () => {
     const sitemapGen = readFileSync(join(root, 'scripts/generate-sitemap.mjs'), 'utf8');
-    const sitemapXml = readFileSync(join(root, 'public/sitemap.xml'), 'utf8');
+    const sitemapXml = decodeURIComponent(
+      readFileSync(join(root, 'public/sitemap.xml'), 'utf8'),
+    );
 
     expect(sitemapGen).toMatch(/isFc27GameId\(id\) && id !== FC27_CANONICAL_GAME_ID/);
     expect(sitemapXml).toContain('https://coremega.ir/game/ps-ea-fc-27');
@@ -58,7 +60,9 @@ describe('FC 27 SEO hub = game price table', () => {
 
   it('keeps FC 27 early-access news in prerender and sitemap', () => {
     const prerender = readFileSync(join(root, 'scripts/prerender-meta.mjs'), 'utf8');
-    const sitemapXml = readFileSync(join(root, 'public/sitemap.xml'), 'utf8');
+    const sitemapXml = decodeURIComponent(
+      readFileSync(join(root, 'public/sitemap.xml'), 'utf8'),
+    );
     expect(prerender).toContain("path: '/blog/خبر-fc-27-ارلی-اکسس-امتیاز'");
     expect(prerender).toContain("path: '/blog/خبر-fc-27-lite-رایگان'");
     expect(prerender).toContain("path: '/blog/خبر-fc-27-امتیاز-متاکریتیک-نقد'");

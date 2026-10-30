@@ -43,6 +43,36 @@ function renderPost(slug) {
   );
 }
 
+describe('BlogPost cover duplicate', () => {
+  it('hides the first body image when it repeats the cover', async () => {
+    api.getBlogPost.mockResolvedValue({
+      slug: 'news-cover-dup',
+      titleFa: 'خبر با عکس تکراری',
+      coverImage: '/blog-media/gta6-edge-robbery.webp',
+      bodyFa: `
+        <p class="blog-lead">لید</p>
+        <figure class="blog-story-frame">
+          <img src="/blog-media/gta6-edge-robbery.webp" alt="کاور تکراری" />
+          <figcaption>همان تصویر بالا</figcaption>
+        </figure>
+        <figure class="blog-story-frame">
+          <img src="/blog-media/gta6-edge-bike.webp" alt="موتور" />
+          <figcaption>تصویر تازه</figcaption>
+        </figure>
+      `,
+      sourceUrl: 'https://coremega.ir/original/news-cover-dup',
+      publishedAt: '2026-10-30T00:00:00Z',
+      isPublished: true,
+      isIndexable: true,
+    });
+    const { container } = renderPost('news-cover-dup');
+    await screen.findByRole('heading', { name: 'خبر با عکس تکراری' });
+    expect(container.querySelector('img[alt="کاور تکراری"]')).toBeNull();
+    expect(screen.queryByText('همان تصویر بالا')).toBeNull();
+    expect(container.querySelector('img[alt="موتور"]')).toBeTruthy();
+  });
+});
+
 describe('BlogPost loading skeleton', () => {
   it('shows an article skeleton while the post API is pending', () => {
     api.getBlogPost.mockImplementation(() => new Promise(() => {}));

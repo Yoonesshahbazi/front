@@ -100,6 +100,11 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
           {GTA6_IDS.has(game?.id) ? (
             <>
               <li>
+                <Link to="/blog/خبر-gta-6-جزئیات-edge-بنزین-پلیس">
+                  جزئیات تازه GTA 6؛ بنزین، قطار و پلیس دقیق‌تر
+                </Link>
+              </li>
+              <li>
                 <Link to="/blog/khabar-gta-6-gameplay-netflix">
                   نقد و بررسی جی‌تی‌ای ۶
                 </Link>

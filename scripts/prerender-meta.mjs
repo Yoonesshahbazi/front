@@ -253,6 +253,7 @@ const STATIC = [
       { href: '/blog/خبر-gta-6-پیش-لود-قیمت-کد-داخل-جعبه', label: 'پیش‌لود ۱۲ نوامبر، قیمت و کد داخل جعبه' },
       { href: '/blog/خبر-gta-6-pc-استریم-انحصاری-نیست', label: 'GTA 6 روی PC نمیاد؛ استریم Xbox انحصاری نیست' },
       { href: '/blog/خبر-gta-6-مصاحبه-love-جیسون-لوسیا', label: 'راکستار از Jason و Lucia گفت؛ LOVE Magazine' },
+      { href: '/blog/خبر-gta-6-جزئیات-edge-بنزین-پلیس', label: 'جزئیات تازه GTA 6؛ بنزین، قطار و پلیس دقیق‌تر' },
       { href: '/blog/khabar-gta-6-gameplay-netflix', label: 'نقد و بررسی جی‌تی‌ای ۶' },
       { href: '/blog/khabar-gta-6-cyberleek-lik-rockstar', label: 'خبر لیک سایبرلیک GTA 6' },
       { href: '/blog/khabar-gta-6-merkhasi-artesh-amerika', label: 'خبر مرخصی جی‌تی‌ای ۶ ارتش آمریکا' },
@@ -1083,6 +1084,124 @@ const STATIC = [
       {
         q: 'برای خرید اکانت PS5 کدام ظرفیت را بگیرم؟',
         a: 'ظرفیت ۲ برای بیشتر گیمرها مناسب است. ظرفیت ۱ فقط آفلاین و ظرفیت ۳ فقط آنلاین است.',
+      },
+    ],
+  },
+  {
+    path: '/blog/خبر-gta-6-جزئیات-edge-بنزین-پلیس',
+    title: 'جزئیات تازه GTA 6؛ بنزین، قطار و پلیس دقیق‌تر | Coremega',
+    description:
+      'نمایش ۹۰ دقیقه‌ای GTA 6 برای Edge از بنزین خودرو، حمل‌ونقل عمومی، ردیابی پلیس و رابطهٔ چهارمرحله‌ای Jason و Lucia پرده برداشت.',
+    h1: 'جزئیات تازه GTA 6؛ بنزین، قطار و پلیس دقیق‌تر',
+    image: `${SITE}/blog-media/gta6-edge-robbery.webp`,
+    paragraphs: [
+      'نمایش حدود ۹۰ دقیقه‌ای GTA 6 برای Edge از درجهٔ بنزین و سلامت موتور، تحویل خودرو با Scooter Bros و نگه‌داری اسلحه در صندوق پرده برداشت.',
+      'پلیس ظاهر، لباس، سلاح، خودرو و دوربین مداربسته را به‌عنوان سرنخ نگه می‌دارد. اتوبوس و قطار هم قابل‌استفاده‌اند و رابطهٔ Jason و Lucia چهار سطح دارد.',
+    ],
+    links: [
+      { href: '/landing/gta6', label: 'راهنمای GTA 6' },
+      { href: '/game/ps-gta6', label: 'جدول قیمت GTA 6' },
+      { href: '/blog/خبر-gta-6-تبلیغ-تلویزیون', label: 'تبلیغ تلویزیونی GTA 6' },
+    ],
+    faq: [
+      {
+        q: 'ماشین‌ها در GTA 6 بنزین تمام می‌کنند؟',
+        a: 'آره؛ درجهٔ بنزین دارند، ولی طبق نمایش Edge دیر خالی می‌شوند و سوخت‌گیری سریع است.',
+      },
+      {
+        q: 'قطار و اتوبوس قابل‌استفاده‌اند؟',
+        a: 'آره؛ مسیر دارند و می‌شود با آن‌ها در Leonida جابه‌جا شد.',
+      },
+    ],
+  },
+  {
+    path: '/blog/خبر-fc-27-آپدیت-بالانس-v1-2',
+    title: 'آپدیت FC 27 آفساید و دفاع شروع بازی را اصلاح می‌کند | Coremega',
+    description:
+      'EA گفته آپدیت v1.2 در میانهٔ نوامبر اولین بالانس گیم‌پلی FC 27 را با اصلاح فول‌بک، فرار آفساید، هوش حمله و دفاع شروع بازی می‌آورد.',
+    h1: 'آپدیت FC 27 آفساید و دفاع شروع بازی را اصلاح می‌کند',
+    image: `${SITE}/blog-media/fc27-balance-runs.webp`,
+    paragraphs: [
+      'EA گفته آپدیت v1.2 در میانهٔ نوامبر اولین بالانس اصلی گیم‌پلی FC 27 را می‌آورد.',
+      'فول‌بک‌ها منظم‌تر خط را نگه می‌دارند، مهاجم‌ها کمتر بی‌دلیل آفساید می‌شوند و دفاع بعد از Kick-Off بالاتر می‌ایستد.',
+    ],
+    links: [
+      { href: '/game/ps-ea-fc-27', label: 'جدول قیمت اکانت FC 27' },
+      { href: '/guides/fc-27', label: 'راهنمای فیفا ۲۷' },
+      {
+        href: '/blog/خبر-fc-27-ریست-امتیاز-grounds',
+        label: 'ریست امتیاز The Grounds',
+      },
+    ],
+    faq: [
+      {
+        q: 'آپدیت v1.2 FC 27 منتشر شده؟',
+        a: 'خیر؛ EA بازهٔ میانهٔ نوامبر را اعلام کرده و تاریخ دقیق نداده.',
+      },
+      {
+        q: 'فرارهای آفساید کمتر می‌شود؟',
+        a: 'آره؛ EA گفته مهاجم‌های AI خط دفاع را بهتر می‌خوانند.',
+      },
+    ],
+  },
+  {
+    path: '/blog/خبر-modern-warfare-4-آپدیت-possession',
+    title: 'آپدیت Modern Warfare 4 مود Possession را اضافه کرد | Coremega',
+    description:
+      'آپدیت ۲۹ اکتبر MW4 مود هالووینی Possession، XP بیشتر در مولتی‌پلیر و اصلاح درآمد مأموریت‌ها و باگ‌های DMZ را اضافه کرده است.',
+    h1: 'آپدیت Modern Warfare 4 مود Possession را اضافه کرد',
+    image: `${SITE}/blog-media/mw4-possession-patch.webp`,
+    paragraphs: [
+      'آپدیت ۲۹ اکتبر مود هالووینی Possession را به پلی‌لیست Multiplayer اضافه کرده و نرخ XP چند حالت را بالا برده است.',
+      'پاداش Dynamic Ops، Side Ops و تکرار Story Mission در DMZ بیشتر شده و چند باگ Hajin و خروج اصلاح شده‌اند.',
+    ],
+    links: [
+      {
+        href: '/game/ps-call-of-duty-modern-warfare-4-2026',
+        label: 'جدول قیمت Modern Warfare 4',
+      },
+      { href: '/blog/خبر-modern-warfare-4-لانچ', label: 'خبر لانچ MW4' },
+    ],
+    faq: [
+      {
+        q: 'مود Possession به MW4 اضافه شده؟',
+        a: 'آره؛ در آپدیت ۲۹ اکتبر به پلی‌لیست Multiplayer اضافه شده.',
+      },
+      {
+        q: 'این آپدیت Season 1 است؟',
+        a: 'خیر؛ این یک آپدیت پچ و پلی‌لیست است، نه معرفی کامل Season 1.',
+      },
+    ],
+  },
+  {
+    path: '/blog/خبر-modern-warfare-4-حذف-تصاویر-itaewon',
+    title: 'تصاویر فاجعه Itaewon از Modern Warfare 4 حذف می‌شود | Coremega',
+    description:
+      'Activision بابت استفاده از سه ثانیه تصویر واقعی فاجعهٔ Itaewon در MW4 عذرخواهی کرده و حذف کامل آن را برای آپدیت ۱۲ نوامبر وعده داده است.',
+    h1: 'تصاویر فاجعه Itaewon از Modern Warfare 4 حذف می‌شود',
+    image: `${SITE}/blog-media/mw4-itaewon-cinematic.webp`,
+    paragraphs: [
+      'Activision بابت استفاده از حدود سه ثانیه تصویر واقعی فاجعهٔ Itaewon در سینماتیک Modern Warfare 4 عذرخواهی کرده است.',
+      'شرکت گفته تصاویر واقعی در آپدیت ۱۲ نوامبر کامل حذف می‌شوند؛ خبری از حذف مرحله یا تغییر کامل داستان نیست.',
+    ],
+    links: [
+      {
+        href: '/game/ps-call-of-duty-modern-warfare-4-2026',
+        label: 'جدول قیمت Modern Warfare 4',
+      },
+      {
+        href: '/blog/خبر-modern-warfare-4-آپدیت-possession',
+        label: 'آپدیت Possession و DMZ',
+      },
+    ],
+    faq: [
+      {
+        q: 'Activision عذرخواهی کرده؟',
+        a: 'آره؛ ۳۰ اکتبر از خانواده‌ها و قربانیان عذرخواهی کرده.',
+      },
+      {
+        q: 'تصاویر همین حالا حذف شده‌اند؟',
+        a: 'خیر؛ حذف کامل برای آپدیت ۱۲ نوامبر اعلام شده.',
       },
     ],
   },

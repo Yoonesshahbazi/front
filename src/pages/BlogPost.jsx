@@ -24,6 +24,7 @@ import { formatSyncDate } from '../utils/formatSync';
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '../utils/jsonld';
 import { GTA6_CAMPAIGN_SLUG, insertGta6InlineArt } from '../utils/gta6Article';
 import { getSeoBlogFallback } from '../constants/seoBlogFallback';
+import { omitLeadingCoverDuplicate } from '../utils/blogBody';
 import { BlogPostSkeleton } from '../components/PageSkeletons';
 
 function readingMinutes(htmlOrText) {
@@ -110,7 +111,10 @@ export default function BlogPost() {
     );
   }
 
-  const rawBody = post.bodyFa || post.excerptFa || '';
+  const rawBody = omitLeadingCoverDuplicate(
+    post.bodyFa || post.excerptFa || '',
+    post.coverImage,
+  );
   const bodyHtml =
     post.slug === GTA6_CAMPAIGN_SLUG ? insertGta6InlineArt(rawBody) : rawBody;
   const mins = readingMinutes(bodyHtml);

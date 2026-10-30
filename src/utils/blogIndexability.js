@@ -19,12 +19,16 @@ export const GTA6_PC_STREAM_SLUG = 'خبر-gta-6-pc-استریم-انحصاری-
 export const GTA6_LOVE_MAGAZINE_SLUG = 'خبر-gta-6-مصاحبه-love-جیسون-لوسیا';
 export const GTA6_LAUNCH_TRAILER_SLUG = 'خبر-gta-6-تریلر-لانچ';
 export const GTA6_TV_AD_SLUG = 'خبر-gta-6-تبلیغ-تلویزیون';
+export const GTA6_EDGE_PREVIEW_SLUG = 'خبر-gta-6-جزئیات-edge-بنزین-پلیس';
 export const FC27_EARLY_ACCESS_SLUG = 'خبر-fc-27-ارلی-اکسس-امتیاز';
 export const FC27_LITE_SLUG = 'خبر-fc-27-lite-رایگان';
 export const FC27_REVIEWS_SLUG = 'خبر-fc-27-امتیاز-متاکریتیک-نقد';
 export const FC27_UPDATE_SLUG = 'خبر-fc-27-آپدیت-v1-0-4-فصل-دوم';
 export const FC27_GROUNDS_RESET_SLUG = 'خبر-fc-27-ریست-امتیاز-grounds';
+export const FC27_BALANCE_UPDATE_SLUG = 'خبر-fc-27-آپدیت-بالانس-v1-2';
 export const MW4_LAUNCH_SLUG = 'خبر-modern-warfare-4-لانچ';
+export const MW4_POSSESSION_UPDATE_SLUG = 'خبر-modern-warfare-4-آپدیت-possession';
+export const MW4_ITAEWON_SLUG = 'خبر-modern-warfare-4-حذف-تصاویر-itaewon';
 export const DUNE_SOLO_SLUG = 'خبر-dune-awakening-تک-نفره';
 export const DAWNWALKER_MILLION_SLUG =
   'خبر-the-blood-of-dawnwalker-dawnwalker-یک-میلیون-فروخت-استودیو-نویسنده-میخواد';
@@ -53,12 +57,16 @@ export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
   GTA6_LOVE_MAGAZINE_SLUG,
   GTA6_LAUNCH_TRAILER_SLUG,
   GTA6_TV_AD_SLUG,
+  GTA6_EDGE_PREVIEW_SLUG,
   FC27_EARLY_ACCESS_SLUG,
   FC27_LITE_SLUG,
   FC27_REVIEWS_SLUG,
   FC27_UPDATE_SLUG,
   FC27_GROUNDS_RESET_SLUG,
+  FC27_BALANCE_UPDATE_SLUG,
   MW4_LAUNCH_SLUG,
+  MW4_POSSESSION_UPDATE_SLUG,
+  MW4_ITAEWON_SLUG,
   DUNE_SOLO_SLUG,
   'barrasi-the-blood-of-dawnwalker',
   'khabar-dawnwalker-boss-dadgah',
@@ -105,12 +113,16 @@ export const SEO_BLOG_SLUGS = new Set([
   GTA6_LOVE_MAGAZINE_SLUG,
   GTA6_LAUNCH_TRAILER_SLUG,
   GTA6_TV_AD_SLUG,
+  GTA6_EDGE_PREVIEW_SLUG,
   FC27_EARLY_ACCESS_SLUG,
   FC27_LITE_SLUG,
   FC27_REVIEWS_SLUG,
   FC27_UPDATE_SLUG,
   FC27_GROUNDS_RESET_SLUG,
+  FC27_BALANCE_UPDATE_SLUG,
   MW4_LAUNCH_SLUG,
+  MW4_POSSESSION_UPDATE_SLUG,
+  MW4_ITAEWON_SLUG,
   DUNE_SOLO_SLUG,
   'barrasi-the-blood-of-dawnwalker',
   'khabar-dawnwalker-boss-dadgah',
