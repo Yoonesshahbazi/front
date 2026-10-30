@@ -4,7 +4,11 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const handoffMemory = new Map();
 
 vi.stubGlobal('window', {
-  location: { origin: 'http://localhost:5173', host: 'localhost:5173' },
+  location: {
+    origin: 'http://localhost:5173',
+    host: 'localhost:5173',
+    assign: vi.fn(),
+  },
   open: vi.fn(),
 });
 
@@ -60,9 +64,8 @@ describe('openStoreOutbound (guest allowed)', () => {
     });
 
     expect(window.open).toHaveBeenCalledWith(
-      expect.stringMatching(/^\/leaving\.html\?v=6#/),
+      expect.stringMatching(/^\/leaving\.html\?v=12#/),
       '_blank',
-      'noopener,noreferrer',
     );
     expect(handoffMemory.get('coremega_store_handoff')).toContain(
       'https://shop.example/game',
@@ -88,29 +91,25 @@ describe('openStoreOutbound (guest allowed)', () => {
       storeId: 'hajigame',
       url: 'https://shop.example/game',
     });
-    expect(window.open.mock.calls[0][0]).toMatch(/^\/leaving\.html\?v=6#/);
+    expect(window.open.mock.calls[0][0]).toMatch(/^\/leaving\.html\?v=12#/);
     expect(handoffMemory.get('coremega_store_handoff')).toContain(
       'https://shop.example/game',
     );
     expect(handoffMemory.get('coremega_store_handoff')).not.toContain('/go/');
   });
 
-  it('falls back to the shop url when the handoff tab is blocked', async () => {
-    window.open = vi.fn()
-      .mockReturnValueOnce(null)
-      .mockReturnValueOnce(null);
+  it('keeps the handoff in the same tab when the popup is blocked', async () => {
+    window.open = vi.fn().mockReturnValueOnce(null);
+    window.location = { assign: vi.fn(), origin: 'http://localhost:5173' };
     void openStoreOutbound({
       isAuthenticated: true,
       navigate: vi.fn(),
       storeId: 'hajigame',
       url: 'https://shop.example/game',
     });
-    expect(window.open.mock.calls[0][0]).toMatch(/^\/leaving\.html\?v=6#/);
-    expect(window.open).toHaveBeenNthCalledWith(
-      2,
-      'https://shop.example/game',
-      '_blank',
-      'noopener,noreferrer',
+    expect(window.open.mock.calls[0][0]).toMatch(/^\/leaving\.html\?v=12#/);
+    expect(window.location.assign).toHaveBeenCalledWith(
+      expect.stringMatching(/^\/leaving\.html\?v=12#/),
     );
   });
 

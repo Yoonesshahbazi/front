@@ -17,6 +17,7 @@ import {
 } from '../utils/affiliateDisplay';
 import { openStoreOutbound } from '../utils/openStoreOutbound';
 import { parkTabBarUnderHeader } from '../utils/detailTabStick';
+import { usePageBgBlack } from '../utils/pageBgBlack';
 import { useUserAuth } from '../context/UserAuthContext';
 import GameHero from '../components/GameHero';
 import StoreFavicon from '../components/StoreFavicon';
@@ -75,9 +76,9 @@ export default function GameDetail() {
   const [expanded, setExpanded] = useState(false);
   const [activeTab, setActiveTab] = useState('stores');
 
+  usePageBgBlack();
+
   useEffect(() => {
-    document.documentElement.classList.add('game-page');
-    document.body.classList.add('game-page');
     const header = document.querySelector('.site-header');
     const syncHeaderHeight = () => {
       const height = header?.getBoundingClientRect().height;
@@ -91,8 +92,6 @@ export default function GameDetail() {
     if (header && observer) observer.observe(header);
     return () => {
       observer?.disconnect();
-      document.documentElement.classList.remove('game-page');
-      document.body.classList.remove('game-page');
       document.documentElement.style.removeProperty('--site-header-h');
     };
   }, []);

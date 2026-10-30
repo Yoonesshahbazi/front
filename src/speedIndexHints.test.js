@@ -80,6 +80,15 @@ describe('homepage Speed Index hints', () => {
     expect(html).toContain('cm-boot-hero');
   });
 
+  it('does not paint the still hero poster on reload', () => {
+    expect(html).not.toContain('cm-boot-poster');
+    expect(html).not.toContain('/hero/gta-teaser-poster.webp');
+    expect(css).not.toContain("url('/hero/gta-teaser-poster.webp?v=3')");
+    const fold = readFileSync(join(root, 'src/components/HomeFold.jsx'), 'utf8');
+    expect(fold).toContain('preload="none"');
+    expect(fold).not.toContain("preload: 'auto'");
+  });
+
   it('gives carousel dots a 44px tap target while keeping an 8px visual', () => {
     const tap = /\.carousel-dots \.dot \{[\s\S]*?width:\s*44px/.test(css);
     const visual = /\.carousel-dots \.dot::after \{[\s\S]*?width:\s*8px/.test(css);

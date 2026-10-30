@@ -26,6 +26,7 @@ import { GTA6_CAMPAIGN_SLUG, insertGta6InlineArt } from '../utils/gta6Article';
 import { getSeoBlogFallback } from '../constants/seoBlogFallback';
 import { deferYoutubeEmbeds, omitLeadingCoverDuplicate } from '../utils/blogBody';
 import { BlogPostSkeleton } from '../components/PageSkeletons';
+import { usePageBgBlack } from '../utils/pageBgBlack';
 
 function readingMinutes(htmlOrText) {
   const text = String(htmlOrText || '')
@@ -105,6 +106,7 @@ function BlogBody({ html }) {
 }
 
 export default function BlogPost() {
+  usePageBgBlack();
   const { slug } = useParams();
   const [post, setPost] = useState(null);
   const [error, setError] = useState('');

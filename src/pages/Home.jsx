@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import GameCard from '../components/GameCard';
-import HomeFold, { HOME_FOLD_POSTER } from '../components/HomeFold';
+import HomeFold from '../components/HomeFold';
 import BlogCover from '../components/BlogCover';
 import ChannelTabs from '../components/ChannelTabs';
 import { GameGridSkeleton, HomeBlogSkeleton } from '../components/PageSkeletons';
@@ -20,6 +20,7 @@ import { formatSyncDateTime } from '../utils/formatSync';
 import { FEATURED_ONLINE_STORES } from '../constants/stores';
 import { deferUntilIdle } from '../utils/deferUntilIdle';
 import { homeVisibleGameCount } from '../utils/homePaint';
+import { usePageBgBlack } from '../utils/pageBgBlack';
 
 const HOME_FILTERS = [
   { id: 'popular', label: 'پرطرفدار' },
@@ -35,32 +36,49 @@ const POPULAR_PAGE_SIZE = 12;
 const DEFAULT_HOME_FILTER = 'popular';
 
 export default function Home() {
+  usePageBgBlack();
   const { isAuthenticated } = useUserAuth();
   const [filter, setFilter] = useState(DEFAULT_HOME_FILTER);
   const [games, setGames] = useState([]);
   const [stores, setStores] = useState([]);
   const [blogPosts, setBlogPosts] = useState([]);
   const [syncMeta, setSyncMeta] = useState(null);
+  const [syncLoading, setSyncLoading] = useState(true);
   const [loading, setLoading] = useState(true);
   const [extrasLoading, setExtrasLoading] = useState(true);
   const [revealRest, setRevealRest] = useState(false);
   const gamesSectionRef = useRef(null);
 
+  // Sync meta alone — don't wait on stores/blog or the timestamp never lands.
   useEffect(() => {
     let alive = true;
     (async () => {
       try {
-        const [storeList, blogList, sync] = await Promise.all([
+        const sync = await api.getSyncMeta().catch(() => null);
+        if (!alive) return;
+        setSyncMeta(sync && typeof sync === 'object' ? sync : null);
+      } finally {
+        if (alive) setSyncLoading(false);
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        const [storeList, blogList] = await Promise.all([
           api
             .getStores({ kind: 'online', visitorKey: getVisitorKey() })
             .catch(() => []),
           api.getBlogHome().catch(() => []),
-          api.getSyncMeta().catch(() => null),
         ]);
         if (!alive) return;
         setStores(Array.isArray(storeList) ? storeList : storeList?.results || []);
         setBlogPosts(Array.isArray(blogList) ? blogList : []);
-        setSyncMeta(sync && typeof sync === 'object' ? sync : null);
       } finally {
         if (alive) setExtrasLoading(false);
       }
@@ -133,7 +151,6 @@ export default function Home() {
         title="Coremega | مقایسه قیمت بازی"
         description="مقایسه قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس بین فروشگاه‌های واقعی — قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید."
         path="/"
-        preloadImage={HOME_FOLD_POSTER}
       />
       <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       <HomeFold>
@@ -147,8 +164,8 @@ export default function Home() {
               className="brand-strip-logo"
               width={132}
               height={104}
-              decoding="sync"
-              fetchPriority="high"
+              decoding="async"
+              fetchPriority="low"
             />
           </picture>
         </div>
@@ -156,11 +173,27 @@ export default function Home() {
           <h1 id="brand-strip-title" className="brand-strip-title">
             مقایسه قیمت اکانت قانونی
           </h1>
-          <p className="brand-strip-sync">
-            <span className="brand-strip-sync-dot" aria-hidden="true" />
+          <p
+            className="brand-strip-sync"
+            aria-busy={syncLoading ? 'true' : undefined}
+          >
+            <span
+              className={`brand-strip-sync-dot${syncLoading ? ' is-loading' : ''}`}
+              aria-hidden="true"
+            />
             <span>
               به‌روزرسانی قیمت‌ها{' '}
-              {syncMeta?.syncedAt ? (
+              {syncLoading ? (
+                <span
+                  className="brand-strip-sync-ellipsis"
+                  data-testid="brand-strip-sync-loading"
+                  aria-label="در حال بارگذاری"
+                >
+                  <span>.</span>
+                  <span>.</span>
+                  <span>.</span>
+                </span>
+              ) : syncMeta?.syncedAt ? (
                 <time dateTime={syncMeta.syncedAt}>
                   {formatSyncDateTime(syncMeta.syncedAt)}
                 </time>

@@ -25,7 +25,9 @@ beforeEach(() => {
 describe('store handoff storage', () => {
   it('stashes an http shop url and forgets it after one read', () => {
     const id = stashStoreHandoff('https://shop.example/game');
-    expect(leavingHref(id)).toBe(`/leaving.html?v=6#${encodeURIComponent(id)}`);
+    expect(leavingHref(id, 'https://shop.example/game')).toBe(
+      `/leaving.html?v=12#${encodeURIComponent(id)}|${encodeURIComponent('https://shop.example/game')}`,
+    );
     expect(takeStoreHandoff(id)).toBe('https://shop.example/game');
     expect(takeStoreHandoff(id)).toBe('');
   });
@@ -64,17 +66,20 @@ describe('leaving.html', () => {
     expect(html).toContain('id="sheen"');
     expect(html).toContain('/leaving-word-fill.png');
     expect(html).toContain('id="word-outline"');
-    expect(html).toContain('outline-pulse');
+    expect(html).toContain('id="word-hi"');
     expect(html).toContain('id="bar"');
     expect(html).toContain('prefers-reduced-motion');
     expect(html).toContain('class="glow"');
+    expect(html).toContain('class="ring"');
+    expect(html).toContain('id="grain-img"');
     expect(html).toContain('coremega_store_handoff');
     expect(html).toContain(String(STORE_HANDOFF_MS));
-    expect(html).toContain('var T = 1400');
+    expect(html).toContain('var MIN_MS = 2000');
     expect(html).toContain('content="no-referrer"');
-    expect(html).toContain('location.replace(dest)');
+    expect(html).toContain('function goShop');
+    expect(html).toContain('sessionStorage');
+    expect(html).toContain('ورود به فروشگاه');
+    expect(html).not.toContain('function probe');
     expect(html).not.toContain('is-leaving');
-    expect(html).toContain('gif-like');
-    expect(html).toContain('outline-pulse 1.4s');
   });
 });

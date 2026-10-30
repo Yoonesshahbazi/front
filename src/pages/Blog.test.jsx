@@ -20,6 +20,17 @@ describe('Blog page', () => {
     api.getBlogPosts.mockReset();
   });
 
+  it('uses the same solid black canvas as game detail', () => {
+    api.getBlogPosts.mockImplementation(() => new Promise(() => {}));
+    render(
+      <MemoryRouter>
+        <Blog />
+      </MemoryRouter>,
+    );
+    expect(document.body).toHaveClass('page-bg-black');
+    expect(document.documentElement).toHaveClass('page-bg-black');
+  });
+
   it('paints the FC 27 LCP guide before the posts API returns', () => {
     api.getBlogPosts.mockImplementation(() => new Promise(() => {}));
     const { container } = render(

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 
 export const HOME_FOLD_VIDEO = '/hero/gta-teaser.mp4?v=3';
 export const HOME_FOLD_POSTER = '/hero/gta-teaser-poster.webp?v=3';
+/** Opening still (the paused couple) ends just before the city shot. */
+export const HOME_FOLD_START = 2.45;
 
 export function prefersReducedMotion() {
   try {
@@ -27,7 +29,7 @@ export function shouldPrimeStandby(front, back) {
   if (!Number.isFinite(front.duration) || front.duration <= 0) return false;
   const remaining = front.duration - front.currentTime;
   if (remaining > 0.4 || remaining < 0) return false;
-  if (!back.paused && back.currentTime < 0.8) return false;
+  if (!back.paused && back.currentTime < HOME_FOLD_START + 0.5) return false;
   return true;
 }
 
@@ -37,7 +39,7 @@ export function shouldHandOff(front, back) {
   if (!Number.isFinite(front.duration) || front.duration <= 0) return false;
   const remaining = front.duration - front.currentTime;
   if (remaining > 0.12) return false;
-  if (back.paused || back.readyState < 2 || back.currentTime < 0.02) return false;
+  if (back.paused || back.readyState < 2 || back.currentTime < HOME_FOLD_START) return false;
   return true;
 }
 
@@ -66,8 +68,7 @@ export default function HomeFold({ children }) {
     const standby = standbyRef.current;
     if (!primary || !standby) return undefined;
 
-    let front = primary;
-    let back = standby;
+    const state = { front: primary, back: standby };
     let raf = 0;
     let stopped = false;
     let armed = false;
@@ -78,36 +79,70 @@ export default function HomeFold({ children }) {
       if (attempt && typeof attempt.catch === 'function') attempt.catch(() => {});
     };
 
-    const markPlaying = () => sectionRef.current?.classList.add('is-playing');
+    const reveal = (video) => {
+      if (video !== state.front) return;
+      if (video.readyState < 2 || video.currentTime < HOME_FOLD_START - 0.05) return;
+      video.classList.add('is-front');
+      sectionRef.current?.classList.add('is-playing');
+      if (!state.back.getAttribute('src')) {
+        state.back.setAttribute('src', HOME_FOLD_VIDEO);
+        if (typeof state.back.load === 'function') state.back.load();
+      }
+    };
 
-    primary.addEventListener('playing', markPlaying);
-    standby.addEventListener('playing', markPlaying);
+    const onReadyFrame = (event) => reveal(event.currentTarget);
 
-    front.classList.add('is-front');
-    play(front);
+    const cue = (video) => {
+      const go = () => {
+        if (stopped) return;
+        try {
+          if (video.currentTime < HOME_FOLD_START) video.currentTime = HOME_FOLD_START;
+        } catch {
+          /* metadata not ready yet */
+        }
+        play(video);
+        reveal(video);
+      };
+      if (video.readyState >= 1) go();
+      else {
+        video.addEventListener('loadedmetadata', go, { once: true });
+        // preload=none will not fetch until load(); without this the city seek never starts.
+        if (typeof video.load === 'function') video.load();
+      }
+    };
+
+    primary.addEventListener('seeked', onReadyFrame);
+    standby.addEventListener('seeked', onReadyFrame);
+    primary.addEventListener('playing', onReadyFrame);
+    standby.addEventListener('playing', onReadyFrame);
+
+    cue(state.front);
 
     const tick = () => {
       if (stopped) return;
-      if (shouldPrimeStandby(front, back)) {
+      if (shouldPrimeStandby(state.front, state.back)) {
         if (!armed) {
           armed = true;
+          if (!state.back.getAttribute('src')) {
+            state.back.setAttribute('src', HOME_FOLD_VIDEO);
+          }
           try {
-            back.currentTime = 0;
+            state.back.currentTime = HOME_FOLD_START;
           } catch {
             /* metadata not ready yet */
           }
-          play(back);
-        } else if (back.paused) {
-          play(back);
+          play(state.back);
+        } else if (state.back.paused) {
+          play(state.back);
         }
       }
-      if (shouldHandOff(front, back)) {
-        back.classList.add('is-front');
-        front.classList.remove('is-front');
-        front.pause();
-        const previous = front;
-        front = back;
-        back = previous;
+      if (shouldHandOff(state.front, state.back)) {
+        state.back.classList.add('is-front');
+        state.front.classList.remove('is-front');
+        state.front.pause();
+        const previous = state.front;
+        state.front = state.back;
+        state.back = previous;
         armed = false;
       }
       raf = requestAnimationFrame(tick);
@@ -117,34 +152,41 @@ export default function HomeFold({ children }) {
     return () => {
       stopped = true;
       cancelAnimationFrame(raf);
-      primary.removeEventListener('playing', markPlaying);
-      standby.removeEventListener('playing', markPlaying);
+      primary.removeEventListener('seeked', onReadyFrame);
+      standby.removeEventListener('seeked', onReadyFrame);
+      primary.removeEventListener('playing', onReadyFrame);
+      standby.removeEventListener('playing', onReadyFrame);
     };
   }, [reduce]);
 
-  const videoProps = {
-    className: 'home-fold-media home-fold-video',
-    src: HOME_FOLD_VIDEO,
-    muted: true,
-    playsInline: true,
-    preload: 'auto',
-  };
-
   return (
     <section ref={sectionRef} className="home-fold" aria-labelledby="brand-strip-title">
-      <img
-        className="home-fold-media home-fold-poster"
-        src={HOME_FOLD_POSTER}
-        alt=""
-        width={1600}
-        height={900}
-        decoding="async"
-        fetchPriority="high"
-      />
+      {reduce ? (
+        <img
+          className="home-fold-media home-fold-poster"
+          src={HOME_FOLD_POSTER}
+          alt=""
+          width={1600}
+          height={900}
+        />
+      ) : null}
       {reduce ? null : (
         <>
-          <video ref={primaryRef} autoPlay {...videoProps} className="home-fold-media home-fold-video is-front" />
-          <video ref={standbyRef} {...videoProps} />
+          <video
+            ref={primaryRef}
+            className="home-fold-media home-fold-video"
+            src={HOME_FOLD_VIDEO}
+            muted
+            playsInline
+            preload="none"
+          />
+          <video
+            ref={standbyRef}
+            className="home-fold-media home-fold-video"
+            muted
+            playsInline
+            preload="none"
+          />
         </>
       )}
       <img

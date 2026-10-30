@@ -18,6 +18,7 @@ import GuideQuickLinks from '../components/GuideQuickLinks';
 import { BlogCardsSkeleton, BlogIndexSkeleton } from '../components/PageSkeletons';
 import { BLOG_LCP_COVER, BLOG_TILE_SIZES } from '../utils/media';
 import { BLOG_LCP_GUIDE_POST } from '../constants/blogLcp';
+import { usePageBgBlack } from '../utils/pageBgBlack';
 
 /** Buying-guide belt: seeded SEO originals only. Writer/editorial originals → news. */
 function isBuyingGuidePost(post) {
@@ -87,6 +88,7 @@ function GuideCard({ post, priority = false }) {
 }
 
 export default function Blog() {
+  usePageBgBlack();
   const [posts, setPosts] = useState([]);
   const [page, setPage] = useState(1);
   const [apiHasMore, setApiHasMore] = useState(false);

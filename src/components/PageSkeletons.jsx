@@ -174,8 +174,7 @@ export function GameDetailSkeleton({ coverSrc = '', onCoverReady }) {
             )}
           </div>
         </div>
-        <div className="game-hero-stage">
-          <div className="game-hero-poster skel-shimmer" />
+        <div className="game-hero-stage game-hero-stage--solo">
           <div className="game-hero-copy">
             <span className="skel-line skel-line--sub" />
             <span className="skel-line skel-line--title" />

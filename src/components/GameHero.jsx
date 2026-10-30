@@ -1,7 +1,7 @@
 import { consoleIconSrc, consoleLabel } from '../utils/format';
 import MediaImage from './MediaImage';
 
-/** Cinematic detail hero (Zarfilm-like): blurred backdrop + poster + info table. */
+/** Cinematic detail hero: full-cover backdrop + title + info table. */
 export default function GameHero({ game, bestOffer, discountPercent = 0 }) {
   const media = game.cover || game.banner;
   const title = game.title || game.titleFa || 'بازی';
@@ -84,25 +84,7 @@ export default function GameHero({ game, bestOffer, discountPercent = 0 }) {
         />
       ) : null}
 
-      <div className="game-hero-stage">
-        <div
-          className={`cover-fallback cover-${game.console} game-hero-poster`}
-        >
-          {media ? (
-            <MediaImage
-              src={media}
-              alt=""
-              width={400}
-              height={560}
-              sizes="120px"
-              priority
-              onError={(e) => {
-                e.currentTarget.style.display = 'none';
-              }}
-            />
-          ) : null}
-        </div>
-
+      <div className="game-hero-stage game-hero-stage--solo">
         <div className="game-hero-copy">
           {titleFa ? <p className="game-hero-fa">{titleFa}</p> : null}
           <h1 className="game-hero-title">{title}</h1>

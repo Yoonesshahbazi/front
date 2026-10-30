@@ -1,5 +1,5 @@
-/** How long the logo motion plays before the new tab leaves for the shop. */
-export const STORE_HANDOFF_MS = 1400;
+/** Minimum time the leaving screen stays up before navigating to the shop. */
+export const STORE_HANDOFF_MS = 2000;
 
 export const HANDOFF_STORAGE_KEY = 'coremega_store_handoff';
 
@@ -43,9 +43,12 @@ export function stashStoreHandoff(url) {
   return id;
 }
 
-export function leavingHref(id) {
+/** Build the handoff URL. Dest is in the hash so a remount cannot lose it. */
+export function leavingHref(id, url = '') {
   // Query busts stale CDNs/browsers that kept an older leaving.html.
-  return `/leaving.html?v=6#${encodeURIComponent(id)}`;
+  const base = `/leaving.html?v=12#${encodeURIComponent(id)}`;
+  if (!url || !isHttpStoreUrl(url)) return base;
+  return `${base}|${encodeURIComponent(url)}`;
 }
 
 /** Read and forget one handoff. Returns '' unless the stored target is http(s). */

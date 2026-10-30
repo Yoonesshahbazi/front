@@ -155,8 +155,8 @@ describe('GameDetail layout', () => {
   it('uses a black canvas on the game page', async () => {
     renderDetail();
     await screen.findByRole('tablist');
-    expect(document.body).toHaveClass('game-page');
-    expect(document.documentElement).toHaveClass('game-page');
+    expect(document.body).toHaveClass('page-bg-black');
+    expect(document.documentElement).toHaveClass('page-bg-black');
   });
 
   it('keeps capacity in the price tab and deal info in the sticky float', async () => {

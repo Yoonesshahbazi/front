@@ -27,10 +27,13 @@ describe('GameHero', () => {
     expect(headings[0]).not.toHaveTextContent('قیمت اکانت');
   });
 
-  it('shows cinematic poster and Zarfilm-like facts table', () => {
+  it('shows full-cover backdrop without inset poster and Zarfilm-like facts', () => {
     const { container } = render(<GameHero game={baseGame} bestOffer={null} />);
     expect(container.querySelector('.game-hero--cinema')).toBeTruthy();
-    expect(container.querySelector('.game-hero-poster')).toBeTruthy();
+    expect(container.querySelector('.game-hero-poster')).toBeNull();
+    expect(container.querySelector('.game-hero-stage--solo')).toBeTruthy();
+    expect(container.querySelector('.game-hero-backdrop')).toBeTruthy();
+    expect(container.querySelectorAll('[data-testid="cover"]')).toHaveLength(1);
     expect(screen.getByText('پین‌کیلر')).toBeInTheDocument();
     const logo = container.querySelector('.game-hero-console');
     expect(logo).toHaveAttribute('src', '/icons/playstation.png');
@@ -70,7 +73,7 @@ describe('GameHero', () => {
       '/patterns/discount-star.png',
     );
     expect(container.querySelector('.game-hero')).toContainElement(star);
-    expect(container.querySelector('.game-hero-poster')).not.toContainElement(
+    expect(container.querySelector('.game-hero-backdrop')).not.toContainElement(
       star,
     );
   });

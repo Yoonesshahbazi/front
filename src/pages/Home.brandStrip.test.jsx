@@ -97,6 +97,27 @@ describe('Home brand strip', () => {
     await waitFor(() => {
       expect(screen.getByText(/به‌روزرسانی قیمت‌ها/)).toBeInTheDocument();
     });
+    await waitFor(() => {
+      expect(screen.queryByTestId('brand-strip-sync-loading')).toBeNull();
+      expect(document.querySelector('.brand-strip-sync time')).toBeTruthy();
+    });
+    expect(document.body).toHaveClass('page-bg-black');
+    expect(document.documentElement).toHaveClass('page-bg-black');
+  });
+
+  it('shows three-dot loading while sync meta is pending', async () => {
+    const { api } = await import('../services/api');
+    api.getSyncMeta.mockImplementationOnce(() => new Promise(() => {}));
+    api.getStores.mockImplementationOnce(() => new Promise(() => {}));
+    api.getBlogHome.mockImplementationOnce(() => new Promise(() => {}));
+    api.getGames.mockImplementationOnce(() => new Promise(() => {}));
+    render(
+      <MemoryRouter>
+        <Home />
+      </MemoryRouter>,
+    );
+    expect(screen.getByTestId('brand-strip-sync-loading')).toBeInTheDocument();
+    expect(document.querySelector('.brand-strip-sync-dot.is-loading')).toBeTruthy();
   });
 
   it('places the GTA 6 path below the blog section', async () => {

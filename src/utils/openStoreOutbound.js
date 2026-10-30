@@ -18,15 +18,24 @@ export function openStoreTab(url) {
 
   let href = '';
   try {
-    href = leavingHref(stashStoreHandoff(url));
+    href = leavingHref(stashStoreHandoff(url), url);
   } catch {
     window.open(url, '_blank', 'noopener,noreferrer');
     return;
   }
 
-  const tab = window.open(href, '_blank', 'noopener,noreferrer');
+  // `noopener` makes a successful open return null, so a null check used to
+  // open the shop as well and skip the handoff. Null without noopener is a real block.
+  const tab = window.open(href, '_blank');
   if (!tab) {
-    window.open(url, '_blank', 'noopener,noreferrer');
+    // Popup blocked (Cursor/Simple Browser): keep the handoff in this tab.
+    window.location.assign(href);
+    return;
+  }
+  try {
+    tab.opener = null;
+  } catch {
+    /* already severed */
   }
 }
 

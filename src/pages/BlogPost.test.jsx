@@ -44,6 +44,22 @@ function renderPost(slug) {
 }
 
 describe('BlogPost cover duplicate', () => {
+  it('uses the same solid black canvas as game detail', async () => {
+    api.getBlogPost.mockResolvedValue({
+      slug: 'news-bg',
+      titleFa: 'خبر',
+      title: 'News',
+      excerptFa: 'x',
+      bodyHtml: '<p>متن</p>',
+      publishedAt: '2026-08-01T00:00:00Z',
+      sourceUrl: 'https://example.com',
+    });
+    renderPost('news-bg');
+    await screen.findByRole('heading', { name: 'خبر' });
+    expect(document.body).toHaveClass('page-bg-black');
+    expect(document.documentElement).toHaveClass('page-bg-black');
+  });
+
   it('hides the first body image when it repeats the cover', async () => {
     api.getBlogPost.mockResolvedValue({
       slug: 'news-cover-dup',

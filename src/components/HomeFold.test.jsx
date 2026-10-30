@@ -2,6 +2,7 @@ import { describe, expect, it, vi, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import HomeFold, {
   HOME_FOLD_POSTER,
+  HOME_FOLD_START,
   HOME_FOLD_VIDEO,
   scrollToGameList,
   shouldHandOff,
@@ -33,15 +34,15 @@ describe('HomeFold', () => {
     expect(container.querySelector('.banner-carousel')).toBeNull();
     expect(videos).toHaveLength(2);
     expect(videos[0]).toHaveAttribute('src', HOME_FOLD_VIDEO);
-    expect(videos[0]).toHaveAttribute('autoplay');
+    expect(videos[0]).toHaveAttribute('preload', 'none');
+    expect(videos[1]).not.toHaveAttribute('src');
+    expect(videos[1]).toHaveAttribute('preload', 'none');
+    expect(videos[0]).not.toHaveAttribute('autoplay');
     expect(videos[0].muted).toBe(true);
     expect(videos[0]).not.toHaveAttribute('loop');
-    expect(videos[0]).toHaveClass('is-front');
+    expect(videos[0]).not.toHaveClass('is-front');
     expect(videos[1]).not.toHaveAttribute('autoplay');
-    expect(container.querySelector('.home-fold-poster')).toHaveAttribute(
-      'src',
-      HOME_FOLD_POSTER,
-    );
+    expect(container.querySelector('.home-fold-poster')).toBeNull();
     expect(container.querySelector('.home-fold-matte')).toHaveAttribute(
       'src',
       '/hero/home-fold-matte.png',
@@ -59,10 +60,30 @@ describe('HomeFold', () => {
     expect(shouldPrimeStandby(front, cold)).toBe(true);
     expect(shouldHandOff(front, cold)).toBe(false);
 
-    const warm = { paused: false, currentTime: 0.05, readyState: 3 };
+    const opening = { paused: false, currentTime: 0.05, readyState: 3 };
+    expect(shouldPrimeStandby(front, opening)).toBe(false);
+    expect(shouldHandOff({ ...front, currentTime: 7.02 }, opening)).toBe(false);
+
+    const warm = { paused: false, currentTime: HOME_FOLD_START + 0.05, readyState: 3 };
     expect(shouldPrimeStandby(front, warm)).toBe(false);
     expect(shouldHandOff({ ...front, currentTime: 7.02 }, warm)).toBe(true);
     expect(shouldHandOff({ ...front, currentTime: 2 }, warm)).toBe(false);
+  });
+
+  it('starts on the city and keeps the opening still hidden', () => {
+    mockMotion(false);
+    const { container } = render(
+      <HomeFold>
+        <h1 id="brand-strip-title">مقایسه قیمت</h1>
+      </HomeFold>,
+    );
+    const front = container.querySelector('video.home-fold-video');
+    Object.defineProperty(front, 'readyState', { configurable: true, get: () => 4 });
+    front.dispatchEvent(new Event('loadedmetadata'));
+    expect(front.currentTime).toBe(HOME_FOLD_START);
+    expect(front).toHaveClass('is-front');
+    expect(container.querySelector('.home-fold')).toHaveClass('is-playing');
+    expect(front.currentTime).toBeGreaterThan(2);
   });
 
   it('scrolls to the game list from the hero cue', () => {
