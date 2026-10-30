@@ -36,16 +36,16 @@ describe('homepage Speed Index hints', () => {
     expect(css).toContain('grid-template-columns: repeat(2, minmax(0, 1fr))');
   });
 
-  it('preloads and inlines the homepage LCP banner in prerender HTML', () => {
+  it('keeps homepage prerender as a dark fold — no GTA still / Netflix banner', () => {
     const prerender = readFileSync(join(root, 'scripts/prerender-meta.mjs'), 'utf8');
-    const hasShell = prerender.includes('id="lcp-home-banner"');
-    const eager = prerender.includes('loading="eager"');
-    const preload800 = prerender.includes('gta6-netflix-cover-800.webp');
-    const hasAriaHidden = /id="lcp-home-banner"[^>]*aria-hidden/.test(prerender);
-    expect(hasShell).toBe(true);
-    expect(eager).toBe(true);
-    expect(preload800).toBe(true);
-    expect(hasAriaHidden).toBe(false);
+    expect(prerender).toContain('id="lcp-home-fold"');
+    expect(prerender).not.toContain('id="lcp-home-banner"');
+    expect(prerender).not.toContain(
+      'href="/banners/gta6-netflix-cover-800.webp"',
+    );
+    expect(prerender).not.toMatch(
+      /lcp-home-fold[\s\S]*?gta6-netflix-cover/,
+    );
   });
 
   it('preloads a 400w FC 27 tile as the /blog LCP image in prerender HTML', () => {

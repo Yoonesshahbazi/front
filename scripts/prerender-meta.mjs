@@ -1501,20 +1501,17 @@ function inject(html, page, { bodyHtml, jsonLd } = {}) {
   );
 
   const robots = page.noindex ? 'noindex, nofollow' : 'index, follow';
+  // Home uses the city video fold (no still GTA banner). A dark fold shell
+  // matches local boot / HomeFold until React hydrates and seeks HOME_FOLD_START.
   const lcpPreload =
-    page.path === '/'
+    page.path === '/blog'
       ? `
-    <link rel="preload" as="image" href="/banners/gta6-netflix-cover-800.webp" type="image/webp" imagesrcset="/banners/gta6-netflix-cover-800.webp 800w, /banners/gta6-netflix-cover.webp 1120w" imagesizes="(max-width: 860px) 100vw, 1120px" fetchpriority="high" />`
-      : page.path === '/blog'
-        ? `
     <link rel="preload" as="image" href="/covers/ps-ea-fc-27-v2-400.webp" type="image/webp" imagesrcset="/covers/ps-ea-fc-27-v2-400.webp 400w" imagesizes="(max-width: 899px) 50vw, 25vw" fetchpriority="high" />`
-        : '';
+      : '';
   const lcpShell =
     page.path === '/'
       ? `
-    <div id="lcp-home-banner" style="position:absolute;top:72px;left:0;right:0;z-index:0;padding:0 1rem;pointer-events:none">
-      <img src="/banners/gta6-netflix-cover-800.webp" alt="پس‌فردا GTA 6 روی نت‌فلیکس" width="1120" height="630" fetchpriority="high" loading="eager" decoding="sync" style="display:block;width:min(1120px,100%);margin:0 auto;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:24px;background:#111"/>
-    </div>`
+    <div id="lcp-home-fold" aria-hidden="true" style="position:absolute;top:72px;left:0;right:0;z-index:0;pointer-events:none;width:100vw;min-height:calc(100svh - 72px);background:#0c0b10"></div>`
       : page.path === '/blog'
         ? `
     <div id="lcp-blog-guide" style="position:absolute;top:72px;left:0;right:0;z-index:0;padding:1.25rem 1rem;pointer-events:none;max-width:1120px;margin:0 auto;box-sizing:border-box">
