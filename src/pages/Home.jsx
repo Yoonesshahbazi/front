@@ -35,7 +35,7 @@ const POPULAR_PAGE_SIZE = 12;
 const DEFAULT_HOME_FILTER = 'popular';
 
 export default function Home() {
-  const { isAuthenticated, loading: authLoading } = useUserAuth();
+  const { isAuthenticated } = useUserAuth();
   const [filter, setFilter] = useState(DEFAULT_HOME_FILTER);
   const [games, setGames] = useState([]);
   const [stores, setStores] = useState([]);
@@ -147,7 +147,8 @@ export default function Home() {
               className="brand-strip-logo"
               width={132}
               height={104}
-              decoding="async"
+              decoding="sync"
+              fetchPriority="high"
             />
           </picture>
         </div>
@@ -155,23 +156,23 @@ export default function Home() {
           <h1 id="brand-strip-title" className="brand-strip-title">
             مقایسه قیمت اکانت قانونی
           </h1>
-          {syncMeta?.syncedAt ? (
-            <p className="brand-strip-sync">
-              <span className="brand-strip-sync-dot" aria-hidden="true" />
-              <span>
-                به‌روزرسانی قیمت‌ها{' '}
+          <p className="brand-strip-sync">
+            <span className="brand-strip-sync-dot" aria-hidden="true" />
+            <span>
+              به‌روزرسانی قیمت‌ها{' '}
+              {syncMeta?.syncedAt ? (
                 <time dateTime={syncMeta.syncedAt}>
                   {formatSyncDateTime(syncMeta.syncedAt)}
                 </time>
-              </span>
-            </p>
-          ) : null}
+              ) : null}
+            </span>
+          </p>
           <div className="brand-strip-foot">
             <div className="brand-strip-actions">
               <Link to="/partners" className="home-fold-btn home-fold-btn--fill">
                 همکاری با ما
               </Link>
-              {!authLoading && !isAuthenticated ? (
+              {!isAuthenticated ? (
                 <Link to="/auth" className="home-fold-btn home-fold-btn--glass">
                   ورود / ثبت‌نام
                 </Link>

@@ -1,6 +1,12 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
-import HomeFold, { HOME_FOLD_POSTER, HOME_FOLD_VIDEO, scrollToGameList } from './HomeFold';
+import { render, screen } from '@testing-library/react';
+import HomeFold, {
+  HOME_FOLD_POSTER,
+  HOME_FOLD_VIDEO,
+  scrollToGameList,
+  shouldHandOff,
+  shouldPrimeStandby,
+} from './HomeFold';
 
 function mockMotion(reduce) {
   window.matchMedia = vi.fn().mockImplementation((query) => ({
@@ -15,20 +21,23 @@ describe('HomeFold', () => {
     vi.restoreAllMocks();
   });
 
-  it('plays the teaser video full-bleed, including the ending logo', () => {
+  it('plays the teaser from the first frame and keeps a standby copy for the loop', () => {
     mockMotion(false);
     const { container } = render(
       <HomeFold>
         <h1 id="brand-strip-title">مقایسه قیمت</h1>
       </HomeFold>,
     );
-    const video = container.querySelector('video.home-fold-video');
+    const videos = container.querySelectorAll('video.home-fold-video');
     expect(container.querySelector('.home-fold')).toBeTruthy();
     expect(container.querySelector('.banner-carousel')).toBeNull();
-    expect(video).toHaveAttribute('src', HOME_FOLD_VIDEO);
-    expect(video).toHaveAttribute('autoplay');
-    expect(video.muted).toBe(true);
-    expect(video).toHaveAttribute('loop');
+    expect(videos).toHaveLength(2);
+    expect(videos[0]).toHaveAttribute('src', HOME_FOLD_VIDEO);
+    expect(videos[0]).toHaveAttribute('autoplay');
+    expect(videos[0].muted).toBe(true);
+    expect(videos[0]).not.toHaveAttribute('loop');
+    expect(videos[0]).toHaveClass('is-front');
+    expect(videos[1]).not.toHaveAttribute('autoplay');
     expect(container.querySelector('.home-fold-poster')).toHaveAttribute(
       'src',
       HOME_FOLD_POSTER,
@@ -42,12 +51,18 @@ describe('HomeFold', () => {
       'href',
       '#home-games',
     );
-    expect(video).not.toHaveClass('is-city');
-    fireEvent.timeUpdate(video, { target: { currentTime: 0.2 } });
-    expect(video).not.toHaveClass('is-city');
-    Object.defineProperty(video, 'currentTime', { configurable: true, value: 1.4 });
-    fireEvent.timeUpdate(video);
-    expect(video).toHaveClass('is-city');
+  });
+
+  it('primes the standby before the clip ends and hands off only once it is painting', () => {
+    const front = { paused: false, duration: 7.1, currentTime: 6.8 };
+    const cold = { paused: true, currentTime: 0, readyState: 0 };
+    expect(shouldPrimeStandby(front, cold)).toBe(true);
+    expect(shouldHandOff(front, cold)).toBe(false);
+
+    const warm = { paused: false, currentTime: 0.05, readyState: 3 };
+    expect(shouldPrimeStandby(front, warm)).toBe(false);
+    expect(shouldHandOff({ ...front, currentTime: 7.02 }, warm)).toBe(true);
+    expect(shouldHandOff({ ...front, currentTime: 2 }, warm)).toBe(false);
   });
 
   it('scrolls to the game list from the hero cue', () => {

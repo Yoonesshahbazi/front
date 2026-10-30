@@ -5127,7 +5127,7 @@ button.store-chip:hover {
   border: none;
   border-radius: 0;
   box-shadow: none;
-  background: #0c0b10;
+  background: #0c0b10 url('/hero/gta-teaser-poster.webp?v=3') center / cover no-repeat;
 }
 
 @media (max-width: 860px) {
@@ -5148,10 +5148,15 @@ button.store-chip:hover {
 
 .home-fold-video {
   opacity: 0;
+  z-index: 0;
 }
 
-.home-fold-video.is-city {
+.home-fold-video.is-front {
   opacity: 1;
+}
+
+.home-fold.is-playing .home-fold-poster {
+  visibility: hidden;
 }
 
 .home-fold-media {

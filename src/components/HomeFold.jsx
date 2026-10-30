@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-export const HOME_FOLD_VIDEO = '/hero/gta-teaser.mp4?v=2';
+export const HOME_FOLD_VIDEO = '/hero/gta-teaser.mp4?v=3';
 export const HOME_FOLD_POSTER = '/hero/gta-teaser-poster.webp?v=3';
 
 export function prefersReducedMotion() {
@@ -21,9 +21,30 @@ export function scrollToGameList(event) {
   });
 }
 
+/** Start the hidden copy just before the visible one ends, so the loop has no still gap. */
+export function shouldPrimeStandby(front, back) {
+  if (!front || !back || front.paused) return false;
+  if (!Number.isFinite(front.duration) || front.duration <= 0) return false;
+  const remaining = front.duration - front.currentTime;
+  if (remaining > 0.4 || remaining < 0) return false;
+  if (!back.paused && back.currentTime < 0.8) return false;
+  return true;
+}
+
+/** Swap once the standby is actually painting, a few frames before the front clip ends. */
+export function shouldHandOff(front, back) {
+  if (!front || !back) return false;
+  if (!Number.isFinite(front.duration) || front.duration <= 0) return false;
+  const remaining = front.duration - front.currentTime;
+  if (remaining > 0.12) return false;
+  if (back.paused || back.readyState < 2 || back.currentTime < 0.02) return false;
+  return true;
+}
+
 export default function HomeFold({ children }) {
-  const videoRef = useRef(null);
-  const cityOn = useRef(false);
+  const sectionRef = useRef(null);
+  const primaryRef = useRef(null);
+  const standbyRef = useRef(null);
   const [reduce, setReduce] = useState(prefersReducedMotion);
 
   useEffect(() => {
@@ -40,16 +61,77 @@ export default function HomeFold({ children }) {
   }, []);
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video || reduce) return undefined;
-    video.muted = true;
-    const attempt = video.play();
-    if (attempt && typeof attempt.catch === 'function') attempt.catch(() => {});
-    return undefined;
+    if (reduce) return undefined;
+    const primary = primaryRef.current;
+    const standby = standbyRef.current;
+    if (!primary || !standby) return undefined;
+
+    let front = primary;
+    let back = standby;
+    let raf = 0;
+    let stopped = false;
+    let armed = false;
+
+    const play = (video) => {
+      video.muted = true;
+      const attempt = video.play();
+      if (attempt && typeof attempt.catch === 'function') attempt.catch(() => {});
+    };
+
+    const markPlaying = () => sectionRef.current?.classList.add('is-playing');
+
+    primary.addEventListener('playing', markPlaying);
+    standby.addEventListener('playing', markPlaying);
+
+    front.classList.add('is-front');
+    play(front);
+
+    const tick = () => {
+      if (stopped) return;
+      if (shouldPrimeStandby(front, back)) {
+        if (!armed) {
+          armed = true;
+          try {
+            back.currentTime = 0;
+          } catch {
+            /* metadata not ready yet */
+          }
+          play(back);
+        } else if (back.paused) {
+          play(back);
+        }
+      }
+      if (shouldHandOff(front, back)) {
+        back.classList.add('is-front');
+        front.classList.remove('is-front');
+        front.pause();
+        const previous = front;
+        front = back;
+        back = previous;
+        armed = false;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+
+    return () => {
+      stopped = true;
+      cancelAnimationFrame(raf);
+      primary.removeEventListener('playing', markPlaying);
+      standby.removeEventListener('playing', markPlaying);
+    };
   }, [reduce]);
 
+  const videoProps = {
+    className: 'home-fold-media home-fold-video',
+    src: HOME_FOLD_VIDEO,
+    muted: true,
+    playsInline: true,
+    preload: 'auto',
+  };
+
   return (
-    <section className="home-fold" aria-labelledby="brand-strip-title">
+    <section ref={sectionRef} className="home-fold" aria-labelledby="brand-strip-title">
       <img
         className="home-fold-media home-fold-poster"
         src={HOME_FOLD_POSTER}
@@ -60,22 +142,10 @@ export default function HomeFold({ children }) {
         fetchPriority="high"
       />
       {reduce ? null : (
-        <video
-          ref={videoRef}
-          className="home-fold-media home-fold-video"
-          src={HOME_FOLD_VIDEO}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          onTimeUpdate={(e) => {
-            const city = e.currentTarget.currentTime >= 1.2;
-            if (city === cityOn.current) return;
-            cityOn.current = city;
-            e.currentTarget.classList.toggle('is-city', city);
-          }}
-        />
+        <>
+          <video ref={primaryRef} autoPlay {...videoProps} className="home-fold-media home-fold-video is-front" />
+          <video ref={standbyRef} {...videoProps} />
+        </>
       )}
       <img
         className="home-fold-matte"
