@@ -117,14 +117,8 @@ export default function HomeFold({ children }) {
           height={900}
         />
       ) : null}
-      <img
-        className="home-fold-matte"
-        src="/hero/home-fold-matte.png"
-        alt=""
-        width={1024}
-        height={665}
-        decoding="async"
-      />
+      {/* Decorative CSS background — avoids Lighthouse aspect-ratio stretch on the square mobile fold. */}
+      <div className="home-fold-matte" aria-hidden="true" />
       <div className="home-fold-copy">{children}</div>
       <a className="home-fold-scroll" href="#home-games" onClick={scrollToGameList}>
         <svg viewBox="0 0 24 36" width="22" height="32" aria-hidden="true">

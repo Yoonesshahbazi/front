@@ -41,10 +41,8 @@ describe('HomeFold', () => {
     expect(videos[0].muted).toBe(true);
     expect(videos[0]).toHaveClass('is-front');
     expect(container.querySelector('.home-fold-poster')).toBeNull();
-    expect(container.querySelector('.home-fold-matte')).toHaveAttribute(
-      'src',
-      '/hero/home-fold-matte.png',
-    );
+    expect(container.querySelector('.home-fold-matte')).toBeTruthy();
+    expect(container.querySelector('img.home-fold-matte')).toBeNull();
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'مشاهده بازی‌ها' })).toHaveAttribute(
       'href',

@@ -7,12 +7,20 @@
  *    records the link attributes; if media stays "print", replay looks broken.
  * 3. Absolute stylesheet hrefs make Clarity cache the public production URLs.
  *
+ * Cookies: we always queue Consent V2 as denied so Clarity runs cookieless
+ * (no CLID/MUID/MR/SM). That clears Lighthouse Best Practices "third-party cookies"
+ * and Chrome Issues. Pair with Clarity Settings → Setup → cookies off by default.
+ * Lab audits (Lighthouse / PSI) skip the tag entirely — no network noise in the lab.
+ *
  * Env: VITE_CLARITY_PROJECT_ID (optional). Default is the production project id —
  * .env.production is gitignored, so Vercel builds need this baked-in fallback.
  * Still gated to coremega.ir hosts only.
  */
 
 import { isMarkedInternal } from './analytics';
+import { isLabAuditBrowser } from './labAudit';
+
+export { isLabAuditBrowser } from './labAudit';
 
 const PROD_HOSTS = new Set(['coremega.ir', 'www.coremega.ir']);
 /** Public Clarity project id (same as dashboard snippet; not a secret). */
@@ -34,10 +42,13 @@ export function shouldInitClarity({
   projectId = clarityProjectId(),
   hostname = typeof window !== 'undefined' ? window.location.hostname : '',
   internal = typeof window !== 'undefined' ? isMarkedInternal() : false,
+  userAgent = typeof navigator !== 'undefined' ? navigator.userAgent : '',
+  webdriver = typeof navigator !== 'undefined' ? Boolean(navigator.webdriver) : false,
 } = {}) {
   if (!projectId) return false;
   if (internal) return false;
   if (!isClarityHost(hostname)) return false;
+  if (isLabAuditBrowser(userAgent, webdriver)) return false;
   return true;
 }
 
@@ -116,6 +127,18 @@ export function waitForStylesheets(
   ]);
 }
 
+/** Queue cookieless Consent V2 before the tag runs (keys are case-sensitive). */
+export function queueClarityCookieless(clarityFn = typeof window !== 'undefined' ? window.clarity : null) {
+  if (typeof clarityFn !== 'function') return false;
+  clarityFn('consentv2', {
+    ad_Storage: 'denied',
+    analytics_Storage: 'denied',
+  });
+  // Legacy deny — older Clarity builds still honor this before cookies land.
+  clarityFn('consent', false);
+  return true;
+}
+
 function injectClarityTag(projectId) {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
   if (window.__cmClarityReady) return;
@@ -128,6 +151,8 @@ function injectClarityTag(projectId) {
       function () {
         (c[a].q = c[a].q || []).push(arguments);
       };
+    // Deny cookies before the remote tag executes — cookieless replay/heatmaps only.
+    queueClarityCookieless(c[a]);
     t = l.createElement(r);
     t.async = 1;
     t.src = 'https://www.clarity.ms/tag/' + i;

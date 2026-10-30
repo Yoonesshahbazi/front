@@ -5191,25 +5191,23 @@ button.store-chip:hover {
 }
 
 /* Below the first screen. Skip style/layout until scrolled near. */
-.stores-strip,
-.home-blog,
-.home-gta-path,
-.site-footer {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 28rem;
+@supports (content-visibility: auto) {
+  .stores-strip,
+  .home-blog,
+  .home-gta-path,
+  .site-footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 28rem;
+  }
 }
 
 .home-fold-matte {
   position: absolute;
   inset: 0;
   z-index: 1;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: fill;
   pointer-events: none;
   user-select: none;
-  -webkit-user-drag: none;
+  background: url('/hero/home-fold-matte.png') center / cover no-repeat;
 }
 
 .home-fold-copy {

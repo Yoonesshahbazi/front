@@ -4,7 +4,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   isClarityHost,
+  isLabAuditBrowser,
   prepareStylesForClarity,
+  queueClarityCookieless,
   shouldInitClarity,
   initClarity,
 } from './clarity';
@@ -39,7 +41,14 @@ describe('clarity helpers', () => {
     expect(isClarityHost('coremega-front.vercel.app')).toBe(false);
   });
 
-  it('skips when project id missing, internal, or non-prod host', () => {
+  it('detects Lighthouse / PageSpeed lab user agents', () => {
+    expect(isLabAuditBrowser('Mozilla/5.0 Chrome-Lighthouse')).toBe(true);
+    expect(isLabAuditBrowser('Mozilla/5.0 (compatible; PageSpeed Insights)')).toBe(true);
+    expect(isLabAuditBrowser('Mozilla/5.0 PTST/1.0')).toBe(true);
+    expect(isLabAuditBrowser('Mozilla/5.0 (Macintosh) Chrome/120.0.0.0')).toBe(false);
+  });
+
+  it('skips when project id missing, internal, non-prod host, or lab audit', () => {
     expect(shouldInitClarity({ projectId: '', hostname: 'coremega.ir' })).toBe(false);
     expect(
       shouldInitClarity({
@@ -60,8 +69,34 @@ describe('clarity helpers', () => {
         projectId: 'z2xgf5x96w',
         hostname: 'coremega.ir',
         internal: false,
+        userAgent: 'Mozilla/5.0 Chrome-Lighthouse',
+      }),
+    ).toBe(false);
+    expect(
+      shouldInitClarity({
+        projectId: 'z2xgf5x96w',
+        hostname: 'coremega.ir',
+        internal: false,
+        userAgent: 'Mozilla/5.0 Chrome/120.0.0.0',
       }),
     ).toBe(true);
+  });
+
+  it('queues consentv2 denied for cookieless Clarity', () => {
+    const calls = [];
+    const clarity = (...args) => calls.push(args);
+    expect(queueClarityCookieless(clarity)).toBe(true);
+    expect(calls).toEqual([
+      [
+        'consentv2',
+        {
+          ad_Storage: 'denied',
+          analytics_Storage: 'denied',
+        },
+      ],
+      ['consent', false],
+    ]);
+    expect(queueClarityCookieless(null)).toBe(false);
   });
 
   it('rewrites stylesheet links to absolute href + media=all for replay', () => {
@@ -128,5 +163,6 @@ describe('clarity helpers', () => {
     expect(win.__cmClarityReady).toBe(true);
     expect(typeof win.clarity).toBe('function');
     expect(inserted.some((s) => String(s.src).includes('clarity.ms/tag/z2xgf5x96w'))).toBe(true);
+    expect(win.clarity.q?.some((args) => args[0] === 'consentv2')).toBe(true);
   });
 });

@@ -28,6 +28,14 @@ describe('homepage Speed Index hints', () => {
     expect(noMustRevalidateIndex).toBe(true);
   });
 
+  it('ships security headers that lift Best Practices trust audits', () => {
+    expect(vercel).toContain('includeSubDomains; preload');
+    expect(vercel).toContain('X-Frame-Options');
+    expect(vercel).toContain('Cross-Origin-Opener-Policy');
+    expect(vercel).toContain('Content-Security-Policy');
+    expect(vercel).toContain("frame-ancestors 'none'");
+  });
+
   it('uses a single-column reels feed for homepage games on phones', () => {
     expect(css).toContain('.game-grid--reels');
     expect(css).toMatch(
