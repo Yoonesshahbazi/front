@@ -5144,23 +5144,14 @@ button.store-chip:hover {
   .home-fold .brand-strip-logo {
     width: min(96px, 28vw);
   }
-
-  .home-fold .brand-strip-title {
-    font-size: 1.35rem;
-  }
 }
 
-.home-fold-media,
-.home-fold-matte,
-.home-fold-copy {
+.home-fold-video {
   opacity: 0;
 }
 
-.home-fold.is-ready .home-fold-media,
-.home-fold.is-ready .home-fold-matte,
-.home-fold.is-ready .home-fold-copy {
+.home-fold-video.is-city {
   opacity: 1;
-  transition: opacity 0.45s ease;
 }
 
 .home-fold-media {
@@ -5200,6 +5191,38 @@ button.store-chip:hover {
   padding: clamp(1.35rem, 5vh, 3rem) 0 2rem;
 }
 
+.home-fold-scroll {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 1.5rem;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+}
+
+.home-fold-scroll svg {
+  display: block;
+}
+
+@media (max-width: 860px) {
+  .home-fold-scroll {
+    display: none;
+  }
+}
+
+#home-games {
+  scroll-margin-top: calc(var(--header-h) + 0.75rem);
+}
+
 .home-fold .brand-strip {
   margin: 0;
   padding: 0;
@@ -5215,12 +5238,18 @@ button.store-chip:hover {
 }
 
 .home-fold .brand-strip-title {
-  font-size: clamp(1.85rem, 4.6vw, 3rem);
+  font-size: clamp(1.05rem, 2.1vw, 1.45rem);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.35;
   letter-spacing: -0.02em;
   color: #fff;
   text-shadow: 0 2px 28px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 860px) {
+  .home-fold .brand-strip-title {
+    font-size: 1.05rem;
+  }
 }
 
 .home-fold .brand-strip,
@@ -5282,12 +5311,6 @@ button.store-chip:hover {
 @media (prefers-reduced-motion: reduce) {
   .home-fold-video {
     display: none;
-  }
-
-  .home-fold.is-ready .home-fold-media,
-  .home-fold.is-ready .home-fold-matte,
-  .home-fold.is-ready .home-fold-copy {
-    transition: none;
   }
 }
 

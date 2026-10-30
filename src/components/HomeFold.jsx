@@ -11,10 +11,20 @@ export function prefersReducedMotion() {
   }
 }
 
+export function scrollToGameList(event) {
+  const target = document.getElementById('home-games');
+  if (!target) return;
+  event.preventDefault();
+  target.scrollIntoView({
+    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+    block: 'start',
+  });
+}
+
 export default function HomeFold({ children }) {
   const videoRef = useRef(null);
+  const cityOn = useRef(false);
   const [reduce, setReduce] = useState(prefersReducedMotion);
-  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let mq;
@@ -38,20 +48,10 @@ export default function HomeFold({ children }) {
     return undefined;
   }, [reduce]);
 
-  useEffect(() => {
-    if (ready) return undefined;
-    const id = window.setTimeout(() => setReady(true), 900);
-    return () => window.clearTimeout(id);
-  }, [ready]);
-
   return (
-    <section
-      className={ready ? 'home-fold is-ready' : 'home-fold'}
-      aria-labelledby="brand-strip-title"
-    >
+    <section className="home-fold" aria-labelledby="brand-strip-title">
       <img
         className="home-fold-media home-fold-poster"
-        onLoad={() => setReady(true)}
         src={HOME_FOLD_POSTER}
         alt=""
         width={1600}
@@ -64,13 +64,17 @@ export default function HomeFold({ children }) {
           ref={videoRef}
           className="home-fold-media home-fold-video"
           src={HOME_FOLD_VIDEO}
-          poster={HOME_FOLD_POSTER}
           autoPlay
           muted
           loop
           playsInline
           preload="auto"
-          onCanPlay={() => setReady(true)}
+          onTimeUpdate={(e) => {
+            const city = e.currentTarget.currentTime >= 1.2;
+            if (city === cityOn.current) return;
+            cityOn.current = city;
+            e.currentTarget.classList.toggle('is-city', city);
+          }}
         />
       )}
       <img
@@ -82,6 +86,28 @@ export default function HomeFold({ children }) {
         decoding="async"
       />
       <div className="home-fold-copy">{children}</div>
+      <a className="home-fold-scroll" href="#home-games" onClick={scrollToGameList}>
+        <svg viewBox="0 0 24 36" width="22" height="32" aria-hidden="true">
+          <rect
+            x="1.6"
+            y="1.6"
+            width="20.8"
+            height="32.8"
+            rx="10.4"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+          />
+          <path
+            d="M12 8.2v6.2"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+        </svg>
+        <span>مشاهده بازی‌ها</span>
+      </a>
     </section>
   );
 }

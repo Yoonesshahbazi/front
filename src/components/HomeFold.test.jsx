@@ -1,6 +1,6 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
-import HomeFold, { HOME_FOLD_POSTER, HOME_FOLD_VIDEO } from './HomeFold';
+import HomeFold, { HOME_FOLD_POSTER, HOME_FOLD_VIDEO, scrollToGameList } from './HomeFold';
 
 function mockMotion(reduce) {
   window.matchMedia = vi.fn().mockImplementation((query) => ({
@@ -38,9 +38,31 @@ describe('HomeFold', () => {
       '/hero/home-fold-matte.png',
     );
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
-    expect(container.querySelector('.home-fold')).not.toHaveClass('is-ready');
-    fireEvent.canPlay(video);
-    expect(container.querySelector('.home-fold')).toHaveClass('is-ready');
+    expect(screen.getByRole('link', { name: 'مشاهده بازی‌ها' })).toHaveAttribute(
+      'href',
+      '#home-games',
+    );
+    expect(video).not.toHaveClass('is-city');
+    fireEvent.timeUpdate(video, { target: { currentTime: 0.2 } });
+    expect(video).not.toHaveClass('is-city');
+    Object.defineProperty(video, 'currentTime', { configurable: true, value: 1.4 });
+    fireEvent.timeUpdate(video);
+    expect(video).toHaveClass('is-city');
+  });
+
+  it('scrolls to the game list from the hero cue', () => {
+    const target = document.createElement('div');
+    target.id = 'home-games';
+    target.scrollIntoView = vi.fn();
+    document.body.appendChild(target);
+    const event = { preventDefault: vi.fn() };
+    scrollToGameList(event);
+    expect(event.preventDefault).toHaveBeenCalled();
+    expect(target.scrollIntoView).toHaveBeenCalledWith({
+      behavior: 'smooth',
+      block: 'start',
+    });
+    target.remove();
   });
 
   it('keeps a still poster when motion is reduced', () => {
