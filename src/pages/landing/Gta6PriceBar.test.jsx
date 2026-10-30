@@ -62,6 +62,9 @@ describe('Gta6PriceBar', () => {
 
     const open = await screen.findByRole('button', { name: 'لیست قیمت‌ها' });
     expect(open.querySelector('svg')).toBeNull();
+    expect(screen.getByText('بهترین قیمت')).toBeInTheDocument();
+    expect(screen.getByText('OVERLORD ZONE')).toBeInTheDocument();
+    expect(screen.getByText('تحویل ۱ روزه')).toBeInTheDocument();
     expect(screen.queryByText(/کد تخفیف/)).toBeNull();
     expect(screen.getByText('ظرفیت ۳')).toBeInTheDocument();
 
@@ -74,5 +77,31 @@ describe('Gta6PriceBar', () => {
     expect(screen.getByText('یانگ سنتر')).toBeInTheDocument();
     expect(screen.queryByText(/کد تخفیف/)).toBeNull();
     expect(screen.queryByRole('button', { name: 'لیست قیمت‌ها' })).toBeNull();
+  });
+
+  it('swaps the best-price label for the discount box when the store has a code', async () => {
+    api.getGame.mockResolvedValue({
+      ...game,
+      bestOffer: {
+        ...game.bestOffer,
+        store: {
+          ...game.bestOffer.store,
+          showCodeOnSite: true,
+          referralCode: 'COREMEGA',
+          userDiscountPercent: 5,
+        },
+      },
+    });
+    render(
+      <MemoryRouter>
+        <div className="gta6-landing" />
+        <Gta6PriceBar />
+      </MemoryRouter>,
+    );
+
+    expect(await screen.findByText('کد تخفیف 5٪')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'کپی' })).toBeInTheDocument();
+    expect(screen.queryByText('بهترین قیمت')).toBeNull();
+    expect(screen.getByText('OVERLORD ZONE')).toBeInTheDocument();
   });
 });
