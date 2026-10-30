@@ -68,6 +68,15 @@
     <script>
       (function () {
         try {
+          var path = (location.pathname || '/').replace(/\/$/, '') || '/';
+          if (path === '/') {
+            var hero = document.createElement('link');
+            hero.rel = 'preload';
+            hero.as = 'video';
+            hero.href = '/hero/gta-teaser.mp4?v=4';
+            hero.fetchPriority = 'high';
+            document.head.appendChild(hero);
+          }
           var m = location.pathname.match(/^\/game\/([a-z0-9][a-z0-9-]*)\/?$/i);
           if (!m) return;
           var link = document.createElement('link');

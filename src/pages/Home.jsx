@@ -157,9 +157,9 @@ export default function Home() {
         <div className="brand-strip">
         <div className="brand-strip-identity">
           <picture>
-            <source srcSet="/logo.webp?v=4" type="image/webp" />
+            <source srcSet="/logo.webp?v=5" type="image/webp" />
             <img
-              src="/logo.png?v=4"
+              src="/logo.png?v=5"
               alt="Coremega"
               className="brand-strip-logo"
               width={132}

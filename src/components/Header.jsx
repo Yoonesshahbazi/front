@@ -27,9 +27,9 @@ export default function Header() {
       <div className={showHeaderSearch ? 'header-inner header-inner--search' : 'header-inner'}>
         <Link to="/" className="brand" aria-label="Coremega">
           <picture>
-            <source srcSet="/logo.webp?v=4" type="image/webp" />
+            <source srcSet="/logo.webp?v=5" type="image/webp" />
             <img
-              src="/logo.png?v=4"
+              src="/logo.png?v=5"
               alt="Coremega"
               className="brand-logo"
               width={71}

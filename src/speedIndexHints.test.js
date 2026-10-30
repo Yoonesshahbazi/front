@@ -85,8 +85,9 @@ describe('homepage Speed Index hints', () => {
     expect(html).not.toContain('/hero/gta-teaser-poster.webp');
     expect(css).not.toContain("url('/hero/gta-teaser-poster.webp?v=3')");
     const fold = readFileSync(join(root, 'src/components/HomeFold.jsx'), 'utf8');
-    expect(fold).toContain('preload="none"');
-    expect(fold).not.toContain("preload: 'auto'");
+    expect(fold).toContain('preload="auto"');
+    expect(fold).toContain('/hero/gta-teaser.mp4?v=4');
+    expect(html).toContain('/hero/gta-teaser.mp4?v=4');
   });
 
   it('gives carousel dots a 44px tap target while keeping an 8px visual', () => {

@@ -59,7 +59,7 @@ describe('BlogCover', () => {
     expect(img.getAttribute('src')).toContain('/media/blog/cover-missing.webp');
     expect(img.getAttribute('src')).not.toContain('-800.webp');
     fireEvent.error(img);
-    expect(img).toHaveAttribute('src', '/logo.webp?v=4');
+    expect(img).toHaveAttribute('src', '/logo.webp?v=5');
     expect(img.className).toContain('blog-cover-fallback');
   });
 });
