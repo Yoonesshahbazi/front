@@ -1,10 +1,28 @@
 const YOUTUBE_IFRAME =
   /<iframe\b[^>]*\bsrc=["']https:\/\/www\.youtube-nocookie\.com\/embed\/([A-Za-z0-9_-]+)["'][^>]*>\s*<\/iframe>/gi;
 
-/** Turn an official trailer iframe into a placeholder React can mount safely. */
+const LOCAL_POSTER = /^\/blog-media\/[a-z0-9-]+\.webp$/i;
+
+function attr(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;');
+}
+
+/** Turn an official trailer iframe into a local poster. The player mounts on click. */
 export function deferYoutubeEmbeds(html) {
   return String(html || '').replace(YOUTUBE_IFRAME, (tag, id) => {
-    const title = tag.match(/\btitle=["']([^"']*)["']/i)?.[1] || 'ویدیو';
+    const title = attr(tag.match(/\btitle=["']([^"']*)["']/i)?.[1] || 'ویدیو');
+    const poster = tag.match(/\bdata-poster=["']([^"']+)["']/i)?.[1] || '';
+    if (LOCAL_POSTER.test(poster)) {
+      return (
+        `<button type="button" class="blog-video-poster" data-youtube-id="${id}" aria-label="${title}">` +
+        `<img src="${poster}" alt="" width="1280" height="720" decoding="async" />` +
+        `<span class="blog-video-play" aria-hidden="true"></span>` +
+        `</button>`
+      );
+    }
     return `<div class="blog-video-slot" data-youtube-id="${id}" data-video-title="${title}"></div>`;
   });
 }

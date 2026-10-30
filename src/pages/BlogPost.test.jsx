@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import BlogPost from './BlogPost';
 
@@ -74,7 +74,7 @@ describe('BlogPost cover duplicate', () => {
 });
 
 describe('BlogPost launch trailer', () => {
-  it('embeds the official GTA 6 launch trailer', async () => {
+  it('shows the trailer poster first and starts the player on click', async () => {
     api.getBlogPost.mockResolvedValue({
       slug: 'news-trailer',
       titleFa: 'خبر با تریلر',
@@ -82,7 +82,7 @@ describe('BlogPost launch trailer', () => {
         <p class="blog-lead">لید</p>
         <figure class="blog-video">
           <div class="blog-video-frame">
-            <iframe src="https://www.youtube-nocookie.com/embed/rz1B4B2yBZY" title="تریلر لانچ GTA 6"></iframe>
+            <iframe src="https://www.youtube-nocookie.com/embed/rz1B4B2yBZY" title="تریلر لانچ GTA 6" data-poster="/blog-media/gta6-launch-trailer-poster.webp"></iframe>
           </div>
           <figcaption>تریلر لانچ</figcaption>
         </figure>
@@ -94,10 +94,17 @@ describe('BlogPost launch trailer', () => {
     });
     const { container } = renderPost('news-trailer');
     await screen.findByRole('heading', { name: 'خبر با تریلر' });
+    const poster = screen.getByRole('button', { name: 'تریلر لانچ GTA 6' });
+    expect(poster.querySelector('img')).toHaveAttribute(
+      'src',
+      '/blog-media/gta6-launch-trailer-poster.webp',
+    );
+    expect(container.querySelector('iframe')).toBeNull();
+    fireEvent.click(poster);
     const frame = container.querySelector('iframe');
     expect(frame).toHaveAttribute(
       'src',
-      'https://www.youtube-nocookie.com/embed/rz1B4B2yBZY',
+      'https://www.youtube-nocookie.com/embed/rz1B4B2yBZY?autoplay=1&rel=0',
     );
     expect(frame).toHaveAttribute('title', 'تریلر لانچ GTA 6');
     expect(screen.getByText('تریلر لانچ')).toBeInTheDocument();

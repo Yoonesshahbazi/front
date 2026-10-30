@@ -36,29 +36,51 @@ function readingMinutes(htmlOrText) {
   return Math.max(1, Math.round(words / 180));
 }
 
-function mountYoutubeSlots(root) {
-  if (!root) return;
+function youtubeFrame(id, title) {
+  const iframe = document.createElement('iframe');
+  iframe.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+  iframe.title = title || 'ویدیو';
+  iframe.allow =
+    'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  iframe.allowFullscreen = true;
+  iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+  return iframe;
+}
+
+function mountYoutubeSlots(root, playing) {
+  if (!root) return () => {};
+  const cleanups = [];
+  for (const poster of root.querySelectorAll('.blog-video-poster')) {
+    const id = poster.getAttribute('data-youtube-id') || '';
+    if (!/^[A-Za-z0-9_-]{6,}$/.test(id)) continue;
+    const title = poster.getAttribute('aria-label') || 'ویدیو';
+    if (playing.has(id)) {
+      poster.replaceWith(youtubeFrame(id, title));
+      continue;
+    }
+    const onClick = () => {
+      playing.add(id);
+      poster.replaceWith(youtubeFrame(id, title));
+    };
+    poster.addEventListener('click', onClick);
+    cleanups.push(() => poster.removeEventListener('click', onClick));
+  }
   for (const slot of root.querySelectorAll('.blog-video-slot')) {
     const id = slot.getAttribute('data-youtube-id') || '';
     if (!/^[A-Za-z0-9_-]{6,}$/.test(id) || slot.querySelector('iframe')) continue;
-    const iframe = document.createElement('iframe');
-    iframe.src = `https://www.youtube-nocookie.com/embed/${id}`;
-    iframe.title = slot.getAttribute('data-video-title') || 'ویدیو';
-    iframe.allow =
-      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-    iframe.allowFullscreen = true;
-    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-    slot.replaceWith(iframe);
+    slot.replaceWith(
+      youtubeFrame(id, slot.getAttribute('data-video-title') || 'ویدیو'),
+    );
   }
+  return () => cleanups.forEach((cleanup) => cleanup());
 }
 
 function BlogBody({ html }) {
   const ref = useRef(null);
+  const playing = useRef(new Set());
   const raw = deferYoutubeEmbeds(html || '');
   const safe = sanitizeHtml(raw);
-  useLayoutEffect(() => {
-    mountYoutubeSlots(ref.current);
-  });
+  useLayoutEffect(() => mountYoutubeSlots(ref.current, playing.current));
   if (raw.includes('<p') || raw.includes('<h2')) {
     return (
       <div

@@ -24,6 +24,17 @@ describe('deferYoutubeEmbeds', () => {
     expect(out).toContain('data-youtube-id="rz1B4B2yBZY"');
     expect(out).toContain('data-video-title="تریلر لانچ GTA 6"');
     expect(out).toContain('evil.example');
+    expect(out).not.toContain('blog-video-poster');
+  });
+
+  it('shows a local webp poster instead of an empty player', () => {
+    const out = deferYoutubeEmbeds(
+      '<iframe src="https://www.youtube-nocookie.com/embed/rz1B4B2yBZY" title="تریلر لانچ GTA 6" data-poster="/blog-media/gta6-launch-trailer-poster.webp"></iframe>',
+    );
+    expect(out).toContain('class="blog-video-poster"');
+    expect(out).toContain('src="/blog-media/gta6-launch-trailer-poster.webp"');
+    expect(out).toContain('blog-video-play');
+    expect(out).not.toContain('<iframe');
   });
 });
 
