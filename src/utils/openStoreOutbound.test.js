@@ -60,7 +60,7 @@ describe('openStoreOutbound (guest allowed)', () => {
     });
 
     expect(window.open).toHaveBeenCalledWith(
-      expect.stringMatching(/^\/leaving\.html\?v=5#/),
+      expect.stringMatching(/^\/leaving\.html\?v=6#/),
       '_blank',
       'noopener,noreferrer',
     );
@@ -88,7 +88,7 @@ describe('openStoreOutbound (guest allowed)', () => {
       storeId: 'hajigame',
       url: 'https://shop.example/game',
     });
-    expect(window.open.mock.calls[0][0]).toMatch(/^\/leaving\.html\?v=5#/);
+    expect(window.open.mock.calls[0][0]).toMatch(/^\/leaving\.html\?v=6#/);
     expect(handoffMemory.get('coremega_store_handoff')).toContain(
       'https://shop.example/game',
     );
@@ -105,7 +105,7 @@ describe('openStoreOutbound (guest allowed)', () => {
       storeId: 'hajigame',
       url: 'https://shop.example/game',
     });
-    expect(window.open.mock.calls[0][0]).toMatch(/^\/leaving\.html\?v=5#/);
+    expect(window.open.mock.calls[0][0]).toMatch(/^\/leaving\.html\?v=6#/);
     expect(window.open).toHaveBeenNthCalledWith(
       2,
       'https://shop.example/game',

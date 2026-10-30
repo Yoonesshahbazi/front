@@ -96,7 +96,7 @@
     transition: opacity 0.35s var(--ease-out), transform 0.45s var(--ease-out);
   }
   .word.is-in #word-outline {
-    animation: outline-pulse 1.1s var(--ease-soft) 0.15s both;
+    animation: outline-pulse 1.4s var(--ease-soft) 0.15s infinite;
   }
   .label-wrap { overflow: hidden; padding: 2px 0 4px; }
   .label {
@@ -130,9 +130,8 @@
     to { opacity: 0.9; transform: scale(1); }
   }
   @keyframes outline-pulse {
-    0% { filter: brightness(0.55); }
-    45% { filter: brightness(1.2); }
-    100% { filter: brightness(0.85); }
+    0%, 100% { filter: brightness(0.55); }
+    50% { filter: brightness(1.2); }
   }
   @keyframes label-up { to { transform: translateY(0); } }
   @keyframes fade-in { to { opacity: 1; } }
@@ -280,7 +279,7 @@
         var env = smooth(0.45, 1.05, t);
         var pA = easeOutCubic(clamp((t - 0.18) / 0.55));
         var pB = easeOutCubic(clamp((t - 0.28) / 0.55));
-        // Rebuild path every other frame — enough for a soft wave, cheap on mobile
+        // Soft wave keeps looping (gif-like) until the shop document replaces this page
         if ((frame++ & 1) === 0 || t < 0.7) {
           waveA.setAttribute('d', wavePath(topS, 0.9, 0.045, 1.5, 0, env, t));
           waveB.setAttribute('d', wavePath(botS, 1.05, 0.04, -1.25, 2.2, env, t));
@@ -288,10 +287,11 @@
         waveA.style.strokeDashoffset = (1 - pA).toFixed(3);
         waveB.style.strokeDashoffset = (1 - pB).toFixed(3);
 
-        var sh = clamp((t - 0.55) / 0.55);
-        if (sh > 0 && sh < 1) {
+        // Sheen repeats every ~1.35s after the first sweep
+        var shCycle = t < 0.55 ? clamp((t - 0.55) / 0.55) : ((t - 0.55) % 1.35) / 0.55;
+        if (shCycle > 0 && shCycle < 1) {
           sheen.setAttribute('opacity', '1');
-          sheen.setAttribute('transform', 'translate(' + (-80 + 280 * easeInOutCubic(sh)).toFixed(0) + ' 0) rotate(18 100 100)');
+          sheen.setAttribute('transform', 'translate(' + (-80 + 280 * easeInOutCubic(shCycle)).toFixed(0) + ' 0) rotate(18 100 100)');
         } else {
           sheen.setAttribute('opacity', '0');
         }
@@ -301,14 +301,13 @@
           word.classList.add('is-in');
         }
 
-        var pt = dest ? clamp(t * 1000 / T) : ((t * 1000) % T) / T;
+        var pt = dest ? clamp(t * 1000 / T) : 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * 2.2));
         bar.style.transform = 'scaleX(' + easeInOutCubic(pt).toFixed(3) + ')';
       }
 
       var frozen = /[?&]t=([\d.]+)/.exec(location.search);
       if (frozen) { render(parseFloat(frozen[1])); return; }
 
-      var running = true;
       if (reduced) {
         render(2);
         word.classList.add('is-in');
@@ -316,21 +315,17 @@
         render(0);
         var t0 = null;
         var tick = function (ts) {
-          if (!running) return;
           if (t0 === null) t0 = ts;
-          var sec = (ts - t0) / 1000;
-          render(sec);
-          if (sec * 1000 < T) requestAnimationFrame(tick);
+          render((ts - t0) / 1000);
+          // Keep looping until location.replace unloads this document
+          requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
       }
 
       if (!dest) return;
-      // Keep the mark on screen until the shop document takes over — no empty fade.
-      setTimeout(function () {
-        running = false;
-        location.replace(dest);
-      }, T);
+      // Navigate when ready; motion keeps running until the shop page takes over.
+      setTimeout(function () { location.replace(dest); }, T);
     })();
   </script>
 </body>

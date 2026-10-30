@@ -45,7 +45,7 @@ export function stashStoreHandoff(url) {
 
 export function leavingHref(id) {
   // Query busts stale CDNs/browsers that kept an older leaving.html.
-  return `/leaving.html?v=5#${encodeURIComponent(id)}`;
+  return `/leaving.html?v=6#${encodeURIComponent(id)}`;
 }
 
 /** Read and forget one handoff. Returns '' unless the stored target is http(s). */
