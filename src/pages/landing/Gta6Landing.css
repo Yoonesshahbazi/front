@@ -1,5 +1,62 @@
 /* GTA 6 landing — official-store rhythm, Coremega orange, RTL. */
 
+.gta6-landing.has-price-bar {
+  padding-bottom: 9.5rem;
+}
+
+.gta6-price-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(10, 10, 12, 0.72);
+  opacity: 0;
+  transition: opacity 0.16s ease-out;
+}
+
+.gta6-price-sheet-backdrop.is-open {
+  opacity: 1;
+}
+
+.gta6-price-sheet {
+  width: min(480px, 100%);
+  max-height: min(78vh, 640px);
+  overflow: auto;
+  padding:
+    0.7rem 0.85rem
+    calc(0.95rem + env(safe-area-inset-bottom, 0px));
+  border-radius: 20px 20px 0 0;
+  background: #0a0a0c;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.28);
+  transform: translate3d(0, 100%, 0);
+  transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gta6-price-sheet.is-open {
+  transform: translate3d(0, 0, 0);
+}
+
+.gta6-price-sheet__handle {
+  width: 42px;
+  height: 4px;
+  margin: 0 auto 0.75rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gta6-price-sheet-backdrop,
+  .gta6-price-sheet {
+    transition: none;
+  }
+
+  .gta6-price-sheet {
+    transform: none;
+  }
+}
+
 .gta6-landing {
   --gta-magenta: var(--accent);
   --gta-cyan: var(--accent);

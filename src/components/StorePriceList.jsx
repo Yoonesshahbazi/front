@@ -6,7 +6,6 @@ import { getOfferOutbound } from '../utils/storeEntry';
 import { openStoreOutbound } from '../utils/openStoreOutbound';
 import {
   affiliateCodeVisible,
-  affiliateOfferBadge,
   offersHaveAffiliateMix,
 } from '../utils/affiliateDisplay';
 import AffiliateCodeChip from './AffiliateCodeChip';
@@ -14,7 +13,12 @@ import EmptyState from './EmptyState';
 import SolarIcon from './SolarIcon';
 import StoreFavicon from './StoreFavicon';
 
-export default function StorePriceList({ offers = [], bestStoreId, gameId }) {
+export default function StorePriceList({
+  offers = [],
+  bestStoreId,
+  gameId,
+  hideAffiliate = false,
+}) {
   const { isAuthenticated } = useUserAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -31,7 +35,7 @@ export default function StorePriceList({ offers = [], bestStoreId, gameId }) {
   }
 
   const returnTo = `${location.pathname}${location.search}`;
-  const showAffiliateHint = offersHaveAffiliateMix(offers);
+  const showAffiliateHint = !hideAffiliate && offersHaveAffiliateMix(offers);
 
   return (
     <div className="store-price-list-wrap">
@@ -43,9 +47,10 @@ export default function StorePriceList({ offers = [], bestStoreId, gameId }) {
       <ul className="store-price-list store-price-list--flat">
         {offers.map((offer) => {
           const isBest = bestStoreId != null && offer.storeId === bestStoreId;
-          const hasCode = affiliateCodeVisible(offer.store);
-          const badge = affiliateOfferBadge(offer.store);
+          const hasCode = !hideAffiliate && affiliateCodeVisible(offer.store);
           const outbound = getOfferOutbound(offer, gameId);
+
+          const delivery = deliveryLabel(offer.store);
 
           return (
             <li
@@ -59,46 +64,51 @@ export default function StorePriceList({ offers = [], bestStoreId, gameId }) {
                 .join(' ')}
               data-affiliate={hasCode ? '1' : '0'}
             >
-              <div className="store-offer-row__main">
-                <div className="store-offer-row__identity">
-                  <strong className="store-mini">
-                    {offer.store?.logo ? (
-                      <StoreFavicon src={offer.store.logo} width={20} height={20} />
-                    ) : null}
+              <div className="store-offer-row__lead">
+                <span className="store-offer-row__logo" aria-hidden="true">
+                  {offer.store?.logo ? (
+                    <StoreFavicon src={offer.store.logo} width={22} height={22} />
+                  ) : (
+                    <SolarIcon name="shop" size={18} />
+                  )}
+                </span>
+                <div className="store-offer-row__copy">
+                  <strong className="store-offer-row__name">
                     {offer.store?.nameFa ?? offer.storeId}
                   </strong>
-                  <div className="store-offer-row__tags">
-                    {isBest ? <span className="best-tag">بهترین</span> : null}
-                    {badge ? <span className="affiliate-tag">{badge}</span> : null}
-                    {deliveryLabel(offer.store) ? (
-                      <span className="delivery-chip">{deliveryLabel(offer.store)}</span>
+                  <div className="store-offer-row__sub">
+                    {delivery ? (
+                      <span className="store-offer-row__delivery">{delivery}</span>
                     ) : null}
+                    {isBest ? <span className="best-tag">بهترین</span> : null}
                   </div>
                 </div>
-                <div className="store-price">{formatPrice(offer.price)}</div>
               </div>
-
-              <div className="store-offer-row__foot">
-                {hasCode ? <AffiliateCodeChip store={offer.store} compact /> : null}
-                {outbound ? (
-                  <button
-                    type="button"
-                    className="btn-plain store-offer-row__go"
-                    onClick={() =>
-                      openStoreOutbound({
-                        isAuthenticated,
-                        navigate,
-                        returnTo,
-                        storeId: offer.storeId,
-                        gameId: gameId || offer.gameId,
-                        capacity: offer.capacity,
-                        url: outbound,
-                      })
-                    }
-                  >
-                    <SolarIcon name="shop" size={16} />
-                    <span>مشاهده</span>
-                  </button>
+              <div className="store-offer-row__aside">
+                <div className="store-offer-row__meta">
+                  <div className="store-price">{formatPrice(offer.price)}</div>
+                  {outbound ? (
+                    <button
+                      type="button"
+                      className="store-offer-row__go"
+                      onClick={() =>
+                        openStoreOutbound({
+                          isAuthenticated,
+                          navigate,
+                          returnTo,
+                          storeId: offer.storeId,
+                          gameId: gameId || offer.gameId,
+                          capacity: offer.capacity,
+                          url: outbound,
+                        })
+                      }
+                    >
+                      مشاهده
+                    </button>
+                  ) : null}
+                </div>
+                {hasCode ? (
+                  <AffiliateCodeChip store={offer.store} hideCode plain />
                 ) : null}
               </div>
             </li>

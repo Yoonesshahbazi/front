@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import Seo from '../../components/Seo';
 import JsonLd from '../../components/JsonLd';
 import Gta6Countdown from '../../components/Gta6Countdown';
+import Gta6PriceBar from './Gta6PriceBar';
 import { breadcrumbJsonLd, faqJsonLd, howToJsonLd, organizationJsonLd } from '../../utils/jsonld';
 import './Gta6Landing.css';
 
@@ -776,6 +777,7 @@ export default function Gta6Landing() {
           </Link>
         </div>
       </section>
+      <Gta6PriceBar />
     </div>
   );
 }

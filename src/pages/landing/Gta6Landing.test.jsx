@@ -22,6 +22,12 @@ vi.mock('../../components/Gta6Countdown', () => ({
   default: () => <div data-testid="gta6-countdown">countdown</div>,
 }));
 
+vi.mock('../../services/api', () => ({
+  api: {
+    getGame: vi.fn(async () => ({ bestOffer: null, offers: [] })),
+  },
+}));
+
 function renderLanding(entry = GTA6_LANDING_PATH) {
   return render(
     <MemoryRouter initialEntries={[entry]}>
