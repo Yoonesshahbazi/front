@@ -1,9 +1,18 @@
 /** @vitest-environment node */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+const handoffMemory = new Map();
+
 vi.stubGlobal('window', {
   location: { origin: 'http://localhost:5173', host: 'localhost:5173' },
   open: vi.fn(),
+});
+
+vi.stubGlobal('localStorage', {
+  getItem: (key) => (handoffMemory.has(key) ? handoffMemory.get(key) : null),
+  setItem: (key, value) => {
+    handoffMemory.set(key, String(value));
+  },
 });
 
 vi.mock('../constants/features', () => ({
@@ -29,10 +38,11 @@ import { landOutboundClick } from './trackOutbound';
 describe('openStoreOutbound (guest allowed)', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    window.open = vi.fn();
+    handoffMemory.clear();
+    window.open = vi.fn(() => ({ closed: false }));
   });
 
-  it('opens the store URL immediately, then lands /go/ in the background', async () => {
+  it('opens a handoff tab with the logo motion, then lands /go/ in the background', async () => {
     let resolveLand;
     landOutboundClick.mockImplementation(
       () =>
@@ -50,10 +60,14 @@ describe('openStoreOutbound (guest allowed)', () => {
     });
 
     expect(window.open).toHaveBeenCalledWith(
-      'https://shop.example/game',
+      expect.stringMatching(/^\/leaving\.html#/),
       '_blank',
       'noopener,noreferrer',
     );
+    expect(handoffMemory.get('coremega_store_handoff')).toContain(
+      'https://shop.example/game',
+    );
+    expect(window.open.mock.calls[0][0]).not.toContain('/go/');
     expect(savePendingOutbound).not.toHaveBeenCalled();
     expect(navigate).not.toHaveBeenCalled();
     resolveLand({ goUrl: '/go/t/' });
@@ -66,7 +80,7 @@ describe('openStoreOutbound (guest allowed)', () => {
     );
   });
 
-  it('still opens the store if landing is still in flight', async () => {
+  it('still opens the handoff if landing is still in flight', async () => {
     landOutboundClick.mockImplementation(() => new Promise(() => {}));
     void openStoreOutbound({
       isAuthenticated: true,
@@ -74,8 +88,30 @@ describe('openStoreOutbound (guest allowed)', () => {
       storeId: 'hajigame',
       url: 'https://shop.example/game',
     });
-    expect(window.open.mock.calls[0][0]).toBe('https://shop.example/game');
-    expect(window.open.mock.calls[0][0]).not.toContain('/go/');
+    expect(window.open.mock.calls[0][0]).toMatch(/^\/leaving\.html#/);
+    expect(handoffMemory.get('coremega_store_handoff')).toContain(
+      'https://shop.example/game',
+    );
+    expect(handoffMemory.get('coremega_store_handoff')).not.toContain('/go/');
+  });
+
+  it('falls back to the shop url when the handoff tab is blocked', async () => {
+    window.open = vi.fn()
+      .mockReturnValueOnce(null)
+      .mockReturnValueOnce(null);
+    void openStoreOutbound({
+      isAuthenticated: true,
+      navigate: vi.fn(),
+      storeId: 'hajigame',
+      url: 'https://shop.example/game',
+    });
+    expect(window.open.mock.calls[0][0]).toMatch(/^\/leaving\.html#/);
+    expect(window.open).toHaveBeenNthCalledWith(
+      2,
+      'https://shop.example/game',
+      '_blank',
+      'noopener,noreferrer',
+    );
   });
 
   it('does not open a tab when storeId or url is missing', async () => {

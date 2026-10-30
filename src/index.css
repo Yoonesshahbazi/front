@@ -256,7 +256,7 @@ body.game-page .app-shell {
 }
 
 .brand-logo {
-  height: 42px;
+  height: 56px;
   width: auto;
   object-fit: contain;
 }
@@ -2532,10 +2532,12 @@ button.store-chip:hover {
   margin: 0;
 }
 
+/* Same hug-content box and traveling stroke as the sticky-bar chip. */
 .store-offer-row__aside .affiliate-code-chip--box {
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
+  align-self: flex-end;
   box-sizing: border-box;
-  justify-content: space-between;
 }
 
 .store-offer-row__go {
@@ -4767,7 +4769,7 @@ button.store-chip:hover {
   }
 
   .brand-logo {
-    height: 36px;
+    height: 44px;
   }
 }
 

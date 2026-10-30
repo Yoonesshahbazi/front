@@ -2,21 +2,37 @@ import { savePendingOutbound } from '../context/UserAuthContext';
 import { REQUIRE_LOGIN_FOR_STORE } from '../constants/features';
 import { landOutboundClick } from './trackOutbound';
 import { trackStoreOutbound } from './analytics';
+import { isHttpStoreUrl, leavingHref, stashStoreHandoff } from './storeHandoff';
 
 /**
- * Open the store URL immediately; count via background POST + GET /go/.
- *
- * The tab must not wait on Vercel→Arvan. If landing fails, landOutboundClick
- * retries and queues the click for the next visit.
- *
- * @returns {Promise<boolean>} true if navigation to auth was scheduled
+ * New tab plays the Coremega logo motion, then leaves for the shop.
+ * Counting still happens in the opener via background POST + GET /go/.
  */
 export function openStoreTab(url) {
-  if (typeof window !== 'undefined' && url) {
+  if (typeof window === 'undefined' || !url) return;
+
+  if (!isHttpStoreUrl(url)) {
+    window.open(url, '_blank', 'noopener,noreferrer');
+    return;
+  }
+
+  let href = '';
+  try {
+    href = leavingHref(stashStoreHandoff(url));
+  } catch {
+    window.open(url, '_blank', 'noopener,noreferrer');
+    return;
+  }
+
+  const tab = window.open(href, '_blank', 'noopener,noreferrer');
+  if (!tab) {
     window.open(url, '_blank', 'noopener,noreferrer');
   }
 }
 
+/**
+ * @returns {Promise<boolean>} true if navigation to auth was scheduled
+ */
 export async function openStoreOutbound({
   isAuthenticated,
   navigate,

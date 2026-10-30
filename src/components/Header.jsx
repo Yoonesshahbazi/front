@@ -32,8 +32,8 @@ export default function Header() {
               src="/logo.png"
               alt="Coremega"
               className="brand-logo"
-              width={59}
-              height={42}
+              width={71}
+              height={56}
               decoding="async"
               fetchPriority="low"
             />

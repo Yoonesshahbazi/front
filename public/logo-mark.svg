@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" aria-labelledby="cm-mark-title">
+  <title id="cm-mark-title">Coremega</title>
+  <!--
+    Coremega mark, layered for motion.
+    #orb = orange disc · #wave-a / #wave-b = the two see-through cuts (in #cm-cuts mask).
+    Cut centre-lines are traced from the artwork; animate their `d` for flowing waves.
+  -->
+  <defs>
+    <radialGradient id="cm-orb-grad" cx="38%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#ffb44a"/>
+      <stop offset="45%" stop-color="#e7830f"/>
+      <stop offset="100%" stop-color="#c96500"/>
+    </radialGradient>
+    <mask id="cm-cuts" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+      <rect width="200" height="200" fill="#fff"/>
+      <g id="waves" fill="none" stroke="#000" stroke-linejoin="round">
+        <path id="wave-a" stroke-width="8.4"
+          d="M38 24.5 L51.8 25.2 C64.7 25.9 74.8 28.2 84.9 32.1 C94.9 36.2 106 40.1 116.1 42.4 C126.2 43.8 136.3 44 146.4 43.3 C156.5 41.7 168.9 41.2 182 40.7"/>
+        <path id="wave-b" stroke-width="14"
+          d="M0 85.1 L10.5 88.1 C22.4 91.5 32.5 96.3 38.9 100.5 C49 107.8 60.1 115.8 70.2 121.6 C81.2 126.6 91.3 129.6 102.3 131.9 C113.3 133 123.4 132.8 134.4 131.4 C144.5 129.4 155.5 125.7 165.6 121.1 C176.7 114.2 189.5 105.5 200 98.3"/>
+      </g>
+    </mask>
+  </defs>
+
+  <g id="core" mask="url(#cm-cuts)">
+    <circle id="orb" cx="100" cy="100" r="90" fill="url(#cm-orb-grad)"/>
+  </g>
+</svg>

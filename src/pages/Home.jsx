@@ -158,8 +158,8 @@ export default function Home() {
               src="/logo.png"
               alt="Coremega"
               className="brand-strip-logo"
-              width={88}
-              height={63}
+              width={100}
+              height={78}
               decoding="async"
               fetchPriority="low"
             />

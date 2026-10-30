@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="referrer" content="no-referrer"/>
+<meta name="robots" content="noindex"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>در حال انتقال به سایت</title>
+<style>
+  @font-face {
+    font-family: 'Vazirmatn';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/vazirmatn-arabic-600-normal.woff2') format('woff2');
+  }
+  :root {
+    --orange: #e7830f;
+    --ink: #f3f3f6;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  html, body { margin: 0; height: 100%; background: #070809; }
+  body {
+    min-height: 100%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    font-family: 'Vazirmatn', ui-sans-serif, system-ui, sans-serif;
+  }
+  .grid {
+    position: fixed;
+    inset: -436px -1012px;
+    background: #070809 url('/leaving-grid.png') repeat;
+    background-size: 1012px 436px;
+    animation: drift 46s linear infinite;
+    will-change: transform;
+  }
+  .vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 52% 44% at 50% 46%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.32) 100%);
+  }
+  .stage {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+    transition: opacity 0.26s var(--ease-soft), transform 0.26s var(--ease-soft);
+  }
+  .stage.is-leaving { opacity: 0; transform: scale(1.04); }
+  .emblem {
+    position: relative;
+    width: 232px;
+    height: 232px;
+    display: grid;
+    place-items: center;
+  }
+  .glow {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(231,131,15,0.34) 0%, rgba(231,131,15,0) 68%);
+    filter: blur(20px);
+    opacity: 0;
+    animation:
+      glow-in 1s var(--ease-out) 0.15s both,
+      glow-breathe 3s var(--ease-soft) 1.2s infinite;
+  }
+  .ring {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 1px solid rgba(231,131,15,0.5);
+    opacity: 0;
+    animation: ring 1.6s var(--ease-out) 0.8s both;
+  }
+  .ring.r2 { animation-delay: 1.08s; border-color: rgba(231,131,15,0.28); }
+  .mark {
+    position: relative;
+    z-index: 2;
+    width: 168px;
+    height: 168px;
+    overflow: visible;
+    opacity: 0;
+    will-change: transform, opacity, filter;
+  }
+  .word {
+    position: relative;
+    width: min(330px, 76vw);
+    aspect-ratio: 808 / 186;
+    margin-top: -22px;
+    opacity: 0;
+    will-change: transform, opacity, clip-path;
+  }
+  .word img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .word .hi {
+    --sx: -40%;
+    filter: brightness(1.9) saturate(0.85);
+    -webkit-mask-image: linear-gradient(100deg, transparent calc(var(--sx) - 16%), #000 var(--sx), transparent calc(var(--sx) + 16%));
+    mask-image: linear-gradient(100deg, transparent calc(var(--sx) - 16%), #000 var(--sx), transparent calc(var(--sx) + 16%));
+  }
+  .label-wrap { overflow: hidden; padding: 3px 0 5px; }
+  .label {
+    display: block;
+    margin: 0;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 600;
+    transform: translateY(125%);
+    animation:
+      label-up 0.8s var(--ease-out) 0.6s forwards,
+      label-breathe 2.6s var(--ease-soft) 1.6s infinite;
+  }
+  .progress {
+    width: 120px;
+    height: 2px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.1);
+    overflow: hidden;
+    opacity: 0;
+    animation: fade-in 0.6s ease 0.9s forwards;
+  }
+  .progress i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(231,131,15,0.2), #ffb44a);
+    transform: scaleX(0);
+    transform-origin: right center;
+  }
+  @keyframes drift { to { transform: translate3d(1012px, 436px, 0); } }
+  @keyframes glow-in {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes glow-breathe {
+    0%, 100% { opacity: 0.72; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.08); }
+  }
+  @keyframes ring {
+    0% { opacity: 0.6; transform: scale(1.04); }
+    100% { opacity: 0; transform: scale(1.85); }
+  }
+  @keyframes label-up { to { transform: translateY(0); } }
+  @keyframes label-breathe {
+    0%, 100% { opacity: 0.74; }
+    50% { opacity: 1; }
+  }
+  @keyframes fade-in { to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .grid, .glow, .ring, .label, .progress { animation: none !important; }
+    .glow, .progress { opacity: 1; }
+    .ring { display: none; }
+    .label { transform: none; }
+    .stage { transition: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="grid" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="stage" id="stage">
+    <div class="emblem" aria-label="Coremega">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="ring" aria-hidden="true"></div>
+      <div class="ring r2" aria-hidden="true"></div>
+      <svg class="mark" id="mark" viewBox="0 0 200 200" role="img" aria-label="Coremega">
+        <defs>
+          <radialGradient id="cm-orb-grad" cx="38%" cy="28%" r="78%">
+            <stop offset="0%" stop-color="#ffb44a"/>
+            <stop offset="45%" stop-color="#e7830f"/>
+            <stop offset="100%" stop-color="#c96500"/>
+          </radialGradient>
+          <radialGradient id="cm-spec" cx="34%" cy="24%" r="46%">
+            <stop offset="0%" stop-color="#fff" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="cm-sheen" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#fff" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="cm-orb-clip"><circle cx="100" cy="100" r="90"/></clipPath>
+          <pattern id="cm-grain" width="100" height="100" patternUnits="userSpaceOnUse">
+            <image id="grain-img" x="0" y="0" width="100" height="100"/>
+          </pattern>
+          <!-- The two see-through cuts of the mark (same shape as the artwork). -->
+          <mask id="cm-cuts" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+            <rect width="200" height="200" fill="#fff"/>
+            <g fill="none" stroke="#000" stroke-linejoin="round" stroke-dasharray="1 2">
+              <path id="wave-a" pathLength="1" stroke-width="8.4"/>
+              <path id="wave-b" pathLength="1" stroke-width="14"/>
+            </g>
+          </mask>
+        </defs>
+        <g id="core" mask="url(#cm-cuts)">
+          <circle id="orb" cx="100" cy="100" r="90" fill="url(#cm-orb-grad)"/>
+          <circle cx="100" cy="100" r="90" fill="url(#cm-grain)"/>
+          <circle cx="100" cy="100" r="90" fill="url(#cm-spec)"/>
+          <g clip-path="url(#cm-orb-clip)">
+            <rect id="sheen" x="-40" y="-20" width="70" height="240" fill="url(#cm-sheen)"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="word" id="word" role="img" aria-label="coremega">
+      <img src="/leaving-word-fill.png" alt="" draggable="false"/>
+      <img id="word-outline" src="/leaving-word-outline.png" alt="" draggable="false"/>
+      <img id="word-hi" class="hi" src="/leaving-word-outline.png" alt="" draggable="false"/>
+    </div>
+    <div class="label-wrap"><p class="label">در حال انتقال به سایت</p></div>
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+  </div>
+  <script>
+    (function () {
+      var T = 2400;
+      var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ── Handoff target (one-shot, validated http/https) ─────────────── */
+      var id = '';
+      try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { id = ''; }
+      var key = 'coremega_store_handoff';
+      var bag = {};
+      try { bag = JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (e) { bag = {}; }
+      var entry = bag[id];
+      if (entry) delete bag[id];
+      var now = Date.now();
+      Object.keys(bag).forEach(function (k) {
+        if (!bag[k] || bag[k].exp < now) delete bag[k];
+      });
+      try { localStorage.setItem(key, JSON.stringify(bag)); } catch (e) {}
+      var dest = '';
+      if (entry && entry.exp >= now && entry.url) {
+        try {
+          var parsed = new URL(entry.url);
+          if (parsed.protocol === 'http:' || parsed.protocol === 'https:') dest = entry.url;
+        } catch (e) {}
+      }
+
+      /* ── Cut centre-lines traced from the artwork (viewBox 200) ──────── */
+      var TOP = [[38,24.5],[51.8,25.2],[64.7,25.9],[74.8,28.2],[84.9,32.1],[94.9,36.2],[106,40.1],
+        [116.1,42.4],[126.2,43.8],[136.3,44],[146.4,43.3],[156.5,41.7],[168.9,41.2],[182,40.7]];
+      var BOT = [[0,85.1],[10.5,88.1],[22.4,91.5],[32.5,96.3],[38.9,100.5],[49,107.8],[60.1,115.8],
+        [70.2,121.6],[81.2,126.6],[91.3,129.6],[102.3,131.9],[113.3,133],[123.4,132.8],[134.4,131.4],
+        [144.5,129.4],[155.5,125.7],[165.6,121.1],[176.7,114.2],[189.5,105.5],[200,98.3]];
+
+      function cr(a, b, c, d, t) {
+        var t2 = t * t, t3 = t2 * t;
+        return 0.5 * ((2 * b) + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+      }
+      function sample(pts, n) {
+        var out = [], m = pts.length - 1;
+        for (var i = 0; i <= n; i++) {
+          var u = i / n * m, k = Math.min(Math.floor(u), m - 1), f = u - k;
+          var a = pts[Math.max(k - 1, 0)], b = pts[k], c = pts[k + 1], d = pts[Math.min(k + 2, m)];
+          out.push([cr(a[0], b[0], c[0], d[0], f), cr(a[1], b[1], c[1], d[1], f)]);
+        }
+        return out;
+      }
+      var topS = sample(TOP, 56), botS = sample(BOT, 68);
+
+      function clamp(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
+      function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+      function easeInOutCubic(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+      function easeOutBack(x) { var c1 = 1.25, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+      function smooth(a, b, x) { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); }
+
+      function wavePath(s, A, k1, w1, p1, k2, w2, p2, env, t) {
+        var d = '';
+        for (var i = 0; i < s.length; i++) {
+          var x = s[i][0];
+          // ends are pinned so the cut never leaves its original form
+          var u = i / (s.length - 1);
+          var pin = Math.pow(Math.sin(Math.PI * u), 0.9);
+          var y = s[i][1] + pin * env * A * (0.8 * Math.sin(x * k1 - t * w1 + p1) + 0.2 * Math.sin(x * k2 + t * w2 + p2));
+          d += (i ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2);
+        }
+        return d;
+      }
+
+      /* ── Grain tile (static raster, so the mask is the only thing animating) ── */
+      (function () {
+        var c = document.createElement('canvas');
+        c.width = c.height = 100;
+        var g = c.getContext('2d');
+        var im = g.createImageData(100, 100);
+        for (var i = 0; i < 100 * 100; i++) {
+          var hit = Math.random() < 0.13;
+          im.data[i * 4] = 70; im.data[i * 4 + 1] = 32; im.data[i * 4 + 2] = 0;
+          im.data[i * 4 + 3] = hit ? Math.floor(60 + Math.random() * 90) : 0;
+        }
+        g.putImageData(im, 0, 0);
+        var url = c.toDataURL();
+        var img = document.getElementById('grain-img');
+        img.setAttribute('href', url);
+        img.setAttributeNS('http://www.w3.org/1999/xlink', 'href', url);
+      })();
+
+      var mark = document.getElementById('mark');
+      var waveA = document.getElementById('wave-a');
+      var waveB = document.getElementById('wave-b');
+      var sheen = document.getElementById('sheen');
+      var bar = document.getElementById('bar');
+      var stage = document.getElementById('stage');
+      var word = document.getElementById('word');
+      var wordOutline = document.getElementById('word-outline');
+      var wordHi = document.getElementById('word-hi');
+
+      /* ── Timeline ───────────────────────────────────────────────────── */
+      function render(t) {
+        // Orb: spring-in, blur resolves
+        var sIn = clamp(t / 0.85);
+        var scale = 0.5 + 0.5 * easeOutBack(sIn);
+        var blur = (1 - clamp(t / 0.7)) * 12;
+        mark.style.opacity = clamp(t / 0.4);
+        mark.style.transform = 'scale(' + scale.toFixed(4) + ')';
+        mark.style.filter = blur > 0.05 ? 'blur(' + blur.toFixed(2) + 'px)' : 'none';
+
+        // Cuts: wipe through the sphere, then keep flowing as waves
+        var env = smooth(0.8, 1.8, t);
+        var pA = easeOutCubic(clamp((t - 0.32) / 0.9));
+        var pB = easeOutCubic(clamp((t - 0.5) / 0.9));
+        waveA.setAttribute('d', wavePath(topS, 1.15, 0.045, 1.6, 0, 0.1, 1.1, 1.3, env, t));
+        waveB.setAttribute('d', wavePath(botS, 1.4, 0.04, -1.4, 2.2, 0.09, 0.9, 0.4, env, t));
+        waveA.setAttribute('stroke-width', (8.4 * (1 + 0.03 * Math.sin(t * 1.9))).toFixed(2));
+        waveB.setAttribute('stroke-width', (14 * (1 + 0.025 * Math.sin(t * 1.6 + 1))).toFixed(2));
+        waveA.style.strokeDashoffset = (1 - pA).toFixed(4);
+        waveB.style.strokeDashoffset = (1 - pB).toFixed(4);
+
+        // One premium light sweep across the sphere
+        var sh = clamp((t - 1.0) / 0.9);
+        var sx = -80 + 280 * easeInOutCubic(sh);
+        sheen.setAttribute('transform', 'translate(' + sx.toFixed(1) + ' 0) rotate(18 100 100)');
+        sheen.style.opacity = sh > 0 && sh < 1 ? 1 : 0;
+
+        // Wordmark: wipe in left→right, outline goes from dark to light, then a light pass
+        var wi = easeOutCubic(clamp((t - 0.7) / 0.9));
+        word.style.opacity = clamp((t - 0.7) / 0.35);
+        word.style.clipPath = 'inset(0 ' + ((1 - wi) * 100).toFixed(2) + '% 0 0)';
+        word.style.transform = 'translateY(' + ((1 - wi) * 10).toFixed(2) + 'px)';
+        var lit = smooth(0.95, 2.0, t);
+        var pulse = 0.5 + 0.5 * Math.sin(t * 2.6 - 1.2);
+        var br = 0.5 + 0.55 * lit + 0.18 * lit * pulse;
+        wordOutline.style.filter = 'brightness(' + br.toFixed(3) + ')';
+        var ws = clamp((t - 1.15) / 1.1);
+        wordHi.style.setProperty('--sx', (-30 + 160 * easeInOutCubic(ws)).toFixed(1) + '%');
+        wordHi.style.opacity = ws > 0 && ws < 1 ? 0.9 : 0;
+
+        // Progress follows the real handoff time
+        var pt = dest ? clamp(t * 1000 / T) : ((t * 1000) % T) / T;
+        bar.style.transform = 'scaleX(' + easeInOutCubic(pt).toFixed(4) + ')';
+      }
+
+      // Preview a single frame: leaving.html?t=1.2 (no redirect)
+      var frozen = /[?&]t=([\d.]+)/.exec(location.search);
+      if (frozen) { render(parseFloat(frozen[1])); return; }
+
+      if (reduced) {
+        render(3);
+      } else {
+        render(0);
+        var t0 = null;
+        var tick = function (ts) {
+          if (t0 === null) t0 = ts;
+          render((ts - t0) / 1000);
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+
+      if (!dest) return;
+      setTimeout(function () { stage.classList.add('is-leaving'); }, T - 260);
+      setTimeout(function () { location.replace(dest); }, T);
+    })();
+  </script>
+</body>
+</html>
