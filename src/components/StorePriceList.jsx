@@ -108,7 +108,7 @@ export default function StorePriceList({
                   ) : null}
                 </div>
                 {hasCode ? (
-                  <AffiliateCodeChip store={offer.store} hideCode plain />
+                  <AffiliateCodeChip store={offer.store} hideCode />
                 ) : null}
               </div>
             </li>

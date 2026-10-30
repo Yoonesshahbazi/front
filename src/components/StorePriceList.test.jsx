@@ -42,7 +42,7 @@ describe('StorePriceList', () => {
     expect(aside?.firstElementChild).toContainElement(go);
   });
 
-  it('uses a static discount box instead of the badge and raw code', () => {
+  it('uses the animated discount box instead of the badge and raw code', () => {
     const { container } = render(
       <MemoryRouter>
         <StorePriceList
@@ -67,7 +67,8 @@ describe('StorePriceList', () => {
     const aside = container.querySelector('.store-offer-row__aside');
     const box = aside.querySelector('.affiliate-code-chip--box');
     expect(aside.lastElementChild).toBe(box);
-    expect(box).toHaveClass('affiliate-code-chip--static');
+    expect(box).not.toHaveClass('affiliate-code-chip--static');
+    expect(box.className).toContain('affiliate-code-chip--box');
     expect(box).toHaveTextContent('کد تخفیف 5٪');
     expect(box.querySelector('.affiliate-code-chip__code')).toBeNull();
     expect(screen.queryByText('COREMEGA')).toBeNull();
