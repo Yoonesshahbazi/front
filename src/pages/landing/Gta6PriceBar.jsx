@@ -2,10 +2,8 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { api } from '../../services/api';
 import StorePriceList from '../../components/StorePriceList';
-import StoreFavicon from '../../components/StoreFavicon';
 import AffiliateCodeChip from '../../components/AffiliateCodeChip';
 import { formatPrice } from '../../utils/format';
-import { deliveryLabel } from '../../utils/delivery';
 import { affiliateCodeVisible, shortCapacityLabel } from '../../utils/affiliateDisplay';
 
 const GAME_ID = 'ps-gta6';
@@ -74,8 +72,6 @@ export default function Gta6PriceBar() {
     (game.capacities || []).find((cap) => cap.id === best.capacity)?.label,
     best.capacity,
   );
-  const delivery = deliveryLabel(best.store);
-
   return createPortal(
     <>
       {open ? null : (
@@ -90,15 +86,6 @@ export default function Gta6PriceBar() {
             </div>
             <div className="detail-sticky-cta__bottom">
               <div className="detail-sticky-cta__meta">
-                <div className="detail-sticky-cta__store">
-                  {best.store?.logo ? (
-                    <StoreFavicon src={best.store.logo} width={18} height={18} />
-                  ) : null}
-                  <span className="detail-sticky-cta__store-name">{best.store?.nameFa}</span>
-                  {delivery ? (
-                    <span className="detail-sticky-cta__delivery muted">{delivery}</span>
-                  ) : null}
-                </div>
                 {affiliateCodeVisible(best.store) ? (
                   <AffiliateCodeChip store={best.store} hideCode />
                 ) : (

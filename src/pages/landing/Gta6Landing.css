@@ -4,6 +4,10 @@
   padding-bottom: 9.5rem;
 }
 
+.gta6-price-bar .detail-sticky-cta__bottom {
+  align-items: center;
+}
+
 .gta6-price-bar__best {
   display: inline-flex;
   font-size: 0.78rem;
