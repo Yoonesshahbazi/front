@@ -32,7 +32,7 @@ describe('GTA 6 landing SEO crawl targets', () => {
     expect(block).toContain("h2: 'جی‌تی‌ای ۶ کی منتشر می‌شه؟'");
     expect(block).not.toContain('طبق اعلام');
     expect(block).toContain("h2: 'لوسیا در جی‌تی‌ای ۶'");
-    expect(block).toContain("h2: 'گیم‌پلی'");
+    expect(block).toContain("h2: 'تریلر لانچ'");
     expect(block).not.toContain("h2: 'سیستم‌های GTA VI'");
     expect(block).not.toContain("h2: 'اسکرین‌شات'");
     expect(block).toContain('فوتیج رسمی PS5');

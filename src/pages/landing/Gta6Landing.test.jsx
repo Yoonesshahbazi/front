@@ -49,7 +49,7 @@ describe('GTA 6 landing', () => {
       'href',
       '/game/ps-gta6',
     );
-    expect(screen.getByRole('link', { name: 'گیم‌پلی بازی' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'تریلر لانچ' })).toHaveAttribute(
       'href',
       '#gta6-gameplay-heading',
     );
@@ -77,12 +77,16 @@ describe('GTA 6 landing', () => {
       'href',
       'https://www.youtube.com/watch?v=VQRLujxTm3c',
     );
+    expect(screen.getByRole('link', { name: /Launch Trailer/ })).toHaveAttribute(
+      'href',
+      'https://www.youtube.com/watch?v=rz1B4B2yBZY',
+    );
     expect(screen.getByRole('link', { name: /Extended Look/ })).toHaveAttribute(
       'href',
       'https://www.youtube.com/watch?v=tJbzMqJGH4k',
     );
     expect(screen.getByText(/این دو تا باید به هم تکیه کنن/)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'گیم‌پلی' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'تریلر لانچ' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { level: 2, name: 'اسکرین‌شات' })).toBeNull();
     expect(screen.queryByRole('heading', { level: 2, name: 'سیستم‌های GTA VI' })).toBeNull();
     expect(screen.getByText(/پیش‌لود از ۱۲ نوامبر ۲۰۲۶/)).toBeInTheDocument();
@@ -181,20 +185,28 @@ describe('GTA 6 landing', () => {
     expect(screen.queryByText(/About Game|Pricing|Ranking/)).toBeNull();
   });
 
-  it('opens the official Rockstar Extended Look on YouTube behind a poster', () => {
+  it('opens the official launch trailer on YouTube behind a local poster', () => {
     renderLanding();
-    expect(screen.getByRole('heading', { level: 2, name: 'گیم‌پلی' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'تریلر لانچ' })).toBeInTheDocument();
     const poster = screen.getByTestId('gta6-vod');
-    expect(poster).toHaveAttribute('href', 'https://www.youtube.com/watch?v=tJbzMqJGH4k');
+    expect(poster).toHaveAttribute('href', 'https://www.youtube.com/watch?v=rz1B4B2yBZY');
     expect(poster.querySelector('img')).toHaveAttribute(
       'src',
-      '/banners/gta6-extended-look-cover.webp',
+      '/blog-media/gta6-launch-trailer-poster.webp',
     );
     expect(poster.querySelector('.gta6-vod-play')).toBeTruthy();
     expect(poster.querySelector('iframe')).toBeNull();
     expect(
-      screen.getByRole('link', { name: 'تماشای نگاه تمدیدشده رسمی GTA 6 روی یوتیوب' }),
+      screen.getByRole('link', { name: 'تماشای تریلر لانچ GTA 6 روی یوتیوب' }),
     ).toBe(poster);
+    expect(screen.getByRole('link', { name: 'خبر جزئیات Edge' })).toHaveAttribute(
+      'href',
+      '/blog/خبر-gta-6-جزئیات-edge-بنزین-پلیس',
+    );
+    expect(screen.getByRole('link', { name: 'صفحهٔ رسمی راکستار' })).toHaveAttribute(
+      'href',
+      'https://www.rockstargames.com/VI/launch-trailer',
+    );
     const officialSite = screen.getAllByRole('link', { name: 'rockstargames.com/VI' });
     expect(officialSite.length).toBeGreaterThan(0);
     for (const link of officialSite) {
@@ -227,7 +239,7 @@ describe('GTA 6 landing', () => {
     expect(screen.getByTestId('gta6-vod').querySelector('iframe')).toBeNull();
     expect(screen.getByTestId('gta6-vod')).toHaveAttribute(
       'href',
-      'https://www.youtube.com/watch?v=tJbzMqJGH4k',
+      'https://www.youtube.com/watch?v=rz1B4B2yBZY',
     );
     expect(
       screen.getByRole('img', { name: 'لوسیا و Jason داخل ماشین زرد در Vice City' }),

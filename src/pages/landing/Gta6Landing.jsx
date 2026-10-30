@@ -67,12 +67,19 @@ const FAQ = [
 
 const TRAILER_1_WATCH = 'https://www.youtube.com/watch?v=QdBZY2fkU-0';
 const TRAILER_2_WATCH = 'https://www.youtube.com/watch?v=VQRLujxTm3c';
-const EXTENDED_LOOK_YOUTUBE_ID = 'tJbzMqJGH4k';
-const EXTENDED_LOOK_WATCH = `https://www.youtube.com/watch?v=${EXTENDED_LOOK_YOUTUBE_ID}`;
-const EXTENDED_LOOK_POSTER = '/banners/gta6-extended-look-cover.webp';
+const EXTENDED_LOOK_WATCH = 'https://www.youtube.com/watch?v=tJbzMqJGH4k';
+const LAUNCH_TRAILER_WATCH = 'https://www.youtube.com/watch?v=rz1B4B2yBZY';
+const LAUNCH_TRAILER_POSTER = '/blog-media/gta6-launch-trailer-poster.webp';
+const LAUNCH_TRAILER_PAGE = 'https://www.rockstargames.com/VI/launch-trailer';
+const EDGE_TRAILER_POST = '/blog/خبر-gta-6-جزئیات-edge-بنزین-پلیس';
 const ROCKSTAR_VI_URL = 'https://www.rockstargames.com/VI';
 
 const TRAILERS = [
+  {
+    title: 'Launch Trailer',
+    body: '۱۵ اکتبر ۲۰۲۶؛ ویدیوی بعد از نگاه نتفلیکس. عرضه هنوز ۱۹ نوامبر است.',
+    href: LAUNCH_TRAILER_WATCH,
+  },
   {
     title: 'Trailer 1',
     body: 'اولین نگاه رسمی به لوسیا و Vice City؛ این دو تا باید به هم تکیه کنن.',
@@ -93,7 +100,7 @@ const TRAILERS = [
 const HOT_NEWS = [
   {
     title: 'جزئیات تازه GTA 6؛ بنزین، قطار و پلیس دقیق‌تر',
-    body: 'نمایش ۹۰ دقیقه‌ای Edge از بنزین خودرو، قطار و اتوبوس، سرنخ‌های پلیس و رابطهٔ چهارمرحله‌ای Jason و Lucia پرده برداشت.',
+    body: 'نمایش ۹۰ دقیقه‌ای Edge از بنزین خودرو، قطار و اتوبوس، سرنخ‌های پلیس و رابطهٔ چهارمرحله‌ای Jason و Lucia پرده برداشت. تریلر لانچ ۱۵ اکتبر داخل همین خبر است.',
     to: '/blog/خبر-gta-6-جزئیات-edge-بنزین-پلیس',
     cta: 'جزئیات نمایش Edge',
     image: '/blog-media/gta6-edge-robbery.webp',
@@ -321,7 +328,7 @@ export default function Gta6Landing() {
     <div className="page gta6-landing">
       <Seo
         title="انتشار جی‌تی‌ای ۶ | نقد و بررسی و پیش‌فروش GTA 6"
-        description="انتشار ۱۹ نوامبر ۲۰۲۶، نقد نگاه تمدیدشده، لوسیا و پیش‌فروش GTA 6 / GTA VI — قیمت اکانت رو تو جدول فروشگاه‌های کورمگا ببین."
+        description="انتشار ۱۹ نوامبر ۲۰۲۶، تریلر لانچ ۱۵ اکتبر، لوسیا و پیش‌فروش GTA 6 / GTA VI — قیمت اکانت رو تو جدول فروشگاه‌های کورمگا ببین."
         path={GTA6_LANDING_PATH}
         image="/banners/gta-6.webp"
       />
@@ -380,7 +387,7 @@ export default function Gta6Landing() {
               مقایسه قیمت
             </Link>
             <a href="#gta6-gameplay-heading" className="gta6-btn gta6-btn-ghost">
-              گیم‌پلی بازی
+              تریلر لانچ
             </a>
             <a href="#gta6-faq-heading" className="gta6-btn gta6-btn-ghost">
               سوالات متداول
@@ -431,7 +438,7 @@ export default function Gta6Landing() {
       <section className="gta6-section" aria-labelledby="gta6-trailers-heading">
         <h2 id="gta6-trailers-heading">تریلر</h2>
         <p>
-          تریلر ۱ و ۲ و نگاه تمدیدشده روی یوتیوب رسمی Rockstar ـه.
+          تازه‌ترینش تریلر لانچ ۱۵ اکتبر است، بعد از نگاه نتفلیکس. تریلر ۱ و ۲ هم روی یوتیوب رسمی Rockstar ـه.
         </p>
         <div className="gta6-trailer-grid">
           {TRAILERS.map((item) => (
@@ -450,23 +457,23 @@ export default function Gta6Landing() {
       </section>
 
       <section className="gta6-section" aria-labelledby="gta6-gameplay-heading">
-        <h2 id="gta6-gameplay-heading">گیم‌پلی</h2>
+        <h2 id="gta6-gameplay-heading">تریلر لانچ</h2>
         <a
           className="gta6-vod"
           data-testid="gta6-vod"
-          href={EXTENDED_LOOK_WATCH}
+          href={LAUNCH_TRAILER_WATCH}
           rel="noopener noreferrer"
           target="_blank"
-          aria-label="تماشای نگاه تمدیدشده رسمی GTA 6 روی یوتیوب"
+          aria-label="تماشای تریلر لانچ GTA 6 روی یوتیوب"
         >
           <img
-            src={EXTENDED_LOOK_POSTER}
-            srcSet="/banners/gta6-extended-look-cover-800.webp 800w, /banners/gta6-extended-look-cover.webp 1024w"
+            src={LAUNCH_TRAILER_POSTER}
+            srcSet="/blog-media/gta6-launch-trailer-poster-800.webp 800w, /blog-media/gta6-launch-trailer-poster.webp 1280w"
             sizes="(max-width: 860px) 100vw, 1120px"
             alt=""
-            width={1120}
-            height={630}
-            loading="lazy"
+            width={1280}
+            height={720}
+            fetchPriority="high"
             decoding="async"
           />
           <span className="gta6-vod-play" aria-hidden="true">
@@ -476,15 +483,15 @@ export default function Gta6Landing() {
           </span>
         </a>
         <p className="gta6-vod-caption">
-          ویدیو محدودیت سنی داره و روی یوتیوب باز می‌شه. نقد همین فوتیج تو{' '}
-          <Link to="/blog/khabar-gta-6-gameplay-netflix" className="link-accent">
-            نقد و بررسی جی‌تی‌ای ۶
+          تریلر لانچ ۱۵ اکتبر، ویدیوی بعد از نگاه نتفلیکس. محدودیت سنی داره و روی یوتیوب باز می‌شه. همین ویدیو داخل{' '}
+          <Link to={EDGE_TRAILER_POST} className="link-accent">
+            خبر جزئیات Edge
           </Link>
-          . اگه یوتیوب فیلتره، همون ویدیو روی{' '}
-          <a href={ROCKSTAR_VI_URL} rel="noopener noreferrer" target="_blank">
-            rockstargames.com/VI
+          {' '}هست. اگه یوتیوب فیلتره،{' '}
+          <a href={LAUNCH_TRAILER_PAGE} rel="noopener noreferrer" target="_blank">
+            صفحهٔ رسمی راکستار
           </a>{' '}
-          ـه.
+          را باز کن.
         </p>
       </section>
 
@@ -669,10 +676,10 @@ export default function Gta6Landing() {
       </section>
 
       <section className="gta6-section" aria-labelledby="gta6-netflix-heading">
-        <h2 id="gta6-netflix-heading">تریلر و نگاه تمدیدشده نت‌فلیکس</h2>
+        <h2 id="gta6-netflix-heading">نگاه تمدیدشده نت‌فلیکس</h2>
         <p>
           رویداد رسمی <strong>Grand Theft Auto VI: An Extended Look</strong> روز{' '}
-          <strong>۲۷ آگوست ۲۰۲۶</strong> پخش شد. الان از ویدیوی گیم‌پلی بالا ببین. نقد:{' '}
+          <strong>۲۷ آگوست ۲۰۲۶</strong> پخش شد. تریلر لانچ ۱۵ اکتبر بعد از همونه و بالاست. نقد فوتیج نت‌فلیکس:{' '}
           <Link to="/blog/khabar-gta-6-gameplay-netflix" className="link-accent">
             نقد و بررسی جی‌تی‌ای ۶
           </Link>
