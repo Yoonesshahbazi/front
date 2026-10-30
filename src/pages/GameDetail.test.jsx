@@ -20,7 +20,13 @@ const game = {
     price: 1180000,
     capacity: 3,
     storeId: 'nakhl',
-    store: { nameFa: 'نخل مارکت', productUrl: 'https://example.com/p' },
+    store: {
+      nameFa: 'نخل مارکت',
+      productUrl: 'https://example.com/p',
+      showCodeOnSite: true,
+      referralCode: 'COREMEGA',
+      userDiscountPercent: 5,
+    },
     productUrl: 'https://example.com/p',
   },
   offers: [
@@ -143,34 +149,100 @@ describe('GameDetail layout', () => {
     const info = container.querySelector('.detail-info');
     const children = [...info.children];
     expect(children[0]).toHaveClass('detail-sync-top');
-    expect(children[1]).toHaveClass('detail-section-chips');
+    expect(children[1]).toHaveClass('detail-underline-tabs');
   });
 
-  it('keeps capacity and buy steps inside the compare tab', async () => {
+  it('keeps capacity in the price tab and deal info in the sticky float', async () => {
     const { container } = renderDetail();
     await screen.findByRole('tablist');
 
     const panel = container.querySelector('.detail-stores-panel');
     expect(panel).toBeTruthy();
-    expect(panel.textContent).toContain('ظرفیت را انتخاب کن');
-    expect(panel.textContent).toContain('برو برای خرید');
-
-    const steps = [...panel.querySelectorAll('.detail-step-num')].map(
-      (el) => el.textContent,
+    expect(panel.querySelector('.capacity-rail')).toBeTruthy();
+    expect(panel.querySelector('.best-deal-glass')).toBeNull();
+    expect(panel.querySelector('.detail-step-num')).toBeNull();
+    expect(panel.querySelector('.capacity-discount-star')).toBeNull();
+    const coverStar = container.querySelector(
+      '[data-testid="game-cover-discount-star"]',
     );
-    expect(steps).toEqual(['۱', '۲']);
+    expect(coverStar).toBeTruthy();
+    expect(coverStar.textContent).toContain('5٪');
+    const chip = container.querySelector('.affiliate-code-chip--box');
+    expect(chip?.textContent).toContain('کد تخفیف 5٪');
+
+    const sticky = container.querySelector('.detail-sticky-cta');
+    expect(sticky).toBeTruthy();
+    expect(sticky.querySelector('.detail-sticky-cta__pattern')).toBeTruthy();
+    expect(sticky.querySelector('.detail-sticky-cta__price')).toBeTruthy();
+    expect(sticky.querySelector('.detail-sticky-cta__price-row')).toBeTruthy();
+    expect(sticky.querySelector('.detail-sticky-cta__bottom')).toBeTruthy();
+    expect(sticky.querySelector('.detail-sticky-cta__cap')).toBeTruthy();
+    expect(sticky.querySelector('.affiliate-code-chip--box')).toBeTruthy();
+    expect(
+      sticky.querySelector('.detail-sticky-cta__btn--orbit'),
+    ).toBeNull();
   });
 
-  it('hides the steps when another tab is open', async () => {
+  it('hides star and discount chip when the store has no on-site code', async () => {
+    api.getGame.mockResolvedValueOnce({
+      ...game,
+      id: 'ps-ac-shadows',
+      title: 'Assassin\'s Creed Shadows',
+      titleFa: 'اسسینز کرید شدوز',
+      bestOffer: {
+        price: 2490000,
+        capacity: 3,
+        storeId: 'hajigame',
+        store: {
+          nameFa: 'حاجی گیم',
+          productUrl: 'https://example.com/p',
+          showCodeOnSite: false,
+          referralCode: '',
+          userDiscountPercent: 0,
+        },
+        productUrl: 'https://example.com/p',
+      },
+      offers: [
+        {
+          price: 2490000,
+          capacity: 3,
+          storeId: 'hajigame',
+          store: {
+            nameFa: 'حاجی گیم',
+            productUrl: 'https://example.com/p',
+            showCodeOnSite: false,
+          },
+          productUrl: 'https://example.com/p',
+        },
+      ],
+    });
+    const { container } = render(
+      <MemoryRouter initialEntries={['/game/ps-ac-shadows']}>
+        <Routes>
+          <Route path="/game/:id" element={<GameDetail />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    fireSkeletonCoverLoad(container);
+    await screen.findByRole('region', { name: 'بهترین قیمت' });
+    expect(
+      container.querySelector('[data-testid="game-cover-discount-star"]'),
+    ).toBeNull();
+    expect(container.querySelector('.affiliate-code-chip')).toBeNull();
+    expect(
+      container.querySelector('.detail-sticky-cta__btn--orbit'),
+    ).toBeTruthy();
+  });
+
+  it('hides the price panel when another tab is open', async () => {
     const user = userEvent.setup();
     renderDetail();
     await screen.findByRole('tablist');
 
     await user.click(screen.getByRole('tab', { name: /داستان/ }));
     await waitFor(() => {
-      expect(screen.queryByText('ظرفیت را انتخاب کن')).toBeNull();
+      expect(document.querySelector('.detail-stores-panel')).toBeNull();
     });
-    expect(screen.queryByText('برو برای خرید')).toBeNull();
   });
 
   it('uses a Solar back icon instead of a text chevron', async () => {
@@ -182,10 +254,8 @@ describe('GameDetail layout', () => {
 
   it('hides the other-stores list when the best deal is the only offer', async () => {
     const { container } = renderDetail();
-    await screen.findByText('برو برای خرید');
-    expect(
-      screen.queryByText(/قیمت بقیه فروشگاه‌ها را هم ببین/),
-    ).toBeNull();
+    await screen.findByRole('region', { name: 'بهترین قیمت' });
+    expect(screen.queryByText('بقیه فروشگاه‌ها')).toBeNull();
     expect(container.querySelector('.store-price-list')).toBeNull();
   });
 

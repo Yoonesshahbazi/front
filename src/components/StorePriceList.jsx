@@ -4,6 +4,12 @@ import { formatPrice } from '../utils/format';
 import { deliveryLabel } from '../utils/delivery';
 import { getOfferOutbound } from '../utils/storeEntry';
 import { openStoreOutbound } from '../utils/openStoreOutbound';
+import {
+  affiliateCodeVisible,
+  affiliateOfferBadge,
+  offersHaveAffiliateMix,
+} from '../utils/affiliateDisplay';
+import AffiliateCodeChip from './AffiliateCodeChip';
 import EmptyState from './EmptyState';
 import SolarIcon from './SolarIcon';
 import StoreFavicon from './StoreFavicon';
@@ -25,60 +31,80 @@ export default function StorePriceList({ offers = [], bestStoreId, gameId }) {
   }
 
   const returnTo = `${location.pathname}${location.search}`;
+  const showAffiliateHint = offersHaveAffiliateMix(offers);
 
   return (
-    <ul className="store-price-list">
-      {offers.map((offer) => {
-        const isBest = bestStoreId != null && offer.storeId === bestStoreId;
-        const outbound = getOfferOutbound(offer, gameId);
-        const ctaLabel = 'مشاهده در فروشگاه';
+    <div className="store-price-list-wrap">
+      {showAffiliateHint ? (
+        <p className="store-affiliate-hint muted" data-testid="store-affiliate-hint">
+          فقط ردیف‌های با برچسب «کد تخفیف» کد رفرال دارند.
+        </p>
+      ) : null}
+      <ul className="store-price-list store-price-list--flat">
+        {offers.map((offer) => {
+          const isBest = bestStoreId != null && offer.storeId === bestStoreId;
+          const hasCode = affiliateCodeVisible(offer.store);
+          const badge = affiliateOfferBadge(offer.store);
+          const outbound = getOfferOutbound(offer, gameId);
 
-        return (
-          <li
-            key={`${offer.storeId}-${offer.capacity}-${offer.price}`}
-            className={`store-offer-card${isBest ? ' is-best' : ''}`}
-          >
-            <div className="store-offer-card__top">
-              <div className="store-offer-card__identity">
-                <strong className="store-mini">
-                  {offer.store?.logo ? (
-                    <StoreFavicon src={offer.store.logo} width={22} height={22} />
-                  ) : null}
-                  {offer.store?.nameFa ?? offer.storeId}
-                </strong>
-                <div className="store-offer-card__tags">
-                  {isBest ? <span className="best-tag">بهترین قیمت</span> : null}
-                  {deliveryLabel(offer.store) ? (
-                    <span className="delivery-chip">{deliveryLabel(offer.store)}</span>
-                  ) : null}
+          return (
+            <li
+              key={`${offer.storeId}-${offer.capacity}-${offer.price}`}
+              className={[
+                'store-offer-row',
+                isBest ? 'is-best' : '',
+                hasCode ? 'has-affiliate-code' : '',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+              data-affiliate={hasCode ? '1' : '0'}
+            >
+              <div className="store-offer-row__main">
+                <div className="store-offer-row__identity">
+                  <strong className="store-mini">
+                    {offer.store?.logo ? (
+                      <StoreFavicon src={offer.store.logo} width={20} height={20} />
+                    ) : null}
+                    {offer.store?.nameFa ?? offer.storeId}
+                  </strong>
+                  <div className="store-offer-row__tags">
+                    {isBest ? <span className="best-tag">بهترین</span> : null}
+                    {badge ? <span className="affiliate-tag">{badge}</span> : null}
+                    {deliveryLabel(offer.store) ? (
+                      <span className="delivery-chip">{deliveryLabel(offer.store)}</span>
+                    ) : null}
+                  </div>
                 </div>
+                <div className="store-price">{formatPrice(offer.price)}</div>
               </div>
-              <div className="store-price">{formatPrice(offer.price)}</div>
-            </div>
 
-            {outbound ? (
-              <button
-                type="button"
-                className={isBest ? 'btn-accent store-offer-cta' : 'btn-outline store-offer-cta'}
-                onClick={() =>
-                  openStoreOutbound({
-                    isAuthenticated,
-                    navigate,
-                    returnTo,
-                    storeId: offer.storeId,
-                    gameId: gameId || offer.gameId,
-                    capacity: offer.capacity,
-                    url: outbound,
-                  })
-                }
-              >
-                <SolarIcon name="shop" size={18} active={isBest} />
-                <span>{ctaLabel}</span>
-              </button>
-            ) : null}
-          </li>
-        );
-      })}
-    </ul>
+              <div className="store-offer-row__foot">
+                {hasCode ? <AffiliateCodeChip store={offer.store} compact /> : null}
+                {outbound ? (
+                  <button
+                    type="button"
+                    className="btn-plain store-offer-row__go"
+                    onClick={() =>
+                      openStoreOutbound({
+                        isAuthenticated,
+                        navigate,
+                        returnTo,
+                        storeId: offer.storeId,
+                        gameId: gameId || offer.gameId,
+                        capacity: offer.capacity,
+                        url: outbound,
+                      })
+                    }
+                  >
+                    <SolarIcon name="shop" size={16} />
+                    <span>مشاهده</span>
+                  </button>
+                ) : null}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
   );
 }

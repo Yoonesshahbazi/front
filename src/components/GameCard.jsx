@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { formatPrice, consoleLabel, consoleIconSrc } from '../utils/format';
 import { deliveryLabel } from '../utils/delivery';
+import { affiliateDiscountStarText } from '../utils/affiliateDisplay';
 import { useCart } from '../context/CartContext';
 import { useUserAuth, savePendingOrder } from '../context/UserAuthContext';
 import MediaImage from './MediaImage';
@@ -26,6 +27,7 @@ export default function GameCard({
       : `/game/${catalogId}`;
   const consoleSrc = consoleIconSrc(game.console);
   const consoleName = consoleLabel(game.console);
+  const discountText = affiliateDiscountStarText(game.bestOffer?.store);
 
   const onOrder = () => {
     if (!ENABLE_CART_AND_ORDERS) return;
@@ -81,12 +83,31 @@ export default function GameCard({
         )}
 
         <div className="game-card-glass">
-          <h3 lang="en" dir="ltr">
-            {game.title || game.titleFa}
-          </h3>
-          {game.titleFa && game.titleFa !== game.title ? (
-            <p className="muted">{game.titleFa}</p>
-          ) : null}
+          <div className="game-card-glass__titles">
+            <h3 lang="en" dir="ltr">
+              {game.title || game.titleFa}
+            </h3>
+            {discountText ? (
+              <div
+                className="game-card-discount-star"
+                aria-label={`تخفیف ${discountText} درصد`}
+                data-testid="game-card-discount-star"
+              >
+                <img
+                  src="/patterns/discount-star.png?v=group626477-2"
+                  alt=""
+                  aria-hidden="true"
+                  draggable={false}
+                />
+                <span className="game-card-discount-star__pct">
+                  {discountText}٪
+                </span>
+              </div>
+            ) : null}
+            {game.titleFa && game.titleFa !== game.title ? (
+              <p className="muted">{game.titleFa}</p>
+            ) : null}
+          </div>
 
           {showBestPrice &&
             (game.bestOffer ? (

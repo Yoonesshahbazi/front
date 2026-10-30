@@ -8,7 +8,7 @@ import { sanitizeHtml } from '../utils/sanitizeHtml';
 import Seo, { absoluteAssetUrl } from '../components/Seo';
 import JsonLd from '../components/JsonLd';
 import { resolveMediaUrl } from '../utils/media';
-import { splitVoiceUrls } from '../utils/blogVoice';
+import { splitVoiceUrls, voiceTrackTitle } from '../utils/blogVoice';
 import {
   extractGameLinksFromHtml,
   isOriginalBlogSource,
@@ -194,14 +194,12 @@ export default function BlogPost() {
         <div className="blog-voice" data-testid="blog-voice">
           <p className="blog-voice-label">وویس این مطلب</p>
           {voiceSrcs.map((src) => (
-            <audio
-              key={src}
-              controls
-              preload="metadata"
-              src={resolveMediaUrl(src)}
-            >
-              مرورگر شما پخش صدا را پشتیبانی نمی‌کند.
-            </audio>
+            <div className="blog-voice-track" key={src}>
+              <p className="blog-voice-track-name">{voiceTrackTitle(src)}</p>
+              <audio controls preload="metadata" src={resolveMediaUrl(src)}>
+                مرورگر شما پخش صدا را پشتیبانی نمی‌کند.
+              </audio>
+            </div>
           ))}
         </div>
       ) : null}

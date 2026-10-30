@@ -10,6 +10,11 @@ import { formatPrice } from '../utils/format';
 import { deliveryLabel } from '../utils/delivery';
 import { offersExcludingBest } from '../utils/offerList';
 import { getOfferOutbound } from '../utils/storeEntry';
+import AffiliateCodeChip from '../components/AffiliateCodeChip';
+import {
+  affiliateDiscountStarText,
+  shortCapacityLabel,
+} from '../utils/affiliateDisplay';
 import { openStoreOutbound } from '../utils/openStoreOutbound';
 import { useUserAuth } from '../context/UserAuthContext';
 import GameHero from '../components/GameHero';
@@ -54,9 +59,9 @@ export default function GameDetail() {
     (isGta6GameId(id) && id !== GTA6_CANONICAL_GAME_ID) ||
     (isFc27GameId(id) && id !== FC27_CANONICAL_GAME_ID);
   const detailTabs = [
-    { id: 'stores', label: 'مقایسه قیمت', icon: 'shop' },
-    { id: 'story', label: 'داستان', icon: 'info' },
-    { id: 'reviews', label: 'نظرات', icon: 'star' },
+    { id: 'stores', label: 'قیمت' },
+    { id: 'story', label: 'داستان' },
+    { id: 'reviews', label: 'نظرات' },
   ];
   const [capacity, setCapacity] = useState(null);
   const [game, setGame] = useState(null);
@@ -195,9 +200,12 @@ export default function GameDetail() {
   const desc = game.description || '';
   const STORY_PREVIEW = 280;
   const short = desc.length > STORY_PREVIEW ? desc.slice(0, STORY_PREVIEW) + '...' : desc;
-  const capacityLabel =
-    (game.capacities || []).find((c) => c.id === selected)?.label ||
-    (selected ? `ظرفیت ${selected}` : '');
+  const selectedCapacity = (game.capacities || []).find((c) => c.id === selected);
+  const capacityLabel = shortCapacityLabel(
+    selectedCapacity?.label,
+    selected,
+  );
+  const stickyDiscountText = affiliateDiscountStarText(game.bestOffer?.store);
 
   const isGta6 = isGta6GameId(game.id);
   const isFc27 = game.id === 'ps-ea-fc-27';
@@ -299,7 +307,11 @@ export default function GameDetail() {
         </span>
       </div>
 
-      <GameHero game={game} bestOffer={game.bestOffer} />
+      <GameHero
+        game={game}
+        bestOffer={game.bestOffer}
+        discountPercent={stickyDiscountText}
+      />
 
       {isGta6 ? (
         <aside className="game-gta-path" data-testid="gta6-legal-path">
@@ -338,7 +350,7 @@ export default function GameDetail() {
         ) : null}
 
         <SegmentedTabs
-          className="detail-section-chips"
+          className="detail-underline-tabs"
           ariaLabel="بخش‌های صفحه بازی"
           value={activeTab}
           onChange={setActiveTab}
@@ -363,7 +375,7 @@ export default function GameDetail() {
                 </p>
               ) : (
                 <EmptyState
-                  variant="inline"
+                  variant="quiet"
                   icon="info"
                   title="داستانی ثبت نشده"
                   description="به‌زودی خلاصه داستان این بازی اینجا می‌آید."
@@ -382,89 +394,40 @@ export default function GameDetail() {
 
           {activeTab === 'stores' && (
             <div className="detail-stores-panel">
-              <section className="capacity-section">
-                <div className="detail-step-label">
-                  <span className="detail-step-num">۱</span>
-                  <h2>ظرفیت را انتخاب کن</h2>
-                </div>
-                <p className="muted capacity-note">
-                  {isPhysical
-                    ? 'فقط ظرفیت‌های موجود در فروشگاه‌های حضوری.'
-                    : 'فقط ظرفیت‌های موجود در فروشگاه‌های آنلاین.'}
-                </p>
-                <div className="capacity-list">
+              <section className="capacity-section capacity-section--rail">
+                <h2 className="detail-section-title">ظرفیت</h2>
+                <div className="capacity-rail" role="list">
                   {(game.capacities || []).map((cap) => (
                     <button
                       key={cap.id}
                       type="button"
+                      role="listitem"
                       disabled={!cap.available}
                       className={
                         selected === cap.id
-                          ? 'capacity-card active'
+                          ? 'capacity-rail-chip active'
                           : cap.available
-                            ? 'capacity-card'
-                            : 'capacity-card disabled'
+                            ? 'capacity-rail-chip'
+                            : 'capacity-rail-chip disabled'
                       }
                       onClick={() => cap.available && setCapacity(cap.id)}
                     >
-                      <div className="capacity-card-top">
-                        <span className="capacity-label">{cap.label}</span>
-                        <span className="capacity-short">
-                          {cap.available
-                            ? cap.bestPrice
-                              ? `از ${formatPrice(cap.bestPrice)}`
-                              : cap.short
-                            : 'ناموجود'}
-                        </span>
-                      </div>
-                      <p>{cap.description}</p>
+                      <span className="capacity-rail-chip__label">
+                        {cap.label}
+                      </span>
+                      <span className="capacity-rail-chip__price">
+                        {cap.available
+                          ? cap.bestPrice
+                            ? formatPrice(cap.bestPrice)
+                            : cap.short
+                          : 'ناموجود'}
+                      </span>
                     </button>
                   ))}
                 </div>
               </section>
 
-              {game.bestOffer && bestOutbound ? (
-                <section className="best-deal-card" aria-label="بهترین قیمت">
-                  <div className="detail-step-label">
-                    <span className="detail-step-num">۲</span>
-                    <h2>برو برای خرید</h2>
-                  </div>
-                  <div className="best-deal-card__body">
-                    <div className="best-deal-card__meta">
-                      <span className="best-deal-card__eyebrow">
-                        بهترین قیمت · {capacityLabel}
-                      </span>
-                      <strong className="best-deal-card__price">
-                        {formatPrice(game.bestOffer.price)}
-                      </strong>
-                      <span className="best-deal-card__store store-mini">
-                        {game.bestOffer.store?.logo ? (
-                          <StoreFavicon
-                            src={game.bestOffer.store.logo}
-                            width={20}
-                            height={20}
-                          />
-                        ) : null}
-                        {game.bestOffer.store?.nameFa}
-                        {deliveryLabel(game.bestOffer.store)
-                          ? ` · ${deliveryLabel(game.bestOffer.store)}`
-                          : ''}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      className="btn-accent best-deal-card__cta"
-                      onClick={goBestStore}
-                    >
-                      <SolarIcon name="shop" size={20} active />
-                      <span>{ctaLabel}</span>
-                    </button>
-                    <p className="best-deal-card__hint muted">
-                      مستقیم به صفحهٔ همین بازی در فروشگاه می‌روی.
-                    </p>
-                  </div>
-                </section>
-              ) : (
+              {!game.bestOffer || !bestOutbound ? (
                 <div className="best-banner empty">
                   <span>
                     {isGta6 && !isPhysical
@@ -472,13 +435,13 @@ export default function GameDetail() {
                       : 'موجودی لحظه‌ای برای این بازی/ظرفیت یافت نشد'}
                   </span>
                 </div>
-              )}
+              ) : null}
 
               {otherOffers.length > 0 ? (
                 <>
-                  <p className="detail-compare-lead muted">
-                    قیمت بقیه فروشگاه‌ها را هم ببین؛ اگر خواستی از همان‌ها بخر.
-                  </p>
+                  <h2 className="detail-section-title detail-section-title--spaced">
+                    بقیه فروشگاه‌ها
+                  </h2>
                   <StorePriceList
                     offers={otherOffers}
                     bestStoreId={null}
@@ -633,15 +596,54 @@ export default function GameDetail() {
       <RelatedBlogLinks game={game} />
 
       {game.bestOffer && bestOutbound ? (
-        <div className="detail-sticky-cta">
-          <div className="detail-sticky-cta__info">
-            <span>بهترین قیمت</span>
-            <strong>{formatPrice(game.bestOffer.price)}</strong>
+        <div className="detail-sticky-cta" role="region" aria-label="بهترین قیمت">
+          <div className="detail-sticky-cta__pattern" aria-hidden="true" />
+          <div className="detail-sticky-cta__inner">
+            <div className="detail-sticky-cta__price-row">
+              <strong className="detail-sticky-cta__price">
+                {formatPrice(game.bestOffer.price)}
+              </strong>
+              {capacityLabel ? (
+                <span className="detail-sticky-cta__cap muted">
+                  {capacityLabel}
+                </span>
+              ) : null}
+            </div>
+            <div className="detail-sticky-cta__bottom">
+              <div className="detail-sticky-cta__meta">
+                <div className="detail-sticky-cta__store">
+                  {game.bestOffer.store?.logo ? (
+                    <StoreFavicon
+                      src={game.bestOffer.store.logo}
+                      width={18}
+                      height={18}
+                    />
+                  ) : null}
+                  <span className="detail-sticky-cta__store-name">
+                    {game.bestOffer.store?.nameFa}
+                  </span>
+                  {deliveryLabel(game.bestOffer.store) ? (
+                    <span className="detail-sticky-cta__delivery muted">
+                      {deliveryLabel(game.bestOffer.store)}
+                    </span>
+                  ) : null}
+                </div>
+                <AffiliateCodeChip store={game.bestOffer.store} hideCode />
+              </div>
+              <button
+                type="button"
+                className={
+                  stickyDiscountText
+                    ? 'btn-glass-accent detail-sticky-cta__btn'
+                    : 'btn-glass-accent detail-sticky-cta__btn detail-sticky-cta__btn--orbit'
+                }
+                onClick={goBestStore}
+              >
+                <SolarIcon name="shop" size={18} active />
+                <span>{ctaLabel}</span>
+              </button>
+            </div>
           </div>
-          <button type="button" className="btn-accent detail-sticky-cta__btn" onClick={goBestStore}>
-            <SolarIcon name="shop" size={18} active />
-            <span>مشاهده در فروشگاه</span>
-          </button>
         </div>
       ) : null}
     </div>

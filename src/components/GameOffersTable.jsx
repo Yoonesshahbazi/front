@@ -1,4 +1,5 @@
 import { formatPrice } from '../utils/format';
+import StoreFavicon from './StoreFavicon';
 
 const CAP_LABEL = {
   1: 'ظرفیت ۱ · آفلاین',
@@ -42,10 +43,16 @@ export default function GameOffersTable({ offers = [], bestStoreId }) {
                   className={isBest ? 'is-best' : undefined}
                 >
                   <td>
-                    {storeName}
-                    {isBest ? (
-                      <span className="game-offers-best"> بهترین</span>
-                    ) : null}
+                    <span className="game-offers-store">
+                      {offer.store?.logo ? (
+                        <StoreFavicon
+                          src={offer.store.logo}
+                          width={18}
+                          height={18}
+                        />
+                      ) : null}
+                      <span className="game-offers-store__name">{storeName}</span>
+                    </span>
                   </td>
                   <td>{CAP_LABEL[offer.capacity] || `ظرفیت ${offer.capacity}`}</td>
                   <td>{formatPrice(offer.price)}</td>

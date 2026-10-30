@@ -148,53 +148,54 @@ export function GameDetailSkeleton({ coverSrc = '', onCoverReady }) {
         <span className="icon-btn skel-shimmer" />
         <span className="skel-line skel-line--sub detail-crumb-skel" />
       </div>
-      <header className="game-hero game-hero--skeleton" aria-hidden="true">
-        <div className="cover-fallback game-hero-cover skel-shimmer">
-          {coverSrc ? (
-            <img
-              ref={imgRef}
-              src={coverSrc}
-              alt=""
-              width={1200}
-              height={825}
-              sizes="(max-width: 560px) 100vw, 560px"
-              loading="eager"
-              decoding="sync"
-              fetchPriority="high"
-              className="is-pending"
-              onLoad={markReady}
-              onError={markReady}
-            />
-          ) : (
-            <span className="skel-cover-fill" />
-          )}
+      <header
+        className="game-hero game-hero--cinema game-hero--skeleton"
+        aria-hidden="true"
+      >
+        <div className="game-hero-backdrop">
+          <div className="cover-fallback game-hero-cover skel-shimmer">
+            {coverSrc ? (
+              <img
+                ref={imgRef}
+                src={coverSrc}
+                alt=""
+                width={1200}
+                height={825}
+                sizes="(max-width: 560px) 100vw, 560px"
+                loading="eager"
+                decoding="sync"
+                fetchPriority="high"
+                className="is-pending"
+                onLoad={markReady}
+                onError={markReady}
+              />
+            ) : (
+              <span className="skel-cover-fill" />
+            )}
+          </div>
         </div>
-        <div className="game-hero-glass">
-          <span className="skel-line skel-line--sub" />
-          <span className="skel-line skel-line--title" />
-          <span className="skel-line skel-line--price" />
+        <div className="game-hero-stage">
+          <div className="game-hero-poster skel-shimmer" />
+          <div className="game-hero-copy">
+            <span className="skel-line skel-line--sub" />
+            <span className="skel-line skel-line--title" />
+            <span className="skel-line skel-line--price" />
+          </div>
         </div>
       </header>
       <div className="detail-info" aria-hidden="true">
-        <div className="skel-tabs">
+        <div className="skel-tabs skel-tabs--underline">
           <span className="skel-chip" />
           <span className="skel-chip" />
           <span className="skel-chip" />
         </div>
-        <div className="capacity-list">
+        <div className="capacity-rail">
           {times(3, (i) => (
-            <div key={i} className="capacity-card capacity-card--skeleton">
+            <div key={i} className="capacity-rail-chip capacity-card--skeleton">
               <span className="skel-line skel-line--title" />
               <span className="skel-line skel-line--sub" />
             </div>
           ))}
-        </div>
-        <div className="best-deal-card">
-          <div className="best-deal-card__body">
-            <span className="skel-line skel-line--sub" />
-            <span className="skel-line skel-line--price" />
-            <span className="skel-block skel-block--cta skel-shimmer" />
-          </div>
         </div>
       </div>
     </div>

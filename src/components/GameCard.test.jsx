@@ -77,4 +77,74 @@ describe('GameCard', () => {
       '/game/ps-gta6',
     );
   });
+
+  it('shows the discount star opposite the title when affiliate code is live', () => {
+    render(
+      <MemoryRouter>
+        <GameCard
+          game={{
+            ...baseGame,
+            bestOffer: {
+              price: 1290000,
+              store: {
+                nameFa: 'یانگ سنتر',
+                showCodeOnSite: true,
+                referralCode: 'COREMEGA',
+                userDiscountPercent: 5,
+              },
+            },
+          }}
+        />
+      </MemoryRouter>,
+    );
+    const star = screen.getByTestId('game-card-discount-star');
+    expect(star).toHaveTextContent('5٪');
+    expect(star.querySelector('img')?.getAttribute('src')).toContain(
+      '/patterns/discount-star.png',
+    );
+  });
+
+  it('hides the discount star when the store has no on-site code', () => {
+    render(
+      <MemoryRouter>
+        <GameCard
+          game={{
+            ...baseGame,
+            bestOffer: {
+              price: 2490000,
+              store: {
+                nameFa: 'حاجی گیم',
+                showCodeOnSite: false,
+                referralCode: '',
+                userDiscountPercent: 0,
+              },
+            },
+          }}
+        />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByTestId('game-card-discount-star')).toBeNull();
+  });
+
+  it('hides the discount star when percent is zero even if a code exists', () => {
+    render(
+      <MemoryRouter>
+        <GameCard
+          game={{
+            ...baseGame,
+            bestOffer: {
+              price: 1000000,
+              store: {
+                nameFa: 'یانگ سنتر',
+                showCodeOnSite: true,
+                referralCode: 'COREMEGA',
+                userDiscountPercent: 0,
+              },
+            },
+          }}
+        />
+      </MemoryRouter>,
+    );
+    expect(screen.queryByTestId('game-card-discount-star')).toBeNull();
+  });
 });

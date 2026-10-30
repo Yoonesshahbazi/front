@@ -332,7 +332,7 @@ export default function StoreReviews({
         <>
           <h2>نظرات کاربران</h2>
           <p className="muted reviews-note">
-            تجربهٔ خرید و فروشگاه را بنویسید؛ لایک/دیسلایک برای همه باز است.
+            تجربهٔ خرید و فروشگاه را بنویسید.
           </p>
         </>
       )}
@@ -382,7 +382,7 @@ export default function StoreReviews({
             <Link to={`/auth?tab=login&next=${encodeURIComponent(`/game/${gameId}`)}`}>
               وارد شوید
             </Link>{' '}
-            یا ثبت‌نام کنید. لایک و دیسلایک بدون ورود هم فعال است.
+            یا ثبت‌نام کنید.
           </p>
         )}
       </div>

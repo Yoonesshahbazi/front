@@ -15,45 +15,68 @@ const baseGame = {
   releaseYear: 2025,
   legalAccount: true,
   platforms: ['ps5'],
+  score: 8.1,
 };
 
 describe('GameHero', () => {
-  it('keeps a single h1 with the price headline', () => {
+  it('keeps a single h1 with the game title only', () => {
     render(<GameHero game={baseGame} bestOffer={null} />);
     const headings = screen.getAllByRole('heading', { level: 1 });
     expect(headings).toHaveLength(1);
-    expect(headings[0]).toHaveTextContent('قیمت اکانت Painkiller');
+    expect(headings[0]).toHaveTextContent('Painkiller');
+    expect(headings[0]).not.toHaveTextContent('قیمت اکانت');
   });
 
-  it('shows the console logo png and compact meta chips', () => {
+  it('shows cinematic poster and Zarfilm-like facts table', () => {
     const { container } = render(<GameHero game={baseGame} bestOffer={null} />);
+    expect(container.querySelector('.game-hero--cinema')).toBeTruthy();
+    expect(container.querySelector('.game-hero-poster')).toBeTruthy();
+    expect(screen.getByText('پین‌کیلر')).toBeInTheDocument();
     const logo = container.querySelector('.game-hero-console');
     expect(logo).toHaveAttribute('src', '/icons/playstation.png');
-    expect(logo).toHaveAttribute('alt', 'PlayStation');
-    expect(container.querySelector('.game-hero-eyebrow')?.textContent).toBe(
-      'پین‌کیلر · 2025 · PlayStation',
-    );
-    expect(screen.getByText('اکانت قانونی')).toBeInTheDocument();
-    expect(screen.getByText('PS5')).toBeInTheDocument();
+
+    const facts = screen.getByLabelText('مشخصات بازی');
+    expect(facts).toHaveTextContent('اکانت قانونی');
+    expect(facts).toHaveTextContent('PS5');
+    expect(facts).toHaveTextContent('2025');
+    expect(facts).toHaveTextContent('PlayStation');
+    expect(facts).toHaveTextContent(/8\.1\/10/);
+    expect(container.querySelector('.game-hero-meta')).toBeNull();
   });
 
-  it('renders the best price or an unavailable note', () => {
-    const { container, rerender } = render(
+  it('does not show best price under the title', () => {
+    render(
       <GameHero
         game={baseGame}
         bestOffer={{ price: 1180000, store: { nameFa: 'نخل مارکت' } }}
       />,
     );
-    expect(container.querySelector('.price')?.textContent).toMatch(/تومان/);
-    expect(screen.getByText('نخل مارکت')).toBeInTheDocument();
+    expect(screen.queryByText('نخل مارکت')).toBeNull();
+    expect(screen.queryByText(/تومان/)).toBeNull();
+  });
 
-    rerender(<GameHero game={baseGame} bestOffer={null} />);
+  it('notes unavailable stock when there is no offer', () => {
+    render(<GameHero game={baseGame} bestOffer={null} />);
     expect(screen.getByText('فعلاً ناموجود')).toBeInTheDocument();
   });
 
-  it('does not duplicate the title over the cover art', () => {
-    const { container } = render(<GameHero game={baseGame} bestOffer={null} />);
-    expect(container.querySelector('.cover-title')).toBeNull();
-    expect(screen.getByTestId('cover')).toHaveAttribute('alt', '');
+  it('pins the discount star on the hero frame with the given percent', () => {
+    const { container } = render(
+      <GameHero game={baseGame} bestOffer={{ price: 1 }} discountPercent="5" />,
+    );
+    const star = screen.getByTestId('game-cover-discount-star');
+    expect(star).toHaveTextContent('5٪');
+    expect(star.querySelector('img')?.getAttribute('src')).toContain(
+      '/patterns/discount-star.png',
+    );
+    expect(container.querySelector('.game-hero')).toContainElement(star);
+    expect(container.querySelector('.game-hero-poster')).not.toContainElement(
+      star,
+    );
+  });
+
+  it('hides the cover discount star when percent is zero', () => {
+    render(<GameHero game={baseGame} bestOffer={{ price: 1 }} discountPercent={0} />);
+    expect(screen.queryByTestId('game-cover-discount-star')).toBeNull();
   });
 });
