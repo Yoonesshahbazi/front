@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../services/api';
 import BlogCover from '../components/BlogCover';
@@ -24,7 +24,7 @@ import { formatSyncDate } from '../utils/formatSync';
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from '../utils/jsonld';
 import { GTA6_CAMPAIGN_SLUG, insertGta6InlineArt } from '../utils/gta6Article';
 import { getSeoBlogFallback } from '../constants/seoBlogFallback';
-import { omitLeadingCoverDuplicate } from '../utils/blogBody';
+import { deferYoutubeEmbeds, omitLeadingCoverDuplicate } from '../utils/blogBody';
 import { BlogPostSkeleton } from '../components/PageSkeletons';
 
 function readingMinutes(htmlOrText) {
@@ -36,13 +36,35 @@ function readingMinutes(htmlOrText) {
   return Math.max(1, Math.round(words / 180));
 }
 
+function mountYoutubeSlots(root) {
+  if (!root) return;
+  for (const slot of root.querySelectorAll('.blog-video-slot')) {
+    const id = slot.getAttribute('data-youtube-id') || '';
+    if (!/^[A-Za-z0-9_-]{6,}$/.test(id) || slot.querySelector('iframe')) continue;
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${id}`;
+    iframe.title = slot.getAttribute('data-video-title') || 'ویدیو';
+    iframe.allow =
+      'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    slot.replaceWith(iframe);
+  }
+}
+
 function BlogBody({ html }) {
-  const raw = html || '';
+  const ref = useRef(null);
+  const raw = deferYoutubeEmbeds(html || '');
+  const safe = sanitizeHtml(raw);
+  useLayoutEffect(() => {
+    mountYoutubeSlots(ref.current);
+  });
   if (raw.includes('<p') || raw.includes('<h2')) {
     return (
       <div
+        ref={ref}
         className="blog-detail-body zoomg-body"
-        dangerouslySetInnerHTML={{ __html: sanitizeHtml(raw) }}
+        dangerouslySetInnerHTML={{ __html: safe }}
       />
     );
   }

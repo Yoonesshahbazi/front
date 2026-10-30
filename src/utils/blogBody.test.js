@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { omitLeadingCoverDuplicate } from './blogBody';
+import { deferYoutubeEmbeds, omitLeadingCoverDuplicate } from './blogBody';
 
 const cover = '/blog-media/gta6-edge-robbery.webp';
 const html = `
@@ -14,6 +14,18 @@ const html = `
   <figcaption>عکس دوم</figcaption>
 </figure>
 `;
+
+describe('deferYoutubeEmbeds', () => {
+  it('keeps only the official nocookie trailer as a mount slot', () => {
+    const out = deferYoutubeEmbeds(
+      '<iframe src="https://www.youtube-nocookie.com/embed/rz1B4B2yBZY" title="تریلر لانچ GTA 6"></iframe>'
+        + '<iframe src="https://evil.example/embed"></iframe>',
+    );
+    expect(out).toContain('data-youtube-id="rz1B4B2yBZY"');
+    expect(out).toContain('data-video-title="تریلر لانچ GTA 6"');
+    expect(out).toContain('evil.example');
+  });
+});
 
 describe('omitLeadingCoverDuplicate', () => {
   it('drops the first body image when it repeats the cover and keeps the next one', () => {

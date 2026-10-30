@@ -1,3 +1,14 @@
+const YOUTUBE_IFRAME =
+  /<iframe\b[^>]*\bsrc=["']https:\/\/www\.youtube-nocookie\.com\/embed\/([A-Za-z0-9_-]+)["'][^>]*>\s*<\/iframe>/gi;
+
+/** Turn an official trailer iframe into a placeholder React can mount safely. */
+export function deferYoutubeEmbeds(html) {
+  return String(html || '').replace(YOUTUBE_IFRAME, (tag, id) => {
+    const title = tag.match(/\btitle=["']([^"']*)["']/i)?.[1] || 'ویدیو';
+    return `<div class="blog-video-slot" data-youtube-id="${id}" data-video-title="${title}"></div>`;
+  });
+}
+
 /** Path key so absolute, relative, and 400px siblings count as one image. */
 export function blogImageKey(src) {
   let path = String(src || '').trim();

@@ -73,6 +73,37 @@ describe('BlogPost cover duplicate', () => {
   });
 });
 
+describe('BlogPost launch trailer', () => {
+  it('embeds the official GTA 6 launch trailer', async () => {
+    api.getBlogPost.mockResolvedValue({
+      slug: 'news-trailer',
+      titleFa: 'خبر با تریلر',
+      bodyFa: `
+        <p class="blog-lead">لید</p>
+        <figure class="blog-video">
+          <div class="blog-video-frame">
+            <iframe src="https://www.youtube-nocookie.com/embed/rz1B4B2yBZY" title="تریلر لانچ GTA 6"></iframe>
+          </div>
+          <figcaption>تریلر لانچ</figcaption>
+        </figure>
+      `,
+      sourceUrl: 'https://coremega.ir/original/news-trailer',
+      publishedAt: '2026-10-30T00:00:00Z',
+      isPublished: true,
+      isIndexable: true,
+    });
+    const { container } = renderPost('news-trailer');
+    await screen.findByRole('heading', { name: 'خبر با تریلر' });
+    const frame = container.querySelector('iframe');
+    expect(frame).toHaveAttribute(
+      'src',
+      'https://www.youtube-nocookie.com/embed/rz1B4B2yBZY',
+    );
+    expect(frame).toHaveAttribute('title', 'تریلر لانچ GTA 6');
+    expect(screen.getByText('تریلر لانچ')).toBeInTheDocument();
+  });
+});
+
 describe('BlogPost loading skeleton', () => {
   it('shows an article skeleton while the post API is pending', () => {
     api.getBlogPost.mockImplementation(() => new Promise(() => {}));
