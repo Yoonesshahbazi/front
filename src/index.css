@@ -5190,6 +5190,15 @@ button.store-chip:hover {
   background: transparent;
 }
 
+/* Below the first screen. Skip style/layout until scrolled near. */
+.stores-strip,
+.home-blog,
+.home-gta-path,
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 28rem;
+}
+
 .home-fold-matte {
   position: absolute;
   inset: 0;

@@ -56,6 +56,7 @@
       }
       .cm-boot-banner{aspect-ratio:16/9;border-radius:24px}
       .cm-boot-fold{position:relative;overflow:hidden;width:100vw;max-width:100vw;margin-inline:calc(50% - 50vw);min-height:calc(100svh - 72px);border-radius:0;background:#0c0b10}
+      .cm-boot-fold video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#0c0b10}
       @media (max-width:860px){.cm-boot-fold{min-height:0;aspect-ratio:1/1}}
       .cm-boot-hero{aspect-ratio:16/11;max-width:560px;margin:0 auto}
       .cm-boot-line{height:12px;border-radius:6px;background:rgba(255,255,255,.08);margin:.55rem auto;max-width:560px}
@@ -139,7 +140,7 @@
         if (p === '/') {
           r.innerHTML =
             '<div class="cm-boot" data-boot-skel="home" aria-busy="true">' +
-            '<div class="cm-boot-fold"></div>' +
+            '<div class="cm-boot-fold"><video id="cm-hero-video" src="/hero/gta-teaser.mp4?v=4" muted autoplay loop playsinline preload="auto" fetchpriority="high" width="1280" height="720"></video></div>' +
             '<div class="cm-boot-line" style="width:42%"></div>' +
             '<div class="cm-boot-line" style="width:28%"></div>' +
             '<div class="cm-boot-cards">' +

@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import HomeFold, {
   HOME_FOLD_POSTER,
   HOME_FOLD_VIDEO,
+  parkHeroVideo,
   scrollToGameList,
 } from './HomeFold';
 
@@ -16,6 +17,9 @@ function mockMotion(reduce) {
 
 describe('HomeFold', () => {
   afterEach(() => {
+    document.getElementById('cm-hero-video')?.remove();
+    document.getElementById('cm-hero-park')?.remove();
+    document.getElementById('root')?.remove();
     vi.restoreAllMocks();
   });
 
@@ -46,6 +50,33 @@ describe('HomeFold', () => {
       'href',
       '#home-games',
     );
+  });
+
+  it('keeps the boot video element so React does not start a second download', () => {
+    mockMotion(false);
+    document.querySelectorAll('#cm-hero-video, #cm-hero-park, #root').forEach((node) => {
+      node.remove();
+    });
+    const root = document.createElement('div');
+    root.id = 'root';
+    const boot = document.createElement('video');
+    boot.id = 'cm-hero-video';
+    boot.setAttribute('src', HOME_FOLD_VIDEO);
+    root.appendChild(boot);
+    document.body.appendChild(root);
+    expect(parkHeroVideo()).toBe(boot);
+    expect(boot.closest('#root')).toBeNull();
+
+    const { container } = render(
+      <HomeFold>
+        <h1 id="brand-strip-title">مقایسه قیمت</h1>
+      </HomeFold>,
+    );
+    const videos = container.querySelectorAll('video.home-fold-video');
+    expect(videos).toHaveLength(1);
+    expect(videos[0]).toBe(boot);
+    root.remove();
+    boot.remove();
   });
 
   it('scrolls to the game list from the hero cue', () => {

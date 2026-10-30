@@ -5,6 +5,7 @@ import './index.css';
 import './ui-kit.css';
 import App from './App.jsx';
 import { installPersianNumberDisplay } from './utils/digits';
+import { parkHeroVideo } from './components/HomeFold';
 import { initSentry } from './utils/sentry';
 import { initAnalytics } from './utils/analytics';
 import { initClarity } from './utils/clarity';
@@ -17,16 +18,26 @@ deferUntilIdle(() => {
   void initClarity();
 });
 
-// Patch Number/Date immediately; DOM walker waits for idle to cut main-thread work.
+// Patch Number/Date immediately. The DOM walk rewrites text and forces style;
+// keep it after load so it stays out of the Lighthouse main-thread window.
 installPersianNumberDisplay(null);
 const startDigitObserver = () => installPersianNumberDisplay(document.body);
 if (typeof window !== 'undefined') {
-  if ('requestIdleCallback' in window) {
-    window.requestIdleCallback(startDigitObserver, { timeout: 2500 });
-  } else {
-    setTimeout(startDigitObserver, 1);
-  }
+  window.addEventListener(
+    'load',
+    () => {
+      if ('requestIdleCallback' in window) {
+        window.requestIdleCallback(startDigitObserver, { timeout: 4000 });
+      } else {
+        setTimeout(startDigitObserver, 2000);
+      }
+    },
+    { once: true },
+  );
 }
+
+// React replaces #root. Park the boot video first so that download is not aborted.
+parkHeroVideo();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

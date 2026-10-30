@@ -1,8 +1,54 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 /** Trimmed at the city shot. One file, native loop — not two full downloads. */
 export const HOME_FOLD_VIDEO = '/hero/gta-teaser.mp4?v=4';
 export const HOME_FOLD_POSTER = '/hero/gta-teaser-poster.webp?v=3';
+export const HERO_VIDEO_ID = 'cm-hero-video';
+
+function heroPark() {
+  let park = document.getElementById('cm-hero-park');
+  if (!park) {
+    park = document.createElement('div');
+    park.id = 'cm-hero-park';
+    park.hidden = true;
+    document.body.appendChild(park);
+  }
+  return park;
+}
+
+/** Keep the boot <video> alive across React replacing #root. */
+export function parkHeroVideo() {
+  const video = document.getElementById(HERO_VIDEO_ID);
+  if (!video || !video.closest('#root')) return video;
+  heroPark().appendChild(video);
+  return video;
+}
+
+export function attachHeroVideo(host) {
+  if (!host) return null;
+  let video = document.getElementById(HERO_VIDEO_ID);
+  if (!video) {
+    video = document.createElement('video');
+    video.id = HERO_VIDEO_ID;
+    video.setAttribute('src', HOME_FOLD_VIDEO);
+    video.muted = true;
+    video.defaultMuted = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('autoplay', '');
+    video.setAttribute('loop', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('preload', 'auto');
+    video.setAttribute('fetchpriority', 'high');
+    video.width = 1280;
+    video.height = 720;
+  }
+  video.className = 'home-fold-media home-fold-video is-front';
+  video.muted = true;
+  host.prepend(video);
+  const pending = video.play?.();
+  pending?.catch?.(() => {});
+  return video;
+}
 
 export function prefersReducedMotion() {
   try {
@@ -24,6 +70,7 @@ export function scrollToGameList(event) {
 
 export default function HomeFold({ children }) {
   const [reduce, setReduce] = useState(prefersReducedMotion);
+  const sectionRef = useRef(null);
 
   useEffect(() => {
     let mq;
@@ -38,8 +85,29 @@ export default function HomeFold({ children }) {
     return () => mq.removeEventListener?.('change', apply);
   }, []);
 
+  useLayoutEffect(() => {
+    if (reduce) {
+      const existing = document.getElementById(HERO_VIDEO_ID);
+      if (existing) {
+        existing.pause?.();
+        heroPark().appendChild(existing);
+      }
+      return undefined;
+    }
+    const video = attachHeroVideo(sectionRef.current);
+    return () => {
+      if (!video) return;
+      video.pause?.();
+      heroPark().appendChild(video);
+    };
+  }, [reduce]);
+
   return (
-    <section className="home-fold" aria-labelledby="brand-strip-title">
+    <section
+      className="home-fold"
+      aria-labelledby="brand-strip-title"
+      ref={sectionRef}
+    >
       {reduce ? (
         <img
           className="home-fold-media home-fold-poster"
@@ -48,19 +116,7 @@ export default function HomeFold({ children }) {
           width={1600}
           height={900}
         />
-      ) : (
-        <video
-          className="home-fold-media home-fold-video is-front"
-          src={HOME_FOLD_VIDEO}
-          muted
-          playsInline
-          autoPlay
-          loop
-          preload="auto"
-          width={1280}
-          height={720}
-        />
-      )}
+      ) : null}
       <img
         className="home-fold-matte"
         src="/hero/home-fold-matte.png"
