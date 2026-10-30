@@ -47,9 +47,7 @@
     flex-direction: column;
     align-items: center;
     gap: 22px;
-    transition: opacity 0.2s var(--ease-soft), transform 0.2s var(--ease-soft);
   }
-  .stage.is-leaving { opacity: 0; transform: scale(1.03); }
   .emblem {
     position: relative;
     width: 200px;
@@ -270,7 +268,6 @@
       var waveB = document.getElementById('wave-b');
       var sheen = document.getElementById('sheen');
       var bar = document.getElementById('bar');
-      var stage = document.getElementById('stage');
       var word = document.getElementById('word');
       var frame = 0;
       var wordShown = false;
@@ -329,11 +326,11 @@
       }
 
       if (!dest) return;
+      // Keep the mark on screen until the shop document takes over — no empty fade.
       setTimeout(function () {
         running = false;
-        stage.classList.add('is-leaving');
-      }, T - 180);
-      setTimeout(function () { location.replace(dest); }, T);
+        location.replace(dest);
+      }, T);
     })();
   </script>
 </body>

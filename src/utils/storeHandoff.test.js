@@ -25,7 +25,7 @@ beforeEach(() => {
 describe('store handoff storage', () => {
   it('stashes an http shop url and forgets it after one read', () => {
     const id = stashStoreHandoff('https://shop.example/game');
-    expect(leavingHref(id)).toBe(`/leaving.html#${encodeURIComponent(id)}`);
+    expect(leavingHref(id)).toBe(`/leaving.html?v=5#${encodeURIComponent(id)}`);
     expect(takeStoreHandoff(id)).toBe('https://shop.example/game');
     expect(takeStoreHandoff(id)).toBe('');
   });
@@ -73,5 +73,6 @@ describe('leaving.html', () => {
     expect(html).toContain('var T = 1400');
     expect(html).toContain('content="no-referrer"');
     expect(html).toContain('location.replace(dest)');
+    expect(html).not.toContain('is-leaving');
   });
 });
