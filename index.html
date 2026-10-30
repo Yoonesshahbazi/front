@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <!-- Solid dark-bg icons (not transparent) so Google/browser don't composite on white -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=3" />
-    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=3" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=4" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=4" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png?v=4" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
     <!-- Manifest is not render-critical. Inject well after window.load so it
          stays off the Lighthouse critical path and Speed Index window. -->
     <script>
@@ -15,7 +15,7 @@
           if (document.querySelector('link[rel="manifest"]')) return;
           var l = document.createElement('link');
           l.rel = 'manifest';
-          l.href = '/site.webmanifest?v=3';
+          l.href = '/site.webmanifest?v=4';
           document.head.appendChild(l);
         };
         window.addEventListener('load', function () {
@@ -40,7 +40,7 @@
       content="مقایسه قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس — قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید."
     />
     <meta property="og:url" content="https://coremega.ir/" />
-    <meta property="og:image" content="https://coremega.ir/icon-512.png?v=3" />
+    <meta property="og:image" content="https://coremega.ir/icon-512.png?v=4" />
     <meta name="twitter:card" content="summary_large_image" />
     <!-- Do not dns-prefetch Arvan API/S3 — in-region TLS to those hosts often hangs -->
     <!-- Critical above-the-fold paint (full CSS loads async via Vite plugin) -->

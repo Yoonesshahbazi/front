@@ -1,5 +1,5 @@
 /** How long the logo motion plays before the new tab leaves for the shop. */
-export const STORE_HANDOFF_MS = 2400;
+export const STORE_HANDOFF_MS = 1400;
 
 export const HANDOFF_STORAGE_KEY = 'coremega_store_handoff';
 

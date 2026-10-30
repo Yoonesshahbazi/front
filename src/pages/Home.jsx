@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { api } from '../services/api';
 import GameCard from '../components/GameCard';
 import BannerCarousel from '../components/BannerCarousel';
+import HomeFold, { HOME_FOLD_POSTER } from '../components/HomeFold';
 import BlogCover from '../components/BlogCover';
 import ChannelTabs from '../components/ChannelTabs';
 import { GameGridSkeleton, HomeBlogSkeleton } from '../components/PageSkeletons';
@@ -17,8 +18,7 @@ import Seo from '../components/Seo';
 import JsonLd from '../components/JsonLd';
 import { organizationJsonLd, websiteJsonLd } from '../utils/jsonld';
 import { formatSyncDateTime } from '../utils/formatSync';
-import { bannerSrcSet, resolveMediaUrl } from '../utils/media';
-import { homeLcpBanner, homeLcpSlide, mergeHomeBanners } from '../constants/homeLcp';
+import { homeLcpSlide, mergeHomeBanners } from '../constants/homeLcp';
 import { FEATURED_ONLINE_STORES } from '../constants/stores';
 import { deferUntilIdle } from '../utils/deferUntilIdle';
 import { homeVisibleGameCount } from '../utils/homePaint';
@@ -48,11 +48,6 @@ export default function Home() {
   const [extrasLoading, setExtrasLoading] = useState(true);
   const [revealRest, setRevealRest] = useState(false);
   const gamesSectionRef = useRef(null);
-  // Prefer live first slide when known; otherwise the static campaign LCP asset
-  // so <link rel=preload> is present from the first React paint (and index.html).
-  const lcpBanner = banners[0]?.banner
-    ? resolveMediaUrl(banners[0].banner)
-    : homeLcpBanner();
 
   useEffect(() => {
     let alive = true;
@@ -143,28 +138,11 @@ export default function Home() {
         title="Coremega | مقایسه قیمت بازی"
         description="مقایسه قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس بین فروشگاه‌های واقعی — قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید."
         path="/"
-        preloadImage={lcpBanner || undefined}
-        preloadSrcSet={lcpBanner ? bannerSrcSet(lcpBanner) : undefined}
-        preloadSizes="(max-width: 860px) 100vw, 1120px"
+        preloadImage={HOME_FOLD_POSTER}
       />
       <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
-      <BannerCarousel slides={banners} />
-
-      <section className="brand-strip" aria-labelledby="brand-strip-title">
-        <div className="brand-strip-identity">
-          <picture>
-            <source srcSet="/logo.webp" type="image/webp" />
-            <img
-              src="/logo.png"
-              alt="Coremega"
-              className="brand-strip-logo"
-              width={100}
-              height={78}
-              decoding="async"
-              fetchPriority="low"
-            />
-          </picture>
-        </div>
+      <HomeFold>
+        <section className="brand-strip" aria-labelledby="brand-strip-title">
         <div className="brand-strip-body">
           <h1 id="brand-strip-title" className="brand-strip-title">
             مقایسه قیمت اکانت قانونی
@@ -208,6 +186,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </HomeFold>
+      <BannerCarousel slides={banners} />
 
       <section className="section" ref={gamesSectionRef} id="home-games">
         <div className="section-head home-games-head">

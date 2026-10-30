@@ -64,13 +64,13 @@ describe('leaving.html', () => {
     expect(html).toContain('id="sheen"');
     expect(html).toContain('/leaving-word-fill.png');
     expect(html).toContain('id="word-outline"');
-    expect(html).toContain('id="word-hi"');
-    expect(html).toContain('pin * env * A');
+    expect(html).toContain('outline-pulse');
     expect(html).toContain('id="bar"');
     expect(html).toContain('prefers-reduced-motion');
     expect(html).toContain('class="glow"');
     expect(html).toContain('coremega_store_handoff');
     expect(html).toContain(String(STORE_HANDOFF_MS));
+    expect(html).toContain('var T = 1400');
     expect(html).toContain('content="no-referrer"');
     expect(html).toContain('location.replace(dest)');
   });

@@ -8,7 +8,7 @@ import {
 } from '../utils/media';
 
 /** Storefront brand mark — used when a blog has no crawlable cover. */
-export const BLOG_COVER_FALLBACK = '/logo.webp';
+export const BLOG_COVER_FALLBACK = '/logo.webp?v=4';
 
 const VARIANT = {
   // Blog index cards ~50vw phone / 25vw desktop
