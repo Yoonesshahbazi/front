@@ -46,6 +46,63 @@
   background: rgba(255, 255, 255, 0.28);
 }
 
+.gta6-price-sheet .store-price-list--flat {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: #0a0a0c;
+  overflow: hidden;
+}
+
+.gta6-price-sheet .store-price-list--flat::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #0a0a0c;
+  background-image:
+    linear-gradient(180deg, rgba(10, 10, 12, 0.35) 0%, rgba(10, 10, 12, 0.72) 100%),
+    url('/patterns/mosaic-bw.png');
+  background-size: auto, 180px 180px;
+  background-repeat: no-repeat, repeat;
+  opacity: 0.22;
+  filter: grayscale(1) contrast(1.2) brightness(0.55);
+}
+
+.gta6-price-sheet .store-offer-row {
+  position: relative;
+  z-index: 1;
+  align-items: center;
+}
+
+.gta6-price-sheet .store-offer-row__logo .store-favicon {
+  filter: grayscale(1);
+}
+
+.gta6-price-sheet .store-offer-row__aside,
+.gta6-price-sheet .store-offer-row__meta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.gta6-price-sheet .store-price-list--flat .store-offer-row__go {
+  align-self: center;
+  margin-top: 0;
+  border: 1.5px solid #fff;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.gta6-price-sheet .store-price-list--flat .store-offer-row__go:hover {
+  background: rgba(255, 255, 255, 0.16);
+  filter: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .gta6-price-sheet-backdrop,
   .gta6-price-sheet {
