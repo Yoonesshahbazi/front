@@ -88,6 +88,16 @@ describe('homepage Speed Index hints', () => {
     expect(html).toContain('cm-boot-hero');
   });
 
+  it('boots /blog with a static 400w LCP tile instead of a shimmer banner', () => {
+    expect(html).toContain('cm-boot-blog-lcp');
+    expect(html).toContain('/covers/ps-ea-fc-27-v2-400.webp');
+    expect(html).toMatch(
+      /path === '\/blog'[\s\S]*?ps-ea-fc-27-v2-400\.webp/,
+    );
+    expect(css).toContain('.blog-news-pending');
+    expect(css).toContain('.blog-news-block');
+  });
+
   it('does not paint the still hero poster on reload', () => {
     expect(html).not.toContain('cm-boot-poster');
     expect(html).not.toContain('/hero/gta-teaser-poster.webp');

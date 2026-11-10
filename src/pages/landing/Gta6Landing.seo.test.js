@@ -116,6 +116,15 @@ describe('GTA 6 landing SEO crawl targets', () => {
     expect(sitemap).toContain(
       'https://coremega.ir/blog/خبر-gta-6-جزئیات-edge-بنزین-پلیس',
     );
+    expect(sitemap).toContain(
+      'https://coremega.ir/blog/خبر-gta-6-تریلر-پیش-لود',
+    );
+    expect(sitemap).toContain(
+      'https://coremega.ir/blog/خبر-gta-6-پیش-لود-شروع-شد',
+    );
+    expect(sitemap).toContain(
+      'https://coremega.ir/blog/خبر-gta-6-جعبه-کد-دانلود',
+    );
     expect(indexability).toContain("'khabar-gta-6-gameplay-netflix'");
     expect(indexability).toContain("'khabar-gta-6-faaliat-janebi'");
   });
@@ -127,12 +136,23 @@ describe('GTA 6 landing SEO crawl targets', () => {
       'utf8',
     );
     for (const slug of [
+      'خبر-gta-6-تریلر-پیش-لود',
+      'خبر-gta-6-پیش-لود-شروع-شد',
+      'خبر-gta-6-جعبه-کد-دانلود',
       'خبر-gta-6-پیش-لود-قیمت-کد-داخل-جعبه',
       'خبر-gta-6-pc-استریم-انحصاری-نیست',
       'خبر-gta-6-مصاحبه-love-جیسون-لوسیا',
       'خبر-gta-6-جزئیات-edge-بنزین-پلیس',
     ]) {
       expect(landing).toContain(`/blog/${slug}`);
+    }
+    for (const slug of [
+      'خبر-gta-6-تریلر-پیش-لود',
+      'خبر-gta-6-پیش-لود-شروع-شد',
+      'خبر-gta-6-جعبه-کد-دانلود',
+      'خبر-gta-6-پیش-لود-قیمت-کد-داخل-جعبه',
+      'خبر-gta-6-جزئیات-edge-بنزین-پلیس',
+    ]) {
       expect(related).toContain(`/blog/${slug}`);
     }
   });

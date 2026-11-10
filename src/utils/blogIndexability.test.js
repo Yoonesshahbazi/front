@@ -404,6 +404,9 @@ describe('blogIndexability', () => {
 
   it('indexes the October GTA 6 and FC 27 original news', () => {
     const gta6 = [
+      'خبر-gta-6-جعبه-کد-دانلود',
+      'خبر-gta-6-پیش-لود-شروع-شد',
+      'خبر-gta-6-تریلر-پیش-لود',
       'خبر-gta-6-پیش-لود-قیمت-کد-داخل-جعبه',
       'خبر-gta-6-pc-استریم-انحصاری-نیست',
       'خبر-gta-6-مصاحبه-love-جیسون-لوسیا',

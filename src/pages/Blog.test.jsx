@@ -13,11 +13,24 @@ vi.mock('react-helmet-async', () => ({
   Helmet: ({ children }) => <>{children}</>,
 }));
 
+/** Default: reveal news immediately so existing assertions stay sync. */
+vi.mock('../utils/deferUntilIdle', () => ({
+  deferUntilIdle: vi.fn((fn) => {
+    fn();
+    return () => {};
+  }),
+}));
+
 import { api } from '../services/api';
+import { deferUntilIdle } from '../utils/deferUntilIdle';
 
 describe('Blog page', () => {
   beforeEach(() => {
     api.getBlogPosts.mockReset();
+    deferUntilIdle.mockImplementation((fn) => {
+      fn();
+      return () => {};
+    });
   });
 
   it('uses the same solid black canvas as game detail', () => {
@@ -45,16 +58,65 @@ describe('Blog page', () => {
     const mediaHidden = card
       ?.querySelector('.blog-guide-card-media')
       ?.getAttribute('aria-hidden');
-    const newsLoading = Boolean(
-      container.querySelector('[data-testid="blog-index-skeleton"]'),
-    );
+    const newsPending = container.querySelector('[data-testid="blog-index-skeleton"]');
     expect(card).toBeTruthy();
     expect(img).toHaveAttribute('loading', 'eager');
     expect(img.getAttribute('src')).toContain('ps-ea-fc-27-v2-400.webp');
     expect(mediaHidden).toBeNull();
-    expect(newsLoading).toBe(true);
+    expect(newsPending).toBeTruthy();
+    expect(newsPending.className).toContain('blog-news-pending');
+    expect(container.querySelector('.blog-hero')).toBeNull();
+    expect(container.querySelector('.skel-shimmer')).toBeNull();
     expect(container.querySelector('.blog-page-loading')).toBeNull();
     expect(screen.queryByText('در حال بارگذاری...')).toBeNull();
+  });
+
+  it('holds the news hero until idle so the guide keeps LCP', async () => {
+    let releaseNews;
+    deferUntilIdle.mockImplementation((fn) => {
+      releaseNews = fn;
+      return () => {};
+    });
+    api.getBlogPosts.mockResolvedValue({
+      results: [
+        {
+          slug: 'gheymat-account-fc-27',
+          titleFa: 'راهنمای FC 27',
+          excerptFa: 'ظرفیت',
+          sourceUrl: 'https://coremega.ir/original/gheymat-account-fc-27',
+          coverImage: '/covers/ps-ea-fc-27.jpg',
+          publishedAt: '2026-07-01T00:00:00Z',
+        },
+        {
+          slug: 'news-1',
+          title: 'News',
+          titleFa: 'خبر مهم',
+          excerpt: 'y',
+          excerptFa: 'ی',
+          sourceUrl: 'https://example.com/news',
+          coverImage: '/media/blog/cover-news.webp',
+          publishedAt: '2026-08-01T00:00:00Z',
+        },
+      ],
+      next: null,
+      count: 2,
+    });
+
+    const { container } = render(
+      <MemoryRouter>
+        <Blog />
+      </MemoryRouter>,
+    );
+
+    await waitFor(() => expect(api.getBlogPosts).toHaveBeenCalled());
+    await waitFor(() => expect(typeof releaseNews).toBe('function'));
+    expect(container.querySelector('.blog-hero')).toBeNull();
+    expect(container.querySelector('[data-testid="blog-index-skeleton"]')).toBeTruthy();
+
+    releaseNews();
+    await screen.findByRole('heading', { name: 'اخبار بازی' });
+    expect(container.querySelector('.blog-hero')).toBeTruthy();
+    expect(screen.getByText('خبر مهم')).toBeTruthy();
   });
 
   it('requests a smaller first page and prioritizes the first guide cover', async () => {

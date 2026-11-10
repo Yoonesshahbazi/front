@@ -20,6 +20,9 @@ export const GTA6_LOVE_MAGAZINE_SLUG = 'خبر-gta-6-مصاحبه-love-جیسو�
 export const GTA6_LAUNCH_TRAILER_SLUG = 'خبر-gta-6-تریلر-لانچ';
 export const GTA6_TV_AD_SLUG = 'خبر-gta-6-تبلیغ-تلویزیون';
 export const GTA6_EDGE_PREVIEW_SLUG = 'خبر-gta-6-جزئیات-edge-بنزین-پلیس';
+export const GTA6_CODE_INBOX_SLUG = 'خبر-gta-6-جعبه-کد-دانلود';
+export const GTA6_PRELOAD_LIVE_SLUG = 'خبر-gta-6-پیش-لود-شروع-شد';
+export const GTA6_PRELOAD_TRAILER_SLUG = 'خبر-gta-6-تریلر-پیش-لود';
 export const FC27_EARLY_ACCESS_SLUG = 'خبر-fc-27-ارلی-اکسس-امتیاز';
 export const FC27_LITE_SLUG = 'خبر-fc-27-lite-رایگان';
 export const FC27_REVIEWS_SLUG = 'خبر-fc-27-امتیاز-متاکریتیک-نقد';
@@ -58,6 +61,9 @@ export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
   GTA6_LAUNCH_TRAILER_SLUG,
   GTA6_TV_AD_SLUG,
   GTA6_EDGE_PREVIEW_SLUG,
+  GTA6_CODE_INBOX_SLUG,
+  GTA6_PRELOAD_LIVE_SLUG,
+  GTA6_PRELOAD_TRAILER_SLUG,
   FC27_EARLY_ACCESS_SLUG,
   FC27_LITE_SLUG,
   FC27_REVIEWS_SLUG,
@@ -114,6 +120,9 @@ export const SEO_BLOG_SLUGS = new Set([
   GTA6_LAUNCH_TRAILER_SLUG,
   GTA6_TV_AD_SLUG,
   GTA6_EDGE_PREVIEW_SLUG,
+  GTA6_CODE_INBOX_SLUG,
+  GTA6_PRELOAD_LIVE_SLUG,
+  GTA6_PRELOAD_TRAILER_SLUG,
   FC27_EARLY_ACCESS_SLUG,
   FC27_LITE_SLUG,
   FC27_REVIEWS_SLUG,

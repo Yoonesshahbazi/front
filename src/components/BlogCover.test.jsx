@@ -38,15 +38,16 @@ describe('BlogCover', () => {
     expect(img.getAttribute('srcset')).toContain('-400.webp 400w');
   });
 
-  it('serves the FC 27 guide tile from the 400w WebP', () => {
+  it('serves the FC 27 guide tile from the 400w WebP only (no full cover in srcset)', () => {
     const { container } = render(
       <BlogCover src="/covers/ps-ea-fc-27-v2.webp" variant="guide" priority />,
     );
     const img = container.querySelector('img');
     expect(img).toHaveAttribute('src', '/covers/ps-ea-fc-27-v2-400.webp');
-    expect(img.getAttribute('srcset')).toContain(
+    expect(img.getAttribute('srcset')).toBe(
       '/covers/ps-ea-fc-27-v2-400.webp 400w',
     );
+    expect(img.getAttribute('srcset')).not.toContain('900w');
   });
 
   it('falls back from missing card variant to full cover, then logo', () => {

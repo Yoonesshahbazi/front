@@ -5195,10 +5195,17 @@ button.store-chip:hover {
   .stores-strip,
   .home-blog,
   .home-gta-path,
-  .site-footer {
+  .site-footer,
+  .blog-news-block {
     content-visibility: auto;
     contain-intrinsic-size: auto 28rem;
   }
+}
+
+/* Quiet slot while /blog holds LCP on the guide belt (no shimmer → better SI). */
+.blog-news-pending {
+  min-height: 12rem;
+  margin: 1.25rem 0 2rem;
 }
 
 .home-fold-matte {

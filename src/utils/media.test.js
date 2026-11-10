@@ -8,6 +8,7 @@ import {
   blogCardCoverUrl,
   tileCoverUrl,
   blogCoverSrcSet,
+  blogTileSrcSet,
   BLOG_LCP_COVER,
   coverSrcSet,
   guessGameCoverPath,
@@ -98,6 +99,15 @@ describe('media helpers', () => {
     );
     expect(blogCoverSrcSet('/blog-media/gta6-leaks-lucia-jason.webp')).toBe(
       '/blog-media/gta6-leaks-lucia-jason-400.webp 400w, /blog-media/gta6-leaks-lucia-jason.webp 800w',
+    );
+    expect(blogTileSrcSet('/covers/ps-ea-fc-27-v2.webp')).toBe(
+      '/covers/ps-ea-fc-27-v2-400.webp 400w',
+    );
+    expect(blogTileSrcSet('/blog-media/gta6-leaks-lucia-jason.webp')).toBe(
+      '/blog-media/gta6-leaks-lucia-jason-400.webp 400w',
+    );
+    expect(blogTileSrcSet('/media/blog/cover-abc.webp')).toBe(
+      '/media/blog/cover-abc-800.webp 800w',
     );
   });
 

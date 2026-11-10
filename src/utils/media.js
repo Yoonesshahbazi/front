@@ -169,6 +169,28 @@ export function blogCoverSrcSet(path) {
   return coverSrcSet(url);
 }
 
+/**
+ * Guide/card tiles only — never advertise the full cover in srcset.
+ * A 900w candidate steals LCP on /blog after hydrate (DPR×sizes → full WebP).
+ */
+export function blogTileSrcSet(path) {
+  const url = String(optimizeStaticImagePath(path) || '');
+  if (!url || !/\.webp(?:$|\?)/i.test(url)) return '';
+  if (/-400\.webp(?:$|\?)/i.test(url)) return `${url} 400w`;
+  if (/-800\.webp(?:$|\?)/i.test(url)) return `${url} 800w`;
+  const pathOnly = url.replace(/^https?:\/\/[^/]+/i, '');
+  if (
+    pathOnly.startsWith('/covers/') ||
+    pathOnly.startsWith('/blog-media/') ||
+    pathOnly.includes('/media/covers/')
+  ) {
+    return `${to400Webp(url)} 400w`;
+  }
+  const card = blogCardCoverUrl(url);
+  if (card !== url) return `${card} 800w`;
+  return '';
+}
+
 export function resolveMediaUrl(path) {
   if (!path) return '';
   const p = String(path).trim();

@@ -4,8 +4,8 @@
  */
 export const PINNED_NEWS_HERO = {
   slug: 'khabar-gta-6-gameplay-netflix',
-  /** Through 11 Sep 2026 (Iran) — same window as homepage banner */
-  until: '2026-09-11T23:59:00+03:30',
+  /** Through 31 Dec 2026 (Iran) — GTA 6 coverage still leads the news hero */
+  until: '2026-12-31T23:59:00+03:30',
 };
 
 export function isPinnedNewsHeroActive(nowMs = Date.now()) {

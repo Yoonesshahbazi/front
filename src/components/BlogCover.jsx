@@ -3,6 +3,7 @@ import {
   BLOG_HERO_SIZES,
   BLOG_TILE_SIZES,
   blogCoverSrcSet,
+  blogTileSrcSet,
   resolveMediaUrl,
   tileCoverUrl,
 } from '../utils/media';
@@ -57,7 +58,12 @@ export default function BlogCover({
   const dims = VARIANT[variant] || VARIANT.card;
   const preferred =
     dims.preferCard && resolved ? tileCoverUrl(resolved) : resolved;
-  const srcSet = resolved ? blogCoverSrcSet(resolved) : '';
+  // Guide/card: 400w (or 800w durable) only — full covers inflate LCP on /blog.
+  const srcSet = resolved
+    ? dims.preferCard
+      ? blogTileSrcSet(resolved)
+      : blogCoverSrcSet(resolved)
+    : '';
 
   const [failedPreferred, setFailedPreferred] = useState(false);
   const [failedFull, setFailedFull] = useState(false);

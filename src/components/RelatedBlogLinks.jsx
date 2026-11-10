@@ -100,6 +100,21 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
           {GTA6_IDS.has(game?.id) ? (
             <>
               <li>
+                <Link to="/blog/خبر-gta-6-تریلر-پیش-لود">
+                  تریلر پیش‌لود GTA 6؛ فوتیج تازه ۳۰ ثانیه‌ای
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/خبر-gta-6-پیش-لود-شروع-شد">
+                  پیش‌لود GTA 6 باز شد؛ حدود ۲۱۲ گیگ
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/خبر-gta-6-جعبه-کد-دانلود">
+                  جعبه فیزیکی GTA 6 فقط کد دانلود
+                </Link>
+              </li>
+              <li>
                 <Link to="/blog/خبر-gta-6-جزئیات-edge-بنزین-پلیس">
                   جزئیات تازه GTA 6؛ بنزین، قطار و پلیس دقیق‌تر
                 </Link>

@@ -15,10 +15,11 @@ import {
 } from '../utils/guideCardCopy';
 import Seo from '../components/Seo';
 import GuideQuickLinks from '../components/GuideQuickLinks';
-import { BlogCardsSkeleton, BlogIndexSkeleton } from '../components/PageSkeletons';
+import { BlogCardsSkeleton } from '../components/PageSkeletons';
 import { BLOG_LCP_COVER, BLOG_TILE_SIZES } from '../utils/media';
 import { BLOG_LCP_GUIDE_POST } from '../constants/blogLcp';
 import { usePageBgBlack } from '../utils/pageBgBlack';
+import { deferUntilIdle } from '../utils/deferUntilIdle';
 
 /** Buying-guide belt: seeded SEO originals only. Writer/editorial originals → news. */
 function isBuyingGuidePost(post) {
@@ -95,6 +96,8 @@ export default function Blog() {
   const [newsVisible, setNewsVisible] = useState(NEWS_CHUNK);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
+  // Keep the FC 27 guide as LCP: news hero is larger and would steal the metric.
+  const [revealNews, setRevealNews] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -121,6 +124,14 @@ export default function Blog() {
       alive = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (loading) {
+      setRevealNews(false);
+      return undefined;
+    }
+    return deferUntilIdle(() => setRevealNews(true), 2800);
+  }, [loading]);
 
   const { news, guides } = useMemo(() => {
     const g = [];
@@ -219,8 +230,13 @@ export default function Blog() {
         </section>
       ) : null}
 
-      {loading ? (
-        <BlogIndexSkeleton />
+      {loading || !revealNews ? (
+        <div
+          className="blog-news-pending"
+          data-testid="blog-index-skeleton"
+          aria-busy={loading ? 'true' : undefined}
+          aria-label={loading ? 'در حال بارگذاری اخبار' : undefined}
+        />
       ) : posts.length === 0 ? (
         <EmptyState
           icon="blog"
@@ -231,7 +247,7 @@ export default function Blog() {
           actionClassName="btn-ghost"
         />
       ) : news.length > 0 ? (
-        <>
+        <div className="blog-news-block">
           <header className="section-head">
             <div>
               <h2>اخبار بازی</h2>
@@ -248,7 +264,10 @@ export default function Blog() {
                 />
               </div>
               <div className="blog-hero-body">
-                <span className="blog-card-meta">{relativeHint(hero.publishedAt)}</span>
+                <span className="blog-card-meta">
+                  {relativeHint(hero.publishedAt)}
+                  {hero.voiceUrl ? <span className="blog-voice-chip">وویس</span> : null}
+                </span>
                 <h2>{shortBlogTitle(hero.titleFa || hero.title, 68)}</h2>
                 <p>{hero.excerptFa || hero.excerpt}</p>
               </div>
@@ -260,7 +279,7 @@ export default function Blog() {
             ))}
           </div>
           {loadingMore ? <BlogCardsSkeleton count={4} /> : null}
-        </>
+        </div>
       ) : null}
 
       {!loading && hasMoreNews ? (

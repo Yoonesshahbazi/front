@@ -55,6 +55,17 @@ describe('RelatedBlogLinks', () => {
       screen.getByRole('link', { name: 'پوستر GTA 6 روی دیوار فروشگاه' }),
     ).toHaveAttribute('href', '/blog/خبر-gta-6-پوستر-فروشگاه');
     expect(
+      screen.getByRole('link', {
+        name: 'تریلر پیش‌لود GTA 6؛ فوتیج تازه ۳۰ ثانیه‌ای',
+      }),
+    ).toHaveAttribute('href', '/blog/خبر-gta-6-تریلر-پیش-لود');
+    expect(
+      screen.getByRole('link', { name: 'پیش‌لود GTA 6 باز شد؛ حدود ۲۱۲ گیگ' }),
+    ).toHaveAttribute('href', '/blog/خبر-gta-6-پیش-لود-شروع-شد');
+    expect(
+      screen.getByRole('link', { name: 'جعبه فیزیکی GTA 6 فقط کد دانلود' }),
+    ).toHaveAttribute('href', '/blog/خبر-gta-6-جعبه-کد-دانلود');
+    expect(
       screen.getByRole('link', { name: 'پیش‌لود ۱۲ نوامبر، قیمت و کد داخل جعبه' }),
     ).toHaveAttribute('href', '/blog/خبر-gta-6-پیش-لود-قیمت-کد-داخل-جعبه');
     expect(
