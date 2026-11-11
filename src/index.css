@@ -4027,6 +4027,12 @@ button.store-chip:hover {
   font-size: 0.85rem;
 }
 
+.contact-channel__ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+
 .about-section {
   margin-top: 1.75rem;
   max-width: 40rem;

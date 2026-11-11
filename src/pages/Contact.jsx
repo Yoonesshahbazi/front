@@ -37,7 +37,9 @@ export default function Contact() {
           <div className="contact-channels">
             <a className="contact-channel" href={CONTACT_PHONE_TEL}>
               <span className="contact-channel__label">تلفن</span>
-              <strong>{CONTACT_PHONE_DISPLAY}</strong>
+              <strong className="contact-channel__ltr" dir="ltr" data-latin-digits>
+                {CONTACT_PHONE_DISPLAY}
+              </strong>
             </a>
             <a
               className="contact-channel"
@@ -46,7 +48,9 @@ export default function Contact() {
               rel="noreferrer"
             >
               <SolarIcon name="telegram" size={20} />
-              <span>{TELEGRAM_HANDLE}</span>
+              <span className="contact-channel__ltr" dir="ltr" data-latin-digits>
+                {TELEGRAM_HANDLE}
+              </span>
             </a>
           </div>
         </section>
