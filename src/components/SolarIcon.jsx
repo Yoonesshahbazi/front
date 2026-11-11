@@ -27,6 +27,8 @@ import MapPointBold from '../assets/icons/map-point-bold.svg?react';
 import MagniferLinear from '../assets/icons/magnifer-linear.svg?react';
 import MagniferBold from '../assets/icons/magnifer-bold.svg?react';
 import ArrowRightLinear from '../assets/icons/alt-arrow-right-linear.svg?react';
+import ClipboardLinear from '../assets/icons/clipboard-list-linear.svg?react';
+import ClipboardBold from '../assets/icons/clipboard-list-bold.svg?react';
 
 export const CORE_ICONS = {
   home: { linear: HomeLinear, bold: HomeBold },
@@ -44,6 +46,7 @@ export const CORE_ICONS = {
   navigate: { linear: MapPointLinear, bold: MapPointBold },
   search: { linear: MagniferLinear, bold: MagniferBold },
   back: { linear: ArrowRightLinear, bold: ArrowRightLinear },
+  terms: { linear: ClipboardLinear, bold: ClipboardBold },
 };
 
 export default function SolarIcon({

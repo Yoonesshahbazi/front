@@ -88,9 +88,9 @@ function PublicLayout() {
             <SolarIcon name="blog" size={18} />
             <span>بلاگ</span>
           </Link>
-          <Link to="/about" className="footer-link footer-link-icon">
-            <SolarIcon name="about" size={18} />
-            <span>درباره ما</span>
+          <Link to="/partners" className="footer-link footer-link-icon">
+            <SolarIcon name="heart" size={18} />
+            <span>همکاری با ما</span>
           </Link>
           <a
             href={TELEGRAM_URL}
@@ -101,6 +101,14 @@ function PublicLayout() {
             <SolarIcon name="telegram" size={18} />
             <span>تلگرام</span>
           </a>
+          <Link to="/contact" className="footer-link footer-link-icon">
+            <SolarIcon name="info" size={18} />
+            <span>تماس با ما</span>
+          </Link>
+          <Link to="/terms" className="footer-link footer-link-icon">
+            <SolarIcon name="terms" size={18} />
+            <span>قوانین و مقررات</span>
+          </Link>
         </nav>
         <nav className="footer-legal" aria-label="قانونی">
           <Link to="/guides/kharid-account-ps5">خرید اکانت PS5</Link>
@@ -108,10 +116,7 @@ function PublicLayout() {
           <Link to="/guides/ps-account-capacities">ظرفیت ۱٬ ۲٬ ۳</Link>
           <Link to="/guides/legal-ps-accounts">اکانت قانونی</Link>
           <Link to="/game/ps-gta6">جی‌تی‌ای ۶</Link>
-          <Link to="/contact">تماس</Link>
           <Link to="/privacy">حریم خصوصی</Link>
-          <Link to="/terms">قوانین</Link>
-          <Link to="/partners">همکاری فروشگاه</Link>
         </nav>
       </footer>
     </div>

@@ -3958,6 +3958,75 @@ button.store-chip:hover {
   color: var(--muted);
 }
 
+.contact-page {
+  position: relative;
+  isolation: isolate;
+}
+
+.contact-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.contact-bg img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 42%;
+  opacity: 0.72;
+  filter: saturate(0.95);
+  transform: scale(1.04);
+}
+
+.contact-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(22, 21, 20, 0.58) 0%, rgba(22, 21, 20, 0.68) 42%, rgba(22, 21, 20, 0.8) 100%);
+}
+
+.contact-page__body {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-channels {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.contact-channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.72rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--bg-elevated) 78%, transparent);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.contact-channel:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  text-decoration: none;
+}
+
+.contact-channel__label {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
 .about-section {
   margin-top: 1.75rem;
   max-width: 40rem;
