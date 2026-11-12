@@ -1,4 +1,5 @@
 import { API_BASE } from '../services/http';
+import { getVisitorKey, isMarkedInternal } from './analytics';
 import { toSameOriginGoUrl } from './siteProxy';
 
 export const OUTBOUND_RETRY_QUEUE_KEY = 'coremega_outbound_retry';
@@ -106,6 +107,8 @@ export async function trackOutboundClick({
     url,
     source: source || 'direct',
     sponsorAdId: sponsorAdId || undefined,
+    visitorKey: getVisitorKey(),
+    internal: isMarkedInternal(),
   });
   const base = API_BASE.startsWith('http')
     ? API_BASE.replace(/\/$/, '')

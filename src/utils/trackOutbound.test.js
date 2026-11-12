@@ -3,10 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const mem = new Map();
 
-vi.stubGlobal('window', {
-  location: { origin: 'http://localhost:5173', host: 'localhost:5173' },
-});
-vi.stubGlobal('localStorage', {
+const storage = {
   getItem: (key) => (mem.has(key) ? mem.get(key) : null),
   setItem: (key, value) => {
     mem.set(key, String(value));
@@ -14,7 +11,12 @@ vi.stubGlobal('localStorage', {
   removeItem: (key) => {
     mem.delete(key);
   },
+};
+vi.stubGlobal('window', {
+  location: { origin: 'http://localhost:5173', host: 'localhost:5173' },
+  localStorage: storage,
 });
+vi.stubGlobal('localStorage', storage);
 
 import {
   enqueueFailedOutbound,
@@ -183,5 +185,23 @@ describe('trackOutboundClick', () => {
     expect(
       await trackOutboundClick({ storeId: 's', url: 'https://shop.example/x' }),
     ).toBeNull();
+  });
+
+  it('sends the same browser visitor key used for pageviews', async () => {
+    mem.set('cm_vid', 'visitor-abc-1234');
+    mem.set('cm_internal', '1');
+    const fetchMock = vi.fn(async () =>
+      new Response(JSON.stringify({ goUrl: 'http://localhost:5173/go/k/' }), {
+        status: 201,
+        headers: { 'Content-Type': 'application/json' },
+      }),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+
+    await trackOutboundClick({ storeId: 's', url: 'https://shop.example/x' });
+
+    const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+    expect(body.visitorKey).toBe('visitor-abc-1234');
+    expect(body.internal).toBe(true);
   });
 });
