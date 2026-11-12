@@ -98,15 +98,16 @@ describe('homepage Speed Index hints', () => {
     expect(css).toContain('.blog-news-block');
   });
 
-  it('does not paint the still hero poster on reload', () => {
+  it('boots the homepage fold with the animated GIF, not the old city video', () => {
     expect(html).not.toContain('cm-boot-poster');
     expect(html).not.toContain('/hero/gta-teaser-poster.webp');
+    expect(html).not.toContain('/hero/gta-teaser.mp4');
     expect(css).not.toContain("url('/hero/gta-teaser-poster.webp?v=3')");
     const fold = readFileSync(join(root, 'src/components/HomeFold.jsx'), 'utf8');
-    expect(fold).toContain("setAttribute('preload', 'auto')");
-    expect(fold).toContain('/hero/gta-teaser.mp4?v=4');
-    expect(html).toContain('id="cm-hero-video"');
-    expect(html).toContain('/hero/gta-teaser.mp4?v=4');
+    expect(fold).toContain('/hero/gta6-fold.gif?v=1');
+    expect(html).toContain('id="cm-hero-gif"');
+    expect(html).toContain('/hero/gta6-fold.gif?v=1');
+    expect(html).toMatch(/<img id="cm-hero-gif"[^>]*src="\/hero\/gta6-fold\.gif\?v=1"/);
   });
 
   it('gives carousel dots a 44px tap target while keeping an 8px visual', () => {

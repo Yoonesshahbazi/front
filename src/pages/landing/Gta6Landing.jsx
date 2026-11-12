@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import Seo from '../../components/Seo';
 import JsonLd from '../../components/JsonLd';
 import Gta6Countdown from '../../components/Gta6Countdown';
@@ -349,8 +350,18 @@ function GuideArt({ src, alt, caption, className = '', eager = false }) {
 }
 
 export default function Gta6Landing() {
+  const { hash } = useLocation();
   const featured = HOT_NEWS.find((item) => item.featured);
   const restNews = HOT_NEWS.filter((item) => item.featured !== true);
+
+  useEffect(() => {
+    if (!hash || hash.length < 2) return undefined;
+    const id = decodeURIComponent(hash.slice(1));
+    const el = document.getElementById(id);
+    if (!el) return undefined;
+    el.scrollIntoView({ block: 'start' });
+    return undefined;
+  }, [hash]);
 
   return (
     <div className="page gta6-landing">

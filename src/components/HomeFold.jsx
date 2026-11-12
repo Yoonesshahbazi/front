@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-/** Trimmed at the city shot. One file, native loop — not two full downloads. */
-export const HOME_FOLD_VIDEO = '/hero/gta-teaser.mp4?v=4';
-export const HOME_FOLD_POSTER = '/hero/gta-teaser-poster.webp?v=3';
-export const HERO_VIDEO_ID = 'cm-hero-video';
+/** Animated GIF, served as GIF so the browser plays the frames. */
+export const HOME_FOLD_GIF = '/hero/gta6-fold.gif?v=1';
+export const HOME_FOLD_POSTER = '/hero/gta6-fold-still.jpg?v=1';
+export const HERO_GIF_ID = 'cm-hero-gif';
 
 function heroPark() {
   let park = document.getElementById('cm-hero-park');
@@ -16,38 +16,30 @@ function heroPark() {
   return park;
 }
 
-/** Keep the boot <video> alive across React replacing #root. */
-export function parkHeroVideo() {
-  const video = document.getElementById(HERO_VIDEO_ID);
-  if (!video || !video.closest('#root')) return video;
-  heroPark().appendChild(video);
-  return video;
+/** Keep the boot <img> alive across React replacing #root. */
+export function parkHeroGif() {
+  const img = document.getElementById(HERO_GIF_ID);
+  if (!img || !img.closest('#root')) return img;
+  heroPark().appendChild(img);
+  return img;
 }
 
-export function attachHeroVideo(host) {
+export function attachHeroGif(host) {
   if (!host) return null;
-  let video = document.getElementById(HERO_VIDEO_ID);
-  if (!video) {
-    video = document.createElement('video');
-    video.id = HERO_VIDEO_ID;
-    video.setAttribute('src', HOME_FOLD_VIDEO);
-    video.muted = true;
-    video.defaultMuted = true;
-    video.setAttribute('muted', '');
-    video.setAttribute('autoplay', '');
-    video.setAttribute('loop', '');
-    video.setAttribute('playsinline', '');
-    video.setAttribute('preload', 'auto');
-    video.setAttribute('fetchpriority', 'high');
-    video.width = 1280;
-    video.height = 720;
+  let img = document.getElementById(HERO_GIF_ID);
+  if (!img) {
+    img = document.createElement('img');
+    img.id = HERO_GIF_ID;
+    img.src = HOME_FOLD_GIF;
+    img.alt = '';
+    img.width = 637;
+    img.height = 358;
+    img.decoding = 'async';
+    img.setAttribute('fetchpriority', 'high');
   }
-  video.className = 'home-fold-media home-fold-video is-front';
-  video.muted = true;
-  host.prepend(video);
-  const pending = video.play?.();
-  pending?.catch?.(() => {});
-  return video;
+  img.className = 'home-fold-media home-fold-gif is-front';
+  host.prepend(img);
+  return img;
 }
 
 export function prefersReducedMotion() {
@@ -87,18 +79,14 @@ export default function HomeFold({ children }) {
 
   useLayoutEffect(() => {
     if (reduce) {
-      const existing = document.getElementById(HERO_VIDEO_ID);
-      if (existing) {
-        existing.pause?.();
-        heroPark().appendChild(existing);
-      }
+      const existing = document.getElementById(HERO_GIF_ID);
+      if (existing) heroPark().appendChild(existing);
       return undefined;
     }
-    const video = attachHeroVideo(sectionRef.current);
+    const img = attachHeroGif(sectionRef.current);
     return () => {
-      if (!video) return;
-      video.pause?.();
-      heroPark().appendChild(video);
+      if (!img) return;
+      heroPark().appendChild(img);
     };
   }, [reduce]);
 
@@ -113,11 +101,11 @@ export default function HomeFold({ children }) {
           className="home-fold-media home-fold-poster"
           src={HOME_FOLD_POSTER}
           alt=""
-          width={1600}
-          height={900}
+          width={637}
+          height={358}
         />
       ) : null}
-      {/* Decorative CSS background — avoids Lighthouse aspect-ratio stretch on the square mobile fold. */}
+      {/* Dark veil so the fold copy stays readable on the bright GIF. */}
       <div className="home-fold-matte" aria-hidden="true" />
       <div className="home-fold-copy">{children}</div>
       <a className="home-fold-scroll" href="#home-games" onClick={scrollToGameList}>

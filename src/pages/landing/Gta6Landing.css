@@ -132,7 +132,7 @@
   --gta-lime: var(--accent);
   --gta-gold: var(--accent);
   --gta-violet: var(--accent);
-  --gta-ink: #050505;
+  --gta-ink: #000;
   --gta-card: #111111;
   --gta-text: #f4f4f4;
   --gta-muted: #b8b8b8;
@@ -142,7 +142,7 @@
   padding: 0 0 2.4rem;
   color: var(--gta-text);
   overflow: hidden;
-  background: #050505;
+  background: #000;
   border-radius: 18px;
 }
 
@@ -191,7 +191,7 @@
 .gta6-hero-shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(5, 5, 5, 0.15) 0%, rgba(5, 5, 5, 0.82) 72%, #050505 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.82) 72%, #000 100%);
 }
 
 .gta6-hero-copy {
@@ -344,6 +344,7 @@
 .gta6-section h2 {
   margin: 0 0 0.65rem;
   font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+  scroll-margin-top: calc(var(--header-h) + 0.75rem);
 }
 
 .gta6-section > p {

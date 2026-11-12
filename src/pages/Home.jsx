@@ -14,6 +14,7 @@ import { unwrapList } from '../utils/pagination';
 import { shortBlogTitle } from '../utils/blogTitle';
 import { getVisitorKey } from '../utils/visitorKey';
 import Seo from '../components/Seo';
+import Gta6Countdown from '../components/Gta6Countdown';
 import JsonLd from '../components/JsonLd';
 import { organizationJsonLd, websiteJsonLd } from '../utils/jsonld';
 import { formatSyncDateTime } from '../utils/formatSync';
@@ -171,39 +172,27 @@ export default function Home() {
         </div>
         <div className="brand-strip-body">
           <h1 id="brand-strip-title" className="brand-strip-title">
-            مقایسه قیمت اکانت قانونی
+            دیگه چیزی نمونده ها
           </h1>
-          <p
-            className="brand-strip-sync"
-            aria-busy={syncLoading ? 'true' : undefined}
-          >
-            <span
-              className={`brand-strip-sync-dot${syncLoading ? ' is-loading' : ''}`}
-              aria-hidden="true"
-            />
-            <span>
-              به‌روزرسانی قیمت‌ها{' '}
-              {syncLoading ? (
-                <span
-                  className="brand-strip-sync-ellipsis"
-                  data-testid="brand-strip-sync-loading"
-                  aria-label="در حال بارگذاری"
-                >
-                  <span>.</span>
-                  <span>.</span>
-                  <span>.</span>
-                </span>
-              ) : syncMeta?.syncedAt ? (
-                <time dateTime={syncMeta.syncedAt}>
-                  {formatSyncDateTime(syncMeta.syncedAt)}
-                </time>
-              ) : null}
-            </span>
-          </p>
+          <div className="home-fold-countdown">
+            <Gta6Countdown compact />
+          </div>
           <div className="brand-strip-foot">
             <div className="brand-strip-actions">
-              <Link to="/partners" className="home-fold-btn home-fold-btn--fill">
-                همکاری با ما
+              <Link
+                to="/game/ps-gta6"
+                className="home-fold-btn home-fold-btn--fill home-fold-btn--white"
+              >
+                <span className="home-presale-label">
+                  <span>پیش‌فروش</span>
+                  <img
+                    src="/hero/gta6-mark-20.webp"
+                    alt=""
+                    width={24}
+                    height={24}
+                    decoding="async"
+                  />
+                </span>
               </Link>
               {!isAuthenticated ? (
                 <Link to="/auth" className="home-fold-btn home-fold-btn--glass">
@@ -218,7 +207,36 @@ export default function Home() {
 
       <section className="section" ref={gamesSectionRef} id="home-games">
         <div className="section-head home-games-head">
-          <h2>بازی‌ها</h2>
+          <div className="home-games-title">
+            <h2>بازی‌ها</h2>
+            <p
+              className="brand-strip-sync home-games-sync"
+              aria-busy={syncLoading ? 'true' : undefined}
+            >
+              <span
+                className={`brand-strip-sync-dot${syncLoading ? ' is-loading' : ''}`}
+                aria-hidden="true"
+              />
+              <span>
+                به‌روزرسانی قیمت‌ها{' '}
+                {syncLoading ? (
+                  <span
+                    className="brand-strip-sync-ellipsis"
+                    data-testid="brand-strip-sync-loading"
+                    aria-label="در حال بارگذاری"
+                  >
+                    <span>.</span>
+                    <span>.</span>
+                    <span>.</span>
+                  </span>
+                ) : syncMeta?.syncedAt ? (
+                  <time dateTime={syncMeta.syncedAt}>
+                    {formatSyncDateTime(syncMeta.syncedAt)}
+                  </time>
+                ) : null}
+              </span>
+            </p>
+          </div>
           <div className="home-games-head-actions">
             <Link to="/games" className="link-accent">
               مشاهده همه بازی‌ها

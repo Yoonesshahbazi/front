@@ -42,6 +42,16 @@ function renderLanding(entry = GTA6_LANDING_PATH) {
 }
 
 describe('GTA 6 landing', () => {
+  it('scrolls to the preorder heading from the home pre-sale hash', () => {
+    const spy = vi.spyOn(HTMLElement.prototype, 'scrollIntoView').mockImplementation(() => {});
+    renderLanding('/landing/gta6#gta6-preorder-heading');
+    expect(spy).toHaveBeenCalled();
+    expect(spy.mock.contexts[0]?.id || spy.mock.instances[0]?.id).toBe(
+      'gta6-preorder-heading',
+    );
+    spy.mockRestore();
+  });
+
   it('covers Persian and English GTA 6 intents with price CTA', () => {
     renderLanding();
 

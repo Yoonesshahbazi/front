@@ -13,7 +13,7 @@ const UNITS = [
   { key: 'seconds', label: 'SECONDS' },
 ];
 
-export default function Gta6Countdown() {
+export default function Gta6Countdown({ compact = false }) {
   const [parts, setParts] = useState(() => remainingUntil(GTA6_LAUNCH_MS));
 
   useEffect(() => {
@@ -44,12 +44,14 @@ export default function Gta6Countdown() {
                   pad: unit.key !== 'days',
                 })}
               </span>
-              <span className="gta6-countdown-label">{unit.label}</span>
+              {compact ? null : (
+                <span className="gta6-countdown-label">{unit.label}</span>
+              )}
             </div>
           </div>
         ))}
       </div>
-      {parts.done ? (
+      {compact ? null : parts.done ? (
         <p className="gta6-countdown-live">OUT NOW</p>
       ) : (
         <p className="gta6-countdown-date">

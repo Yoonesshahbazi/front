@@ -75,10 +75,19 @@
     U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url('/fonts/vazirmatn-arabic-900-normal.woff2') format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1,
+    U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FEFF;
+}
 
 :root {
   /* Surfaces — cool neutrals with clearer step contrast */
-  --bg: #161514;
+  --bg: #000;
   --bg-elevated: #12181f;
   /* Cards stay mid-dark; fields lift clearly above them */
   --bg-card: #25252b;
@@ -205,9 +214,7 @@ img {
   display: flex;
   flex-direction: column;
   overflow-x: clip;
-  background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 145, 16, 0.08), transparent),
-    var(--bg);
+  background: var(--bg);
 }
 
 /* Solid black canvas: game detail, home, blog */
@@ -618,6 +625,19 @@ li .link-accent:hover,
 
 .home-games-head {
   align-items: center;
+}
+
+.home-games-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.home-games-sync {
+  color: var(--muted);
+  font-size: 0.82rem;
 }
 
 .home-games-head-actions {
@@ -5214,14 +5234,14 @@ button.store-chip:hover {
   border: none;
   border-radius: 0;
   box-shadow: none;
-  background: #0c0b10;
+  background: #000;
 }
 
 @media (max-width: 860px) {
   .home-fold {
-    min-height: 0;
+    min-height: 100vw;
     height: auto;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: auto;
   }
 
   .home-fold-copy {
@@ -5233,17 +5253,11 @@ button.store-chip:hover {
   }
 }
 
-.home-fold-video {
-  opacity: 0;
+.home-fold-gif {
+  opacity: 1;
   z-index: 0;
 }
 
-.home-fold-video.is-front {
-  opacity: 1;
-}
-
-/* Keep the poster mounted at full size. Hiding it drops the LCP element and
-   the city frame (a seek into the 1.8MB file) becomes LCP several seconds later. */
 .home-fold-poster {
   z-index: 0;
 }
@@ -5261,7 +5275,7 @@ button.store-chip:hover {
   -webkit-user-drag: none;
 }
 
-.home-fold-video {
+.home-fold-gif {
   background: transparent;
 }
 
@@ -5346,32 +5360,64 @@ button.store-chip:hover {
 }
 
 .home-fold .brand-strip-title {
-  font-size: clamp(1.05rem, 2.1vw, 1.45rem);
-  font-weight: 700;
-  line-height: 1.35;
+  margin-bottom: calc(20px - 0.65rem);
+  font-size: clamp(1.85rem, 4.6vw, 2.55rem);
+  font-weight: 900;
+  line-height: 1.25;
   letter-spacing: -0.02em;
   color: #fff;
   text-shadow: 0 2px 28px rgba(0, 0, 0, 0.45);
 }
 
+.home-fold-countdown {
+  width: min(100%, 26rem);
+  padding: 0.85rem 0.9rem 0.7rem;
+  background: transparent;
+  border: 1.5px solid #f3b4ff;
+  border-radius: 18px;
+}
+
+.home-fold .gta6-countdown {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+.home-fold .gta6-countdown-kicker,
+.home-fold .gta6-countdown-num,
+.home-fold .gta6-countdown-colon {
+  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.65);
+}
+
+.home-fold .gta6-countdown-kicker {
+  margin: 0 0 0.4rem;
+  font-size: clamp(0.62rem, 2vw, 0.78rem);
+}
+
+.home-fold .gta6-countdown-num {
+  font-size: clamp(1.45rem, 5.5vw, 2.35rem);
+}
+
+.home-fold .gta6-countdown-colon {
+  padding: 0 0.22rem;
+  font-size: clamp(1.15rem, 4.5vw, 2rem);
+}
+
+.home-fold .gta6-countdown-unit {
+  min-width: 2.35rem;
+}
+
 @media (max-width: 860px) {
   .home-fold .brand-strip-title {
-    font-size: 1.05rem;
+    font-size: 1.85rem;
   }
 }
 
 .home-fold .brand-strip,
 .home-fold .brand-strip-body,
-.home-fold .brand-strip-title,
-.home-fold .brand-strip-sync {
+.home-fold .brand-strip-title {
   text-align: center;
-}
-
-.home-fold .brand-strip-sync {
-  justify-content: center;
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 0.95rem;
-  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.4);
 }
 
 .home-fold .brand-strip-actions {
@@ -5406,6 +5452,31 @@ button.store-chip:hover {
   filter: brightness(1.06);
 }
 
+.home-fold-btn--white {
+  background: #fff;
+  color: #1b1208;
+  border-color: #fff;
+}
+
+.home-fold-btn--white:hover {
+  filter: none;
+  background: #f4f4f4;
+}
+
+.home-presale-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.home-presale-label img {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  display: block;
+  object-fit: contain;
+}
+
 .home-fold-btn--glass {
   background: rgba(255, 255, 255, 0.1);
   color: #fff;
@@ -5417,7 +5488,7 @@ button.store-chip:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-fold-video {
+  .home-fold-gif {
     display: none;
   }
 }
