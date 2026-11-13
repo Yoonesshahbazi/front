@@ -64,7 +64,7 @@
       @media (min-width:640px){.cm-boot-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
       .cm-boot-card{aspect-ratio:3/4}
       .enamad-seal{display:flex;justify-content:center;padding:0 1rem 1.75rem;background:#000}
-      .enamad-seal img{height:120px;width:auto}
+      .enamad-seal img{height:136px;width:125px;object-fit:contain}
       /* /blog: static LCP tile (no shimmer) so Speed Index settles on the guide cover */
       .cm-boot-blog{padding-top:1.25rem}
       .cm-boot-blog-lcp{display:block;width:min(48%,280px);aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:22px;background:#111}
@@ -150,8 +150,28 @@
   <body>
     <div id="root"></div>
     <div class="enamad-seal">
-      <a referrerpolicy="origin" target="_blank" href="https://trustseal.enamad.ir/?id=7606257&Code=eagcyMrOG0SmlJ5Lguah0ro19V1BIWMZ"><img referrerpolicy="origin" src="https://trustseal.enamad.ir/logo.aspx?id=7606257&Code=eagcyMrOG0SmlJ5Lguah0ro19V1BIWMZ" alt="" style="cursor:pointer" code="eagcyMrOG0SmlJ5Lguah0ro19V1BIWMZ"></a>
+      <a referrerpolicy="origin" target="_blank" href="https://trustseal.enamad.ir/?id=7606257&Code=eagcyMrOG0SmlJ5Lguah0ro19V1BIWMZ"><img referrerpolicy="origin" src="https://trustseal.enamad.ir/logo.aspx?id=7606257&Code=eagcyMrOG0SmlJ5Lguah0ro19V1BIWMZ" alt="نماد اعتماد الکترونیکی" style="cursor:pointer" code="eagcyMrOG0SmlJ5Lguah0ro19V1BIWMZ" width="125" height="136"></a>
     </div>
+    <script>
+      (function () {
+        var img = document.querySelector('.enamad-seal img');
+        if (!img) return;
+        var official = img.getAttribute('src');
+        var local = '/enamad-seal.png';
+        img.src = local;
+        var probe = new Image();
+        probe.referrerPolicy = 'origin';
+        var settled = false;
+        probe.onload = function () {
+          if (settled || !probe.naturalWidth) return;
+          settled = true;
+          img.src = official;
+        };
+        probe.onerror = function () { settled = true; };
+        setTimeout(function () { settled = true; }, 4000);
+        probe.src = official;
+      })();
+    </script>
     <script>
       (function () {
         var r = document.getElementById('root');

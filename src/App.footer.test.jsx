@@ -51,6 +51,8 @@ describe('site footer', () => {
     );
     expect(seal).toContain('referrerpolicy="origin"');
     expect(seal).toContain('code="eagcyMrOG0SmlJ5Lguah0ro19V1BIWMZ"');
+    expect(seal).toContain('src="https://trustseal.enamad.ir/logo.aspx?id=7606257&Code=eagcyMrOG0SmlJ5Lguah0ro19V1BIWMZ"');
+    expect(seal).toContain("'/enamad-seal.png'");
     expect(seal).not.toMatch(/rel=["'][^"']*noreferrer/);
   });
 });
