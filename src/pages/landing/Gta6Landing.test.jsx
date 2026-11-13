@@ -105,7 +105,7 @@ describe('GTA 6 landing', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'تریلر لانچ' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { level: 2, name: 'اسکرین‌شات' })).toBeNull();
     expect(screen.queryByRole('heading', { level: 2, name: 'سیستم‌های GTA VI' })).toBeNull();
-    expect(screen.getByText(/پیش‌لود از ۱۲ نوامبر ۲۰۲۶/)).toBeInTheDocument();
+    expect(screen.getByText(/پیش‌لود از ۱۰ نوامبر ۲۰۲۶/)).toBeInTheDocument();
     expect(screen.getAllByText(/GTA 6/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/GTA VI/).length).toBeGreaterThan(0);
     expect(

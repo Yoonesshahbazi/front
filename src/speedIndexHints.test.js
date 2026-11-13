@@ -94,6 +94,8 @@ describe('homepage Speed Index hints', () => {
     expect(html).toMatch(
       /path === '\/blog'[\s\S]*?ps-ea-fc-27-v2-400\.webp/,
     );
+    expect(html).toMatch(/#seo-static\{[^}]*clip:rect\(0,0,0,0\)/);
+    expect(html).toContain("if (/^\\/blog\\//.test(p))");
     expect(css).toContain('.blog-news-pending');
     expect(css).toContain('.blog-news-block');
   });

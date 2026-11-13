@@ -1,9 +1,10 @@
 import { Helmet } from 'react-helmet-async';
 
 export const SITE_ORIGIN = 'https://coremega.ir';
-const DEFAULT_TITLE = 'Coremega | مقایسه قیمت بازی';
+const DEFAULT_TITLE =
+  'Coremega | شبکه معرفی مشتری به فروشگاه‌ها و مراکز نصب بازی';
 const DEFAULT_DESC =
-  'مقایسه قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس بین فروشگاه‌های واقعی — قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید.';
+  'Coremega شبکه معرفی مشتری به فروشگاه‌ها و مراکز نصب بازی است. قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید.';
 const DEFAULT_IMAGE = `${SITE_ORIGIN}/icon-512.png`;
 
 /** Make relative media paths absolute for OG crawlers. */

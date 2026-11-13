@@ -70,12 +70,12 @@ const STORE_HUB_STATIC = FEATURED_ONLINE_STORES.map(storeHubStaticPage);
 const STATIC = [
   {
     path: '/',
-    title: 'Coremega | مقایسه قیمت بازی',
+    title: 'Coremega | شبکه معرفی مشتری به فروشگاه‌ها و مراکز نصب بازی',
     description:
-      'مقایسه قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس بین فروشگاه‌های واقعی — قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید.',
-    h1: 'مقایسه قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس',
+      'Coremega شبکه معرفی مشتری به فروشگاه‌ها و مراکز نصب بازی است. قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید.',
+    h1: 'شبکه معرفی مشتری به فروشگاه‌ها و مراکز نصب بازی',
     paragraphs: [
-      'Coremega فروشگاه نیست؛ مقایسه‌گر قیمت اکانت قانونی است. قیمت و موجودی ظرفیت‌ها را بین فروشگاه‌های آنلاین و حضوری ببینید و با لینک مستقیم به صفحهٔ محصول بروید.',
+      'Coremega شبکه معرفی مشتری به فروشگاه‌ها و مراکز نصب بازی است. قیمت و موجودی ظرفیت‌ها را بین فروشگاه‌های آنلاین و حضوری ببینید و با لینک مستقیم به صفحهٔ محصول بروید.',
       'ظرفیت ۱ فقط آفلاین، ظرفیت ۲ آنلاین و آفلاین، ظرفیت ۳ فقط آنلاین — قبل از خرید نوع ظرفیت را با نیازتان هماهنگ کنید.',
       'درآمد ما از مدل رفرال است؛ رتبهٔ قیمت دستکاری نمی‌شود.',
     ],
@@ -143,7 +143,7 @@ const STATIC = [
     path: '/about',
     title: 'درباره ما | Coremega',
     description:
-      'Coremega مقایسه‌گر قیمت اکانت قانونی است — روش مقایسه شفاف، ظرفیت‌ها و مدل رفرال.',
+      'Coremega شبکه معرفی مشتری به فروشگاه‌ها و مراکز نصب بازی است — روش مقایسه شفاف، ظرفیت‌ها و مدل رفرال.',
     h1: 'درباره Coremega',
     paragraphs: [
       'تیم Coremega روی شفاف کردن قیمت و ظرفیت اکانت قانونی قبل از خرید تمرکز دارد. ما فروشنده نیستیم؛ داده را از فروشگاه‌ها همگام می‌کنیم و شما را به صفحهٔ محصول همان فروشگاه می‌فرستیم.',
@@ -204,7 +204,7 @@ const STATIC = [
     sections: [
       {
         h2: 'جزئیات بازی',
-        p: 'جیسون و لوسیا تو Leonida گیر یه توطئه جنایی می‌افتن. این خلاصه رسمی صفحه فروشگاه Rockstar ـه، نه داستان ساختگی. انتشار ۱۹ نوامبر ۲۰۲۶؛ پیش‌لود ۱۲ نوامبر.',
+        p: 'جیسون و لوسیا تو Leonida گیر یه توطئه جنایی می‌افتن. این خلاصه رسمی صفحه فروشگاه Rockstar ـه، نه داستان ساختگی. انتشار ۱۹ نوامبر ۲۰۲۶؛ پیش‌لود از ۱۰ نوامبر باز شده.',
       },
       {
         h2: 'تریلر',
@@ -296,7 +296,7 @@ const STATIC = [
       },
       {
         q: 'دیسک فیزیکی داره؟',
-        a: 'خیر؛ نسخه فیزیکی کد دانلوده داخل جعبه، نه دیسک کامل بازی. پیش‌لود از ۱۲ نوامبر ۲۰۲۶ شروع می‌شه.',
+        a: 'خیر؛ نسخه فیزیکی کد دانلوده داخل جعبه، نه دیسک کامل بازی. پیش‌لود از ۱۰ نوامبر ۲۰۲۶ شروع شده.',
       },
       {
         q: 'اسلحه از هوا درمیاد؟',
@@ -1111,7 +1111,7 @@ const STATIC = [
     h1: 'اکانت قانونی چیست؟',
     paragraphs: [
       'وقتی «اکانت قانونی» را سرچ می‌کنید، دنبال مسیر شفاف خرید هستید — نه ارزان‌ترین عدد مبهم. اینجا یعنی فروشگاه واقعی، ظرفیت مشخص، و مقایسهٔ قیمت قبل از پرداخت.',
-      'Coremega فروشنده نیست؛ مقایسه‌گر قیمت است. قیمت و موجودی را بین فروشگاه‌ها می‌بینید و خرید را در سایت همان فروشگاه انجام می‌دهید.',
+      'Coremega شبکه معرفی مشتری به فروشگاه‌ها و مراکز نصب بازی است. قیمت و موجودی را بین فروشگاه‌ها می‌بینید و خرید را در سایت همان فروشگاه انجام می‌دهید.',
       'رتبهٔ قیمت دستکاری نمی‌شود. درآمد از مدل رفرال است. قبل از پرداخت، ظرفیت و شرایط همان فروشگاه را دوباره چک کنید.',
       'مسیر پیشنهادی: ظرفیت را بشناسید، در کاتالوگ قیمت را مقایسه کنید، سپس در فروشگاه بخرید.',
       'برای جی‌تی‌ای ۶: ادیشن و ظرفیت در راهنمای GTA 6، بعد جدول قیمت اکانت قانونی، خرید در فروشگاه آنلاین.',
@@ -1132,7 +1132,7 @@ const STATIC = [
       },
       {
         q: 'Coremega اکانت می‌فروشد؟',
-        a: 'خیر. مقایسه‌گر قیمت است؛ خرید در سایت فروشگاه انجام می‌شود.',
+        a: 'خیر. شبکه معرفی مشتری به فروشگاه‌ها و مراکز نصب بازی است؛ خرید در سایت فروشگاه انجام می‌شود.',
       },
       {
         q: 'قبل از خرید چه چیزی را چک کنم؟',
@@ -1167,7 +1167,7 @@ const STATIC = [
       },
       {
         q: 'Coremega اکانت PS5 می‌فروشد؟',
-        a: 'خیر. مقایسه‌گر قیمت است؛ خرید در سایت همان فروشگاه انجام می‌شود.',
+        a: 'خیر. شبکه معرفی مشتری به فروشگاه‌ها و مراکز نصب بازی است؛ خرید در سایت همان فروشگاه انجام می‌شود.',
       },
       {
         q: 'برای خرید اکانت PS5 کدام ظرفیت را بگیرم؟',
@@ -1306,7 +1306,7 @@ const STATIC = [
   {
     path: '/terms',
     title: 'قوانین استفاده | Coremega',
-    description: 'شرایط استفاده از سایت مقایسه‌گر قیمت Coremega.',
+    description: 'شرایط استفاده از کورمگا، شبکه معرفی مشتری به فروشگاه‌ها و مراکز نصب بازی.',
     h1: 'قوانین استفاده',
     paragraphs: [
       'Coremega فروشندهٔ اکانت نیست. قیمت‌ها ممکن است تغییر کنند؛ قبل از پرداخت در فروشگاه جزئیات را بررسی کنید. مدل درآمد رفرال است.',
@@ -1386,7 +1386,7 @@ function staticBodyHtml(page) {
     )
     .join('\n');
   return `
-    <div id="seo-static" data-seo-static="1" style="max-width:42rem;margin:1.5rem auto;padding:0 1rem;font-family:Tahoma,Vazirmatn,sans-serif;line-height:1.8;color:#f3f3f6;background:#1b1b1d">
+    <div id="seo-static" data-seo-static="1" style="max-width:42rem;margin:1.5rem auto;padding:0 1rem;font-family:Tahoma,Vazirmatn,sans-serif;line-height:1.8;color:#f3f3f6;background:#1b1b1d;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%)">
       <h1 style="font-size:1.5rem;margin:0 0 1rem">${escapeHtml(page.h1 || page.title)}</h1>
       ${sections}
       ${paras}
@@ -1526,10 +1526,10 @@ function gameBodyHtml(g) {
       <p>آگهی تلگرام و حضوری مسیر جدا است — پیش‌فرض این صفحه جدول قانونی آنلاین است.</p>`
     : '';
   return `
-    <div id="seo-static" data-seo-static="1" style="max-width:48rem;margin:1.5rem auto;padding:0 1rem;font-family:Tahoma,Vazirmatn,sans-serif;line-height:1.8;color:#f3f3f6;background:#1b1b1d">
+    <div id="seo-static" data-seo-static="1" style="max-width:48rem;margin:1.5rem auto;padding:0 1rem;font-family:Tahoma,Vazirmatn,sans-serif;line-height:1.8;color:#f3f3f6;background:#1b1b1d;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%)">
       <h1 style="font-size:1.5rem;margin:0 0 1rem">قیمت اکانت قانونی ${escapeHtml(name)}</h1>
       ${gtaPath}
-      <p>اگر دنبال <strong>قیمت اکانت قانونی ${escapeHtml(name)}</strong> یا خرید اکانت قانونی این بازی هستید، در Coremega قیمت فروشگاه‌ها را مقایسه کنید. ما فروشگاه نیستیم؛ مقایسه‌گر قیمت هستیم.</p>
+      <p>اگر دنبال <strong>قیمت اکانت قانونی ${escapeHtml(name)}</strong> یا خرید اکانت قانونی این بازی هستید، در Coremega قیمت فروشگاه‌ها را مقایسه کنید. ما فروشگاه نیستیم؛ شبکه معرفی مشتری به فروشگاه‌ها و مراکز نصب بازی هستیم.</p>
       ${priceLine}
       ${priced.syncedAt ? `<p>آخرین به‌روزرسانی قیمت: ${escapeHtml(String(priced.syncedAt))}</p>` : ''}
       ${offersTableHtml(priced)}
@@ -1555,7 +1555,7 @@ function postBodyHtml(p) {
     ? 'نویسنده: تیم محتوای کورمگا — راهنمای خرید و مقایسه قیمت.'
     : `منبع: ${escapeHtml(p.siteNameFa || p.siteName || 'سایت معتبر')} — بازنشر در بلاگ Coremega.`;
   return `
-    <div id="seo-static" data-seo-static="1" style="max-width:42rem;margin:1.5rem auto;padding:0 1rem;font-family:Tahoma,Vazirmatn,sans-serif;line-height:1.8;color:#f3f3f6;background:#1b1b1d">
+    <div id="seo-static" data-seo-static="1" style="max-width:42rem;margin:1.5rem auto;padding:0 1rem;font-family:Tahoma,Vazirmatn,sans-serif;line-height:1.8;color:#f3f3f6;background:#1b1b1d;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%)">
       <h1 style="font-size:1.5rem;margin:0 0 1rem">${escapeHtml(title)}</h1>
       ${excerpt ? `<p>${escapeHtml(excerpt)}</p>` : ''}
       <p>${byline}</p>

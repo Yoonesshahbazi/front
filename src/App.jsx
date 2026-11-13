@@ -69,7 +69,7 @@ function PublicLayout() {
       <footer className="site-footer">
         <div className="footer-brand">
           <span>Coremega</span>
-          <span className="muted">مقایسه قیمت اکانت قانونی</span>
+          <span className="muted">شبکه معرفی مشتری به فروشگاه‌ها و مراکز نصب بازی</span>
         </div>
         <nav className="footer-nav" aria-label="فوتر">
           <Link to="/" className="footer-link footer-link-icon">

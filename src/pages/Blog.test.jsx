@@ -13,24 +13,11 @@ vi.mock('react-helmet-async', () => ({
   Helmet: ({ children }) => <>{children}</>,
 }));
 
-/** Default: reveal news immediately so existing assertions stay sync. */
-vi.mock('../utils/deferUntilIdle', () => ({
-  deferUntilIdle: vi.fn((fn) => {
-    fn();
-    return () => {};
-  }),
-}));
-
 import { api } from '../services/api';
-import { deferUntilIdle } from '../utils/deferUntilIdle';
 
 describe('Blog page', () => {
   beforeEach(() => {
     api.getBlogPosts.mockReset();
-    deferUntilIdle.mockImplementation((fn) => {
-      fn();
-      return () => {};
-    });
   });
 
   it('uses the same solid black canvas as game detail', () => {
@@ -71,12 +58,7 @@ describe('Blog page', () => {
     expect(screen.queryByText('در حال بارگذاری...')).toBeNull();
   });
 
-  it('holds the news hero until idle so the guide keeps LCP', async () => {
-    let releaseNews;
-    deferUntilIdle.mockImplementation((fn) => {
-      releaseNews = fn;
-      return () => {};
-    });
+  it('shows the news hero as soon as posts arrive', async () => {
     api.getBlogPosts.mockResolvedValue({
       results: [
         {
@@ -108,12 +90,6 @@ describe('Blog page', () => {
       </MemoryRouter>,
     );
 
-    await waitFor(() => expect(api.getBlogPosts).toHaveBeenCalled());
-    await waitFor(() => expect(typeof releaseNews).toBe('function'));
-    expect(container.querySelector('.blog-hero')).toBeNull();
-    expect(container.querySelector('[data-testid="blog-index-skeleton"]')).toBeTruthy();
-
-    releaseNews();
     await screen.findByRole('heading', { name: 'اخبار بازی' });
     expect(container.querySelector('.blog-hero')).toBeTruthy();
     expect(screen.getByText('خبر مهم')).toBeTruthy();

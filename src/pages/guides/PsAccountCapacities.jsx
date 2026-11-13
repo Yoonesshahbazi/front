@@ -104,7 +104,7 @@ export default function PsAccountCapacities() {
           </li>
         </ol>
         <p>
-          Coremega فروشگاه نیست؛ مقایسه‌گر قیمت است. دربارهٔ مدل شفافیت رفرال در{' '}
+          Coremega شبکه معرفی مشتری به فروشگاه‌ها و مراکز نصب بازی است. دربارهٔ مدل شفافیت رفرال در{' '}
           <Link to="/about" className="link-accent">
             درباره ما
           </Link>{' '}

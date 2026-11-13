@@ -149,8 +149,8 @@ export default function Home() {
   return (
     <div className="page home-page">
       <Seo
-        title="Coremega | مقایسه قیمت بازی"
-        description="مقایسه قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس بین فروشگاه‌های واقعی — قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید."
+        title="Coremega | شبکه معرفی مشتری به فروشگاه‌ها و مراکز نصب بازی"
+        description="Coremega شبکه معرفی مشتری به فروشگاه‌ها و مراکز نصب بازی است. قبل از خرید، قیمت و ظرفیت را یک‌جا ببینید."
         path="/"
       />
       <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />

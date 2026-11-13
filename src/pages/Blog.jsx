@@ -19,7 +19,6 @@ import { BlogCardsSkeleton } from '../components/PageSkeletons';
 import { BLOG_LCP_COVER, BLOG_TILE_SIZES } from '../utils/media';
 import { BLOG_LCP_GUIDE_POST } from '../constants/blogLcp';
 import { usePageBgBlack } from '../utils/pageBgBlack';
-import { deferUntilIdle } from '../utils/deferUntilIdle';
 
 /** Buying-guide belt: seeded SEO originals only. Writer/editorial originals → news. */
 function isBuyingGuidePost(post) {
@@ -96,8 +95,6 @@ export default function Blog() {
   const [newsVisible, setNewsVisible] = useState(NEWS_CHUNK);
   const [loading, setLoading] = useState(true);
   const [loadingMore, setLoadingMore] = useState(false);
-  // Keep the FC 27 guide as LCP: news hero is larger and would steal the metric.
-  const [revealNews, setRevealNews] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -124,14 +121,6 @@ export default function Blog() {
       alive = false;
     };
   }, []);
-
-  useEffect(() => {
-    if (loading) {
-      setRevealNews(false);
-      return undefined;
-    }
-    return deferUntilIdle(() => setRevealNews(true), 2800);
-  }, [loading]);
 
   const { news, guides } = useMemo(() => {
     const g = [];
@@ -230,7 +219,7 @@ export default function Blog() {
         </section>
       ) : null}
 
-      {loading || !revealNews ? (
+      {loading ? (
         <div
           className="blog-news-pending"
           data-testid="blog-index-skeleton"

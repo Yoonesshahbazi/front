@@ -11,7 +11,7 @@ export function organizationJsonLd() {
     url: SITE,
     logo: `${SITE}/icon-512.png`,
     description:
-      'مقایسه‌گر قیمت اکانت قانونی پلی‌استیشن و ایکس‌باکس بین فروشگاه‌های واقعی',
+      'شبکه معرفی مشتری به فروشگاه‌ها و مراکز نصب بازی',
     sameAs: [],
   };
 }
