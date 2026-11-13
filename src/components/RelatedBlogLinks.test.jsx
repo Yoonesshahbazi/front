@@ -55,6 +55,11 @@ describe('RelatedBlogLinks', () => {
       screen.getByRole('link', { name: 'پوستر GTA 6 روی دیوار فروشگاه' }),
     ).toHaveAttribute('href', '/blog/خبر-gta-6-پوستر-فروشگاه');
     expect(
+      screen.getByRole('link', {
+        name: '۱۲٫۵ میلیون گیمر برای GTA 6 مرخصی می‌خواهند',
+      }),
+    ).toHaveAttribute('href', '/blog/خبر-gta-6-نظرسنجی-مرخصی');
+    expect(
       screen.getByRole('link', { name: 'GTA 6 در کره جنوبی ممنوع نشد' }),
     ).toHaveAttribute('href', '/blog/خبر-gta-6-کره-جنوبی-ممنوع-نشد');
     expect(

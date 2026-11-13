@@ -100,6 +100,11 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
           {GTA6_IDS.has(game?.id) ? (
             <>
               <li>
+                <Link to="/blog/خبر-gta-6-نظرسنجی-مرخصی">
+                  ۱۲٫۵ میلیون گیمر برای GTA 6 مرخصی می‌خواهند
+                </Link>
+              </li>
+              <li>
                 <Link to="/blog/خبر-gta-6-کره-جنوبی-ممنوع-نشد">
                   GTA 6 در کره جنوبی ممنوع نشد
                 </Link>

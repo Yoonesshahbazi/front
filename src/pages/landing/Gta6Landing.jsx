@@ -101,6 +101,16 @@ const TRAILERS = [
 
 const HOT_NEWS = [
   {
+    title: '۱۲٫۵ میلیون گیمر برای GTA 6 مرخصی می‌خواهند',
+    body: '۸ درصد گیمرهای بزرگسال آمریکا در نظرسنجی PCMag گفته‌اند مرخصی می‌گیرند یا ساعت را جابه‌جا می‌کنند. این مرخصی ثبت‌شده نیست.',
+    to: '/blog/خبر-gta-6-نظرسنجی-مرخصی',
+    cta: 'خبر نظرسنجی مرخصی',
+    image: '/blog-media/gta6-pto-controller-cover.webp',
+    imageAlt: 'دستهٔ PS5 جلوی کاور GTA 6',
+    kicker: 'خبر داغ',
+    featured: true,
+  },
+  {
     title: 'GTA 6 در کره جنوبی ممنوع نشد؛ رده بزرگسال گرفت',
     body: '۱۶ اکتبر با ۸ به ۱ رده بزرگسال گرفته و ممنوع نشده. گیر کار برهنگی پس‌زمینه بوده، نه خشونت.',
     to: '/blog/خبر-gta-6-کره-جنوبی-ممنوع-نشد',
@@ -108,7 +118,6 @@ const HOT_NEWS = [
     image: '/blog-media/gta6-korea-taegeukgi-cover.webp',
     imageAlt: 'پرچم کره جنوبی در یک نشست خبری',
     kicker: 'خبر داغ',
-    featured: true,
   },
   {
     title: 'پوستر نقشه Leonida از ویترین فروشگاه لو رفت',

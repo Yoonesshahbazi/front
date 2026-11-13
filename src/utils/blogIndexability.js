@@ -26,6 +26,7 @@ export const GTA6_PRELOAD_TRAILER_SLUG = 'خبر-gta-6-تریلر-پیش-لود'
 export const GTA6_PRESALES_SLUG = 'خبر-gta-6-برآورد-پیش-فروش';
 export const GTA6_LEONIDA_MAP_SLUG = 'خبر-gta-6-پوستر-نقشه-leonida';
 export const GTA6_KOREA_RATING_SLUG = 'خبر-gta-6-کره-جنوبی-ممنوع-نشد';
+export const GTA6_PTO_SURVEY_SLUG = 'خبر-gta-6-نظرسنجی-مرخصی';
 export const FC27_EARLY_ACCESS_SLUG = 'خبر-fc-27-ارلی-اکسس-امتیاز';
 export const FC27_LITE_SLUG = 'خبر-fc-27-lite-رایگان';
 export const FC27_REVIEWS_SLUG = 'خبر-fc-27-امتیاز-متاکریتیک-نقد';
@@ -70,6 +71,7 @@ export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
   GTA6_PRESALES_SLUG,
   GTA6_LEONIDA_MAP_SLUG,
   GTA6_KOREA_RATING_SLUG,
+  GTA6_PTO_SURVEY_SLUG,
   FC27_EARLY_ACCESS_SLUG,
   FC27_LITE_SLUG,
   FC27_REVIEWS_SLUG,
@@ -132,6 +134,7 @@ export const SEO_BLOG_SLUGS = new Set([
   GTA6_PRESALES_SLUG,
   GTA6_LEONIDA_MAP_SLUG,
   GTA6_KOREA_RATING_SLUG,
+  GTA6_PTO_SURVEY_SLUG,
   FC27_EARLY_ACCESS_SLUG,
   FC27_LITE_SLUG,
   FC27_REVIEWS_SLUG,
