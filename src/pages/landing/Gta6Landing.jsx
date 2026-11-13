@@ -101,6 +101,34 @@ const TRAILERS = [
 
 const HOT_NEWS = [
   {
+    title: 'GTA 6 در کره جنوبی ممنوع نشد؛ رده بزرگسال گرفت',
+    body: '۱۶ اکتبر با ۸ به ۱ رده بزرگسال گرفته و ممنوع نشده. گیر کار برهنگی پس‌زمینه بوده، نه خشونت.',
+    to: '/blog/خبر-gta-6-کره-جنوبی-ممنوع-نشد',
+    cta: 'خبر رده کره جنوبی',
+    image: '/blog-media/gta6-korea-taegeukgi-cover.webp',
+    imageAlt: 'پرچم کره جنوبی در یک نشست خبری',
+    kicker: 'خبر داغ',
+    featured: true,
+  },
+  {
+    title: 'پوستر نقشه Leonida از ویترین فروشگاه لو رفت',
+    body: 'پوستر چاپی کلکسیون از ویترین Selfridges بیرون آمده. اسم‌ها منطقهٔ تأییدشدهٔ Rockstar نیستند.',
+    to: '/blog/خبر-gta-6-پوستر-نقشه-leonida',
+    cta: 'خبر پوستر نقشه',
+    image: '/blog-media/gta6-leonida-map-leak-cover.webp',
+    imageAlt: 'پوستر مصور Leonida با The Sunshine State و Vice City',
+    kicker: 'خبر داغ',
+  },
+  {
+    title: 'برآورد یک میلیارد پیش‌فروش GTA 6 تأیید نشد',
+    body: 'Zelnick عدد نداده. یک میلیارد دلار برآورد Sensor Tower است، نه حرف Rockstar.',
+    to: '/blog/خبر-gta-6-برآورد-پیش-فروش',
+    cta: 'خبر برآورد پیش‌فروش',
+    image: '/blog-media/gta6-sensor-tower-estimate-cover.webp',
+    imageAlt: 'گرافیک مقایسهٔ پیش‌فروش GTA 6 با فروش روز اول GTA 5',
+    kicker: 'خبر داغ',
+  },
+  {
     title: 'جزئیات تازه GTA 6؛ بنزین، قطار و پلیس دقیق‌تر',
     body: 'نمایش ۹۰ دقیقه‌ای Edge از بنزین خودرو، قطار و اتوبوس، سرنخ‌های پلیس و رابطهٔ چهارمرحله‌ای Jason و Lucia پرده برداشت. تریلر لانچ ۱۵ اکتبر داخل همین خبر است.',
     to: '/blog/خبر-gta-6-جزئیات-edge-بنزین-پلیس',
@@ -108,7 +136,6 @@ const HOT_NEWS = [
     image: '/blog-media/gta6-edge-robbery.webp',
     imageAlt: 'Jason کنار خودروی فرار و Lucia بیرون فروشگاه در GTA 6',
     kicker: 'خبر داغ',
-    featured: true,
   },
   {
     title: 'راکستار از Jason و Lucia گفت؛ رؤیای آمریکایی‌شون کوچیکه',

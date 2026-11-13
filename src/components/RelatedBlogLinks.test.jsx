@@ -55,6 +55,15 @@ describe('RelatedBlogLinks', () => {
       screen.getByRole('link', { name: 'پوستر GTA 6 روی دیوار فروشگاه' }),
     ).toHaveAttribute('href', '/blog/خبر-gta-6-پوستر-فروشگاه');
     expect(
+      screen.getByRole('link', { name: 'GTA 6 در کره جنوبی ممنوع نشد' }),
+    ).toHaveAttribute('href', '/blog/خبر-gta-6-کره-جنوبی-ممنوع-نشد');
+    expect(
+      screen.getByRole('link', { name: 'پوستر نقشه Leonida از ویترین لو رفت' }),
+    ).toHaveAttribute('href', '/blog/خبر-gta-6-پوستر-نقشه-leonida');
+    expect(
+      screen.getByRole('link', { name: 'برآورد یک میلیارد پیش‌فروش تأیید نشد' }),
+    ).toHaveAttribute('href', '/blog/خبر-gta-6-برآورد-پیش-فروش');
+    expect(
       screen.getByRole('link', {
         name: 'تریلر پیش‌لود GTA 6؛ فوتیج تازه ۳۰ ثانیه‌ای',
       }),

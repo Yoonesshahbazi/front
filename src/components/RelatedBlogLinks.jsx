@@ -100,6 +100,21 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
           {GTA6_IDS.has(game?.id) ? (
             <>
               <li>
+                <Link to="/blog/خبر-gta-6-کره-جنوبی-ممنوع-نشد">
+                  GTA 6 در کره جنوبی ممنوع نشد
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/خبر-gta-6-پوستر-نقشه-leonida">
+                  پوستر نقشه Leonida از ویترین لو رفت
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/خبر-gta-6-برآورد-پیش-فروش">
+                  برآورد یک میلیارد پیش‌فروش تأیید نشد
+                </Link>
+              </li>
+              <li>
                 <Link to="/blog/خبر-gta-6-تریلر-پیش-لود">
                   تریلر پیش‌لود GTA 6؛ فوتیج تازه ۳۰ ثانیه‌ای
                 </Link>

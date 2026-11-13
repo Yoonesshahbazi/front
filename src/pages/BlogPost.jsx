@@ -28,6 +28,37 @@ import { deferYoutubeEmbeds, omitLeadingCoverDuplicate } from '../utils/blogBody
 import { BlogPostSkeleton } from '../components/PageSkeletons';
 import { usePageBgBlack } from '../utils/pageBgBlack';
 
+function MetaIcon({ name }) {
+  const common = {
+    className: 'blog-meta-icon',
+    viewBox: '0 0 24 24',
+    'aria-hidden': 'true',
+    focusable: 'false',
+  };
+  if (name === 'date') {
+    return (
+      <svg {...common}>
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <path d="M3.5 10h17M8 3.5v3M16 3.5v3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (name === 'time') {
+    return (
+      <svg {...common}>
+        <circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+  return (
+    <svg {...common}>
+      <circle cx="12" cy="8" r="3.1" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M5.5 19.2c.8-3.2 3-4.7 6.5-4.7s5.7 1.5 6.5 4.7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function readingMinutes(htmlOrText) {
   const text = String(htmlOrText || '')
     .replace(/<[^>]+>/g, ' ')
@@ -206,32 +237,37 @@ export default function BlogPost() {
         <h1>{post.titleFa || post.title}</h1>
         <div className="blog-detail-meta">
           {post.publishedAt ? (
-            <time dateTime={post.publishedAt}>{formatSyncDate(post.publishedAt)}</time>
+            <span className="blog-meta-item">
+              <MetaIcon name="date" />
+              <time dateTime={post.publishedAt}>{formatSyncDate(post.publishedAt)}</time>
+            </span>
           ) : null}
           {post.updatedAt &&
           post.publishedAt &&
           post.updatedAt.slice(0, 10) !== post.publishedAt.slice(0, 10) ? (
-            <span>
+            <span className="blog-meta-item">
               به‌روزرسانی:{' '}
               <time dateTime={post.updatedAt}>{formatSyncDate(post.updatedAt)}</time>
             </span>
           ) : null}
-          <span>{mins} دقیقه مطالعه</span>
+          <span className="blog-meta-item">
+            <MetaIcon name="time" />
+            <span>{mins} دقیقه مطالعه</span>
+          </span>
+          {original ? (
+            <span className="blog-meta-item">
+              <MetaIcon name="author" />
+              <Link to="/about" className="link-accent">
+                تیم محتوای کورمگا
+              </Link>
+            </span>
+          ) : null}
           {original ? (
             <span className="blog-editorial-badge">
               {SEO_NEWS_ORIGINAL_SLUGS.has(post.slug) ? 'خبر Coremega' : 'راهنمای Coremega'}
             </span>
           ) : null}
         </div>
-        {original ? (
-          <p className="blog-byline">
-            نویسنده:{' '}
-            <Link to="/about" className="link-accent">
-              تیم محتوای کورمگا
-            </Link>
-            {' · '}روش مقایسه قیمت و شفافیت رفرال در درباره ما
-          </p>
-        ) : null}
       </header>
 
       {post.slug === GTA6_CAMPAIGN_SLUG ? <Gta6Countdown /> : null}

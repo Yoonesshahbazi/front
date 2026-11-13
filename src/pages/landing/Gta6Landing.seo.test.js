@@ -120,6 +120,15 @@ describe('GTA 6 landing SEO crawl targets', () => {
       'https://coremega.ir/blog/خبر-gta-6-تریلر-پیش-لود',
     );
     expect(sitemap).toContain(
+      'https://coremega.ir/blog/خبر-gta-6-کره-جنوبی-ممنوع-نشد',
+    );
+    expect(sitemap).toContain(
+      'https://coremega.ir/blog/خبر-gta-6-پوستر-نقشه-leonida',
+    );
+    expect(sitemap).toContain(
+      'https://coremega.ir/blog/خبر-gta-6-برآورد-پیش-فروش',
+    );
+    expect(sitemap).toContain(
       'https://coremega.ir/blog/خبر-gta-6-پیش-لود-شروع-شد',
     );
     expect(sitemap).toContain(
@@ -136,6 +145,9 @@ describe('GTA 6 landing SEO crawl targets', () => {
       'utf8',
     );
     for (const slug of [
+      'خبر-gta-6-کره-جنوبی-ممنوع-نشد',
+      'خبر-gta-6-پوستر-نقشه-leonida',
+      'خبر-gta-6-برآورد-پیش-فروش',
       'خبر-gta-6-تریلر-پیش-لود',
       'خبر-gta-6-پیش-لود-شروع-شد',
       'خبر-gta-6-جعبه-کد-دانلود',
@@ -147,6 +159,9 @@ describe('GTA 6 landing SEO crawl targets', () => {
       expect(landing).toContain(`/blog/${slug}`);
     }
     for (const slug of [
+      'خبر-gta-6-کره-جنوبی-ممنوع-نشد',
+      'خبر-gta-6-پوستر-نقشه-leonida',
+      'خبر-gta-6-برآورد-پیش-فروش',
       'خبر-gta-6-تریلر-پیش-لود',
       'خبر-gta-6-پیش-لود-شروع-شد',
       'خبر-gta-6-جعبه-کد-دانلود',

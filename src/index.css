@@ -3112,10 +3112,25 @@ button.store-chip:hover {
 .blog-detail-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.65rem 1rem;
   margin-top: 0.65rem;
   font-size: 0.82rem;
   color: var(--muted);
+}
+
+.blog-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+
+.blog-meta-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: 0 0 auto;
+  color: var(--accent, #f5a524);
 }
 
 .blog-detail-cover {
@@ -3123,8 +3138,7 @@ button.store-chip:hover {
   margin: 0 0 1.35rem;
   border-radius: var(--radius-sm);
   overflow: hidden;
-  aspect-ratio: 16 / 9;
-  background: #222;
+  background: #111;
 }
 
 .blog-voice {
@@ -3185,12 +3199,15 @@ button.store-chip:hover {
 .blog-detail-cover .blog-cover-img,
 .blog-detail-cover img,
 .blog-detail-cover .media-image {
-  position: absolute;
-  inset: 0;
+  position: static;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
   display: block;
+}
+
+.blog-detail-cover.skel-shimmer {
+  aspect-ratio: 16 / 9;
 }
 
 .icon-btn.skel-shimmer,

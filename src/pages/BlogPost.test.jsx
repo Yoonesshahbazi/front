@@ -212,6 +212,12 @@ describe('BlogPost GTA 6 countdown', () => {
         name: 'سایبرلیک GTA 6 رو لیک کرد؛ راکستار دنبال اسمشه',
       });
       expect(screen.getByText('خبر Coremega')).toBeInTheDocument();
+      expect(screen.queryByText(/شفافیت رفرال/)).toBeNull();
+      expect(screen.getByRole('link', { name: 'تیم محتوای کورمگا' })).toHaveAttribute(
+        'href',
+        '/about',
+      );
+      expect(container.querySelectorAll('.blog-meta-icon').length).toBeGreaterThanOrEqual(3);
       expect(container.querySelector('.blog-story-punch')).toBeTruthy();
       const ld = [...container.querySelectorAll('script[type="application/ld+json"]')].map(
         (el) => JSON.parse(el.textContent || '{}'),
