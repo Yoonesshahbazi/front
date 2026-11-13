@@ -2919,6 +2919,18 @@ button.store-chip:hover {
   color: var(--accent);
 }
 
+.enamad-seal {
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem 1.75rem;
+  background: var(--bg);
+}
+
+.enamad-seal img {
+  height: 120px;
+  width: auto;
+}
+
 /* Blog */
 
 .blog-load-more {

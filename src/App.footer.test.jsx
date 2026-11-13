@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import App from './App';
@@ -39,5 +41,16 @@ describe('site footer', () => {
         name: /همکاری|تماس|قوانین/,
       }),
     ).toBeNull();
+  });
+
+  it('keeps the official enamad snippet in the page HTML without noreferrer', () => {
+    const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
+    const seal = html.slice(html.indexOf('class="enamad-seal"'), html.indexOf('</body>'));
+    expect(seal).toContain(
+      "href=\"https://trustseal.enamad.ir/?id=7606257&Code=eagcyMrOG0SmlJ5Lguah0ro19V1BIWMZ\"",
+    );
+    expect(seal).toContain('referrerpolicy="origin"');
+    expect(seal).toContain('code="eagcyMrOG0SmlJ5Lguah0ro19V1BIWMZ"');
+    expect(seal).not.toMatch(/rel=["'][^"']*noreferrer/);
   });
 });
