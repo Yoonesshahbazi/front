@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi, afterEach } from 'vitest';
 import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -48,8 +48,10 @@ vi.mock('../services/api', () => ({
   },
 }));
 
+const auth = vi.hoisted(() => ({ isAuthenticated: true, flash: vi.fn() }));
+
 vi.mock('../context/UserAuthContext', () => ({
-  useUserAuth: () => ({ isAuthenticated: true }),
+  useUserAuth: () => auth,
 }));
 
 vi.mock('react-helmet-async', () => ({
@@ -89,6 +91,10 @@ function renderGame(ui) {
 }
 
 describe('GameDetail layout', () => {
+  afterEach(() => {
+    auth.isAuthenticated = true;
+  });
+
   it('paints a guessed cover while the game API is loading (LCP)', async () => {
     let resolveGame;
     api.getGame.mockImplementationOnce(
@@ -188,6 +194,19 @@ describe('GameDetail layout', () => {
     expect(
       sticky.querySelector('.detail-sticky-cta__btn--orbit'),
     ).toBeNull();
+  });
+
+  it('blurs the sticky-bar discount code until login', async () => {
+    auth.isAuthenticated = false;
+    const { container } = renderDetail();
+    await screen.findByRole('tablist');
+
+    const sticky = container.querySelector('.detail-sticky-cta');
+    const code = sticky.querySelector('[data-testid="affiliate-code-value"]');
+    expect(code).toHaveClass('affiliate-code-chip__code--locked');
+    expect(code.querySelector('.affiliate-code-chip__veil')).toBeTruthy();
+    expect(code.textContent).not.toContain('COREMEGA');
+    expect(sticky.textContent).toContain('کد تخفیف 5٪');
   });
 
   it('hides star and discount chip when the store has no on-site code', async () => {
@@ -618,6 +637,15 @@ describe('GameDetail layout', () => {
     expect(online).toHaveAttribute('aria-checked', 'true');
     expect(online).toHaveClass('active');
     expect(online.querySelector('.capacity-rail-chip__radio')).toBeTruthy();
+    expect(online.querySelector('.capacity-rail-chip__mark')?.getAttribute('src')).toContain(
+      '/patterns/capacity-3.png',
+    );
+    expect(offline.querySelector('.capacity-rail-chip__mark')?.getAttribute('src')).toContain(
+      '/patterns/capacity-1-off.png',
+    );
+    expect(both.querySelector('.capacity-rail-chip__mark')?.getAttribute('src')).toContain(
+      '/patterns/capacity-2.png',
+    );
 
     await user.click(both);
     await waitFor(() => {

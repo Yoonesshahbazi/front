@@ -3,8 +3,10 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import StorePriceList from './StorePriceList';
 
+const auth = vi.hoisted(() => ({ isAuthenticated: true, flash: vi.fn() }));
+
 vi.mock('../context/UserAuthContext', () => ({
-  useUserAuth: () => ({ isAuthenticated: true, flash: vi.fn() }),
+  useUserAuth: () => auth,
 }));
 
 const offers = [
@@ -70,8 +72,8 @@ describe('StorePriceList', () => {
     expect(box).not.toHaveClass('affiliate-code-chip--static');
     expect(box.className).toContain('affiliate-code-chip--box');
     expect(box).toHaveTextContent('کد تخفیف 5٪');
-    expect(box.querySelector('.affiliate-code-chip__code')).toBeNull();
-    expect(screen.queryByText('COREMEGA')).toBeNull();
+    expect(box.querySelector('.affiliate-code-chip__code')).toHaveTextContent('COREMEGA');
+    expect(screen.getByText('COREMEGA')).toBeInTheDocument();
     expect(container.querySelector('.affiliate-tag')).toBeNull();
     expect(screen.getByRole('button', { name: 'کپی' })).toBeInTheDocument();
   });

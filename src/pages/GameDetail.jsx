@@ -46,6 +46,18 @@ import {
   shouldNoindexGamePage,
 } from '../utils/pageSeo';
 
+const CAPACITY_MARKS = {
+  1: ['/patterns/capacity-1.png?v=1', '/patterns/capacity-1-off.png?v=1'],
+  2: ['/patterns/capacity-2.png?v=1', '/patterns/capacity-2-off.png?v=1'],
+  3: ['/patterns/capacity-3.png?v=1', '/patterns/capacity-3-off.png?v=1'],
+};
+
+function capacityMarkSrc(cap) {
+  const pair = CAPACITY_MARKS[Number(cap?.id)];
+  if (!pair) return '';
+  return cap.available ? pair[0] : pair[1];
+}
+
 export default function GameDetail() {
   const { id } = useParams();
   const guessedCover = guessGameCoverPath(id);
@@ -456,6 +468,15 @@ export default function GameDetail() {
                               : 'ناموجود'}
                           </span>
                         </span>
+                        {capacityMarkSrc(cap) ? (
+                          <img
+                            className="capacity-rail-chip__mark"
+                            src={capacityMarkSrc(cap)}
+                            alt=""
+                            aria-hidden="true"
+                            draggable={false}
+                          />
+                        ) : null}
                       </button>
                     );
                   })}

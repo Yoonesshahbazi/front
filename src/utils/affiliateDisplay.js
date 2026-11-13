@@ -1,10 +1,18 @@
 /** Public store affiliate fields from API — all dynamic, no hardcoding. */
 
+/** Shown in place of the real code until the user is logged in. */
+export const DISCOUNT_CODE_MASK = '••••••••';
+
+export function maskDiscountCode() {
+  return DISCOUNT_CODE_MASK;
+}
+
 export function affiliateCodeVisible(store) {
   if (!store) return false;
   if (!store.showCodeOnSite && !store.show_code_on_site) return false;
   const code = String(store.referralCode || store.referral_code || '').trim();
-  return Boolean(code);
+  if (code) return true;
+  return Boolean(store.hasDiscountCode || store.has_discount_code);
 }
 
 function formatDiscountPercent(raw) {

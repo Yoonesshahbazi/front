@@ -1234,8 +1234,8 @@ li .link-accent:hover,
 .game-card-discount-star {
   position: relative;
   align-self: flex-start;
-  width: 60px;
-  height: 60px;
+  width: 68px;
+  height: 68px;
   display: grid;
   place-items: center;
   pointer-events: none;
@@ -1250,15 +1250,30 @@ li .link-accent:hover,
   object-fit: contain;
 }
 
-.game-card-discount-star__pct {
+.game-card-discount-star__copy {
   position: relative;
   z-index: 1;
-  top: -2px;
-  font-size: calc(0.85rem + 2px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  color: #fff;
+  text-align: center;
+  line-height: 1;
+}
+
+.game-card-discount-star__pct {
+  font-size: 0.98rem;
   font-weight: 700;
   line-height: 1;
-  color: #fff;
   letter-spacing: -0.03em;
+}
+
+.game-card-discount-star__word {
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .best-price-block {
@@ -1748,14 +1763,14 @@ button.store-chip:hover {
   display: block;
 }
 
-/* Discount star — exact user PNG (Group_626477), top-left of hero frame */
+/* Discount badge — green circle, percent over «تخفیف», top-left of hero frame */
 .game-cover-discount-star {
   position: absolute;
   top: 12px;
   left: 12px;
   z-index: 4;
-  width: 52px;
-  height: 52px;
+  width: 64px;
+  height: 64px;
   display: grid;
   place-items: center;
   pointer-events: none;
@@ -1769,15 +1784,30 @@ button.store-chip:hover {
   object-fit: contain;
 }
 
-.game-cover-discount-star__pct {
+.game-cover-discount-star__copy {
   position: relative;
   z-index: 1;
-  top: -2px;
-  font-size: calc(0.78rem + 2px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  color: #fff;
+  text-align: center;
+  line-height: 1;
+}
+
+.game-cover-discount-star__pct {
+  font-size: 0.92rem;
   font-weight: 700;
   line-height: 1;
-  color: #fff;
   letter-spacing: -0.03em;
+}
+
+.game-cover-discount-star__word {
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .game-hero-copy {
@@ -2079,6 +2109,25 @@ button.store-chip:hover {
   color: var(--text, #f3f3f6);
 }
 
+.affiliate-code-chip__code--locked {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.4rem;
+  overflow: hidden;
+  border-radius: 6px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.affiliate-code-chip__veil {
+  filter: blur(5px);
+  letter-spacing: 0.18em;
+  color: #f3f3f6;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
 .affiliate-code-chip__copy {
   border: 0;
   border-radius: 8px;
@@ -2214,6 +2263,11 @@ button.store-chip:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
+}
+
+.detail-sticky-cta .affiliate-code-chip--box {
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 @property --aff-box-angle {
@@ -5878,9 +5932,9 @@ button.store-chip:hover {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.28rem;
+  gap: 4px;
   text-align: center;
-  padding: 0.75rem 0.5rem;
+  padding: 8px;
   border-radius: 14px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   background: rgba(255, 255, 255, 0.03);
@@ -5896,7 +5950,6 @@ button.store-chip:hover {
   height: 1.05rem;
   border-radius: 50%;
   border: 2px solid rgba(255, 255, 255, 0.42);
-  box-sizing: border-box;
   flex: 0 0 auto;
   position: relative;
 }
@@ -5911,6 +5964,16 @@ button.store-chip:hover {
   inset: 2px;
   border-radius: 50%;
   background: var(--accent);
+}
+
+.capacity-rail-chip__mark {
+  display: block;
+  order: -1;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex: 0 0 auto;
+  pointer-events: none;
 }
 
 .capacity-rail-chip__copy {
@@ -5952,9 +6015,13 @@ button.store-chip:hover {
 }
 
 .capacity-rail-chip.disabled {
-  opacity: 0.4;
   cursor: not-allowed;
   border-style: dashed;
+}
+
+.capacity-rail-chip.disabled .capacity-rail-chip__copy,
+.capacity-rail-chip.disabled .capacity-rail-chip__radio {
+  opacity: 0.62;
 }
 
 @media (max-width: 899px) {
@@ -5971,9 +6038,27 @@ button.store-chip:hover {
     justify-content: flex-start;
     text-align: start;
     width: 100%;
-    gap: 0.75rem;
-    padding: 0.85rem 0.95rem;
+    gap: 8px;
+    padding: 8px;
     overflow: visible;
+  }
+
+  .capacity-rail-chip__radio {
+    display: block;
+    order: 0;
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .capacity-rail-chip__copy {
+    order: 1;
+  }
+
+  .capacity-rail-chip__mark {
+    order: 2;
+    margin-inline-start: auto;
+    width: calc(0.88rem * 1.35 + 0.2rem + 0.74rem * 1.25);
+    height: calc(0.88rem * 1.35 + 0.2rem + 0.74rem * 1.25);
   }
 
   .capacity-rail-chip.capacity-card--skeleton {
@@ -5991,10 +6076,6 @@ button.store-chip:hover {
     white-space: normal;
     overflow: visible;
     text-overflow: unset;
-  }
-
-  .capacity-rail-chip__radio {
-    display: block;
   }
 }
 

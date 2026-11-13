@@ -69,6 +69,10 @@ export const api = {
     return get('/stores/', params);
   },
 
+  getStoreDiscountCode(storeId) {
+    return get(`/stores/${encodeURIComponent(storeId)}/discount-code/`);
+  },
+
   getStore(id, { visitorKey } = {}) {
     const params = {};
     if (visitorKey) params.visitor_key = visitorKey;

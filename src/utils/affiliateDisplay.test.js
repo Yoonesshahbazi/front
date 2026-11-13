@@ -7,6 +7,7 @@ import {
   affiliateCodeVisible,
   affiliateDiscountStarText,
   affiliateOfferBadge,
+  maskDiscountCode,
   offersHaveAffiliateMix,
   shortCapacityLabel,
 } from './affiliateDisplay';
@@ -15,6 +16,18 @@ describe('affiliateDisplay', () => {
   it('hides when show flag off or code empty', () => {
     expect(affiliateCodeVisible({ showCodeOnSite: false, referralCode: 'X' })).toBe(false);
     expect(affiliateCodeVisible({ showCodeOnSite: true, referralCode: '' })).toBe(false);
+  });
+
+  it('treats a locked public payload as a discount code without the secret', () => {
+    expect(
+      affiliateCodeVisible({
+        showCodeOnSite: true,
+        referralCode: '',
+        hasDiscountCode: true,
+      }),
+    ).toBe(true);
+    expect(maskDiscountCode()).toBe('••••••••');
+    expect(maskDiscountCode()).not.toContain('COREMEGA');
   });
 
   it('uses dynamic code and discount from API shape', () => {

@@ -99,8 +99,12 @@ describe('GameCard', () => {
     );
     const star = screen.getByTestId('game-card-discount-star');
     expect(star).toHaveTextContent('5٪');
+    expect(star).toHaveTextContent('تخفیف');
+    expect(star.querySelector('.game-card-discount-star__pct')?.textContent).toBe(
+      '5٪',
+    );
     expect(star.querySelector('img')?.getAttribute('src')).toContain(
-      '/patterns/discount-star.png',
+      '/patterns/discount-badge.png',
     );
   });
 

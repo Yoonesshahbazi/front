@@ -69,8 +69,12 @@ describe('GameHero', () => {
     );
     const star = screen.getByTestId('game-cover-discount-star');
     expect(star).toHaveTextContent('5٪');
+    expect(star).toHaveTextContent('تخفیف');
+    expect(star.querySelector('.game-cover-discount-star__pct')?.textContent).toBe(
+      '5٪',
+    );
     expect(star.querySelector('img')?.getAttribute('src')).toContain(
-      '/patterns/discount-star.png',
+      '/patterns/discount-badge.png',
     );
     expect(container.querySelector('.game-hero')).toContainElement(star);
     expect(container.querySelector('.game-hero-backdrop')).not.toContainElement(

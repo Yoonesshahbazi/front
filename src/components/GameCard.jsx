@@ -94,13 +94,16 @@ export default function GameCard({
                 data-testid="game-card-discount-star"
               >
                 <img
-                  src="/patterns/discount-star.png?v=group626477-2"
+                  src="/patterns/discount-badge.png?v=group626483"
                   alt=""
                   aria-hidden="true"
                   draggable={false}
                 />
-                <span className="game-card-discount-star__pct">
-                  {discountText}٪
+                <span className="game-card-discount-star__copy">
+                  <span className="game-card-discount-star__pct">
+                    {discountText}٪
+                  </span>
+                  <span className="game-card-discount-star__word">تخفیف</span>
                 </span>
               </div>
             ) : null}
