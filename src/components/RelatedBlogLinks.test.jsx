@@ -56,6 +56,11 @@ describe('RelatedBlogLinks', () => {
     ).toHaveAttribute('href', '/blog/خبر-gta-6-پوستر-فروشگاه');
     expect(
       screen.getByRole('link', {
+        name: 'هکر لیک ۲۰۲۲ GTA 6 در دادگاه لندن اقرار کرد',
+      }),
+    ).toHaveAttribute('href', '/blog/خبر-gta-6-اقرار-هکر-لیک-لندن');
+    expect(
+      screen.getByRole('link', {
         name: '۱۲٫۵ میلیون گیمر برای GTA 6 مرخصی می‌خواهند',
       }),
     ).toHaveAttribute('href', '/blog/خبر-gta-6-نظرسنجی-مرخصی');

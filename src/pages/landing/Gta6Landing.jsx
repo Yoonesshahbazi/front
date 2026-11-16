@@ -101,6 +101,16 @@ const TRAILERS = [
 
 const HOT_NEWS = [
   {
+    title: 'هکر لیک ۲۰۲۲ GTA 6 در دادگاه لندن اقرار کرد',
+    body: 'Arion Kurtaj دوشنبه ۲۵ آبان به همهٔ اتهام‌ها اقرار کرد. حکم یکشنبه ۲ آذر است و لانچ ۲۸ آبان سر جایش می‌ماند.',
+    to: '/blog/خبر-gta-6-اقرار-هکر-لیک-لندن',
+    cta: 'خبر اقرار در لندن',
+    image: '/blog-media/gta6-london-court-cover.webp',
+    imageAlt: 'نمای ساختمان Old Bailey، دادگاه جنایی مرکزی لندن',
+    kicker: 'خبر داغ',
+    featured: true,
+  },
+  {
     title: '۱۲٫۵ میلیون گیمر برای GTA 6 مرخصی می‌خواهند',
     body: '۸ درصد گیمرهای بزرگسال آمریکا در نظرسنجی PCMag گفته‌اند مرخصی می‌گیرند یا ساعت را جابه‌جا می‌کنند. این مرخصی ثبت‌شده نیست.',
     to: '/blog/خبر-gta-6-نظرسنجی-مرخصی',
@@ -108,7 +118,6 @@ const HOT_NEWS = [
     image: '/blog-media/gta6-pto-controller-cover.webp',
     imageAlt: 'دستهٔ PS5 جلوی کاور GTA 6',
     kicker: 'خبر داغ',
-    featured: true,
   },
   {
     title: 'GTA 6 در کره جنوبی ممنوع نشد؛ رده بزرگسال گرفت',
