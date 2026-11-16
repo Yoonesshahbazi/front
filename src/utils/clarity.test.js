@@ -6,7 +6,7 @@ import {
   isClarityHost,
   isLabAuditBrowser,
   prepareStylesForClarity,
-  queueClarityCookieless,
+  queueClarityConsent,
   shouldInitClarity,
   initClarity,
 } from './clarity';
@@ -82,21 +82,21 @@ describe('clarity helpers', () => {
     ).toBe(true);
   });
 
-  it('queues consentv2 denied for cookieless Clarity', () => {
+  it('queues consentv2 with analytics granted for SPA session continuity', () => {
     const calls = [];
     const clarity = (...args) => calls.push(args);
-    expect(queueClarityCookieless(clarity)).toBe(true);
+    expect(queueClarityConsent(clarity)).toBe(true);
     expect(calls).toEqual([
       [
         'consentv2',
         {
           ad_Storage: 'denied',
-          analytics_Storage: 'denied',
+          analytics_Storage: 'granted',
         },
       ],
-      ['consent', false],
+      ['consent', true],
     ]);
-    expect(queueClarityCookieless(null)).toBe(false);
+    expect(queueClarityConsent(null)).toBe(false);
   });
 
   it('rewrites stylesheet links to absolute href + media=all for replay', () => {
@@ -163,6 +163,10 @@ describe('clarity helpers', () => {
     expect(win.__cmClarityReady).toBe(true);
     expect(typeof win.clarity).toBe('function');
     expect(inserted.some((s) => String(s.src).includes('clarity.ms/tag/z2xgf5x96w'))).toBe(true);
-    expect(win.clarity.q?.some((args) => args[0] === 'consentv2')).toBe(true);
+    const consentCall = win.clarity.q?.find((args) => args[0] === 'consentv2');
+    expect(consentCall?.[1]).toEqual({
+      ad_Storage: 'denied',
+      analytics_Storage: 'granted',
+    });
   });
 });
