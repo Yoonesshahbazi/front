@@ -56,6 +56,11 @@ describe('RelatedBlogLinks', () => {
     ).toHaveAttribute('href', '/blog/خبر-gta-6-پوستر-فروشگاه');
     expect(
       screen.getByRole('link', {
+        name: 'GTA 6 با امتیاز ۹۹ صدر جدول متاکریتیک شد',
+      }),
+    ).toHaveAttribute('href', '/blog/خبر-gta-6-امتیاز-99-متاکریتیک');
+    expect(
+      screen.getByRole('link', {
         name: 'هکر لیک ۲۰۲۲ GTA 6 در دادگاه لندن اقرار کرد',
       }),
     ).toHaveAttribute('href', '/blog/خبر-gta-6-اقرار-هکر-لیک-لندن');

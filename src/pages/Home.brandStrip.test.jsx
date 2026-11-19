@@ -52,42 +52,28 @@ describe('Home brand strip', () => {
     vi.clearAllMocks();
   });
 
-  it('shows the launch line, GTA countdown, pre-sale CTA, and sync meta', async () => {
+  it('shows the price CTA and sync meta without a launch countdown', async () => {
     render(
       <MemoryRouter>
         <Home />
       </MemoryRouter>,
     );
 
-    const title = screen.getByRole('heading', {
-      level: 1,
-      name: 'دیگه چیزی نمونده ها',
-    });
-    expect(title).toBeInTheDocument();
-    const countdown = screen.getByRole('region', {
-      name: 'Grand Theft Auto VI launch countdown',
-    });
+    expect(screen.queryByRole('heading', { name: 'دیگه چیزی نمونده ها' })).toBeNull();
     expect(
-      title.compareDocumentPosition(countdown) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
+      screen.queryByRole('region', { name: 'Grand Theft Auto VI launch countdown' }),
+    ).toBeNull();
+    expect(document.querySelector('.home-fold-countdown')).toBeNull();
     const strip = document.querySelector('.brand-strip');
-    expect(strip.contains(countdown)).toBe(true);
-    const frame = document.querySelector('.home-fold-countdown');
-    expect(frame?.contains(countdown)).toBe(true);
-    expect(within(countdown).queryByText('DAYS')).toBeNull();
-    expect(within(countdown).queryByText('HOURS')).toBeNull();
-    expect(within(countdown).queryByText('MINUTES')).toBeNull();
-    expect(within(countdown).queryByText('SECONDS')).toBeNull();
-    expect(within(countdown).queryByText(/NOVEMBER/)).toBeNull();
     expect(document.querySelector('.home-fold .brand-strip-logo')).toHaveAttribute(
       'alt',
       'Coremega',
     );
     expect(document.querySelector('.banner-carousel')).toBeNull();
-    const presale = screen.getByRole('link', { name: 'پیش‌فروش' });
-    expect(presale).toHaveAttribute('href', '/game/ps-gta6');
-    expect(presale).toHaveClass('home-fold-btn--fill', 'home-fold-btn--white');
-    const mark = presale.querySelector('img');
+    const prices = screen.getByRole('link', { name: 'قیمت‌ها' });
+    expect(prices).toHaveAttribute('href', '/game/ps-gta6');
+    expect(prices).toHaveClass('home-fold-btn--fill', 'home-fold-btn--white');
+    const mark = prices.querySelector('img');
     expect(mark).toHaveAttribute('src', '/hero/gta6-mark-20.webp');
     expect(mark).toHaveAttribute('width', '24');
     expect(mark).toHaveAttribute('height', '24');

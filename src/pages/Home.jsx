@@ -14,7 +14,6 @@ import { unwrapList } from '../utils/pagination';
 import { shortBlogTitle } from '../utils/blogTitle';
 import { getVisitorKey } from '../utils/visitorKey';
 import Seo from '../components/Seo';
-import Gta6Countdown from '../components/Gta6Countdown';
 import JsonLd from '../components/JsonLd';
 import { organizationJsonLd, websiteJsonLd } from '../utils/jsonld';
 import { formatSyncDateTime } from '../utils/formatSync';
@@ -171,12 +170,6 @@ export default function Home() {
           </picture>
         </div>
         <div className="brand-strip-body">
-          <h1 id="brand-strip-title" className="brand-strip-title">
-            دیگه چیزی نمونده ها
-          </h1>
-          <div className="home-fold-countdown">
-            <Gta6Countdown compact />
-          </div>
           <div className="brand-strip-foot">
             <div className="brand-strip-actions">
               <Link
@@ -184,7 +177,7 @@ export default function Home() {
                 className="home-fold-btn home-fold-btn--fill home-fold-btn--white"
               >
                 <span className="home-presale-label">
-                  <span>پیش‌فروش</span>
+                  <span>قیمت‌ها</span>
                   <img
                     src="/hero/gta6-mark-20.webp"
                     alt=""

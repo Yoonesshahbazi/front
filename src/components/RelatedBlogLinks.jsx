@@ -100,6 +100,11 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
           {GTA6_IDS.has(game?.id) ? (
             <>
               <li>
+                <Link to="/blog/خبر-gta-6-امتیاز-99-متاکریتیک">
+                  GTA 6 با امتیاز ۹۹ صدر جدول متاکریتیک شد
+                </Link>
+              </li>
+              <li>
                 <Link to="/blog/خبر-gta-6-اقرار-هکر-لیک-لندن">
                   هکر لیک ۲۰۲۲ GTA 6 در دادگاه لندن اقرار کرد
                 </Link>

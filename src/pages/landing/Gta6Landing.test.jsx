@@ -18,9 +18,6 @@ vi.mock('../../components/Seo', () => ({
   ),
 }));
 vi.mock('../../components/JsonLd', () => ({ default: () => null }));
-vi.mock('../../components/Gta6Countdown', () => ({
-  default: () => <div data-testid="gta6-countdown">countdown</div>,
-}));
 
 vi.mock('../../services/api', () => ({
   api: {
@@ -243,11 +240,11 @@ describe('GTA 6 landing', () => {
     expect(css).not.toContain("[data-tone='magenta']");
   });
 
-  it('lays out hero art, countdown, VOD, and weapons news', () => {
+  it('lays out hero art, VOD, and weapons news without a countdown', () => {
     renderLanding();
     expect(screen.getByText(/محدودیت سنی داره و روی یوتیوب باز می‌شه/)).toBeInTheDocument();
-    expect(screen.getByTestId('gta6-guide-countdown')).toBeInTheDocument();
-    expect(screen.getByTestId('gta6-countdown')).toBeInTheDocument();
+    expect(screen.queryByTestId('gta6-guide-countdown')).toBeNull();
+    expect(screen.queryByTestId('gta6-countdown')).toBeNull();
     expect(screen.getAllByText('۱۹ نوامبر ۲۰۲۶').length).toBeGreaterThan(0);
     expect(
       screen.getByRole('img', { name: 'بنر جی‌تی‌ای ۶ — وایس سیتی و لوگو GTA VI' }),

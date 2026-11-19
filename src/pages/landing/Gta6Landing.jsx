@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Seo from '../../components/Seo';
 import JsonLd from '../../components/JsonLd';
-import Gta6Countdown from '../../components/Gta6Countdown';
 import Gta6PriceBar from './Gta6PriceBar';
 import { breadcrumbJsonLd, faqJsonLd, howToJsonLd, organizationJsonLd } from '../../utils/jsonld';
 import './Gta6Landing.css';
@@ -101,6 +100,16 @@ const TRAILERS = [
 
 const HOT_NEWS = [
   {
+    title: 'GTA 6 با امتیاز ۹۹ صدر جدول متاکریتیک شد',
+    body: 'متاسکور منتقدها ۹۹ است و فهرست همهٔ دوران Metacritic این بازی را اول گذاشته. GTA 5 و Red Dead Redemption 2 هر دو ۹۷ بودند.',
+    to: '/blog/خبر-gta-6-امتیاز-99-متاکریتیک',
+    cta: 'خبر امتیاز ۹۹',
+    image: '/blog-media/gta6-metacritic-99-cover.webp',
+    imageAlt: 'کارت ۹۹ برای امتیاز متاکریتیک GTA 6',
+    kicker: 'خبر داغ',
+    featured: true,
+  },
+  {
     title: 'هکر لیک ۲۰۲۲ GTA 6 در دادگاه لندن اقرار کرد',
     body: 'Arion Kurtaj دوشنبه ۲۵ آبان به همهٔ اتهام‌ها اقرار کرد. حکم یکشنبه ۲ آذر است و لانچ ۲۸ آبان سر جایش می‌ماند.',
     to: '/blog/خبر-gta-6-اقرار-هکر-لیک-لندن',
@@ -108,7 +117,6 @@ const HOT_NEWS = [
     image: '/blog-media/gta6-london-court-cover.webp',
     imageAlt: 'نمای ساختمان Old Bailey، دادگاه جنایی مرکزی لندن',
     kicker: 'خبر داغ',
-    featured: true,
   },
   {
     title: '۱۲٫۵ میلیون گیمر برای GTA 6 مرخصی می‌خواهند',
@@ -479,10 +487,6 @@ export default function Gta6Landing() {
           </div>
         </div>
       </header>
-
-      <div className="gta6-timer" data-testid="gta6-guide-countdown">
-        <Gta6Countdown />
-      </div>
 
       <ul className="gta6-stats" aria-label="خلاصه جی‌تی‌ای ۶">
         <li>

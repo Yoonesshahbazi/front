@@ -129,6 +129,9 @@ describe('GTA 6 landing SEO crawl targets', () => {
       'https://coremega.ir/blog/خبر-gta-6-اقرار-هکر-لیک-لندن',
     );
     expect(sitemap).toContain(
+      'https://coremega.ir/blog/خبر-gta-6-امتیاز-99-متاکریتیک',
+    );
+    expect(sitemap).toContain(
       'https://coremega.ir/blog/خبر-gta-6-پوستر-نقشه-leonida',
     );
     expect(sitemap).toContain(
@@ -151,6 +154,7 @@ describe('GTA 6 landing SEO crawl targets', () => {
       'utf8',
     );
     for (const slug of [
+      'خبر-gta-6-امتیاز-99-متاکریتیک',
       'خبر-gta-6-اقرار-هکر-لیک-لندن',
       'خبر-gta-6-نظرسنجی-مرخصی',
       'خبر-gta-6-کره-جنوبی-ممنوع-نشد',
@@ -167,6 +171,7 @@ describe('GTA 6 landing SEO crawl targets', () => {
       expect(landing).toContain(`/blog/${slug}`);
     }
     for (const slug of [
+      'خبر-gta-6-امتیاز-99-متاکریتیک',
       'خبر-gta-6-اقرار-هکر-لیک-لندن',
       'خبر-gta-6-نظرسنجی-مرخصی',
       'خبر-gta-6-کره-جنوبی-ممنوع-نشد',
