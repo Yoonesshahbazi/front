@@ -132,6 +132,18 @@ describe('GTA 6 landing SEO crawl targets', () => {
       'https://coremega.ir/blog/خبر-gta-6-امتیاز-99-متاکریتیک',
     );
     expect(sitemap).toContain(
+      'https://coremega.ir/blog/خبر-gta-6-برآورد-فروش-آخر-هفته',
+    );
+    expect(sitemap).toContain(
+      'https://coremega.ir/blog/خبر-gta-6-بزرگ-ترین-لانچ-پلی-استیشن',
+    );
+    expect(sitemap).toContain(
+      'https://coremega.ir/blog/خبر-gta-6-آپدیت-اول-کرش-wanted',
+    );
+    expect(sitemap).toContain(
+      'https://coremega.ir/blog/خبر-gta-6-بیلد-ایکس-باکس-روی-pc-بازی-نمی-شود',
+    );
+    expect(sitemap).toContain(
       'https://coremega.ir/blog/خبر-gta-6-پوستر-نقشه-leonida',
     );
     expect(sitemap).toContain(
@@ -154,6 +166,10 @@ describe('GTA 6 landing SEO crawl targets', () => {
       'utf8',
     );
     for (const slug of [
+      'خبر-gta-6-بیلد-ایکس-باکس-روی-pc-بازی-نمی-شود',
+      'خبر-gta-6-آپدیت-اول-کرش-wanted',
+      'خبر-gta-6-بزرگ-ترین-لانچ-پلی-استیشن',
+      'خبر-gta-6-برآورد-فروش-آخر-هفته',
       'خبر-gta-6-امتیاز-99-متاکریتیک',
       'خبر-gta-6-اقرار-هکر-لیک-لندن',
       'خبر-gta-6-نظرسنجی-مرخصی',
@@ -171,6 +187,10 @@ describe('GTA 6 landing SEO crawl targets', () => {
       expect(landing).toContain(`/blog/${slug}`);
     }
     for (const slug of [
+      'خبر-gta-6-بیلد-ایکس-باکس-روی-pc-بازی-نمی-شود',
+      'خبر-gta-6-آپدیت-اول-کرش-wanted',
+      'خبر-gta-6-بزرگ-ترین-لانچ-پلی-استیشن',
+      'خبر-gta-6-برآورد-فروش-آخر-هفته',
       'خبر-gta-6-امتیاز-99-متاکریتیک',
       'خبر-gta-6-اقرار-هکر-لیک-لندن',
       'خبر-gta-6-نظرسنجی-مرخصی',

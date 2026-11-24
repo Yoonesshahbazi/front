@@ -100,6 +100,26 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
           {GTA6_IDS.has(game?.id) ? (
             <>
               <li>
+                <Link to="/blog/خبر-gta-6-بیلد-ایکس-باکس-روی-pc-بازی-نمی-شود">
+                  بیلد لیک‌شده GTA 6 روی PC هنوز بازی نمی‌شود
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/خبر-gta-6-آپدیت-اول-کرش-wanted">
+                  آپدیت اول GTA 6 کرش و Wanted را درست کرد
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/خبر-gta-6-بزرگ-ترین-لانچ-پلی-استیشن">
+                  GTA 6 بزرگ‌ترین لانچ تاریخ PlayStation شد
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/خبر-gta-6-برآورد-فروش-آخر-هفته">
+                  برآورد آخر هفته GTA 6 به ۴۴٫۹ میلیون نسخه رسید
+                </Link>
+              </li>
+              <li>
                 <Link to="/blog/خبر-gta-6-امتیاز-99-متاکریتیک">
                   GTA 6 با امتیاز ۹۹ صدر جدول متاکریتیک شد
                 </Link>

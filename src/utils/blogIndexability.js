@@ -29,6 +29,10 @@ export const GTA6_KOREA_RATING_SLUG = 'خبر-gta-6-کره-جنوبی-ممنوع
 export const GTA6_PTO_SURVEY_SLUG = 'خبر-gta-6-نظرسنجی-مرخصی';
 export const GTA6_KURTAJ_PLEA_SLUG = 'خبر-gta-6-اقرار-هکر-لیک-لندن';
 export const GTA6_METASCORE_SLUG = 'خبر-gta-6-امتیاز-99-متاکریتیک';
+export const GTA6_WEEKEND_SALES_SLUG = 'خبر-gta-6-برآورد-فروش-آخر-هفته';
+export const GTA6_PS_LAUNCH_SLUG = 'خبر-gta-6-بزرگ-ترین-لانچ-پلی-استیشن';
+export const GTA6_PATCH_SLUG = 'خبر-gta-6-آپدیت-اول-کرش-wanted';
+export const GTA6_XBOX_LEAK_SLUG = 'خبر-gta-6-بیلد-ایکس-باکس-روی-pc-بازی-نمی-شود';
 export const FC27_EARLY_ACCESS_SLUG = 'خبر-fc-27-ارلی-اکسس-امتیاز';
 export const FC27_LITE_SLUG = 'خبر-fc-27-lite-رایگان';
 export const FC27_REVIEWS_SLUG = 'خبر-fc-27-امتیاز-متاکریتیک-نقد';
@@ -76,6 +80,10 @@ export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
   GTA6_PTO_SURVEY_SLUG,
   GTA6_KURTAJ_PLEA_SLUG,
   GTA6_METASCORE_SLUG,
+  GTA6_WEEKEND_SALES_SLUG,
+  GTA6_PS_LAUNCH_SLUG,
+  GTA6_PATCH_SLUG,
+  GTA6_XBOX_LEAK_SLUG,
   FC27_EARLY_ACCESS_SLUG,
   FC27_LITE_SLUG,
   FC27_REVIEWS_SLUG,
@@ -141,6 +149,10 @@ export const SEO_BLOG_SLUGS = new Set([
   GTA6_PTO_SURVEY_SLUG,
   GTA6_KURTAJ_PLEA_SLUG,
   GTA6_METASCORE_SLUG,
+  GTA6_WEEKEND_SALES_SLUG,
+  GTA6_PS_LAUNCH_SLUG,
+  GTA6_PATCH_SLUG,
+  GTA6_XBOX_LEAK_SLUG,
   FC27_EARLY_ACCESS_SLUG,
   FC27_LITE_SLUG,
   FC27_REVIEWS_SLUG,

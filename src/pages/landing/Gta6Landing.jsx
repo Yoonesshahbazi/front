@@ -100,6 +100,43 @@ const TRAILERS = [
 
 const HOT_NEWS = [
   {
+    title: 'بیلد لیک‌شده GTA 6 روی PC هنوز بازی نمی‌شود',
+    body: 'GameSpot نوشته بیلد ایکس‌باکس روی PC تا صفحهٔ سیاه می‌آید. راکستار تاریخ PC اعلام نکرده.',
+    to: '/blog/خبر-gta-6-بیلد-ایکس-باکس-روی-pc-بازی-نمی-شود',
+    cta: 'خبر بیلد روی PC',
+    image: '/blog-media/gta6-side-tv.webp',
+    imageAlt: 'قاب تلویزیون در یک صحنهٔ رسمی GTA 6',
+    kicker: 'خبر داغ',
+    featured: true,
+  },
+  {
+    title: 'آپدیت اول GTA 6 کرش و Wanted را درست کرد',
+    body: 'نوت راکستار هفت درست‌کردن را فهرست کرده: کرش، آب‌وهوا، سیو، تماس، Wanted، ددلیفت و کیسهٔ فروش. محتوای تازه ندارد.',
+    to: '/blog/خبر-gta-6-آپدیت-اول-کرش-wanted',
+    cta: 'خبر آپدیت اول',
+    image: '/blog-media/gta6-side-gym.webp',
+    imageAlt: 'باشگاه و میلهٔ ددلیفت در GTA 6',
+    kicker: 'خبر داغ',
+  },
+  {
+    title: 'GTA 6 بزرگ‌ترین لانچ تاریخ PlayStation شد',
+    body: 'پلی‌استیشن بلاگ ۳۹ میلیون بازیکن یکتا روی PS5 نوشته. این عدد نسخهٔ فروخته‌شده نیست.',
+    to: '/blog/خبر-gta-6-بزرگ-ترین-لانچ-پلی-استیشن',
+    cta: 'خبر لانچ پلی‌استیشن',
+    image: '/blog-media/gta6-side-club.webp',
+    imageAlt: 'فضای داخلی یک کلاب در GTA 6',
+    kicker: 'خبر داغ',
+  },
+  {
+    title: 'برآورد آخر هفته GTA 6 به ۴۴٫۹ میلیون نسخه رسید',
+    body: 'Alinea این عدد را برآورد کرده. Take-Two ۳۲٫۵ میلیون پیش‌خرید و ۳٫۷۹ میلیارد دلار روز اول را گفته.',
+    to: '/blog/خبر-gta-6-برآورد-فروش-آخر-هفته',
+    cta: 'خبر برآورد آخر هفته',
+    image: '/blog-media/gta6-side-race.webp',
+    imageAlt: 'ماشین‌ها در یک مسابقهٔ خیابانی GTA 6',
+    kicker: 'خبر داغ',
+  },
+  {
     title: 'GTA 6 با امتیاز ۹۹ صدر جدول متاکریتیک شد',
     body: 'متاسکور منتقدها ۹۹ است و فهرست همهٔ دوران Metacritic این بازی را اول گذاشته. GTA 5 و Red Dead Redemption 2 هر دو ۹۷ بودند.',
     to: '/blog/خبر-gta-6-امتیاز-99-متاکریتیک',
@@ -107,7 +144,6 @@ const HOT_NEWS = [
     image: '/blog-media/gta6-metacritic-99-cover.webp',
     imageAlt: 'کارت ۹۹ برای امتیاز متاکریتیک GTA 6',
     kicker: 'خبر داغ',
-    featured: true,
   },
   {
     title: 'هکر لیک ۲۰۲۲ GTA 6 در دادگاه لندن اقرار کرد',

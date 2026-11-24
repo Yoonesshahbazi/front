@@ -56,6 +56,14 @@ describe('RelatedBlogLinks', () => {
     ).toHaveAttribute('href', '/blog/خبر-gta-6-پوستر-فروشگاه');
     expect(
       screen.getByRole('link', {
+        name: 'بیلد لیک‌شده GTA 6 روی PC هنوز بازی نمی‌شود',
+      }),
+    ).toHaveAttribute(
+      'href',
+      '/blog/خبر-gta-6-بیلد-ایکس-باکس-روی-pc-بازی-نمی-شود',
+    );
+    expect(
+      screen.getByRole('link', {
         name: 'GTA 6 با امتیاز ۹۹ صدر جدول متاکریتیک شد',
       }),
     ).toHaveAttribute('href', '/blog/خبر-gta-6-امتیاز-99-متاکریتیک');
