@@ -56,6 +56,30 @@ describe('RelatedBlogLinks', () => {
     ).toHaveAttribute('href', '/blog/خبر-gta-6-پوستر-فروشگاه');
     expect(
       screen.getByRole('link', {
+        name: 'امتیاز کاربران GTA 6 در متاکریتیک ۵٫۶ شد؛ متاسکور ۹۹',
+      }),
+    ).toHaveAttribute(
+      'href',
+      '/blog/خبر-gta-6-امتیاز-کاربران-متاکریتیک-5-6',
+    );
+    expect(
+      screen.getByRole('link', {
+        name: 'پورت جعلی PC بازی GTA 6 بدافزار بود؛ ۶۰ فریم واقعی نیست',
+      }),
+    ).toHaveAttribute(
+      'href',
+      '/blog/خبر-gta-6-پورت-جعلی-pc-بدافزار-60-فریم',
+    );
+    expect(
+      screen.getByRole('link', {
+        name: 'فروش هفته اول GTA 6 به برآورد ۵۳ میلیون نسخه رسید',
+      }),
+    ).toHaveAttribute(
+      'href',
+      '/blog/خبر-gta-6-فروش-53-میلیون-هفته-اول',
+    );
+    expect(
+      screen.getByRole('link', {
         name: 'بیلد لیک‌شده GTA 6 روی PC هنوز بازی نمی‌شود',
       }),
     ).toHaveAttribute(
