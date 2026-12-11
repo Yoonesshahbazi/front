@@ -156,6 +156,7 @@ export default function Home() {
         <div className="brand-strip">
           <div className="home-fold-campaign">
             <div className="home-fold-campaign-mid">
+            <div className="home-fold-campaign-set">
             <h1 id="brand-strip-title" className="home-fold-campaign-title">
               سِت کاپلی با طرح
               <img
@@ -175,6 +176,7 @@ export default function Home() {
             >
               مشاهده
             </a>
+            </div>
             </div>
             <p className="home-fold-campaign-note">
               برای مشاهده قیمت اکانت‌های <span dir="ltr" lang="en">gta vi</span> به این{' '}
