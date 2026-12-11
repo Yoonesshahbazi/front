@@ -153,6 +153,15 @@ describe('GTA 6 landing SEO crawl targets', () => {
       'https://coremega.ir/blog/خبر-gta-6-امتیاز-کاربران-متاکریتیک-5-6',
     );
     expect(sitemap).toContain(
+      'https://coremega.ir/blog/خبر-gta-6-آپدیت-سوم-ماموریت',
+    );
+    expect(sitemap).toContain(
+      'https://coremega.ir/blog/خبر-gta-6-آنلاین-تابستان-2027',
+    );
+    expect(sitemap).toContain(
+      'https://coremega.ir/blog/خبر-gta-6-ممنوعیت-عراق',
+    );
+    expect(sitemap).toContain(
       'https://coremega.ir/blog/خبر-gta-6-پوستر-نقشه-leonida',
     );
     expect(sitemap).toContain(
@@ -175,6 +184,9 @@ describe('GTA 6 landing SEO crawl targets', () => {
       'utf8',
     );
     for (const slug of [
+      'خبر-gta-6-ممنوعیت-عراق',
+      'خبر-gta-6-آنلاین-تابستان-2027',
+      'خبر-gta-6-آپدیت-سوم-ماموریت',
       'خبر-gta-6-امتیاز-کاربران-متاکریتیک-5-6',
       'خبر-gta-6-پورت-جعلی-pc-بدافزار-60-فریم',
       'خبر-gta-6-فروش-53-میلیون-هفته-اول',
@@ -199,6 +211,9 @@ describe('GTA 6 landing SEO crawl targets', () => {
       expect(landing).toContain(`/blog/${slug}`);
     }
     for (const slug of [
+      'خبر-gta-6-ممنوعیت-عراق',
+      'خبر-gta-6-آنلاین-تابستان-2027',
+      'خبر-gta-6-آپدیت-سوم-ماموریت',
       'خبر-gta-6-امتیاز-کاربران-متاکریتیک-5-6',
       'خبر-gta-6-پورت-جعلی-pc-بدافزار-60-فریم',
       'خبر-gta-6-فروش-53-میلیون-هفته-اول',

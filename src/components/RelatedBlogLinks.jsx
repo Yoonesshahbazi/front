@@ -100,6 +100,21 @@ export default function RelatedBlogLinks({ game, limit = 3 }) {
           {GTA6_IDS.has(game?.id) ? (
             <>
               <li>
+                <Link to="/blog/خبر-gta-6-ممنوعیت-عراق">
+                  عراق GTA 6 را ممنوع کرد؛ جریمه حدود ۲۰ هزار دلار
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/خبر-gta-6-آنلاین-تابستان-2027">
+                  گزارش Kotaku می‌گوید آنلاین GTA 6 تا تابستان ۲۰۲۷ نیست
+                </Link>
+              </li>
+              <li>
+                <Link to="/blog/خبر-gta-6-آپدیت-سوم-ماموریت">
+                  آپدیت سوم GTA 6 مأموریت‌های گیرکرده را باز کرد
+                </Link>
+              </li>
+              <li>
                 <Link to="/blog/خبر-gta-6-امتیاز-کاربران-متاکریتیک-5-6">
                   امتیاز کاربران GTA 6 در متاکریتیک ۵٫۶ شد؛ متاسکور ۹۹
                 </Link>

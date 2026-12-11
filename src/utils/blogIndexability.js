@@ -36,6 +36,9 @@ export const GTA6_XBOX_LEAK_SLUG = 'خبر-gta-6-بیلد-ایکس-باکس-رو
 export const GTA6_WEEK1_SALES_SLUG = 'خبر-gta-6-فروش-53-میلیون-هفته-اول';
 export const GTA6_PC_FAKE_60FPS_SLUG = 'خبر-gta-6-پورت-جعلی-pc-بدافزار-60-فریم';
 export const GTA6_USER_SCORE_SLUG = 'خبر-gta-6-امتیاز-کاربران-متاکریتیک-5-6';
+export const GTA6_PATCH3_SLUG = 'خبر-gta-6-آپدیت-سوم-ماموریت';
+export const GTA6_ONLINE_2027_SLUG = 'خبر-gta-6-آنلاین-تابستان-2027';
+export const GTA6_IRAQ_BAN_SLUG = 'خبر-gta-6-ممنوعیت-عراق';
 export const FC27_EARLY_ACCESS_SLUG = 'خبر-fc-27-ارلی-اکسس-امتیاز';
 export const FC27_LITE_SLUG = 'خبر-fc-27-lite-رایگان';
 export const FC27_REVIEWS_SLUG = 'خبر-fc-27-امتیاز-متاکریتیک-نقد';
@@ -90,6 +93,9 @@ export const SEO_NEWS_ORIGINAL_SLUGS = new Set([
   GTA6_WEEK1_SALES_SLUG,
   GTA6_PC_FAKE_60FPS_SLUG,
   GTA6_USER_SCORE_SLUG,
+  GTA6_PATCH3_SLUG,
+  GTA6_ONLINE_2027_SLUG,
+  GTA6_IRAQ_BAN_SLUG,
   FC27_EARLY_ACCESS_SLUG,
   FC27_LITE_SLUG,
   FC27_REVIEWS_SLUG,
@@ -162,6 +168,9 @@ export const SEO_BLOG_SLUGS = new Set([
   GTA6_WEEK1_SALES_SLUG,
   GTA6_PC_FAKE_60FPS_SLUG,
   GTA6_USER_SCORE_SLUG,
+  GTA6_PATCH3_SLUG,
+  GTA6_ONLINE_2027_SLUG,
+  GTA6_IRAQ_BAN_SLUG,
   FC27_EARLY_ACCESS_SLUG,
   FC27_LITE_SLUG,
   FC27_REVIEWS_SLUG,
