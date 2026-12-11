@@ -126,6 +126,16 @@ export async function post(path, body) {
   return request('POST', path, body);
 }
 
+export async function postForm(path, formData) {
+  const res = await fetch(buildUrl(path), {
+    method: 'POST',
+    headers: jsonHeaders(),
+    body: formData,
+    credentials: 'include',
+  });
+  return parseResponse(res);
+}
+
 /** POST without credentials — for public endpoints if a stale session 401s. */
 export async function postAnonymous(path, body) {
   const res = await fetch(buildUrl(path), {

@@ -29,6 +29,12 @@ import MagniferBold from '../assets/icons/magnifer-bold.svg?react';
 import ArrowRightLinear from '../assets/icons/alt-arrow-right-linear.svg?react';
 import ClipboardLinear from '../assets/icons/clipboard-list-linear.svg?react';
 import ClipboardBold from '../assets/icons/clipboard-list-bold.svg?react';
+import HeadsetLinear from '../assets/icons/headphones-round-linear.svg?react';
+import HeadsetBold from '../assets/icons/headphones-round-bold.svg?react';
+import ChatLinear from '../assets/icons/chat-round-linear.svg?react';
+import ChatBold from '../assets/icons/chat-round-bold.svg?react';
+import LetterLinear from '../assets/icons/letter-linear.svg?react';
+import LetterBold from '../assets/icons/letter-bold.svg?react';
 
 export const CORE_ICONS = {
   home: { linear: HomeLinear, bold: HomeBold },
@@ -47,6 +53,9 @@ export const CORE_ICONS = {
   search: { linear: MagniferLinear, bold: MagniferBold },
   back: { linear: ArrowRightLinear, bold: ArrowRightLinear },
   terms: { linear: ClipboardLinear, bold: ClipboardBold },
+  headset: { linear: HeadsetLinear, bold: HeadsetBold },
+  chat: { linear: ChatLinear, bold: ChatBold },
+  letter: { linear: LetterLinear, bold: LetterBold },
 };
 
 export default function SolarIcon({

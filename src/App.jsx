@@ -34,6 +34,10 @@ const LegalPsAccounts = lazy(() => import('./pages/guides/LegalPsAccounts'));
 const Gta6Landing = lazy(() => import('./pages/landing/Gta6Landing'));
 const KharidAccountPs5 = lazy(() => import('./pages/guides/KharidAccountPs5'));
 const Fc27Guide = lazy(() => import('./pages/guides/Fc27Guide'));
+const SupportPage = lazy(() => import('./pages/support/SupportPage'));
+const SupportConversations = lazy(() => import('./pages/support/SupportConversations'));
+const SupportNew = lazy(() => import('./pages/support/SupportNew'));
+const SupportThread = lazy(() => import('./pages/support/SupportThread'));
 const DashboardLayout = lazy(() => import('./pages/dashboard/DashboardLayout'));
 const DashboardHome = lazy(() => import('./pages/dashboard/DashboardHome'));
 const DashboardOrders = lazy(() => import('./pages/dashboard/DashboardOrders'));
@@ -190,6 +194,10 @@ export default function App() {
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/support" element={<SupportPage />} />
+              <Route path="/support/conversations" element={<SupportConversations />} />
+              <Route path="/support/new" element={<SupportNew />} />
+              <Route path="/support/:id" element={<SupportThread />} />
               <Route path="/partners" element={<Partners />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/dashboard" element={<DashboardLayout />}>

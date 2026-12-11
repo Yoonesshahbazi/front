@@ -27,6 +27,30 @@ describe('Header', () => {
       'href',
       '/games',
     );
+    expect(screen.getByRole('link', { name: 'پشتیبانی' })).toHaveAttribute(
+      'href',
+      '/auth?next=%2Fsupport',
+    );
+  });
+
+  it('selects only support when login was opened from the headset', () => {
+    render(
+      <MemoryRouter initialEntries={['/auth?next=%2Fsupport']}>
+        <Header />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('link', { name: 'پشتیبانی' })).toHaveClass('active');
+    expect(screen.getByRole('link', { name: 'ورود / ثبت‌نام' })).not.toHaveClass('active');
+  });
+
+  it('selects only the user link on the login page', () => {
+    render(
+      <MemoryRouter initialEntries={['/auth']}>
+        <Header />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('link', { name: 'ورود / ثبت‌نام' })).toHaveClass('active');
+    expect(screen.getByRole('link', { name: 'پشتیبانی' })).not.toHaveClass('active');
   });
 
   it('shows the header search on the home page', () => {

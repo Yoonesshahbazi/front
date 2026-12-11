@@ -1,11 +1,29 @@
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { useUserAuth } from '../context/UserAuthContext';
 import SolarIcon from './SolarIcon';
 import Field from './Field';
 import { ENABLE_CART_AND_ORDERS } from '../constants/features';
 import { toPersianDigits } from '../utils/digits';
+import { userApi } from '../services/userApi';
+
+function nextPath(search) {
+  return new URLSearchParams(search).get('next') || '';
+}
+
+export function supportNavActive(pathname, search) {
+  if (pathname === '/support' || pathname.startsWith('/support/')) return true;
+  return pathname === '/auth' && nextPath(search).startsWith('/support');
+}
+
+export function accountNavActive(pathname, search, isAuthenticated) {
+  if (isAuthenticated) {
+    return pathname === '/dashboard' || pathname.startsWith('/dashboard/');
+  }
+  if (pathname !== '/auth') return false;
+  return !nextPath(search).startsWith('/support');
+}
 
 export default function Header() {
   const { count } = useCart();
@@ -13,7 +31,35 @@ export default function Header() {
   const location = useLocation();
   const navigate = useNavigate();
   const [q, setQ] = useState('');
+  const [supportUnread, setSupportUnread] = useState(0);
   const showHeaderSearch = location.pathname !== '/search';
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      setSupportUnread(0);
+      return undefined;
+    }
+    let alive = true;
+    const load = () => {
+      userApi
+        .supportUnreadCount()
+        .then((data) => {
+          if (alive) setSupportUnread(Number(data?.count) || 0);
+        })
+        .catch(() => {
+          if (alive) setSupportUnread(0);
+        });
+    };
+    load();
+    window.addEventListener('focus', load);
+    return () => {
+      alive = false;
+      window.removeEventListener('focus', load);
+    };
+  }, [isAuthenticated, location.pathname]);
+
+  const supportActive = supportNavActive(location.pathname, location.search);
+  const accountActive = accountNavActive(location.pathname, location.search, isAuthenticated);
 
   const onSubmit = (e) => {
     e.preventDefault();
@@ -86,26 +132,29 @@ export default function Header() {
               )}
             </NavLink>
           ) : null}
-          {!loading &&
-            (isAuthenticated ? (
-              <NavLink to="/dashboard" className="nav-item">
-                {({ isActive }) => (
-                  <>
-                    <SolarIcon name="user" active={isActive} />
-                    <span className="nav-label">داشبورد</span>
-                  </>
-                )}
-              </NavLink>
-            ) : (
-              <NavLink to="/auth" className="nav-item">
-                {({ isActive }) => (
-                  <>
-                    <SolarIcon name="user" active={isActive} />
-                    <span className="nav-label">ورود / ثبت‌نام</span>
-                  </>
-                )}
-              </NavLink>
-            ))}
+          <Link
+            to={isAuthenticated ? '/support' : '/auth?next=%2Fsupport'}
+            className={supportActive ? 'nav-item cart-link active' : 'nav-item cart-link'}
+            aria-current={supportActive ? 'page' : undefined}
+          >
+            <SolarIcon name="headset" active={supportActive} />
+            <span className="nav-label">پشتیبانی</span>
+            {supportUnread > 0 ? (
+              <span className="cart-badge">
+                {toPersianDigits(supportUnread > 9 ? '9+' : supportUnread)}
+              </span>
+            ) : null}
+          </Link>
+          {!loading && (
+            <Link
+              to={isAuthenticated ? '/dashboard' : '/auth'}
+              className={accountActive ? 'nav-item active' : 'nav-item'}
+              aria-current={accountActive ? 'page' : undefined}
+            >
+              <SolarIcon name="user" active={accountActive} />
+              <span className="nav-label">{isAuthenticated ? 'داشبورد' : 'ورود / ثبت‌نام'}</span>
+            </Link>
+          )}
         </nav>
       </div>
     </header>

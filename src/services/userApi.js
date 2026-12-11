@@ -1,4 +1,4 @@
-import { get, post, setToken } from './http';
+import { get, post, postForm, setToken } from './http';
 
 export const userApi = {
   register(payload) {
@@ -49,5 +49,33 @@ export const userApi = {
 
   createOrder(items, note = '') {
     return post('/orders/', { items, note });
+  },
+
+  supportCategories() {
+    return get('/support/categories/');
+  },
+
+  supportTickets(params) {
+    return get('/support/tickets/', params);
+  },
+
+  supportTicket(id) {
+    return get(`/support/tickets/${id}/`);
+  },
+
+  supportUnreadCount() {
+    return get('/support/unread-count/');
+  },
+
+  supportNotices() {
+    return get('/support/notices/');
+  },
+
+  createSupportTicket(formData) {
+    return postForm('/support/tickets/', formData);
+  },
+
+  replySupportTicket(id, formData) {
+    return postForm(`/support/tickets/${id}/reply/`, formData);
   },
 };
