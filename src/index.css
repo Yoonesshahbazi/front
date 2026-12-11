@@ -5323,23 +5323,31 @@ button.store-chip:hover {
 
 @media (max-width: 860px) {
   .home-fold {
-    min-height: 100vw;
+    min-height: 0;
     height: auto;
-    aspect-ratio: auto;
+    aspect-ratio: 3 / 4;
+  }
+
+  .home-fold-media {
+    object-position: center 22%;
   }
 
   .home-fold-copy {
-    padding: 0.85rem 0;
+    padding: 0;
   }
 
-  .home-fold .brand-strip-logo {
-    width: min(96px, 28vw);
+  .home-fold-campaign-note {
+    bottom: 6%;
   }
 }
 
-.home-fold-gif {
-  opacity: 1;
+.home-fold-anim {
+  opacity: 0;
   z-index: 0;
+}
+
+.home-fold-anim.is-playing {
+  opacity: 1;
 }
 
 .home-fold-poster {
@@ -5353,13 +5361,13 @@ button.store-chip:hover {
   height: 100%;
   max-width: none;
   object-fit: cover;
-  object-position: center center;
+  object-position: center 14%;
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
 }
 
-.home-fold-gif {
+.home-fold-anim {
   background: transparent;
 }
 
@@ -5387,14 +5395,19 @@ button.store-chip:hover {
   z-index: 1;
   pointer-events: none;
   user-select: none;
-  background: url('/hero/home-fold-matte.png') center / cover no-repeat;
+  background: rgba(0, 0, 0, 0.46);
 }
 
 .home-fold-copy {
   position: relative;
   z-index: 2;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
   width: min(42rem, calc(100% - 2rem));
-  padding: clamp(1.35rem, 5vh, 3rem) 0 2rem;
+  min-height: 100%;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 .home-fold-scroll {
@@ -5430,10 +5443,13 @@ button.store-chip:hover {
 }
 
 .home-fold .brand-strip {
+  position: static;
+  flex: 1;
   margin: 0;
   padding: 0;
   border: none;
   width: 100%;
+  min-height: 100%;
 }
 
 .home-fold .brand-strip-logo {
@@ -5512,6 +5528,81 @@ button.store-chip:hover {
   gap: 0.65rem;
 }
 
+/* Title and watch button sit on the shirts; the price line sits on the hem. */
+.home-fold-campaign {
+  --fold-title-size: clamp(1.7rem, 5.8vw, 2.45rem);
+  position: absolute;
+  inset: 0;
+  width: auto;
+  margin: 0;
+}
+
+.home-fold-campaign-mid {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(22rem, calc(100% - 2rem));
+  gap: 0.7rem;
+}
+
+.home-fold-campaign-title {
+  margin: 0;
+  text-align: center;
+  color: #fff;
+  font-size: var(--fold-title-size);
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+}
+
+.home-fold-campaign-mark {
+  width: 48px;
+  height: 48px;
+  margin-inline-start: 8px;
+  vertical-align: middle;
+  object-fit: contain;
+  display: inline-block;
+}
+
+.home-fold-campaign-note {
+  position: absolute;
+  left: 50%;
+  bottom: 11%;
+  transform: translateX(-50%);
+  width: min(16rem, calc(100% - 2rem));
+  margin: 0;
+  text-align: center;
+  color: #fff;
+  font-size: calc(var(--fold-title-size) * 0.5);
+  font-weight: 600;
+  line-height: 1.7;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+}
+
+p.home-fold-campaign-note a:not(.btn-accent):not(.btn-plain):not(.blog-cta-link),
+p.home-fold-campaign-note a:not(.btn-accent):not(.btn-plain):not(.blog-cta-link):hover {
+  color: var(--link-inline);
+  font-size: 1.6em;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.home-fold-campaign .home-fold-btn {
+  width: min(10rem, 70%);
+}
+
+@media (max-width: 380px) {
+  .home-fold-campaign {
+    --fold-title-size: 1.45rem;
+  }
+}
+
 .home-fold-btn {
   display: inline-flex;
   align-items: center;
@@ -5572,7 +5663,7 @@ button.store-chip:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-fold-gif {
+  .home-fold-anim {
     display: none;
   }
 }

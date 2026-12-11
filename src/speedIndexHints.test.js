@@ -100,16 +100,23 @@ describe('homepage Speed Index hints', () => {
     expect(css).toContain('.blog-news-block');
   });
 
-  it('boots the homepage fold with the animated GIF, not the old city video', () => {
+  it('boots the homepage fold with a small poster, not the 2.6MB GIF', () => {
     expect(html).not.toContain('cm-boot-poster');
     expect(html).not.toContain('/hero/gta-teaser-poster.webp');
     expect(html).not.toContain('/hero/gta-teaser.mp4');
+    expect(html).not.toContain('/hero/gta6-fold.gif');
     expect(css).not.toContain("url('/hero/gta-teaser-poster.webp?v=3')");
     const fold = readFileSync(join(root, 'src/components/HomeFold.jsx'), 'utf8');
-    expect(fold).toContain('/hero/gta6-fold.gif?v=1');
-    expect(html).toContain('id="cm-hero-gif"');
-    expect(html).toContain('/hero/gta6-fold.gif?v=1');
-    expect(html).toMatch(/<img id="cm-hero-gif"[^>]*src="\/hero\/gta6-fold\.gif\?v=1"/);
+    expect(fold).toContain('/hero/gta6-couple-fold.webp?v=2');
+    expect(fold).toContain('/hero/gta6-couple-fold-640.webp?v=2 720w');
+    expect(fold).not.toContain('gta6-fold.gif');
+    expect(fold).not.toContain('HOME_FOLD_ANIM');
+    expect(html).toContain('id="cm-hero-poster"');
+    expect(html).toContain('/hero/gta6-couple-fold.webp?v=2');
+    expect(html).toContain('gta6-couple-fold-640.webp?v=2 720w');
+    expect(html).toMatch(
+      /<img id="cm-hero-poster"[^>]*src="\/hero\/gta6-couple-fold\.webp\?v=2"/,
+    );
   });
 
   it('gives carousel dots a 44px tap target while keeping an 8px visual', () => {

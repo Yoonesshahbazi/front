@@ -80,8 +80,10 @@
             var hero = document.createElement('link');
             hero.rel = 'preload';
             hero.as = 'image';
-            hero.href = '/hero/gta6-fold.gif?v=1';
-            hero.type = 'image/gif';
+            hero.href = '/hero/gta6-couple-fold.webp?v=2';
+            hero.type = 'image/webp';
+            hero.imageSrcset = '/hero/gta6-couple-fold-640.webp?v=2 720w, /hero/gta6-couple-fold.webp?v=2 935w';
+            hero.imageSizes = '100vw';
             hero.fetchPriority = 'high';
             document.head.appendChild(hero);
           }
@@ -181,7 +183,7 @@
         if (p === '/') {
           r.innerHTML =
             '<div class="cm-boot" data-boot-skel="home" aria-busy="true">' +
-            '<div class="cm-boot-fold"><img id="cm-hero-gif" src="/hero/gta6-fold.gif?v=1" alt="" width="637" height="358" fetchpriority="high" decoding="async"></div>' +
+            '<div class="cm-boot-fold"><img id="cm-hero-poster" src="/hero/gta6-couple-fold.webp?v=2" srcset="/hero/gta6-couple-fold-640.webp?v=2 720w, /hero/gta6-couple-fold.webp?v=2 935w" sizes="100vw" alt="" width="935" height="1024" fetchpriority="high" decoding="async"></div>' +
             '<div class="cm-boot-line" style="width:42%"></div>' +
             '<div class="cm-boot-line" style="width:28%"></div>' +
             '<div class="cm-boot-cards">' +

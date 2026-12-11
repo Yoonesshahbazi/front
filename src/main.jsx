@@ -5,7 +5,7 @@ import './index.css';
 import './ui-kit.css';
 import App from './App.jsx';
 import { installPersianNumberDisplay } from './utils/digits';
-import { parkHeroGif } from './components/HomeFold';
+import { parkHeroPoster } from './components/HomeFold';
 import { initSentry } from './utils/sentry';
 import { initAnalytics } from './utils/analytics';
 import { initClarity } from './utils/clarity';
@@ -36,8 +36,8 @@ if (typeof window !== 'undefined') {
   );
 }
 
-// React replaces #root. Park the boot GIF first so that download is not aborted.
-parkHeroGif();
+// React replaces #root. Park the boot poster so that download is not aborted.
+parkHeroPoster();
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

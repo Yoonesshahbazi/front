@@ -1,9 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 
-/** Animated GIF, served as GIF so the browser plays the frames. */
-export const HOME_FOLD_GIF = '/hero/gta6-fold.gif?v=1';
-export const HOME_FOLD_POSTER = '/hero/gta6-fold-still.jpg?v=1';
-export const HERO_GIF_ID = 'cm-hero-gif';
+/** Static campaign photo. The old fold GIF stays off the homepage. */
+export const HOME_FOLD_POSTER = '/hero/gta6-couple-fold.webp?v=2';
+export const HOME_FOLD_POSTER_SRCSET =
+  '/hero/gta6-couple-fold-640.webp?v=2 720w, /hero/gta6-couple-fold.webp?v=2 935w';
+export const HOME_FOLD_POSTER_SIZES = '100vw';
+export const HERO_POSTER_ID = 'cm-hero-poster';
 
 function heroPark() {
   let park = document.getElementById('cm-hero-park');
@@ -16,28 +18,30 @@ function heroPark() {
   return park;
 }
 
-/** Keep the boot <img> alive across React replacing #root. */
-export function parkHeroGif() {
-  const img = document.getElementById(HERO_GIF_ID);
+/** Keep the boot poster alive across React replacing #root. */
+export function parkHeroPoster() {
+  const img = document.getElementById(HERO_POSTER_ID);
   if (!img || !img.closest('#root')) return img;
   heroPark().appendChild(img);
   return img;
 }
 
-export function attachHeroGif(host) {
+export function attachHeroPoster(host) {
   if (!host) return null;
-  let img = document.getElementById(HERO_GIF_ID);
+  let img = document.getElementById(HERO_POSTER_ID);
   if (!img) {
     img = document.createElement('img');
-    img.id = HERO_GIF_ID;
-    img.src = HOME_FOLD_GIF;
+    img.id = HERO_POSTER_ID;
+    img.src = HOME_FOLD_POSTER;
+    img.srcset = HOME_FOLD_POSTER_SRCSET;
+    img.sizes = HOME_FOLD_POSTER_SIZES;
     img.alt = '';
-    img.width = 637;
-    img.height = 358;
+    img.width = 935;
+    img.height = 1024;
     img.decoding = 'async';
     img.setAttribute('fetchpriority', 'high');
   }
-  img.className = 'home-fold-media home-fold-gif is-front';
+  img.className = 'home-fold-media home-fold-poster is-front';
   host.prepend(img);
   return img;
 }
@@ -61,34 +65,15 @@ export function scrollToGameList(event) {
 }
 
 export default function HomeFold({ children }) {
-  const [reduce, setReduce] = useState(prefersReducedMotion);
   const sectionRef = useRef(null);
 
-  useEffect(() => {
-    let mq;
-    try {
-      mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    } catch {
-      return undefined;
-    }
-    const apply = () => setReduce(mq.matches);
-    apply();
-    mq.addEventListener?.('change', apply);
-    return () => mq.removeEventListener?.('change', apply);
-  }, []);
-
   useLayoutEffect(() => {
-    if (reduce) {
-      const existing = document.getElementById(HERO_GIF_ID);
-      if (existing) heroPark().appendChild(existing);
-      return undefined;
-    }
-    const img = attachHeroGif(sectionRef.current);
+    const img = attachHeroPoster(sectionRef.current);
     return () => {
       if (!img) return;
       heroPark().appendChild(img);
     };
-  }, [reduce]);
+  }, []);
 
   return (
     <section
@@ -96,15 +81,6 @@ export default function HomeFold({ children }) {
       aria-labelledby="brand-strip-title"
       ref={sectionRef}
     >
-      {reduce ? (
-        <img
-          className="home-fold-media home-fold-poster"
-          src={HOME_FOLD_POSTER}
-          alt=""
-          width={637}
-          height={358}
-        />
-      ) : null}
       {/* Dark veil so the fold copy stays readable on the bright GIF. */}
       <div className="home-fold-matte" aria-hidden="true" />
       <div className="home-fold-copy">{children}</div>

@@ -1,9 +1,8 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import HomeFold, {
-  HOME_FOLD_GIF,
   HOME_FOLD_POSTER,
-  parkHeroGif,
+  parkHeroPoster,
   scrollToGameList,
 } from './HomeFold';
 
@@ -17,28 +16,29 @@ function mockMotion(reduce) {
 
 describe('HomeFold', () => {
   afterEach(() => {
-    document.getElementById('cm-hero-gif')?.remove();
+    document.getElementById('cm-hero-poster')?.remove();
     document.getElementById('cm-hero-park')?.remove();
     document.getElementById('root')?.remove();
     vi.restoreAllMocks();
   });
 
-  it('plays the fold GIF from the first frame, with no still and no video', () => {
+  it('paints the still poster first and does not request the old GIF', () => {
     mockMotion(false);
     const { container } = render(
       <HomeFold>
         <h1 id="brand-strip-title">مقایسه قیمت</h1>
       </HomeFold>,
     );
-    const gifs = container.querySelectorAll('img.home-fold-gif');
+    const posters = container.querySelectorAll('img.home-fold-poster');
     expect(container.querySelector('.home-fold')).toBeTruthy();
     expect(container.querySelector('.banner-carousel')).toBeNull();
     expect(container.querySelector('video')).toBeNull();
-    expect(gifs).toHaveLength(1);
-    expect(gifs[0]).toHaveAttribute('src', HOME_FOLD_GIF);
-    expect(gifs[0].src).toMatch(/\.gif/);
-    expect(gifs[0]).toHaveClass('is-front');
-    expect(container.querySelector('.home-fold-poster')).toBeNull();
+    expect(posters).toHaveLength(1);
+    expect(posters[0]).toHaveAttribute('src', HOME_FOLD_POSTER);
+    expect(posters[0]).toHaveAttribute('srcset', expect.stringContaining('720w'));
+    expect(posters[0]).toHaveClass('is-front');
+    expect(container.querySelector('.home-fold-anim')).toBeNull();
+    expect(container.innerHTML).not.toContain('gta6-fold.gif');
     expect(container.querySelector('.home-fold-matte')).toBeTruthy();
     expect(container.querySelector('img.home-fold-matte')).toBeNull();
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
@@ -48,19 +48,19 @@ describe('HomeFold', () => {
     );
   });
 
-  it('keeps the boot GIF element so React does not start a second download', () => {
+  it('keeps the boot poster element so React does not start a second download', () => {
     mockMotion(false);
-    document.querySelectorAll('#cm-hero-gif, #cm-hero-park, #root').forEach((node) => {
+    document.querySelectorAll('#cm-hero-poster, #cm-hero-park, #root').forEach((node) => {
       node.remove();
     });
     const root = document.createElement('div');
     root.id = 'root';
     const boot = document.createElement('img');
-    boot.id = 'cm-hero-gif';
-    boot.setAttribute('src', HOME_FOLD_GIF);
+    boot.id = 'cm-hero-poster';
+    boot.setAttribute('src', HOME_FOLD_POSTER);
     root.appendChild(boot);
     document.body.appendChild(root);
-    expect(parkHeroGif()).toBe(boot);
+    expect(parkHeroPoster()).toBe(boot);
     expect(boot.closest('#root')).toBeNull();
 
     const { container } = render(
@@ -68,9 +68,9 @@ describe('HomeFold', () => {
         <h1 id="brand-strip-title">مقایسه قیمت</h1>
       </HomeFold>,
     );
-    const gifs = container.querySelectorAll('img.home-fold-gif');
-    expect(gifs).toHaveLength(1);
-    expect(gifs[0]).toBe(boot);
+    const posters = container.querySelectorAll('img.home-fold-poster');
+    expect(posters).toHaveLength(1);
+    expect(posters[0]).toBe(boot);
     root.remove();
     boot.remove();
   });
@@ -90,18 +90,23 @@ describe('HomeFold', () => {
     target.remove();
   });
 
-  it('keeps a still poster when motion is reduced', () => {
-    mockMotion(true);
+  it('keeps the still campaign photo and does not start a loop', () => {
+    mockMotion(false);
+    window.requestIdleCallback = (cb) => {
+      cb();
+      return 1;
+    };
     const { container } = render(
       <HomeFold>
         <h1 id="brand-strip-title">مقایسه قیمت</h1>
       </HomeFold>,
     );
     expect(container.querySelector('video')).toBeNull();
-    expect(container.querySelector('.home-fold-gif')).toBeNull();
+    expect(container.querySelector('.home-fold-anim')).toBeNull();
     expect(container.querySelector('.home-fold-poster')).toHaveAttribute(
       'src',
       HOME_FOLD_POSTER,
     );
+    expect(container.innerHTML).not.toContain('gta6-fold.gif');
   });
 });

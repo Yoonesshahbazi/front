@@ -65,24 +65,25 @@ describe('Home brand strip', () => {
     ).toBeNull();
     expect(document.querySelector('.home-fold-countdown')).toBeNull();
     const strip = document.querySelector('.brand-strip');
-    expect(document.querySelector('.home-fold .brand-strip-logo')).toHaveAttribute(
-      'alt',
-      'Coremega',
-    );
+    expect(document.querySelector('.home-fold .brand-strip-logo')).toBeNull();
     expect(document.querySelector('.banner-carousel')).toBeNull();
-    const prices = screen.getByRole('link', { name: 'قیمت‌ها' });
+    const title = screen.getByRole('heading', { level: 1, name: /سِت کاپلی با طرح/ });
+    const mark = within(title).getByRole('img', { name: 'GTA VI' });
+    expect(mark).toHaveAttribute('src', '/hero/gta6-vi-mark.webp?v=1');
+    expect(mark).toHaveAttribute('width', '48');
+    expect(mark).toHaveAttribute('height', '48');
+    const watch = within(strip).getByRole('link', { name: 'مشاهده' });
+    expect(watch).toHaveAttribute('href', 'https://t.me/coremega_game');
+    expect(watch).toHaveClass('home-fold-btn--fill', 'home-fold-btn--white');
+    expect(within(strip).queryByRole('link', { name: 'قیمت‌ها' })).toBeNull();
+    const prices = within(strip).getByRole('link', { name: 'صفحه' });
     expect(prices).toHaveAttribute('href', '/game/ps-gta6');
-    expect(prices).toHaveClass('home-fold-btn--fill', 'home-fold-btn--white');
-    const mark = prices.querySelector('img');
-    expect(mark).toHaveAttribute('src', '/hero/gta6-mark-20.webp');
-    expect(mark).toHaveAttribute('width', '24');
-    expect(mark).toHaveAttribute('height', '24');
+    expect(prices).not.toHaveClass('home-fold-btn');
+    expect(within(strip).getByText(/مراجعه کنید/)).toBeInTheDocument();
     expect(screen.queryByText(/هوشمندانه بخر/)).toBeNull();
     expect(within(strip).queryByRole('link', { name: 'همکاری با ما' })).toBeNull();
     expect(screen.queryByRole('link', { name: 'راهنمای ظرفیت‌ها' })).toBeNull();
-    expect(screen.getByRole('link', { name: 'ورود / ثبت‌نام' })).toHaveClass(
-      'home-fold-btn--glass',
-    );
+    expect(within(strip).queryByRole('link', { name: 'ورود / ثبت‌نام' })).toBeNull();
     expect(strip).toBeTruthy();
     expect(within(strip).queryByRole('link', { name: 'فیفا ۲۷' })).toBeNull();
     expect(within(strip).queryByRole('link', { name: 'اکانت قانونی چیست؟' })).toBeNull();

@@ -9,7 +9,7 @@ import { GameGridSkeleton, HomeBlogSkeleton } from '../components/PageSkeletons'
 import StoreFavicon from '../components/StoreFavicon';
 import EmptyState from '../components/EmptyState';
 import SolarIcon from '../components/SolarIcon';
-import { useUserAuth } from '../context/UserAuthContext';
+import { TELEGRAM_URL } from '../constants/social';
 import { unwrapList } from '../utils/pagination';
 import { shortBlogTitle } from '../utils/blogTitle';
 import { getVisitorKey } from '../utils/visitorKey';
@@ -37,7 +37,6 @@ const DEFAULT_HOME_FILTER = 'popular';
 
 export default function Home() {
   usePageBgBlack();
-  const { isAuthenticated } = useUserAuth();
   const [filter, setFilter] = useState(DEFAULT_HOME_FILTER);
   const [games, setGames] = useState([]);
   const [stores, setStores] = useState([]);
@@ -155,46 +154,33 @@ export default function Home() {
       <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
       <HomeFold>
         <div className="brand-strip">
-        <div className="brand-strip-identity">
-          <picture>
-            <source srcSet="/logo.webp?v=5" type="image/webp" />
-            <img
-              src="/logo.png?v=5"
-              alt="Coremega"
-              className="brand-strip-logo"
-              width={132}
-              height={104}
-              decoding="async"
-              fetchPriority="low"
-            />
-          </picture>
-        </div>
-        <div className="brand-strip-body">
-          <div className="brand-strip-foot">
-            <div className="brand-strip-actions">
-              <Link
-                to="/game/ps-gta6"
-                className="home-fold-btn home-fold-btn--fill home-fold-btn--white"
-              >
-                <span className="home-presale-label">
-                  <span>قیمت‌ها</span>
-                  <img
-                    src="/hero/gta6-mark-20.webp"
-                    alt=""
-                    width={24}
-                    height={24}
-                    decoding="async"
-                  />
-                </span>
-              </Link>
-              {!isAuthenticated ? (
-                <Link to="/auth" className="home-fold-btn home-fold-btn--glass">
-                  ورود / ثبت‌نام
-                </Link>
-              ) : null}
+          <div className="home-fold-campaign">
+            <div className="home-fold-campaign-mid">
+            <h1 id="brand-strip-title" className="home-fold-campaign-title">
+              سِت کاپلی با طرح
+              <img
+                className="home-fold-campaign-mark"
+                src="/hero/gta6-vi-mark.webp?v=1"
+                alt="GTA VI"
+                width={48}
+                height={48}
+                decoding="async"
+              />
+            </h1>
+            <a
+              className="home-fold-btn home-fold-btn--fill home-fold-btn--white"
+              href={TELEGRAM_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
+              مشاهده
+            </a>
             </div>
+            <p className="home-fold-campaign-note">
+              برای مشاهده قیمت اکانت‌های <span dir="ltr" lang="en">gta vi</span> به این{' '}
+              <Link to="/game/ps-gta6">صفحه</Link> مراجعه کنید
+            </p>
           </div>
-        </div>
         </div>
       </HomeFold>
 
