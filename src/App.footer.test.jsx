@@ -55,4 +55,32 @@ describe('site footer', () => {
     expect(seal).toContain("'/enamad-seal.png'");
     expect(seal).not.toMatch(/rel=["'][^"']*noreferrer/);
   });
+
+  it('prints phone, email, ticket, and hours on every page', () => {
+    render(<App />);
+    const phone = screen.getByRole('link', { name: '0921 085 3895' });
+    expect(phone).toHaveAttribute('href', 'tel:+989210853895');
+    expect(phone).toHaveAttribute('dir', 'ltr');
+    const email = screen.getByRole('link', { name: 'info@coremega.ir' });
+    expect(email).toHaveAttribute('href', 'mailto:info@coremega.ir');
+    expect(screen.getByRole('link', { name: '@coremega_support' })).toHaveAttribute(
+      'href',
+      'https://t.me/coremega_support',
+    );
+    expect(screen.getByRole('link', { name: 'تیکت پشتیبانی' })).toHaveAttribute(
+      'href',
+      '/support',
+    );
+    expect(screen.getByText('هر روز، ۹ تا ۲۱، به وقت تهران')).toBeInTheDocument();
+  });
+
+  it('puts the same support contact in the initial HTML', () => {
+    const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
+    const org = html.slice(html.indexOf('"@type": "Organization"'), html.indexOf('"@type": "WebSite"'));
+    expect(org).toContain('"email": "info@coremega.ir"');
+    expect(org).toContain('"telephone": "+989210853895"');
+    expect(org).toContain('"url": "https://coremega.ir/support"');
+    expect(org).toContain('"opens": "09:00"');
+    expect(org).toContain('"closes": "21:00"');
+  });
 });

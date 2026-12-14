@@ -1,12 +1,7 @@
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
-import SolarIcon from '../components/SolarIcon';
-import {
-  CONTACT_PHONE_DISPLAY,
-  CONTACT_PHONE_TEL,
-  TELEGRAM_HANDLE,
-  TELEGRAM_URL,
-} from '../constants/social';
+import ContactChannels, { ContactHours } from '../components/ContactChannels';
+import { CONTACT_EMAIL, CONTACT_HOURS } from '../constants/social';
 
 export default function Contact() {
   return (
@@ -24,35 +19,23 @@ export default function Contact() {
       <div className="contact-page__body">
         <Seo
           title="تماس با ما"
-          description="تماس مستقیم با کورمگا: شماره 09210853895 و کانال تلگرام @coremega_game."
+          description={`تماس با کورمگا: 09210853895، ${CONTACT_EMAIL}، تیکت پشتیبانی. ${CONTACT_HOURS}.`}
           path="/contact"
         />
         <h1>تماس با ما</h1>
         <p className="lead">
-          پشتیبانی، همکاری فروشگاه، یا یه سوال کوتاه — از همین دو راه.
+          تلفن، ایمیل، تلگرام، یا تیکت. خرید را در فروشگاه انجام می‌دهی؛ پیگیری
+          لینک و ظرفیت این‌جا می‌ماند.
         </p>
 
         <section className="about-section">
           <h2>ارتباط مستقیم</h2>
-          <div className="contact-channels">
-            <a className="contact-channel" href={CONTACT_PHONE_TEL}>
-              <span className="contact-channel__label">تلفن</span>
-              <strong className="contact-channel__ltr" dir="ltr" data-latin-digits>
-                {CONTACT_PHONE_DISPLAY}
-              </strong>
-            </a>
-            <a
-              className="contact-channel"
-              href={TELEGRAM_URL}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <SolarIcon name="telegram" size={20} />
-              <span className="contact-channel__ltr" dir="ltr" data-latin-digits>
-                {TELEGRAM_HANDLE}
-              </span>
-            </a>
-          </div>
+          <ContactHours />
+          <ContactChannels />
+          <p>
+            فرم پیگیری همان تیکت است. اگر وارد نشده باشی، قبل از نوشتن پیام
+            صفحهٔ ورود می‌آید و بعد برمی‌گردی به فرم.
+          </p>
         </section>
 
         <section className="about-section">

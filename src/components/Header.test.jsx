@@ -29,7 +29,7 @@ describe('Header', () => {
     );
     expect(screen.getByRole('link', { name: 'پشتیبانی' })).toHaveAttribute(
       'href',
-      '/auth?next=%2Fsupport',
+      '/support',
     );
   });
 

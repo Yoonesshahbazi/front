@@ -1,58 +1,32 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Seo from '../../components/Seo';
 import SolarIcon from '../../components/SolarIcon';
-import { userApi } from '../../services/userApi';
-import { SupportLoading, useSupportGate } from './supportGate';
+import ContactChannels, { ContactHours } from '../../components/ContactChannels';
+import { useUserAuth } from '../../context/UserAuthContext';
+import { CONTACT_EMAIL, CONTACT_HOURS, SUPPORT_TELEGRAM_HANDLE } from '../../constants/social';
 import './support.css';
 
 export default function SupportPage() {
-  const { isAuthenticated, loading } = useSupportGate();
-  const [notices, setNotices] = useState([]);
-
-  useEffect(() => {
-    if (!isAuthenticated) return undefined;
-    let alive = true;
-    userApi
-      .supportNotices()
-      .then((inbox) => {
-        if (alive) setNotices(inbox?.results || []);
-      })
-      .catch(() => {
-        if (alive) setNotices([]);
-      });
-    return () => {
-      alive = false;
-    };
-  }, [isAuthenticated]);
-
-  if (loading || !isAuthenticated) return <SupportLoading />;
+  const { isAuthenticated } = useUserAuth();
+  const talksTo = isAuthenticated
+    ? '/support/conversations'
+    : '/auth?next=%2Fsupport%2Fconversations';
+  const newTo = isAuthenticated ? '/support/new' : '/auth?next=%2Fsupport%2Fnew';
 
   return (
     <div className="page support-page">
       <Seo
         title="پشتیبانی"
-        description="مکالمات و ثبت تیکت پشتیبانی کورمگا."
+        description={`پشتیبانی کورمگا: تلفن، ${CONTACT_EMAIL}، تلگرام ${SUPPORT_TELEGRAM_HANDLE} و تیکت. ${CONTACT_HOURS}.`}
         path="/support"
-        noindex
       />
       <h1>پشتیبانی</h1>
       <p className="support-lead">
-        سوال خرید، ظرفیت، مرجوعی یا حساب کاربری را از اینجا پیگیری کن. پاسخ پشتیبانی همین‌جا می‌ماند.
+        سوال خرید، ظرفیت، لینک فروشگاه یا حساب کاربری را از اینجا پیگیری کن. پاسخ
+        تیکت همین‌جا می‌ماند.
       </p>
-
-      {notices.length > 0 ? (
-        <div className="support-notices" aria-label="اطلاع‌های پشتیبانی">
-          {notices.map((notice) => (
-            <Link key={notice.id} className="support-notice" to={`/support/${notice.ticketId}`}>
-              <strong>{notice.summary}</strong>
-              <span>
-                {notice.numberLabel} · {notice.subject}
-              </span>
-            </Link>
-          ))}
-        </div>
-      ) : null}
+      <ContactHours />
+      <ContactChannels showTicket={false} />
 
       <div className="support-grid">
         <section className="support-box" aria-labelledby="support-talks">
@@ -61,7 +35,7 @@ export default function SupportPage() {
             <span>مکالمات</span>
           </h2>
           <p className="muted">تیکت‌هایی که خودت ثبت کردی یا پشتیبانی برایت باز کرده.</p>
-          <Link className="btn-accent support-box__action" to="/support/conversations">
+          <Link className="btn-accent support-box__action" to={talksTo}>
             مشاهده
           </Link>
         </section>
@@ -72,7 +46,7 @@ export default function SupportPage() {
             <span>ثبت تیکت</span>
           </h2>
           <p className="muted">همکاران ما در سریعترین زمان پاسخگوی شما هستند</p>
-          <Link className="btn-accent support-box__action" to="/support/new">
+          <Link className="btn-accent support-box__action" to={newTo}>
             جدید
           </Link>
         </section>

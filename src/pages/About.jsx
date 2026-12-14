@@ -4,6 +4,7 @@ import Seo from '../components/Seo';
 import JsonLd from '../components/JsonLd';
 import { api } from '../services/api';
 import { formatSyncDateTime } from '../utils/formatSync';
+import ContactChannels, { ContactHours } from '../components/ContactChannels';
 import { breadcrumbJsonLd, faqJsonLd, organizationJsonLd } from '../utils/jsonld';
 
 const ABOUT_FAQ = [
@@ -162,6 +163,16 @@ export default function About() {
           <strong>رتبهٔ قیمت دستکاری نمی‌شود.</strong> ارزان‌ترین قیمت واقعی همیشه
           نشان داده می‌شود.
         </p>
+      </section>
+
+      <section className="about-section">
+        <h2>پشتیبانی</h2>
+        <p>
+          خرید را در سایت فروشگاه انجام می‌دهی. اگر لینک، ظرفیت یا کد تخفیف این‌جا
+          با صفحهٔ فروشگاه یکی نبود، از همین راه‌ها پیگیری کن.
+        </p>
+        <ContactHours />
+        <ContactChannels />
       </section>
 
       <section className="about-section">

@@ -29,6 +29,22 @@ describe('Contact page', () => {
     expect(telegramValue).toHaveAttribute('data-latin-digits');
     expect(telegramValue).toHaveTextContent('@coremega_game');
     expect(telegram.querySelector('[data-testid="icon-telegram"]')).toBeTruthy();
+    const supportTelegram = screen.getByRole('link', { name: /@coremega_support/ });
+    expect(supportTelegram).toHaveAttribute('href', 'https://t.me/coremega_support');
+    const supportValue = supportTelegram.querySelector('.contact-channel__ltr');
+    expect(supportValue).toHaveAttribute('dir', 'ltr');
+    expect(supportValue).toHaveAttribute('data-latin-digits');
+    expect(supportValue).toHaveTextContent('@coremega_support');
+    const email = screen.getByRole('link', { name: /info@coremega\.ir/ });
+    expect(email).toHaveAttribute('href', 'mailto:info@coremega.ir');
+    const emailValue = email.querySelector('.contact-channel__ltr');
+    expect(emailValue).toHaveAttribute('dir', 'ltr');
+    expect(emailValue).toHaveAttribute('data-latin-digits');
+    expect(screen.getByText('هر روز، ۹ تا ۲۱، به وقت تهران')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'ثبت تیکت پشتیبانی' })).toHaveAttribute(
+      'href',
+      '/support',
+    );
     expect(screen.getByRole('heading', { name: 'درباره ما' })).toBeInTheDocument();
     expect(screen.getByText(/ده تا تب فروشگاه/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'همکاری با فروشگاه‌ها' })).toHaveAttribute(

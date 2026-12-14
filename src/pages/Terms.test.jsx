@@ -22,6 +22,9 @@ describe('Terms page', () => {
     expect(screen.queryByRole('link', { name: /0921|۰۹۲۱/ })).toBeNull();
     expect(screen.queryByRole('link', { name: '@coremega_game' })).toBeNull();
     expect(screen.queryByRole('link', { name: 'تماس با ما' })).toBeNull();
+    expect(screen.getByRole('heading', { name: 'پیگیری و مرجوعی' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'پشتیبانی' })).toHaveAttribute('href', '/support');
+    expect(screen.getByText(/وجه خرید را برنمی‌گرداند/)).toBeInTheDocument();
   });
 });
 

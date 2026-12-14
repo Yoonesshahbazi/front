@@ -133,7 +133,7 @@ export default function Header() {
             </NavLink>
           ) : null}
           <Link
-            to={isAuthenticated ? '/support' : '/auth?next=%2Fsupport'}
+            to="/support"
             className={supportActive ? 'nav-item cart-link active' : 'nav-item cart-link'}
             aria-current={supportActive ? 'page' : undefined}
           >

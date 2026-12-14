@@ -61,7 +61,11 @@ describe('SupportPage', () => {
     );
     expect(screen.getByRole('link', { name: 'جدید' })).toHaveAttribute('href', '/support/new');
     expect(screen.getByText('همکاران ما در سریعترین زمان پاسخگوی شما هستند')).toBeInTheDocument();
-    expect(screen.getByText('پشتیبانی به تیکت شما پاسخ داد.')).toBeInTheDocument();
+    expect(screen.queryByText('پشتیبانی به تیکت شما پاسخ داد.')).toBeNull();
+    expect(screen.getByRole('link', { name: /@coremega_support/ })).toHaveAttribute(
+      'href',
+      'https://t.me/coremega_support',
+    );
     expect(screen.queryByText('اصلاح شد')).toBeNull();
   });
 });

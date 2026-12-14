@@ -4137,6 +4137,33 @@ button.store-chip:hover {
   text-align: left;
 }
 
+.contact-hours {
+  margin: 0.85rem 0 0;
+  color: var(--text);
+  font-weight: 650;
+}
+
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  margin: 0;
+  font-style: normal;
+  color: var(--text);
+  text-align: center;
+}
+
+.footer-contact a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.footer-contact a:hover {
+  color: var(--accent);
+}
+
 .about-section {
   margin-top: 1.75rem;
   max-width: 40rem;

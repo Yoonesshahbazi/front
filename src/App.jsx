@@ -13,7 +13,16 @@ import SeoStaticCleanup from './components/SeoStaticCleanup';
 import BlurClickFocus from './components/BlurClickFocus';
 import ScrollToTop from './components/ScrollToTop';
 import { RouteFallback } from './components/PageSkeletons';
-import { TELEGRAM_URL } from './constants/social';
+import {
+  CONTACT_EMAIL,
+  CONTACT_EMAIL_MAILTO,
+  CONTACT_HOURS,
+  CONTACT_PHONE_DISPLAY,
+  CONTACT_PHONE_TEL,
+  SUPPORT_TELEGRAM_HANDLE,
+  SUPPORT_TELEGRAM_URL,
+  TELEGRAM_URL,
+} from './constants/social';
 import { ENABLE_CART_AND_ORDERS } from './constants/features';
 import { flushFailedOutbound } from './utils/trackOutbound';
 
@@ -42,6 +51,11 @@ const DashboardLayout = lazy(() => import('./pages/dashboard/DashboardLayout'));
 const DashboardHome = lazy(() => import('./pages/dashboard/DashboardHome'));
 const DashboardOrders = lazy(() => import('./pages/dashboard/DashboardOrders'));
 const DashboardPassword = lazy(() => import('./pages/dashboard/DashboardPassword'));
+
+// Local visual POC only. Vite strips this branch from the production bundle.
+const GearPreview = import.meta.env.DEV
+  ? lazy(() => import('./gear-preview/GearPreview.jsx'))
+  : null;
 
 function ToastHost() {
   const { notify, clearNotify } = useUserAuth();
@@ -114,6 +128,19 @@ function PublicLayout() {
             <span>قوانین و مقررات</span>
           </Link>
         </nav>
+        <address className="footer-contact">
+          <a href={CONTACT_PHONE_TEL} dir="ltr" data-latin-digits>
+            {CONTACT_PHONE_DISPLAY}
+          </a>
+          <a href={CONTACT_EMAIL_MAILTO} dir="ltr" data-latin-digits>
+            {CONTACT_EMAIL}
+          </a>
+          <a href={SUPPORT_TELEGRAM_URL} target="_blank" rel="noreferrer" dir="ltr" data-latin-digits>
+            {SUPPORT_TELEGRAM_HANDLE}
+          </a>
+          <Link to="/support">تیکت پشتیبانی</Link>
+          <span>{CONTACT_HOURS}</span>
+        </address>
         <nav className="footer-legal" aria-label="قانونی">
           <Link to="/guides/kharid-account-ps5">خرید اکانت PS5</Link>
           <Link to="/game/ps-ea-fc-27">فیفا ۲۷</Link>
@@ -200,6 +227,9 @@ export default function App() {
               <Route path="/support/:id" element={<SupportThread />} />
               <Route path="/partners" element={<Partners />} />
               <Route path="/auth" element={<Auth />} />
+              {GearPreview ? (
+                <Route path="/gear-preview/*" element={<GearPreview />} />
+              ) : null}
               <Route path="/dashboard" element={<DashboardLayout />}>
                 <Route index element={<DashboardHome />} />
                 <Route

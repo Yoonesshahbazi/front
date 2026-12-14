@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL, CONTACT_PHONE_TEL, SUPPORT_TELEGRAM_URL, TELEGRAM_URL } from '../constants/social.js';
 import { SEO_NEWS_ORIGINAL_SLUGS } from './blogIndexability.js';
 import { storeHubSeoDesc, storeHubSeoTitle } from './pageSeo.js';
 
@@ -12,7 +13,31 @@ export function organizationJsonLd() {
     logo: `${SITE}/icon-512.png`,
     description:
       'شبکه معرفی مشتری به فروشگاه‌ها و مراکز نصب بازی',
-    sameAs: [],
+    email: CONTACT_EMAIL,
+    telephone: CONTACT_PHONE_TEL.replace('tel:', ''),
+    sameAs: [TELEGRAM_URL, SUPPORT_TELEGRAM_URL],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      telephone: CONTACT_PHONE_TEL.replace('tel:', ''),
+      email: CONTACT_EMAIL,
+      contactType: 'customer support',
+      availableLanguage: 'fa',
+      url: `${SITE}/support`,
+      hoursAvailable: {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: [
+          'Saturday',
+          'Sunday',
+          'Monday',
+          'Tuesday',
+          'Wednesday',
+          'Thursday',
+          'Friday',
+        ],
+        opens: '09:00',
+        closes: '21:00',
+      },
+    },
   };
 }
 
