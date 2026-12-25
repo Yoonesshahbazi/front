@@ -1,5 +1,8 @@
 import { CONTACT_EMAIL, CONTACT_PHONE_TEL, SUPPORT_TELEGRAM_URL, TELEGRAM_URL } from '../constants/social.js';
-import { SEO_NEWS_ORIGINAL_SLUGS } from './blogIndexability.js';
+import {
+  SEO_NEWS_ORIGINAL_SLUGS,
+  hasWeakBlogSlug,
+} from './blogIndexability.js';
 import { storeHubSeoDesc, storeHubSeoTitle } from './pageSeo.js';
 
 const SITE = 'https://coremega.ir';
@@ -113,7 +116,10 @@ export function articleJsonLd(post) {
   const authorName = original
     ? 'تیم محتوای کورمگا'
     : post.siteNameFa || post.siteName || 'Coremega';
-  const isNews = SEO_NEWS_ORIGINAL_SLUGS.has(String(post.slug || ''));
+  const slug = String(post.slug || '');
+  const isNews =
+    SEO_NEWS_ORIGINAL_SLUGS.has(slug) ||
+    (!hasWeakBlogSlug(slug) && /^(خبر-|khabar-)/.test(slug));
   return {
     '@context': 'https://schema.org',
     '@type': isNews ? 'NewsArticle' : 'Article',

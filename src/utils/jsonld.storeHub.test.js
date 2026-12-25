@@ -92,6 +92,15 @@ describe('articleJsonLd', () => {
     );
   });
 
+  it('uses NewsArticle for admin news slugs outside the seed list', () => {
+    const data = articleJsonLd({
+      slug: 'خبر-gta-6-استریم-سامسونگ',
+      titleFa: 'GTA 6 روی تلویزیون سامسونگ استریم می‌شود',
+      sourceUrl: 'https://coremega.ir/original/خبر-gta-6-استریم-سامسونگ',
+    });
+    expect(data['@type']).toBe('NewsArticle');
+  });
+
   it('uses Article for buying-guide SEO slugs', () => {
     const data = articleJsonLd({
       slug: 'gheymat-account-fc-27',

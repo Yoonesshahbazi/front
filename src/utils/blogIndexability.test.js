@@ -379,7 +379,7 @@ describe('blogIndexability', () => {
     ).toBe(false);
   });
 
-  it('sitemap keeps only seeded SEO guides', () => {
+  it('sitemap keeps seeded guides and indexable admin originals', () => {
     expect(
       shouldIncludeBlogInSitemap({
         slug: 'gheymat-account-fc-27',
@@ -398,8 +398,25 @@ describe('blogIndexability', () => {
         slug: 'god-of-war',
         sourceUrl: 'https://coremega.ir/original/god-of-war',
         isIndexable: true,
+        isPublished: true,
+      }),
+    ).toBe(true);
+    expect(
+      shouldIncludeBlogInSitemap({
+        slug: 'god-of-war',
+        sourceUrl: 'https://coremega.ir/original/god-of-war',
+        isIndexable: false,
+        isPublished: true,
       }),
     ).toBe(false);
+    expect(
+      shouldIncludeBlogInSitemap({
+        slug: 'خبر-gta-6-استریم-سامسونگ',
+        sourceUrl: 'https://coremega.ir/original/خبر-gta-6-استریم-سامسونگ',
+        isIndexable: true,
+        isPublished: true,
+      }),
+    ).toBe(true);
   });
 
   it('indexes the October GTA 6 and FC 27 original news', () => {

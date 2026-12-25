@@ -236,9 +236,9 @@ export function isIndexableBlogPost(post) {
 }
 
 /**
- * Sitemap allowlist: seeded SEO posts (buying guides + original news).
+ * Sitemap: seeded SEO posts, plus staff originals the API marks indexable.
  * Home / guides / games are added separately by generate-sitemap.mjs.
- * Crawl news and ad-hoc writer drafts stay out of the sitemap.
+ * Hashed crawl news stay out even when the API says indexable.
  */
 export function shouldIncludeBlogInSitemap(post) {
   if (!post) return false;
@@ -246,5 +246,7 @@ export function shouldIncludeBlogInSitemap(post) {
   if (!slug) return false;
   if (post.isPublished === false) return false;
   if (hasWeakBlogSlug(slug)) return false;
-  return SEO_BLOG_SLUGS.has(slug);
+  if (SEO_BLOG_SLUGS.has(slug)) return true;
+  const source = String(post.sourceUrl || post.source_url || '');
+  return post.isIndexable === true && source.startsWith('https://coremega.ir/original/');
 }

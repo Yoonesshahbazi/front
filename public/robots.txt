@@ -8,3 +8,4 @@ Disallow: /partners
 Disallow: /search
 
 Sitemap: https://coremega.ir/sitemap.xml
+Sitemap: https://coremega.ir/api/v1/blog/sitemap.xml
